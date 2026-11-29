@@ -34,9 +34,10 @@
       width: 100%; height: 100%; overflow: hidden;
       background: var(--noir); color: var(--ivory); font-family: var(--editorial);
       user-select: none; -webkit-user-select: none;
+      touch-action: none; overscroll-behavior: none;
     }
     input, textarea, select { user-select: text; -webkit-user-select: text; }
-    #stage { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; cursor: crosshair; }
+    #stage { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; cursor: crosshair; touch-action: none; }
 
     /* Vogue Paris Editorial Hairline Frame */
     .vogue-frame {
@@ -225,7 +226,7 @@
     #coverOverlay {
       position: fixed; inset: 0; z-index: 55;
       display: flex; flex-direction: column; align-items: center; justify-content: center;
-      text-align: center; padding: 26px; overflow-y: auto;
+      text-align: center; padding: 26px; overflow-y: auto; touch-action: pan-y;
       background: radial-gradient(circle at 50% 42%, rgba(28, 18, 32, 0.72) 0%, rgba(6, 7, 14, 0.94) 85%);
       backdrop-filter: blur(6px);
     }
@@ -258,7 +259,7 @@
       position: fixed; inset: 0; z-index: 56; display: none;
       align-items: center; justify-content: center; flex-direction: column; text-align: center;
       background: radial-gradient(circle, rgba(250, 243, 230, 0.94) 0%, rgba(226, 190, 116, 0.90) 55%, rgba(24, 16, 28, 0.95) 100%);
-      color: #14121C; padding: 24px; overflow-y: auto;
+      color: #14121C; padding: 24px; overflow-y: auto; touch-action: pan-y;
     }
     #dawnInterlude.show { display: flex; }
     #dawnInterlude.finale-mode {
@@ -319,7 +320,7 @@
     /* Shared Vogue Modal System (Auth, Leaderboard, 9:16 Certificate, Lookbook) */
     .modal-bg {
       position: fixed; inset: 0; z-index: 75; background: rgba(6, 7, 14, 0.92);
-      backdrop-filter: blur(10px); display: none; overflow-y: auto; padding: 24px;
+      backdrop-filter: blur(10px); display: none; overflow-y: auto; touch-action: pan-y; padding: 24px;
     }
     .modal-bg.open { display: block; }
     .modal-card {
@@ -384,34 +385,68 @@
     .lb-card canvas { width: 100%; height: auto; display: block; background: radial-gradient(circle, #1A1D2F 0%, #090A12 100%); }
     .lb-cap { margin-top: 6px; font-size: 12px; color: var(--gold); font-style: italic; }
 
-    /* Mobile Dual-Thumb Touch Joysticks + 10x Surge */
+    /* Mobile Controls (v1.3.0): Left 10x Boost Button + Right Single Move Joystick (Zero Dock Overlap) */
     .touch-layer {
-      position: fixed; left: 0; right: 0; bottom: 72px; height: 132px;
-      pointer-events: none; z-index: 34; display: none;
-      justify-content: space-between; padding: 0 24px; align-items: center;
+      position: fixed; left: 0; right: 0; bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+      pointer-events: none; z-index: 44; display: none;
+      justify-content: space-between; align-items: flex-end; padding: 0 22px;
     }
     .touch-layer.visible { display: flex; }
+    .touch-ctl-group {
+      display: flex; flex-direction: column; align-items: center; gap: 7px;
+      pointer-events: none;
+    }
+    .touch-ctl-label {
+      font-family: var(--serif); font-size: 10px; font-weight: 600;
+      letter-spacing: 0.14em; text-transform: uppercase; text-align: center;
+      color: var(--gold); background: rgba(7, 8, 16, 0.82);
+      border: 1px solid rgba(226, 190, 116, 0.45); padding: 3px 9px;
+      white-space: nowrap; text-shadow: 0 1px 6px rgba(0, 0, 0, 0.9);
+      pointer-events: none;
+    }
+    .touch-ctl-sub {
+      font-family: var(--editorial); font-size: 11px; font-style: italic;
+      color: rgba(250, 243, 230, 0.80); letter-spacing: 0.03em;
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.95); pointer-events: none;
+    }
     .joy-pad {
-      width: 104px; height: 104px; border-radius: 50%;
-      border: 1px solid rgba(226, 190, 116, 0.55); background: rgba(7, 8, 16, 0.45);
+      width: 116px; height: 116px; border-radius: 50%;
+      border: 1.5px solid rgba(226, 190, 116, 0.72);
+      background: radial-gradient(circle, rgba(22, 20, 34, 0.56) 0%, rgba(7, 8, 16, 0.78) 100%);
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.55), inset 0 0 18px rgba(226, 190, 116, 0.12);
       position: relative; pointer-events: auto; touch-action: none;
     }
-    .joy-knob {
-      width: 38px; height: 38px; border-radius: 50%;
-      border: 1px solid var(--gold); background: rgba(250, 243, 230, 0.22);
-      position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    .joy-dir {
+      position: absolute; font-size: 9px; line-height: 1;
+      color: rgba(226, 190, 116, 0.65); pointer-events: none;
     }
-    .joy-cap {
-      position: absolute; bottom: -20px; left: 50%; transform: translateX(-50%);
-      font-size: 10px; letter-spacing: 0.16em; color: var(--gold);
+    .joy-dir.up { top: 7px; left: 50%; transform: translateX(-50%); }
+    .joy-dir.down { bottom: 7px; left: 50%; transform: translateX(-50%); }
+    .joy-dir.left { left: 8px; top: 50%; transform: translateY(-50%); }
+    .joy-dir.right { right: 8px; top: 50%; transform: translateY(-50%); }
+    .joy-knob {
+      width: 46px; height: 46px; border-radius: 50%;
+      border: 2px solid var(--gold);
+      background: radial-gradient(circle at 35% 30%, rgba(250, 243, 230, 0.52), rgba(226, 190, 116, 0.24) 70%);
+      box-shadow: 0 0 14px rgba(226, 190, 116, 0.45);
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+      pointer-events: none;
     }
     .touch-boost-btn {
-      width: 66px; height: 66px; border-radius: 50%; pointer-events: auto; touch-action: none;
-      border: 1.5px solid var(--gold); background: rgba(196, 30, 40, 0.68); color: var(--ivory);
-      font-family: var(--serif); font-size: 12px; letter-spacing: 0.08em; cursor: pointer;
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      width: 84px; height: 84px; border-radius: 50%; pointer-events: auto; touch-action: none;
+      border: 2px solid var(--gold);
+      background: radial-gradient(circle at 35% 30%, rgba(217, 38, 48, 0.92), rgba(140, 18, 28, 0.88) 75%);
+      color: var(--ivory); font-family: var(--serif); cursor: pointer;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+      box-shadow: 0 6px 22px rgba(196, 30, 40, 0.48), inset 0 0 12px rgba(250, 243, 230, 0.16);
+      transition: transform 0.10s ease, background 0.12s ease, color 0.12s ease;
     }
-    .touch-boost-btn.active { background: var(--gold); color: var(--noir); transform: scale(1.08); }
+    .touch-boost-btn strong { font-size: 20px; line-height: 1; letter-spacing: 0.04em; }
+    .touch-boost-btn span { font-size: 10px; letter-spacing: 0.16em; font-weight: 600; }
+    .touch-boost-btn.active {
+      background: var(--gold); color: var(--noir); transform: scale(1.09);
+      box-shadow: 0 0 26px rgba(226, 190, 116, 0.85);
+    }
 
     @media (max-width: 780px) {
       .vogue-frame { inset: 8px; }
@@ -426,12 +461,15 @@
       .hud-stats { min-width: 146px; padding: 6px 9px; }
       .st-row { font-size: 11px; gap: 8px; }
       .controls-hint { display: none; }
-      .bottom-dock { bottom: 14px; left: 14px; right: 14px; }
-      .pill-btn { font-size: 11px; padding: 5px 9px; }
-      .touch-layer { bottom: 60px; height: 108px; padding: 0 18px; }
-      .joy-pad { width: 86px; height: 86px; }
-      .joy-knob { width: 32px; height: 32px; }
-      .lyric-echo { bottom: 180px; font-size: 13px; padding: 6px 14px; }
+      .bottom-dock { bottom: max(10px, env(safe-area-inset-bottom, 0px)); left: 12px; right: 12px; gap: 6px; }
+      .dock-group { gap: 5px; }
+      .pill-btn { font-size: 11px; padding: 5px 8px; }
+      .touch-layer { bottom: calc(102px + env(safe-area-inset-bottom, 0px)); padding: 0 16px; }
+      .joy-pad { width: 110px; height: 110px; }
+      .joy-knob { width: 44px; height: 44px; }
+      .touch-boost-btn { width: 80px; height: 80px; }
+      #boostBadge { bottom: calc(146px + env(safe-area-inset-bottom, 0px)); }
+      .lyric-echo { bottom: calc(252px + env(safe-area-inset-bottom, 0px)); font-size: 13px; padding: 6px 14px; }
       .cert-split { grid-template-columns: 1fr; }
       .form-grid { grid-template-columns: 1fr; }
     }
@@ -448,7 +486,7 @@
 
   <!-- Vogue Paris Opening Cover -->
   <section id="coverOverlay">
-    <div class="cover-issue">#ABHIKISM · ÉDITION INTERACTIVE N° 02 · V1.2.0</div>
+    <div class="cover-issue">#ABHIKISM · ÉDITION INTERACTIVE N° 02 · V1.3.0</div>
     <h1 class="cover-title">TAAR KATA EKTARA</h1>
     <div class="cover-bn">তার কাটা একতারা</div>
     <p class="cover-desc">
@@ -457,8 +495,8 @@
     <div class="cover-specs">
       <span>5 Worlds · 5 → 15 → 25 → 50 → 125 Words</span>
       <span>Auto-Pull · 10× → 5× → 2.5× → 1× → 0×</span>
-      <span>WASD Move · Mouse Free-Look + Arrows</span>
-      <span>Click/Tap Word · Hold SPACE 10× Speed</span>
+      <span>Desktop: WASD + Mouse/Arrows + SPACE Boost</span>
+      <span>Mobile: Right Joystick (Move/Turn) · Left 10× Boost · Swipe Sky to Look</span>
     </div>
     <div class="cover-actions">
       <button class="cover-cta" id="btnEnterWorld" onclick="enterWorld()">Enter Pre-Dawn</button>
@@ -540,11 +578,25 @@
     </div>
   </div>
 
-  <!-- Dual-Thumb Touch Joysticks + 10x Surge -->
+  <!-- Mobile Controls (v1.3.0): Left Boost Button + Right Single Move Joystick -->
   <div class="touch-layer" id="touchLayer">
-    <div class="joy-pad" id="joyMove"><div class="joy-knob" id="knobMove"></div><div class="joy-cap">MOVE</div></div>
-    <button class="touch-boost-btn" id="btnTouchBoost" type="button"><strong>10×</strong><span style="font-size:9px;letter-spacing:0.14em">SURGE</span></button>
-    <div class="joy-pad" id="joyLook"><div class="joy-knob" id="knobLook"></div><div class="joy-cap">LOOK</div></div>
+    <div class="touch-ctl-group">
+      <button class="touch-boost-btn" id="btnTouchBoost" type="button" aria-label="Hold for 10x Speed Boost">
+        <strong>10×</strong>
+        <span>BOOST</span>
+      </button>
+      <div class="touch-ctl-label">HOLD TO BOOST</div>
+    </div>
+    <div class="touch-ctl-group">
+      <div class="joy-pad" id="joyMove" aria-label="Move Joystick: Forward, Backward, Turn Left and Right">
+        <span class="joy-dir up">▲</span>
+        <span class="joy-dir down">▼</span>
+        <span class="joy-dir left">◀</span>
+        <span class="joy-dir right">▶</span>
+        <div class="joy-knob" id="knobMove"></div>
+      </div>
+      <div class="touch-ctl-label">MOVE · FWD / BACK / TURN</div>
+    </div>
   </div>
 
   <!-- Collapsible Official Soundtrack Player Tray -->
@@ -657,7 +709,7 @@
       </div>
       <div id="lbContentPane">
         <div class="lb-switcher" id="lbGameSwitcher">
-          <button type="button" class="lb-tab-btn active" data-gid="taar-kata-ektara" onclick="switchLeaderboardGame('taar-kata-ektara')">Taar Kata Ektara (v1.2.0)</button>
+          <button type="button" class="lb-tab-btn active" data-gid="taar-kata-ektara" onclick="switchLeaderboardGame('taar-kata-ektara')">Taar Kata Ektara (v1.3.0)</button>
           <button type="button" class="lb-tab-btn" data-gid="daakbaksher-gaan" onclick="switchLeaderboardGame('daakbaksher-gaan')">DaakBaksher Gaan (v8.2.0)</button>
           <button type="button" class="pill-btn" style="margin-left:auto;" onclick="refreshLeaderboard()">↻ Refresh</button>
         </div>
@@ -702,7 +754,7 @@
             <p style="font-size:15px;color:var(--gold);margin-bottom:12px;" id="certAchievementSummary">Achievement Unlocked: Level 1 · 5/5 Words · 0 PTS · 00:00.0</p>
             <div id="certNeedAuthBox" style="display:none;padding:14px;border:1px solid var(--crimson);margin-bottom:14px;">
               <p style="margin-bottom:10px;">Please sign in with your #ABHIKISM account to issue your verified certificate and post to the leaderboard.</p>
-              <button type="button" class="pill-btn crimson" onclick="closeModal('certModal',true);openAuthModal();">Sign In / Create Account</button>
+              <button type="button" class="pill-btn crimson" onclick="openAuthForCert()">Sign In / Create Account</button>
             </div>
             <div id="certStep1Box">
               <div class="form-grid">
@@ -2440,8 +2492,8 @@ window.VOGUE_ENGINE_ART = (function () {
     const CURRENT_GAME_TITLE_BN = "তার কাটা একতারা — পাঁচ ভোরের জগৎ";
     const CURRENT_SONG_ID = "taar-kata-ektara";
     const CURRENT_GAME_CATEGORY = "song";
-    const GAME_VERSION = "v1.2.0";
-    const GAME_VERSION_CHANGELOG = [{"version": "v1.2.0", "date": "2026-11-28", "summary": "Added consistent hover-expanding Feedback button & security-hardened Bug/Improvement modal synced to User_Feedback_Bugs Google Sheet tab, private GitHub snapshot, and instant admin alert."}, {"version": "v1.1.0", "date": "2026-11-28", "summary": "Seamless auto-advance progression (Levels 1-4) with zero streaming words at 100% dawn, Level 5 Grand Finale completion screen with certificate/games/songs CTAs, and Admin-only Leaderboard versioning history & filters."}, {"version": "v1.0.0", "date": "2026-11-28", "summary": "Initial production launch of Taar Kata Ektara: Five Pre-Dawn Worlds with French Vogue Noir 2D-in-3D engine, 360° world-space backdrops, Level 5 Cocteau & Dalí mirror dreamscape, millisecond timer, and Unified_Games_Leaderboard v4.2 sync."}];
+    const GAME_VERSION = "v1.3.0";
+    const GAME_VERSION_CHANGELOG = [{"version": "v1.3.0", "date": "2026-11-29", "summary": "Fixed Level 1 completion freeze in Maya-Bon Forest (simultaneous lifted bark words no longer interrupt the frame loop), redesigned mobile controls with a single clearly labeled Move/Turn Joystick on the right and 10× Boost button on the left positioned cleanly above the bottom dock, added full touch-action scroll lock for smooth forward/backward movement, and added resilient frame-loop recovery."}, {"version": "v1.2.0", "date": "2026-11-28", "summary": "Added consistent hover-expanding Feedback button & security-hardened Bug/Improvement modal synced to User_Feedback_Bugs Google Sheet tab, private GitHub snapshot, and instant admin alert."}, {"version": "v1.1.0", "date": "2026-11-28", "summary": "Seamless auto-advance progression (Levels 1-4) with zero streaming words at 100% dawn, Level 5 Grand Finale completion screen with certificate/games/songs CTAs, and Admin-only Leaderboard versioning history & filters."}, {"version": "v1.0.0", "date": "2026-11-28", "summary": "Initial production launch of Taar Kata Ektara: Five Pre-Dawn Worlds with French Vogue Noir 2D-in-3D engine, 360° world-space backdrops, Level 5 Cocteau & Dalí mirror dreamscape, millisecond timer, and Unified_Games_Leaderboard v4.2 sync."}];
     const DEFAULT_CLOUD_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbwETZpwdI0c7xguhbsMv27F-86LKlXi9xnH4WtC1WLROeUCzqhV_2ONZtIrU0lXWA_1Xw/exec";
     const SESSION_STORAGE_KEY = "abhikism_dbg_active_session";
     const IS_AUTOTEST_ENV = new URLSearchParams(window.location.search).get('autotest') === '1';
@@ -2733,6 +2785,13 @@ window.VOGUE_ENGINE_ART = (function () {
       state.vx = 0; state.vy = 0; state.vz = 0;
       state.yaw = 0; state.pitch = 0; state.roll = 0;
       state.vyaw = 0; state.vpitch = 0; state.worldAge = 0;
+      state.joyMove.x = 0; state.joyMove.y = 0;
+      state.joyLook.x = 0; state.joyLook.y = 0;
+      state.touchBoost = false;
+      const kmReset = document.getElementById('knobMove');
+      if (kmReset) kmReset.style.transform = 'translate(-50%,-50%)';
+      const tbReset = document.getElementById('btnTouchBoost');
+      if (tbReset) tbReset.classList.remove('active');
       state.levelCompleteOpen = false;
       state.entities = []; state.liftingWords = []; state.shards = [];
       state.dawn = 0.06;
@@ -2962,11 +3021,20 @@ window.VOGUE_ENGINE_ART = (function () {
       const speedMult = 1 + state.boostAmt * 9.0;
       document.getElementById('boostBadge').classList.toggle('active', boosting);
 
-      let inMoveF = (k['KeyW'] ? 1 : 0) - (k['KeyS'] ? 1 : 0) - state.joyMove.y;
-      const inMoveR = (k['KeyD'] ? 1 : 0) - (k['KeyA'] ? 1 : 0) + state.joyMove.x;
+      const applyDeadzone = (v, dz = 0.08) => {
+        const av = Math.abs(v);
+        if (av <= dz) return 0;
+        const norm = (av - dz) / (1 - dz);
+        return Math.sign(v) * Math.pow(norm, 1.2);
+      };
+      const joyFwd = -applyDeadzone(state.joyMove.y, 0.08);
+      const joyTurn = applyDeadzone(state.joyMove.x, 0.10);
+
+      let inMoveF = (k['KeyW'] ? 1 : 0) - (k['KeyS'] ? 1 : 0) + joyFwd;
+      const inMoveR = (k['KeyD'] ? 1 : 0) - (k['KeyA'] ? 1 : 0);
       if (boosting && Math.abs(inMoveF) < 0.05 && Math.abs(inMoveR) < 0.05) inMoveF = 1.0;
-      const inLookX = (k['ArrowRight'] ? 1 : 0) - (k['ArrowLeft'] ? 1 : 0) + state.joyLook.x;
-      const inLookY = (k['ArrowUp'] ? 1 : 0) - (k['ArrowDown'] ? 1 : 0) - state.joyLook.y;
+      const inLookX = (k['ArrowRight'] ? 1 : 0) - (k['ArrowLeft'] ? 1 : 0) + joyTurn * 1.15;
+      const inLookY = (k['ArrowUp'] ? 1 : 0) - (k['ArrowDown'] ? 1 : 0);
 
       state.vyaw = state.vyaw * Math.exp(-14 * dt) + inLookX * 2.35 * (1 - Math.exp(-14 * dt));
       state.vpitch = state.vpitch * Math.exp(-14 * dt) + inLookY * 1.65 * (1 - Math.exp(-14 * dt));
@@ -3018,20 +3086,25 @@ window.VOGUE_ENGINE_ART = (function () {
       }
 
       for (let i = state.liftingWords.length - 1; i >= 0; i--) {
+        if (state.levelCompleteOpen) break;
         const lw = state.liftingWords[i];
+        if (!lw) continue;
         lw.t += dt * 2.1;
         lw.x += (state.px - lw.x) * Math.min(1, dt * 7.5);
         lw.y += (state.py - lw.y) * Math.min(1, dt * 7.5);
         lw.z += (state.pz - lw.z) * Math.min(1, dt * 7.5);
         if (lw.t >= 0.72 || Math.hypot(lw.x - state.px, lw.z - state.pz) < 2.6) {
-          handleCollect(lw.ent, window.innerWidth * 0.5, window.innerHeight * 0.5);
           state.liftingWords.splice(i, 1);
+          handleCollect(lw.ent, window.innerWidth * 0.5, window.innerHeight * 0.5);
+          if (state.levelCompleteOpen) break;
         }
       }
+      if (state.levelCompleteOpen) return;
 
       const pull = world.pullMultiplier;
       let nearestSongRelAng = 0, nearestSongDist = 9999;
       for (const ent of state.entities) {
+        if (state.levelCompleteOpen) break;
         if (ent.cooldown > 0) { ent.cooldown = Math.max(0, ent.cooldown - dt); continue; }
         if (world.id !== 'forest') ent.y = ent.baseY + Math.sin(state.time * 1.25 + ent.phase) * 0.42;
         const dx = ent.x - state.px, dy = ent.y - state.py, dz = ent.z - state.pz;
@@ -3055,7 +3128,10 @@ window.VOGUE_ENGINE_ART = (function () {
           }
         }
         const sweptDist = segPointDist(prevPx, prevPy, prevPz, state.px, state.py, state.pz, ent.x, ent.y, ent.z);
-        if (!ent.wordLifted && sweptDist < 3.35) handleCollect(ent, window.innerWidth * 0.5, window.innerHeight * 0.5);
+        if (!ent.wordLifted && sweptDist < 3.35) {
+          handleCollect(ent, window.innerWidth * 0.5, window.innerHeight * 0.5);
+          if (state.levelCompleteOpen) break;
+        }
       }
 
       if (state.timerRunning) document.getElementById('stTimer').textContent = formatElapsedTime(getElapsedMs());
@@ -3107,7 +3183,7 @@ window.VOGUE_ENGINE_ART = (function () {
       const world = WORLDS[state.worldIdx];
       if (world.id === 'dream' && hit.dist > 22) {
         state.selectFlashes.push({ x: hit.sx, y: hit.sy, r: 22, color: '#FFA2A8', life: 1.0 });
-        showEcho(`Drift closer to shatter “<span class="bn">${hit.ent.word.bn}</span>” · Hold <b>SPACE</b> for 10× speed`);
+        showEcho(`Drift closer to shatter “<span class="bn">${hit.ent.word.bn}</span>” · ${isTouchDevice() ? 'Hold <b>10× BOOST</b> &amp; push joystick forward' : 'Hold <b>SPACE</b> for 10× speed'}`);
         return false;
       }
       state.selectFlashes.push({ x: hit.sx, y: hit.sy, r: 28, color: hit.ent.isSong ? '#FCE4A8' : '#C41E28', life: 1.0 });
@@ -3243,7 +3319,22 @@ window.VOGUE_ENGINE_ART = (function () {
     }
     window.addEventListener('resize', onResize);
 
+    function isTouchDevice() {
+      return Boolean(
+        (window.matchMedia && window.matchMedia('(pointer: coarse)').matches) ||
+        'ontouchstart' in window ||
+        (navigator.maxTouchPoints && navigator.maxTouchPoints > 0) ||
+        window.innerWidth <= 820
+      );
+    }
+
+    function syncTouchControlsVisibility() {
+      const layer = document.getElementById('touchLayer');
+      if (layer) layer.classList.toggle('visible', isTouchDevice());
+    }
+
     function requestFpsLock() {
+      if (isTouchDevice()) return;
       if (!state.started || state.levelCompleteOpen || anyModalOpen()) return;
       if (document.getElementById('soundtrackTray').classList.contains('open')) return;
       if (canvas.requestPointerLock) {
@@ -3271,11 +3362,18 @@ window.VOGUE_ENGINE_ART = (function () {
       if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space'].includes(e.code)) e.preventDefault();
     });
     window.addEventListener('keyup', e => { state.keys[e.code] = false; });
-    window.addEventListener('blur', () => { state.keys = {}; state.touchBoost = false; });
+    window.addEventListener('blur', () => {
+      state.keys = {};
+      state.touchBoost = false;
+      state.joyMove.x = 0; state.joyMove.y = 0;
+      const km = document.getElementById('knobMove'); if (km) km.style.transform = 'translate(-50%,-50%)';
+      const tb = document.getElementById('btnTouchBoost'); if (tb) tb.classList.remove('active');
+    });
 
     let ptrDown = false, ptrId = null, lx = 0, ly = 0, movedPx = 0, ptrType = 'mouse';
     canvas.addEventListener('pointerdown', e => {
       if (!state.started || state.levelCompleteOpen || anyModalOpen()) return;
+      if (e.pointerType === 'touch') e.preventDefault();
       ensureAudio();
       if (state.pointerLocked) {
         if (e.button === 0) {
@@ -3323,31 +3421,68 @@ window.VOGUE_ENGINE_ART = (function () {
 
     function bindJoy(padId, knobId, out) {
       const pad = document.getElementById(padId), knob = document.getElementById(knobId);
-      let on = false;
+      if (!pad || !knob) return;
+      let activePtr = null;
       function upd(cx, cy) {
         const r = pad.getBoundingClientRect();
         const dx = cx - (r.left + r.width / 2), dy = cy - (r.top + r.height / 2);
-        const maxR = r.width * 0.36, d = Math.hypot(dx, dy), cl = Math.min(d, maxR), a = Math.atan2(dy, dx);
+        const maxR = r.width * 0.38, d = Math.hypot(dx, dy), cl = Math.min(d, maxR), a = Math.atan2(dy, dx);
         const nx = d > 0 ? Math.cos(a) * cl : 0, ny = d > 0 ? Math.sin(a) * cl : 0;
         knob.style.transform = `translate(calc(-50% + ${nx}px), calc(-50% + ${ny}px))`;
-        out.x = nx / maxR; out.y = ny / maxR;
+        out.x = maxR > 0 ? (nx / maxR) : 0;
+        out.y = maxR > 0 ? (ny / maxR) : 0;
       }
-      function rst() { on = false; knob.style.transform = 'translate(-50%,-50%)'; out.x = 0; out.y = 0; }
-      pad.addEventListener('pointerdown', e => { e.stopPropagation(); on = true; pad.setPointerCapture(e.pointerId); upd(e.clientX, e.clientY); });
-      pad.addEventListener('pointermove', e => { if (on) upd(e.clientX, e.clientY); });
-      pad.addEventListener('pointerup', rst); pad.addEventListener('pointercancel', rst);
+      function rst(e) {
+        if (e && activePtr !== null && e.pointerId !== undefined && e.pointerId !== activePtr) return;
+        activePtr = null;
+        knob.style.transform = 'translate(-50%,-50%)';
+        out.x = 0; out.y = 0;
+      }
+      pad.addEventListener('pointerdown', e => {
+        e.preventDefault(); e.stopPropagation();
+        ensureAudio();
+        activePtr = e.pointerId;
+        try { pad.setPointerCapture(e.pointerId); } catch (_) {}
+        upd(e.clientX, e.clientY);
+      });
+      pad.addEventListener('pointermove', e => {
+        if (activePtr !== null && e.pointerId === activePtr) {
+          e.preventDefault(); e.stopPropagation();
+          upd(e.clientX, e.clientY);
+        }
+      });
+      pad.addEventListener('pointerup', rst);
+      pad.addEventListener('pointercancel', rst);
+      pad.addEventListener('lostpointercapture', () => { activePtr = null; knob.style.transform = 'translate(-50%,-50%)'; out.x = 0; out.y = 0; });
     }
     bindJoy('joyMove', 'knobMove', state.joyMove);
-    bindJoy('joyLook', 'knobLook', state.joyLook);
+
     const btnTouchBoost = document.getElementById('btnTouchBoost');
-    const setTouchBoost = (on) => { state.touchBoost = on; btnTouchBoost.classList.toggle('active', on); };
-    btnTouchBoost.addEventListener('pointerdown', e => { e.stopPropagation(); setTouchBoost(true); });
-    btnTouchBoost.addEventListener('pointerup', e => { e.stopPropagation(); setTouchBoost(false); });
-    btnTouchBoost.addEventListener('pointercancel', () => setTouchBoost(false));
-    btnTouchBoost.addEventListener('pointerleave', () => setTouchBoost(false));
-    if (window.matchMedia && window.matchMedia('(pointer: coarse)').matches) {
-      document.getElementById('touchLayer').classList.add('visible');
+    let boostPtrId = null;
+    const setTouchBoost = (on) => { state.touchBoost = on; if (btnTouchBoost) btnTouchBoost.classList.toggle('active', on); };
+    if (btnTouchBoost) {
+      btnTouchBoost.addEventListener('pointerdown', e => {
+        e.preventDefault(); e.stopPropagation();
+        ensureAudio();
+        boostPtrId = e.pointerId;
+        try { btnTouchBoost.setPointerCapture(e.pointerId); } catch (_) {}
+        setTouchBoost(true);
+      });
+      const releaseBoost = (e) => {
+        if (e && boostPtrId !== null && e.pointerId !== undefined && e.pointerId !== boostPtrId) return;
+        boostPtrId = null;
+        setTouchBoost(false);
+      };
+      btnTouchBoost.addEventListener('pointerup', releaseBoost);
+      btnTouchBoost.addEventListener('pointercancel', releaseBoost);
+      btnTouchBoost.addEventListener('lostpointercapture', () => { boostPtrId = null; setTouchBoost(false); });
     }
+    syncTouchControlsVisibility();
+    window.addEventListener('resize', syncTouchControlsVisibility);
+    window.addEventListener('touchstart', () => {
+      const layer = document.getElementById('touchLayer');
+      if (layer) layer.classList.add('visible');
+    }, { passive: true, once: true });
 
     // =========================================================================
     // UNIFIED #ABHIKISM AUTH + UNIFIED CLOUD LEADERBOARD (v4.2) + 9:16 CERT
@@ -3455,6 +3590,9 @@ window.VOGUE_ENGINE_ART = (function () {
           if (state.pendingFeedbackAfterAuth) {
             state.pendingFeedbackAfterAuth = false;
             setTimeout(() => { closeModal('authModal', true); openFeedbackModal(); }, 300);
+          } else if (state.pendingCertAfterAuth) {
+            state.pendingCertAfterAuth = false;
+            setTimeout(() => { closeModal('authModal', true); openCertModal(); }, 300);
           }
         } else {
           msg.className = 'status-note err';
@@ -3939,6 +4077,11 @@ window.VOGUE_ENGINE_ART = (function () {
       overlay.classList.add('show');
     }
 
+    window.openAuthForCert = function () {
+      state.pendingCertAfterAuth = true;
+      closeModal('certModal', true);
+      openAuthModal();
+    };
     window.openCertFromInterlude = function () {
       cancelAutoAdvance();
       openCertModal();
@@ -4192,11 +4335,15 @@ window.VOGUE_ENGINE_ART = (function () {
 
     let lastTs = performance.now();
     function frame(ts) {
-      const dt = Math.min(0.05, (ts - lastTs) / 1000);
-      lastTs = ts;
-      update(dt);
-      render();
       requestAnimationFrame(frame);
+      const dt = Math.min(0.05, Math.max(0, (ts - lastTs) / 1000));
+      lastTs = ts;
+      try {
+        update(dt);
+        render();
+      } catch (err) {
+        console.error('[TKE frame error]', err);
+      }
     }
 
     restoreSession();

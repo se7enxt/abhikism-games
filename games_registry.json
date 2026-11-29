@@ -29,11 +29,11 @@
       "catalog_code": "WKS-007",
       "status": "live",
       "leaderboard_tab": "Unified_Games_Leaderboard",
-      "current_version": "v1.2.0",
+      "current_version": "v1.3.0",
       "play_url": "https://games.abhikism.com/taar-kata-ektara/",
       "song_url": "https://songs.abhikism.com/taar-kata-ektara/",
       "scoring_label": "Dawn Speed Index (PTS)",
-      "updated_at": "2026-11-28"
+      "updated_at": "2026-11-29"
     },
     {
       "game_id": "aar-ektu-kheli",
@@ -81,5 +81,5 @@
       "scoring_label": "Score (PTS)"
     }
   ],
-  "updated_at": "2026-11-28"
+  "updated_at": "2026-11-29"
 }
