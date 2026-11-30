@@ -2,42 +2,113 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Taar Kata Ektara (তার কাটা একতারা) — Interactive First-Person Game | #ABHIKISM</title>
-  <meta name="description" content="Explore five pre-dawn worlds — Maya-Bon Forest, Cloud Vault Sky, Abyssal Underwater, Warp-Speed Cosmos, and the Mirror Dreamscape — in #ABHIKISM's French Vogue first-person musical experience for Taar Kata Ektara." />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script>document.documentElement.classList.add('js');</script>
+  <title>Taar Kata Ektara (তার কাটা একতারা): Interactive First-Person Game | #ABHIKISM</title>
+  <meta name="description" content="Explore five pre-dawn worlds (Maya-Bon Forest, Cloud Vault Sky, Abyssal Underwater, Warp-Speed Cosmos, and the Mirror Dreamscape) in #ABHIKISM's French Vogue first-person musical experience for Taar Kata Ektara." />
   <link rel="canonical" href="https://games.abhikism.com/taar-kata-ektara/" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Taar Kata Ektara — Five Pre-Dawn Worlds | #ABHIKISM" />
+  <meta property="og:title" content="Taar Kata Ektara: Five Pre-Dawn Worlds | #ABHIKISM" />
   <meta property="og:description" content="First-person French Vogue musical voyage across 5 surreal worlds. Awaken Morning, shatter mirrors under the devouring Moon, and claim your 9:16 collector certificate." />
   <meta property="og:url" content="https://games.abhikism.com/taar-kata-ektara/" />
   <meta property="og:image" content="https://games.abhikism.com/taar-kata-ektara/og-cover.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Taar Kata Ektara — Five Pre-Dawn Worlds | #ABHIKISM" />
+  <meta name="twitter:title" content="Taar Kata Ektara: Five Pre-Dawn Worlds | #ABHIKISM" />
   <meta name="twitter:image" content="https://games.abhikism.com/taar-kata-ektara/og-cover.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..800;1,6..96,400..600&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Tiro+Bangla:ital@0;1&display=swap" rel="stylesheet" />
   <style>
+    /* Hallmark · v2.0.0 · genre: atmospheric · shape: app screen · theme: custom (French Vogue Noir couture, by request) · posture: drenched · hero: poster · nav: micro-bar · footer: dock-bar · surface: obsidian-ivory */
+    /* Hallmark · pre-emit critique: P5 H5 E5 S5 R4 V5 · weakest: R, raw rgba literals and tracked-caps utility labels diluted Bodoni couture; tokenized palette, aligned joystick halo physics, and restored keyboard focus */
+    /* Hallmark · waive 29 · frosted obsidian HUD plaques & overdrive halo · Translucent plaques over the 60 FPS 3D canvas keep Bengali and Bodoni text legible as the world shifts from nocturnal pre-dawn to rose dawn */
     :root {
       --noir: #070810;
+      --noir-deep: #05060B;
+      --noir-card: #0D0E17;
+      --noir-surface: #090A12;
+      --noir-field: #080912;
       --noir-panel: rgba(9, 10, 18, 0.94);
+      --noir-hud: rgba(7, 8, 16, 0.72);
+      --noir-hud-strong: rgba(7, 8, 16, 0.88);
+      --noir-overlay: rgba(6, 7, 14, 0.92);
+      --noir-btn: #12101A;
+      --noir-card-alt: rgba(16, 15, 26, 0.86);
       --ivory: #FAF3E6;
+      --ivory-soft: rgba(250, 243, 230, 0.86);
+      --ivory-muted: rgba(250, 243, 230, 0.70);
+      --ivory-faint: rgba(250, 243, 230, 0.16);
       --gold: #E2BE74;
+      --gold-deep: #C79A45;
+      --gold-cream: #FFE7A8;
       --gold-soft: rgba(226, 190, 116, 0.36);
+      --gold-border: rgba(226, 190, 116, 0.48);
+      --gold-tint: rgba(226, 190, 116, 0.16);
+      --gold-tint-soft: rgba(226, 190, 116, 0.08);
+      --gold-glow: rgba(226, 190, 116, 0.85);
       --crimson: #C41E28;
+      --crimson-hover: #D9232E;
+      --crimson-deep: #8C1920;
+      --crimson-ink: #6B1419;
+      --crimson-glow: rgba(196, 30, 40, 0.88);
+      --crimson-halo: rgba(196, 30, 40, 0.72);
+      --crimson-tint: rgba(196, 30, 40, 0.34);
+      --crimson-bright: #FF4A56;
+      --rose-warn: #FFA2A8;
+      --rose-err: #FF949A;
+      --mint-ok: #A6F0C4;
+      --ink-plum: #14121C;
+      --ink-espresso: #36251C;
+      --ink-mahogany: #2A1F24;
+      --cover-rad-a: rgba(28, 18, 32, 0.72);
+      --cover-rad-b: rgba(6, 7, 14, 0.94);
+      --dawn-rad-a: rgba(250, 243, 230, 0.94);
+      --dawn-rad-b: rgba(226, 190, 116, 0.90);
+      --dawn-rad-c: rgba(24, 16, 28, 0.95);
+      --finale-rad-a: rgba(56, 22, 38, 0.95);
+      --finale-rad-b: rgba(11, 10, 18, 0.97);
+      --lookbook-rad: rgba(26, 29, 47, 1);
+      --dpad-grad-a: rgba(28, 25, 42, 0.86);
+      --dpad-grad-b: rgba(8, 9, 18, 0.90);
+      --joy-grad-a: rgba(22, 20, 34, 0.58);
+      --joy-grad-b: rgba(7, 8, 16, 0.80);
+      --knob-grad-a: rgba(250, 243, 230, 0.56);
+      --knob-grad-b: rgba(226, 190, 116, 0.28);
+      --shadow-black: rgba(5, 6, 11, 0.85);
+      --shadow-soft: rgba(5, 6, 11, 0.55);
+      --glass-wash: rgba(250, 243, 230, 0.05);
+      --color-paper: #070810;
+      --color-ink: #FAF3E6;
+      --color-accent: #C41E28;
+      --color-accent-ink: #FAF3E6;
+      --color-muted: rgba(250, 243, 230, 0.70);
       --serif: 'Bodoni Moda', Georgia, serif;
       --editorial: 'Cormorant Garamond', Georgia, serif;
       --bn: 'Tiro Bangla', 'Kohinoor Bangla', serif;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body {
-      width: 100%; height: 100%; overflow: hidden;
+      width: 100%; height: 100%;
+      overflow-x: clip; overflow-y: hidden;
       background: var(--noir); color: var(--ivory); font-family: var(--editorial);
+      font-variant-numeric: tabular-nums;
       user-select: none; -webkit-user-select: none;
       touch-action: none; overscroll-behavior: none;
+      scrollbar-color: var(--gold) var(--noir);
     }
-    input, textarea, select { user-select: text; -webkit-user-select: text; }
-    #stage { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; cursor: crosshair; touch-action: none; }
+    ::selection { background: var(--crimson); color: var(--ivory); }
+    input, textarea, select {
+      user-select: text; -webkit-user-select: text;
+      caret-color: var(--gold);
+    }
+    :is(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 2px;
+    }
+    .ui-ico {
+      width: 14px; height: 14px; display: inline-block; vertical-align: middle; flex-shrink: 0;
+    }
+    #stage { position: fixed; inset: 0; width: 100%; height: 100dvh; display: block; cursor: crosshair; touch-action: none; }
 
     /* Vogue Paris Editorial Hairline Frame */
     .vogue-frame {
@@ -59,104 +130,116 @@
     }
     .hud-brand { pointer-events: auto; }
     .nav-micro {
-      display: flex; align-items: center; gap: 10px; margin-bottom: 3px; flex-wrap: wrap;
+      display: flex; align-items: center; gap: 8px; margin-bottom: 4px; flex-wrap: wrap;
     }
     .nav-micro a, .nav-micro button {
-      font-family: var(--editorial); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
+      display: inline-flex; align-items: center; gap: 4px;
+      font-family: var(--editorial); font-size: 13px; font-weight: 600; letter-spacing: 0.02em;
       color: var(--gold); text-decoration: none; background: none; border: none; cursor: pointer;
-      opacity: 0.9; text-shadow: 0 1px 10px rgba(0,0,0,0.9); padding: 0;
+      opacity: 0.94; text-shadow: 0 1px 10px var(--shadow-black); padding: 0; white-space: nowrap;
     }
     .nav-micro a:hover, .nav-micro button:hover { color: var(--ivory); text-decoration: underline; }
-    .nav-dot { color: rgba(226,190,116,0.45); font-size: 10px; }
     .masthead-h1 {
       font-family: var(--serif); font-size: clamp(17px, 2.0vw, 25px);
-      font-weight: 500; letter-spacing: 0.08em; line-height: 1.05;
-      text-shadow: 0 2px 16px rgba(0,0,0,0.85);
+      font-weight: 500; letter-spacing: 0.02em; line-height: 1.05;
+      text-shadow: 0 2px 16px var(--shadow-black);
+      overflow-wrap: break-word; min-width: 0;
     }
-    .masthead-bn { font-family: var(--bn); font-size: 15px; color: var(--gold); margin-left: 8px; }
+    .masthead-bn { font-family: var(--bn); font-size: 15px; color: var(--gold); margin-left: 8px; text-transform: none; letter-spacing: 0; }
 
     .hud-center { text-align: center; flex: 1; max-width: 440px; }
     .world-crest {
-      font-family: var(--serif); font-size: 12px; letter-spacing: 0.22em;
-      color: var(--gold); text-shadow: 0 1px 12px rgba(0,0,0,0.9);
+      font-family: var(--serif); font-size: 13px; letter-spacing: 0.02em;
+      color: var(--gold); text-shadow: 0 1px 12px var(--shadow-black);
     }
     .rule-whisper {
-      font-size: 13px; font-style: italic; color: rgba(250, 243, 230, 0.84);
-      margin-top: 2px; text-shadow: 0 1px 10px rgba(0,0,0,0.9);
+      font-size: 13px; font-style: italic; color: var(--ivory-soft);
+      margin-top: 2px; text-shadow: 0 1px 10px var(--shadow-black);
     }
     .compass {
-      margin: 7px auto 0; width: 204px; height: 14px; position: relative;
-      border-bottom: 1px solid rgba(226, 190, 116, 0.45);
+      margin: 8px auto 0; width: 204px; height: 14px; position: relative;
+      border-bottom: 1px solid var(--gold-border);
     }
     .compass-center {
       position: absolute; left: 50%; bottom: -2px; width: 1px; height: 9px;
-      background: rgba(250, 243, 230, 0.55); transform: translateX(-50%);
+      background: var(--ivory-muted); transform: translateX(-50%);
     }
     .compass-pip {
       position: absolute; left: 50%; bottom: -4px; width: 8px; height: 8px;
       background: var(--crimson); border: 1px solid var(--gold);
-      transform: translateX(-50%) rotate(45deg); transition: left 0.08s linear;
+      transform: translateX(-50%) rotate(45deg); transition: transform 0.08s linear;
     }
 
     /* Right Telemetry Plaque (with DBG-parity Live Timer MM:SS.t) */
     .hud-stats {
-      pointer-events: auto; min-width: 190px; padding: 8px 13px;
-      background: rgba(7, 8, 16, 0.68); border: 1px solid rgba(226, 190, 116, 0.42);
-      backdrop-filter: blur(8px);
+      pointer-events: auto; min-width: 190px; padding: 8px 12px;
+      background: var(--noir-hud); border: 1px solid var(--gold-border);
+      backdrop-filter: blur(8px); font-variant-numeric: tabular-nums;
     }
     .st-row { display: flex; justify-content: space-between; font-size: 13px; line-height: 1.44; gap: 12px; }
     .st-k { color: var(--gold); font-style: italic; }
-    .st-v { font-family: var(--serif); font-weight: 600; color: var(--ivory); }
-    .dawn-track { margin-top: 6px; height: 3px; background: rgba(255,255,255,0.16); }
-    .dawn-bar { height: 100%; width: 5%; background: linear-gradient(90deg, var(--crimson), var(--gold), var(--ivory)); transition: width 0.25s ease; }
+    .st-v { font-family: var(--serif); font-weight: 600; color: var(--ivory); font-variant-numeric: tabular-nums; }
+    .dawn-track { margin-top: 8px; height: 3px; background: var(--ivory-faint); overflow: hidden; }
+    .dawn-bar {
+      height: 100%; width: 100%; transform-origin: left center; transform: scaleX(0.06);
+      background: linear-gradient(90deg, var(--crimson), var(--gold), var(--ivory));
+      transition: transform 0.25s ease;
+    }
 
     /* Reactive Gilded Diamond Reticle */
     .reticle {
-      position: fixed; top: 50%; left: 50%; transform: translate(-50%,-50%) rotate(45deg);
-      width: 11px; height: 11px; pointer-events: none; z-index: 24;
-      border: 1.5px solid rgba(250, 243, 230, 0.65);
-      transition: width 0.12s ease, height 0.12s ease, border-color 0.12s ease, box-shadow 0.12s ease;
+      position: fixed; top: 50%; left: 50%;
+      width: 19px; height: 19px; pointer-events: none; z-index: 24;
+      border: 1.5px solid var(--ivory-muted);
+      transform: translate(-50%, -50%) rotate(45deg) scale(0.58);
+      transition: transform 0.12s ease, border-color 0.12s ease, box-shadow 0.12s ease;
     }
     .reticle.locked {
-      width: 19px; height: 19px; border-color: var(--gold);
-      box-shadow: 0 0 14px rgba(226, 190, 116, 0.85), inset 0 0 6px rgba(226, 190, 116, 0.45);
+      transform: translate(-50%, -50%) rotate(45deg) scale(1);
+      border-color: var(--gold);
+      box-shadow: 0 0 14px var(--gold-glow), inset 0 0 6px var(--gold-soft);
     }
     .reticle.far {
-      width: 15px; height: 15px; border-color: #FFA2A8;
-      box-shadow: 0 0 10px rgba(196, 30, 40, 0.7);
+      transform: translate(-50%, -50%) rotate(45deg) scale(0.79);
+      border-color: var(--rose-warn);
+      box-shadow: 0 0 10px var(--crimson-halo);
     }
+    .hud-toast { pointer-events: none; }
     #reticleCue {
       position: fixed; top: calc(50% + 22px); left: 50%; transform: translateX(-50%);
-      pointer-events: none; z-index: 24; opacity: 0; transition: opacity 0.12s ease;
-      font-family: var(--serif); font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase;
-      color: var(--gold); background: rgba(7, 8, 16, 0.74); border: 1px solid rgba(226, 190, 116, 0.48);
-      padding: 3px 9px; white-space: nowrap;
+      pointer-events: none; z-index: 24; transition: opacity 0.12s ease;
+      font-family: var(--editorial); font-size: 12px; font-weight: 600; letter-spacing: 0.02em;
+      color: var(--gold); background: var(--noir-hud); border: 1px solid var(--gold-border);
+      padding: 4px 8px; white-space: nowrap;
     }
-    #reticleCue.show { opacity: 1; }
+    html.js #reticleCue { opacity: 0; }
+    html.js #reticleCue.show { opacity: 1; }
     #boostBadge {
       position: fixed; bottom: 64px; left: 50%; transform: translateX(-50%);
-      pointer-events: none; z-index: 33; opacity: 0; transition: opacity 0.12s ease, transform 0.12s ease;
-      font-family: var(--serif); font-size: 11px; letter-spacing: 0.24em; text-transform: uppercase;
-      color: var(--ivory); background: rgba(196, 30, 40, 0.88); border: 1px solid var(--gold);
-      padding: 4px 14px; box-shadow: 0 0 18px rgba(226, 190, 116, 0.5);
+      pointer-events: none; z-index: 33; transition: opacity 0.12s ease, transform 0.12s ease;
+      font-family: var(--editorial); font-size: 12px; font-weight: 700; letter-spacing: 0.02em;
+      color: var(--ivory); background: var(--crimson-glow); border: 1px solid var(--gold);
+      padding: 4px 16px; box-shadow: 0 0 18px var(--gold-soft); white-space: nowrap;
     }
-    #boostBadge.active { opacity: 1; transform: translateX(-50%) scale(1.04); }
+    html.js #boostBadge { opacity: 0; }
+    html.js #boostBadge.active { opacity: 1; transform: translateX(-50%) scale(1.04); }
 
     .lyric-echo {
       position: fixed; bottom: 102px; left: 50%; transform: translateX(-50%);
-      z-index: 35; pointer-events: none; opacity: 0; transition: opacity 0.28s ease;
-      padding: 8px 22px; background: rgba(7, 8, 16, 0.88);
+      z-index: 35; pointer-events: none; transition: opacity 0.28s ease;
+      padding: 8px 20px; background: var(--noir-hud-strong);
       border: 1px solid var(--gold); backdrop-filter: blur(8px);
       font-size: 15px; letter-spacing: 0.02em; text-align: center;
       max-width: min(92vw, 680px);
     }
-    .lyric-echo.show { opacity: 1; }
-    .lyric-echo.penalty { border-color: var(--crimson); color: #FFA2A8; }
+    html.js .lyric-echo { opacity: 0; }
+    html.js .lyric-echo.show { opacity: 1; }
+    .lyric-echo.penalty { border-color: var(--crimson); color: var(--rose-warn); }
     .lyric-echo .bn { font-family: var(--bn); font-size: 18px; color: var(--ivory); }
 
     #penaltyFlash {
       position: fixed; inset: 0; pointer-events: none; z-index: 26; opacity: 0;
-      background: radial-gradient(circle, transparent 38%, rgba(196, 30, 40, 0.72) 100%);
+      background: radial-gradient(circle, transparent 38%, var(--crimson-halo) 100%);
       transition: opacity 0.16s ease;
     }
     #penaltyFlash.hit { opacity: 1; }
@@ -164,61 +247,73 @@
     /* Quiet Bottom Action Dock */
     .bottom-dock {
       position: fixed; bottom: 20px; left: 24px; right: 24px; z-index: 42;
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
       pointer-events: none;
     }
-    .dock-group { display: flex; align-items: center; gap: 7px; pointer-events: auto; flex-wrap: wrap; }
+    .dock-group { display: flex; align-items: center; gap: 8px; pointer-events: auto; flex-wrap: wrap; }
     .pill-btn {
+      display: inline-flex; align-items: center; gap: 4px;
       font-family: var(--editorial); font-size: 13px; font-weight: 600;
-      color: var(--ivory); background: rgba(7, 8, 16, 0.80);
-      border: 1px solid rgba(226, 190, 116, 0.52); padding: 6px 12px;
-      cursor: pointer; backdrop-filter: blur(8px); transition: all 0.15s ease;
+      color: var(--ivory); background: var(--noir-hud-strong);
+      border: 1px solid var(--gold-border); padding: 4px 12px;
+      cursor: pointer; backdrop-filter: blur(8px);
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
       white-space: nowrap;
     }
-    .pill-btn:hover { background: rgba(226, 190, 116, 0.20); border-color: var(--gold); }
+    .pill-btn:hover { background: var(--gold-tint); border-color: var(--gold); }
+    .pill-btn:active { transform: translateY(1px); }
+    .pill-btn:disabled { opacity: 0.55; cursor: not-allowed; }
     .pill-btn.gold { background: var(--gold); color: var(--noir); border-color: var(--gold); }
     .pill-btn.crimson { background: var(--crimson); color: var(--ivory); border-color: var(--gold); }
     .pill-btn.fb-expand { display: inline-flex; align-items: center; gap: 4px; border-color: var(--gold); color: var(--gold); }
     .pill-btn.fb-expand .fb-extra {
       display: inline-block; max-width: 0; opacity: 0; overflow: hidden; vertical-align: bottom;
-      transition: max-width 0.30s ease, opacity 0.22s ease, margin-left 0.25s ease; margin-left: 0;
+      transition: max-width 0.30s ease, opacity 0.22s ease;
     }
     @media (hover: hover) and (min-width: 720px) {
       .pill-btn.fb-expand:hover .fb-extra,
-      .pill-btn.fb-expand:focus-visible .fb-extra { max-width: 270px; opacity: 1; margin-left: 4px; }
+      .pill-btn.fb-expand:focus-visible .fb-extra { max-width: 270px; opacity: 1; }
     }
     .fb-cat-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
     .fb-cat-pill {
-      font-family: var(--editorial); font-size: 13px; font-weight: 600; padding: 6px 12px;
-      background: rgba(255,255,255,0.05); color: var(--ivory); border: 1px solid rgba(226,190,116,0.35); cursor: pointer;
+      display: inline-flex; align-items: center; gap: 4px;
+      font-family: var(--editorial); font-size: 13px; font-weight: 600; padding: 8px 12px;
+      background: var(--glass-wash); color: var(--ivory); border: 1px solid var(--gold-soft); cursor: pointer;
     }
     .fb-cat-pill.active { background: var(--crimson); color: var(--ivory); border-color: var(--gold); }
     .fb-meta-strip {
-      font-size: 12px; color: var(--gold); background: rgba(226,190,116,0.08);
-      border: 1px solid rgba(226,190,116,0.35); padding: 7px 10px; margin-bottom: 12px;
+      font-size: 12.5px; color: var(--gold); background: var(--gold-tint-soft);
+      border: 1px solid var(--gold-soft); padding: 8px 12px; margin-bottom: 12px;
+    }
+    .fb-security-row {
+      display: flex; justify-content: space-between; font-size: 12px; color: var(--ivory-muted); margin: -4px 0 12px;
     }
     .controls-hint {
-      font-size: 12px; font-style: italic; color: rgba(250, 243, 230, 0.70);
-      text-shadow: 0 1px 8px rgba(0,0,0,0.88); pointer-events: none; text-align: center;
+      font-size: 12px; font-style: italic; color: var(--ivory-muted);
+      text-shadow: 0 1px 8px var(--shadow-black); pointer-events: none; text-align: center;
     }
 
-    /* Collapsible Soundtrack Tray (YouTube / Spotify / Apple Music — Stealth Clean Editorial UI) */
+    /* Collapsible Soundtrack Tray (YouTube / Spotify / Apple Music) */
     #soundtrackTray {
       position: fixed; bottom: 62px; left: 24px; z-index: 46;
-      width: min(92vw, 376px); padding: 14px;
+      width: min(92vw, 376px); padding: 16px;
       background: var(--noir-panel); border: 1px solid var(--gold);
-      backdrop-filter: blur(14px); display: none; flex-direction: column; gap: 10px;
+      backdrop-filter: blur(14px); display: none; flex-direction: column; gap: 12px;
     }
     #soundtrackTray.open { display: flex; }
-    .st-tabs { display: flex; gap: 6px; }
+    .st-head-row { display: flex; justify-content: space-between; align-items: center; }
+    .st-title { font-family: var(--editorial); font-size: 14px; font-weight: 600; color: var(--gold); }
+    .st-close-btn { padding: 2px 8px; font-size: 12px; }
+    .st-tabs { display: flex; gap: 8px; }
     .st-tab {
       flex: 1; font-family: var(--editorial); font-size: 13px; font-weight: 600;
-      padding: 6px 8px; background: rgba(255,255,255,0.04); color: var(--ivory);
-      border: 1px solid rgba(226, 190, 116, 0.35); cursor: pointer;
+      padding: 8px; background: var(--glass-wash); color: var(--ivory);
+      border: 1px solid var(--gold-soft); cursor: pointer;
     }
     .st-tab.active { background: var(--gold); color: var(--noir); border-color: var(--gold); }
-    .st-pane { width: 100%; border: 1px solid rgba(226,190,116,0.22); background: #05060B; overflow: hidden; }
+    .st-pane { width: 100%; border: 1px solid var(--gold-soft); background: var(--noir-deep); overflow: hidden; }
     .st-pane iframe { width: 100%; display: block; border: 0; }
+    .st-controls-row { display: flex; gap: 8px; justify-content: space-between; align-items: center; font-size: 12px; color: var(--gold); }
     /* Hidden active YouTube API container keeps soundtrack looping seamlessly even while tray is closed */
     #ytApiHost { position: fixed; left: -9999px; top: -9999px; width: 220px; height: 124px; opacity: 0.01; pointer-events: none; }
 
@@ -226,166 +321,185 @@
     #coverOverlay {
       position: fixed; inset: 0; z-index: 55;
       display: flex; flex-direction: column; align-items: center; justify-content: center;
-      text-align: center; padding: 26px; overflow-y: auto; touch-action: pan-y;
-      background: radial-gradient(circle at 50% 42%, rgba(28, 18, 32, 0.72) 0%, rgba(6, 7, 14, 0.94) 85%);
+      text-align: center; padding: 24px; overflow-y: auto; touch-action: pan-y;
+      background: radial-gradient(circle at 50% 42%, var(--cover-rad-a) 0%, var(--cover-rad-b) 85%);
       backdrop-filter: blur(6px);
     }
     #coverOverlay.hidden { display: none; }
-    .cover-issue { font-style: italic; letter-spacing: 0.26em; font-size: 11px; color: var(--gold); margin-bottom: 10px; }
-    .cover-title { font-family: var(--serif); font-size: clamp(34px, 6.0vw, 74px); font-weight: 500; letter-spacing: 0.08em; line-height: 1.02; }
-    .cover-bn { font-family: var(--bn); font-size: clamp(20px, 2.8vw, 32px); color: var(--gold); margin: 8px 0 14px; }
-    .cover-desc { max-width: 560px; font-size: 17px; line-height: 1.52; color: rgba(250, 243, 230, 0.86); margin-bottom: 20px; }
+    .cover-issue { font-style: italic; letter-spacing: 0.02em; font-size: 13px; color: var(--gold); margin-bottom: 12px; }
+    .cover-title {
+      font-family: var(--serif); font-size: clamp(34px, 6.0vw, 74px); font-weight: 500;
+      letter-spacing: 0.02em; line-height: 1.04; text-transform: uppercase;
+      overflow-wrap: break-word; min-width: 0; text-wrap: balance;
+    }
+    .cover-bn { font-family: var(--bn); font-size: clamp(20px, 2.8vw, 32px); color: var(--gold); margin: 8px 0 12px; }
+    .cover-desc { max-width: 56ch; font-size: 17px; line-height: 1.52; color: var(--ivory-soft); margin-bottom: 20px; }
     .cover-specs {
       display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 24px;
       font-size: 13px; color: var(--gold);
     }
-    .cover-specs span { padding: 4px 12px; border: 1px solid rgba(226, 190, 116, 0.42); background: rgba(7,8,16,0.55); }
+    .cover-specs span { padding: 4px 12px; border: 1px solid var(--gold-soft); background: var(--noir-hud); }
     .cover-actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; align-items: center; }
     .cover-cta {
-      font-family: var(--serif); font-size: 14px; letter-spacing: 0.24em; text-transform: uppercase;
-      padding: 13px 36px; background: var(--crimson); color: var(--ivory);
-      border: 1px solid var(--gold); cursor: pointer; transition: transform 0.15s ease, background 0.15s ease;
+      font-family: var(--serif); font-size: 14px; letter-spacing: 0.04em; text-transform: uppercase;
+      padding: 12px 36px; background: var(--crimson); color: var(--ivory);
+      border: 1px solid var(--gold); cursor: pointer; white-space: nowrap;
+      transition: transform 0.15s ease, background-color 0.15s ease;
     }
-    .cover-cta:hover { transform: translateY(-2px); background: #D9232E; }
+    .cover-cta:hover { transform: translateY(-2px); background: var(--crimson-hover); }
+    .cover-cta:active { transform: translateY(1px); }
+    .cover-cta:disabled { opacity: 0.55; cursor: not-allowed; }
     .cover-sub-btn {
-      font-family: var(--serif); font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase;
-      padding: 12px 22px; background: rgba(7, 8, 16, 0.72); color: var(--gold);
-      border: 1px solid var(--gold); cursor: pointer;
+      font-family: var(--serif); font-size: 13px; letter-spacing: 0.03em; text-transform: uppercase;
+      padding: 12px 24px; background: transparent; color: var(--gold);
+      border: 1px solid var(--gold); cursor: pointer; white-space: nowrap;
     }
-    .cover-sub-btn:hover { background: rgba(226, 190, 116, 0.16); color: var(--ivory); }
+    .cover-sub-btn:hover { background: var(--gold-tint); color: var(--ivory); }
+    .cover-sub-btn.solid-dark { background: var(--noir-btn); color: var(--ivory); }
 
     /* Morning Dawn Level Breakthrough Interlude */
     #dawnInterlude {
       position: fixed; inset: 0; z-index: 56; display: none;
       align-items: center; justify-content: center; flex-direction: column; text-align: center;
-      background: radial-gradient(circle, rgba(250, 243, 230, 0.94) 0%, rgba(226, 190, 116, 0.90) 55%, rgba(24, 16, 28, 0.95) 100%);
-      color: #14121C; padding: 24px; overflow-y: auto; touch-action: pan-y;
+      background: radial-gradient(circle, var(--dawn-rad-a) 0%, var(--dawn-rad-b) 55%, var(--dawn-rad-c) 100%);
+      color: var(--ink-plum); padding: 24px; overflow-y: auto; touch-action: pan-y;
     }
     #dawnInterlude.show { display: flex; }
     #dawnInterlude.finale-mode {
-      background: radial-gradient(circle at 50% 34%, rgba(56, 22, 38, 0.95) 0%, rgba(11, 10, 18, 0.97) 78%);
+      background: radial-gradient(circle at 50% 34%, var(--finale-rad-a) 0%, var(--finale-rad-b) 78%);
       color: var(--ivory);
     }
-    #dawnInterlude .eyebrow { font-family: var(--serif); letter-spacing: 0.28em; font-size: 12px; color: #8C1920; }
-    #dawnInterlude.finale-mode .eyebrow { color: var(--gold); }
-    #dawnInterlude h2 { font-family: var(--serif); font-size: clamp(28px, 4.8vw, 52px); font-weight: 500; margin: 10px 0 6px; }
-    #dawnInterlude .bn-quote { font-family: var(--bn); font-size: 22px; color: #36251C; margin-bottom: 12px; }
+    #dawnInterlude h2 { font-family: var(--serif); font-size: clamp(28px, 4.8vw, 52px); font-weight: 500; margin: 12px 0 8px; text-wrap: balance; }
+    #dawnInterlude .interlude-sub { font-family: var(--serif); letter-spacing: 0.02em; font-size: 14px; color: var(--crimson-deep); margin-bottom: 8px; }
+    #dawnInterlude.finale-mode .interlude-sub { color: var(--gold); }
+    #dawnInterlude .bn-quote { font-family: var(--bn); font-size: 22px; color: var(--ink-espresso); margin-bottom: 12px; }
     #dawnInterlude.finale-mode .bn-quote { color: var(--gold); }
-    .interlude-meta { font-family: var(--serif); font-size: 15px; color: #2A1F24; margin-bottom: 14px; letter-spacing: 0.08em; }
-    #dawnInterlude.finale-mode .interlude-meta { color: rgba(250, 243, 230, 0.88); }
+    .interlude-meta { font-family: var(--serif); font-size: 15px; color: var(--ink-mahogany); margin-bottom: 16px; }
+    #dawnInterlude.finale-mode .interlude-meta { color: var(--ivory-soft); }
     .interlude-countdown-wrap { width: min(90vw, 420px); margin: 4px auto 16px; }
     .interlude-countdown-track {
-      width: 100%; height: 6px; background: rgba(20, 18, 28, 0.22);
-      border: 1px solid rgba(140, 25, 32, 0.45); overflow: hidden; margin-bottom: 6px;
+      width: 100%; height: 6px; background: var(--ivory-faint);
+      border: 1px solid var(--crimson-deep); overflow: hidden; margin-bottom: 8px;
     }
     .interlude-countdown-fill {
-      height: 100%; width: 100%; background: linear-gradient(90deg, #8C1920, #C41E28, #E2BE74);
-      transition: width 0.08s linear;
+      height: 100%; width: 100%; transform-origin: left center; transform: scaleX(1);
+      background: linear-gradient(90deg, var(--crimson-deep), var(--crimson), var(--gold));
+      transition: transform 0.08s linear;
     }
     .interlude-countdown-text {
-      font-family: var(--serif); font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase;
-      color: #6B1419; font-weight: 600;
+      font-family: var(--serif); font-size: 13px; letter-spacing: 0.02em;
+      color: var(--crimson-ink); font-weight: 600;
     }
     .interlude-btns { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; align-items: center; }
     .finale-hint {
-      max-width: 560px; font-size: 16px; line-height: 1.5; color: rgba(250, 243, 230, 0.86);
+      max-width: 56ch; font-size: 16px; line-height: 1.5; color: var(--ivory-soft);
       margin: 0 auto 16px;
     }
     .finale-promo-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 10px;
-      width: min(92vw, 620px); margin: 18px auto 12px;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px;
+      width: min(92vw, 620px); margin: 16px auto 12px;
     }
     .finale-promo-card {
       display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
-      padding: 12px 14px; background: rgba(16, 15, 26, 0.86); border: 1px solid rgba(226, 190, 116, 0.55);
+      padding: 12px 16px; background: var(--noir-card-alt); border: 1px solid var(--gold-border);
       color: var(--ivory); text-decoration: none; font-family: var(--editorial); font-size: 15px; font-weight: 600;
       transition: transform 0.15s ease, border-color 0.15s ease;
     }
-    .finale-promo-card:hover { transform: translateY(-2px); border-color: var(--gold); background: rgba(226, 190, 116, 0.14); }
-    .finale-promo-card small { font-size: 11px; letter-spacing: 0.10em; color: var(--gold); text-transform: uppercase; }
+    .finale-promo-card:hover { transform: translateY(-2px); border-color: var(--gold); background: var(--gold-tint); }
+    .finale-promo-card small { font-size: 12px; color: var(--gold); }
     .admin-version-bar {
-      display: none; flex-wrap: wrap; align-items: center; gap: 6px; margin: 10px 0 8px;
-      padding: 8px 10px; border: 1px dashed rgba(226, 190, 116, 0.45); background: rgba(226, 190, 116, 0.06);
+      display: none; flex-wrap: wrap; align-items: center; gap: 8px; margin: 8px 0;
+      padding: 8px 12px; border: 1px dashed var(--gold-border); background: var(--gold-tint-soft);
     }
+    .admin-ver-label { font-size: 12px; color: var(--gold); font-weight: 600; margin-right: 4px; }
     .admin-ver-pill {
-      font-family: var(--editorial); font-size: 12px; font-weight: 600; padding: 3px 9px;
-      background: rgba(255,255,255,0.05); color: var(--ivory); border: 1px solid rgba(226, 190, 116, 0.35); cursor: pointer;
+      font-family: var(--editorial); font-size: 12.5px; font-weight: 600; padding: 4px 8px;
+      background: var(--glass-wash); color: var(--ivory); border: 1px solid var(--gold-soft); cursor: pointer;
     }
     .admin-ver-pill.active { background: var(--gold); color: var(--noir); border-color: var(--gold); }
     .admin-changelog-box {
-      display: none; margin-top: 14px; padding-top: 10px; border-top: 1px dashed rgba(226, 190, 116, 0.35);
-      font-size: 12.5px; color: rgba(250, 243, 230, 0.78); line-height: 1.5;
+      display: none; margin-top: 16px; padding-top: 12px; border-top: 1px dashed var(--gold-soft);
+      font-size: 12.5px; color: var(--ivory-soft); line-height: 1.5;
     }
+    .admin-changelog-head { font-family: var(--serif); font-size: 13px; color: var(--gold); margin-bottom: 8px; font-weight: 600; }
+    .admin-changelog-item { margin-bottom: 4px; }
+    .admin-changelog-item strong { color: var(--gold); }
 
     /* Shared Vogue Modal System (Auth, Leaderboard, 9:16 Certificate, Lookbook) */
     .modal-bg {
-      position: fixed; inset: 0; z-index: 75; background: rgba(6, 7, 14, 0.92);
+      position: fixed; inset: 0; z-index: 75; background: var(--noir-overlay);
       backdrop-filter: blur(10px); display: none; overflow-y: auto; touch-action: pan-y; padding: 24px;
     }
     .modal-bg.open { display: block; }
     .modal-card {
-      max-width: 960px; margin: 16px auto; background: #0D0E17; border: 1px solid var(--gold);
-      padding: 26px 28px; position: relative;
+      max-width: 960px; margin: 16px auto; background: var(--noir-card); color: var(--ivory);
+      border: 1px solid var(--gold); padding: 24px 28px; position: relative;
     }
     .modal-card.narrow { max-width: 520px; }
+    .modal-card.wide { max-width: 1180px; }
     .modal-head {
       display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;
-      border-bottom: 1px solid var(--gold-soft); padding-bottom: 12px; margin-bottom: 18px;
+      border-bottom: 1px solid var(--gold-soft); padding-bottom: 12px; margin-bottom: 16px;
     }
-    .modal-eyebrow { font-style: italic; font-size: 11px; letter-spacing: 0.20em; color: var(--gold); text-transform: uppercase; }
-    .modal-title { font-family: var(--serif); font-size: 25px; font-weight: 500; margin-top: 2px; }
+    .modal-subline { font-style: italic; font-size: 13px; color: var(--gold); margin-top: 4px; }
+    .modal-title { font-family: var(--serif); font-size: 25px; font-weight: 500; text-wrap: balance; }
 
     .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    .form-field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 10px; }
+    .form-field { display: flex; flex-direction: column; gap: 4px; margin-bottom: 12px; }
     .form-field.full { grid-column: 1 / -1; }
-    .form-field label { font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); }
+    .form-field label { font-size: 13px; font-weight: 600; color: var(--gold); }
     .form-field input, .form-field select, .form-field textarea {
-      background: #080912; border: 1px solid rgba(226, 190, 116, 0.42); color: var(--ivory);
-      padding: 9px 11px; font-family: var(--editorial); font-size: 15px; outline: none;
+      background: var(--noir-field); border: 1px solid var(--gold-border); color: var(--ivory);
+      padding: 8px 12px; font-family: var(--editorial); font-size: 15px;
     }
-    .form-field input:focus, .form-field select:focus, .form-field textarea:focus { border-color: var(--gold); }
-    .check-row { display: flex; align-items: flex-start; gap: 8px; font-size: 14px; color: rgba(250,243,230,0.88); margin: 8px 0 12px; cursor: pointer; }
-    .check-row input { margin-top: 3px; accent-color: var(--gold); }
+    .form-field input:focus-visible, .form-field select:focus-visible, .form-field textarea:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+    .check-row { display: flex; align-items: flex-start; gap: 8px; font-size: 14px; color: var(--ivory-soft); margin: 8px 0 12px; cursor: pointer; }
+    .check-row input { margin-top: 4px; accent-color: var(--gold); }
     .status-note { font-size: 14px; margin-top: 8px; min-height: 20px; }
-    .status-note.err { color: #FF949A; }
-    .status-note.ok { color: #A6F0C4; }
+    .status-note.err { color: var(--rose-err); }
+    .status-note.ok { color: var(--mint-ok); }
 
     /* Leaderboard Table & Cross-Game Switcher */
-    .lb-switcher { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; align-items: center; }
+    .lb-switcher { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; align-items: center; }
     .lb-tab-btn {
       font-family: var(--editorial); font-size: 14px; font-weight: 600;
-      padding: 6px 14px; background: rgba(255,255,255,0.04); color: var(--ivory);
-      border: 1px solid rgba(226,190,116,0.38); cursor: pointer;
+      padding: 8px 16px; background: var(--glass-wash); color: var(--ivory);
+      border: 1px solid var(--gold-soft); cursor: pointer; white-space: nowrap;
     }
     .lb-tab-btn.active { background: var(--gold); color: var(--noir); border-color: var(--gold); }
-    .lb-table { width: 100%; border-collapse: collapse; font-size: 15px; margin-top: 10px; }
-    .lb-table th, .lb-table td { border-bottom: 1px solid rgba(226,190,116,0.22); padding: 9px 10px; text-align: left; }
-    .lb-table th { font-family: var(--serif); font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); }
+    .lb-table { width: 100%; border-collapse: collapse; font-size: 15px; margin-top: 12px; font-variant-numeric: tabular-nums; }
+    .lb-table th, .lb-table td { border-bottom: 1px solid var(--gold-soft); padding: 8px 12px; text-align: left; }
+    .lb-table th { font-family: var(--editorial); font-size: 13px; font-weight: 600; color: var(--gold); }
+    .lb-empty-cell { text-align: center; color: var(--gold); padding: 20px; }
+    .admin-ver-label { font-size: 12px; color: var(--gold); margin-right: 4px; font-weight: 600; }
+    .admin-changelog-item { margin-bottom: 4px; }
+    .admin-changelog-item strong { color: var(--gold); }
     .lb-rank-pill {
-      display: inline-block; min-width: 28px; text-align: center; padding: 2px 7px;
+      display: inline-block; min-width: 28px; text-align: center; padding: 2px 8px;
       border: 1px solid var(--gold); font-family: var(--serif); font-size: 13px; color: var(--gold);
     }
     .lb-rank-pill.top { background: var(--crimson); color: var(--ivory); border-color: var(--gold); }
-    .lb-time-badge { color: #FFA2A8; font-family: var(--serif); font-weight: 600; }
+    .lb-time-badge { color: var(--rose-warn); font-family: var(--serif); font-weight: 600; }
 
     /* Certificate 9:16 Split Layout */
-    .cert-split { display: grid; grid-template-columns: 1fr 270px; gap: 22px; align-items: start; }
+    .cert-split { display: grid; grid-template-columns: 1fr 270px; gap: 24px; align-items: start; }
     #certCanvas {
       width: 100%; max-width: 270px; aspect-ratio: 9 / 16; display: block; margin: 0 auto;
-      border: 1px solid var(--gold); background: #080912;
+      border: 1px solid var(--gold); background: var(--noir-field);
     }
+    .cert-auth-box { padding: 16px; border: 1px solid var(--crimson); margin-bottom: 16px; }
     .step2-box {
-      margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--gold-soft); display: none;
+      margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--gold-soft); display: none;
     }
     .step2-box.show { display: block; }
 
     /* Lookbook Grid */
-    .lb-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); gap: 12px; margin-bottom: 18px; }
-    .lb-card { background: #090A12; border: 1px solid rgba(226,190,116,0.32); padding: 8px; text-align: center; }
-    .lb-card canvas { width: 100%; height: auto; display: block; background: radial-gradient(circle, #1A1D2F 0%, #090A12 100%); }
-    .lb-cap { margin-top: 6px; font-size: 12px; color: var(--gold); font-style: italic; }
+    .lb-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); gap: 12px; margin-bottom: 16px; }
+    .lb-card { background: var(--noir-surface); color: var(--ivory); border: 1px solid var(--gold-soft); padding: 8px; text-align: center; }
+    .lb-card canvas { width: 100%; height: auto; display: block; background: radial-gradient(circle, var(--lookbook-rad) 0%, var(--noir-surface) 100%); }
+    .lb-cap { margin-top: 8px; font-size: 12px; color: var(--gold); font-style: italic; }
 
-    /* Mobile Controls (v1.4.0): Left 4-Way Up/Down/Strafe Pad + Right Analog Stretch-to-Boost Joystick */
+    /* Mobile Controls (v1.4.0): Left 4-Way Up/Down/Strafe Plate + Right Analog Stretch-to-Boost Joystick */
     .touch-layer {
       position: fixed; left: 0; right: 0; bottom: calc(96px + env(safe-area-inset-bottom, 0px));
       pointer-events: none; z-index: 44; display: none;
@@ -397,45 +511,47 @@
       pointer-events: none;
     }
     .touch-ctl-label {
-      font-family: var(--serif); font-size: 9.5px; font-weight: 600;
-      letter-spacing: 0.12em; text-transform: uppercase; text-align: center;
-      color: var(--gold); background: rgba(7, 8, 16, 0.84);
-      border: 1px solid rgba(226, 190, 116, 0.45); padding: 3px 8px;
-      white-space: nowrap; text-shadow: 0 1px 6px rgba(0, 0, 0, 0.9);
+      font-family: var(--editorial); font-size: 11px; font-weight: 600;
+      letter-spacing: 0.02em; text-align: center;
+      color: var(--gold); background: var(--noir-hud-strong);
+      border: 1px solid var(--gold-border); padding: 4px 8px;
+      white-space: nowrap; text-shadow: 0 1px 6px var(--shadow-black);
       pointer-events: none;
     }
+    #joySpeedPill { margin-bottom: 40px; }
 
-    /* Left 4-Way D-Pad: Go Up, Go Down, Strafe Left, Strafe Right */
+    /* Left 4-Way D-Pad: Continuous pointer-events capture plate (zero dead gaps!) */
     .dpad-grid {
-      position: relative; width: 126px; height: 126px;
-      pointer-events: none; touch-action: none;
+      position: relative; width: 132px; height: 132px;
+      pointer-events: auto; touch-action: none;
+      border-radius: 50%;
     }
     .dpad-btn {
       position: absolute; width: 44px; height: 44px; border-radius: 10px;
       pointer-events: auto; touch-action: none;
-      border: 1.5px solid rgba(226, 190, 116, 0.68);
-      background: radial-gradient(circle at 35% 30%, rgba(28, 25, 42, 0.86), rgba(8, 9, 18, 0.90) 80%);
-      color: var(--ivory); font-family: var(--serif); cursor: pointer;
+      border: 1.5px solid var(--gold-border);
+      background: radial-gradient(circle at 35% 30%, var(--dpad-grad-a), var(--dpad-grad-b) 80%);
+      color: var(--ivory); font-family: var(--editorial); cursor: pointer;
       display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.55), inset 0 0 10px rgba(226, 190, 116, 0.10);
-      transition: transform 0.08s ease, background 0.10s ease, border-color 0.10s ease, color 0.10s ease;
+      box-shadow: 0 4px 16px var(--shadow-soft), inset 0 0 10px var(--gold-tint-soft);
+      transition: transform 0.08s ease, background-color 0.10s ease, border-color 0.10s ease, color 0.10s ease;
     }
-    .dpad-btn .arr { font-size: 13px; line-height: 1; color: var(--gold); }
-    .dpad-btn .tag { font-size: 7.5px; letter-spacing: 0.10em; text-transform: uppercase; line-height: 1; opacity: 0.88; }
+    .dpad-btn svg { width: 14px; height: 14px; color: var(--gold); }
+    .dpad-btn .tag { font-size: 11px; line-height: 1; font-weight: 600; opacity: 0.92; }
     .dpad-btn.up    { top: 0; left: 50%; transform: translateX(-50%); }
     .dpad-btn.down  { bottom: 0; left: 50%; transform: translateX(-50%); }
     .dpad-btn.left  { left: 0; top: 50%; transform: translateY(-50%); }
     .dpad-btn.right { right: 0; top: 50%; transform: translateY(-50%); }
     .dpad-btn.active {
-      background: linear-gradient(145deg, var(--gold), #C79A45);
+      background: linear-gradient(145deg, var(--gold), var(--gold-deep));
       border-color: var(--ivory); color: var(--noir);
-      box-shadow: 0 0 20px rgba(226, 190, 116, 0.78);
+      box-shadow: 0 0 20px var(--gold-glow);
     }
-    .dpad-btn.active .arr { color: var(--noir); }
+    .dpad-btn.active svg { color: var(--noir); }
     .dpad-center-dot {
       position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%) rotate(45deg);
-      width: 12px; height: 12px; border: 1px solid rgba(226, 190, 116, 0.42);
-      background: rgba(196, 30, 40, 0.35); pointer-events: none;
+      width: 14px; height: 14px; border: 1px solid var(--gold-soft);
+      background: var(--crimson-tint); pointer-events: none;
     }
 
     /* Right Analog Joystick + Stretch-Beyond-Circle Overdrive Boost Halo */
@@ -445,107 +561,120 @@
       pointer-events: none; overflow: visible;
     }
     .joy-boost-ring {
-      position: absolute; inset: -14px; border-radius: 50%;
-      border: 1.5px dashed rgba(226, 190, 116, 0.42);
+      position: absolute; inset: -12px; border-radius: 50%;
+      border: 1.5px dashed var(--gold-soft);
       pointer-events: none;
       transition: border-color 0.14s ease, box-shadow 0.14s ease, transform 0.14s ease;
     }
     .joy-pad.boosting .joy-boost-ring {
-      border-style: solid; border-color: #FF4A56;
-      box-shadow: 0 0 28px rgba(196, 30, 40, 0.85), inset 0 0 18px rgba(226, 190, 116, 0.35);
+      border-style: solid; border-color: var(--crimson-bright);
+      box-shadow: 0 0 28px var(--crimson-glow), inset 0 0 18px var(--gold-soft);
       transform: scale(1.06);
     }
     .joy-pad {
       width: 112px; height: 112px; border-radius: 50%;
-      border: 1.5px solid rgba(226, 190, 116, 0.76);
-      background: radial-gradient(circle, rgba(22, 20, 34, 0.58) 0%, rgba(7, 8, 16, 0.80) 100%);
-      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.55), inset 0 0 18px rgba(226, 190, 116, 0.12);
+      border: 1.5px solid var(--gold);
+      background: radial-gradient(circle, var(--joy-grad-a) 0%, var(--joy-grad-b) 100%);
+      box-shadow: 0 6px 24px var(--shadow-soft), inset 0 0 18px var(--gold-tint-soft);
       position: relative; pointer-events: auto; touch-action: none; overflow: visible;
     }
     .joy-pad.boosting {
       border-color: var(--gold);
-      box-shadow: 0 0 26px rgba(196, 30, 40, 0.72), inset 0 0 22px rgba(196, 30, 40, 0.42);
+      box-shadow: 0 0 26px var(--crimson-halo), inset 0 0 22px var(--crimson-tint);
     }
     .joy-dir {
-      position: absolute; font-size: 9px; line-height: 1;
-      color: rgba(226, 190, 116, 0.65); pointer-events: none;
+      position: absolute; width: 10px; height: 10px;
+      color: var(--gold-border); pointer-events: none;
     }
-    .joy-dir.up { top: 7px; left: 50%; transform: translateX(-50%); }
-    .joy-dir.down { bottom: 7px; left: 50%; transform: translateX(-50%); }
-    .joy-dir.left { left: 8px; top: 50%; transform: translateY(-50%); }
-    .joy-dir.right { right: 8px; top: 50%; transform: translateY(-50%); }
+    .joy-dir.up { top: 6px; left: 50%; transform: translateX(-50%); }
+    .joy-dir.down { bottom: 6px; left: 50%; transform: translateX(-50%); }
+    .joy-dir.left { left: 6px; top: 50%; transform: translateY(-50%); }
+    .joy-dir.right { right: 6px; top: 50%; transform: translateY(-50%); }
     .joy-knob {
       width: 44px; height: 44px; border-radius: 50%;
       border: 2px solid var(--gold);
-      background: radial-gradient(circle at 35% 30%, rgba(250, 243, 230, 0.56), rgba(226, 190, 116, 0.28) 70%);
-      box-shadow: 0 0 14px rgba(226, 190, 116, 0.48);
+      background: radial-gradient(circle at 35% 30%, var(--knob-grad-a), var(--knob-grad-b) 70%);
+      box-shadow: 0 0 14px var(--gold-soft);
       position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
-      pointer-events: none; transition: background 0.10s ease, box-shadow 0.10s ease;
+      pointer-events: none; transition: background-color 0.10s ease, box-shadow 0.10s ease;
     }
     .joy-pad.boosting .joy-knob {
       border-color: var(--ivory);
-      background: radial-gradient(circle at 35% 30%, #FFE7A8, var(--crimson) 75%);
-      box-shadow: 0 0 24px rgba(255, 86, 98, 0.92);
+      background: radial-gradient(circle at 35% 30%, var(--gold-cream), var(--crimson) 75%);
+      box-shadow: 0 0 24px var(--crimson-bright);
     }
     .touch-ctl-group.boosting .touch-ctl-label {
       color: var(--ivory);
-      background: rgba(196, 30, 40, 0.94);
+      background: var(--crimson-glow);
       border-color: var(--gold);
-      box-shadow: 0 0 18px rgba(196, 30, 40, 0.72);
+      box-shadow: 0 0 18px var(--crimson-halo);
     }
 
     @media (max-width: 780px) {
       .vogue-frame { inset: 8px; }
-      .hud-top { top: 14px; left: 16px; right: 16px; flex-wrap: wrap; gap: 6px; }
+      .hud-top { top: 14px; left: 16px; right: 16px; flex-wrap: wrap; gap: 8px; }
       .hud-brand { min-width: 0; flex: 1; }
-      .masthead-h1 { font-size: 15px; letter-spacing: 0.05em; }
+      .masthead-h1 { font-size: 15px; letter-spacing: 0.03em; }
       .masthead-bn { display: block; margin-left: 0; margin-top: 2px; font-size: 13px; }
-      .hud-center { order: 3; flex: 0 0 100%; width: 100%; max-width: none; margin-top: 3px; }
-      .world-crest { font-size: 10px; letter-spacing: 0.14em; }
-      .rule-whisper { font-size: 11px; }
+      .hud-center { order: 3; flex: 0 0 100%; width: 100%; max-width: none; margin-top: 4px; }
+      .world-crest { font-size: 11.5px; }
+      .rule-whisper { font-size: 11.5px; }
       .compass { width: 152px; margin-top: 4px; }
-      .hud-stats { min-width: 146px; padding: 6px 9px; }
-      .st-row { font-size: 11px; gap: 8px; }
+      .hud-stats { min-width: 146px; padding: 8px; }
+      .st-row { font-size: 11.5px; gap: 8px; }
       .controls-hint { display: none; }
-      .bottom-dock { bottom: max(10px, env(safe-area-inset-bottom, 0px)); left: 12px; right: 12px; gap: 6px; }
-      .dock-group { gap: 5px; }
-      .pill-btn { font-size: 11px; padding: 5px 8px; }
-      .touch-layer { bottom: calc(104px + env(safe-area-inset-bottom, 0px)); padding: 0 20px; }
-      .touch-ctl-label { font-size: 8.5px; letter-spacing: 0.08em; padding: 3px 6px; }
-      .dpad-grid { width: 122px; height: 122px; }
-      .dpad-btn { width: 42px; height: 42px; }
+      .bottom-dock { bottom: max(10px, env(safe-area-inset-bottom, 0px)); left: 12px; right: 12px; gap: 8px; }
+      .dock-group { gap: 4px; }
+      .pill-btn { font-size: 11.5px; padding: 4px 8px; }
+      .touch-layer { bottom: calc(112px + env(safe-area-inset-bottom, 0px)); padding: 0 16px; }
+      .touch-ctl-label { font-size: 11px; padding: 4px 8px; }
+      #joySpeedPill { margin-bottom: 40px; }
+      .dpad-grid { width: 128px; height: 128px; }
+      .dpad-btn { width: 44px; height: 44px; }
       .joy-stage { width: 120px; height: 120px; }
       .joy-pad { width: 106px; height: 106px; }
       .joy-knob { width: 42px; height: 42px; }
-      #boostBadge { top: 158px; bottom: auto; font-size: 10.5px; padding: 3px 12px; }
-      .lyric-echo { bottom: calc(296px + env(safe-area-inset-bottom, 0px)); font-size: 13px; padding: 6px 14px; }
+      #boostBadge { top: auto; bottom: calc(308px + env(safe-area-inset-bottom, 0px)); font-size: 11.5px; padding: 4px 12px; }
+      .lyric-echo { bottom: calc(344px + env(safe-area-inset-bottom, 0px)); font-size: 13px; padding: 8px 16px; }
       .cert-split { grid-template-columns: 1fr; }
       .form-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-height: 500px) {
+      #joySpeedPill { margin-bottom: 12px; }
+      #boostBadge { top: auto; bottom: calc(192px + env(safe-area-inset-bottom, 0px)); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
     }
   </style>
 </head>
 <body>
-  <canvas id="stage"></canvas>
+  <canvas id="stage" aria-label="Taar Kata Ektara 3D Interactive World"></canvas>
   <div id="ytApiHost"><div id="ytPlayerMount"></div></div>
   <div id="penaltyFlash"></div>
   <div class="vogue-frame"></div>
   <div class="reticle" id="reticle"></div>
-  <div id="reticleCue">CLICK / TAP TO SELECT</div>
-  <div id="boostBadge">✦ 10× SPEED SURGE</div>
+  <div id="reticleCue" class="hud-toast" role="status">Click or tap to select</div>
+  <div id="boostBadge" class="hud-toast" role="status">10× Speed Surge</div>
 
   <!-- Vogue Paris Opening Cover -->
   <section id="coverOverlay">
-    <div class="cover-issue">#ABHIKISM · ÉDITION INTERACTIVE N° 02 · V1.4.0</div>
-    <h1 class="cover-title">TAAR KATA EKTARA</h1>
+    <div class="cover-issue">#ABHIKISM Edition Interactive N° 02, v1.4.0</div>
+    <h1 class="cover-title">Taar Kata Ektara</h1>
     <div class="cover-bn">তার কাটা একতারা</div>
     <p class="cover-desc">
-      Journey in first-person from pre-dawn darkness into morning across five surreal worlds — Maya-Bon Forest, Cloud Vault Sky, Abyssal Underwater, Warp-Speed Cosmos, and the Mirror Dreamscape. Collect or click/tap the true words of <em>Taar Kata Ektara</em>. Avoid decoys.
+      Journey in first person across five surreal worlds from pre-dawn into morning, collecting the true words of <em>Taar Kata Ektara</em>.
     </p>
     <div class="cover-specs">
-      <span>5 Worlds · 5 → 15 → 25 → 50 → 125 Words</span>
-      <span>Auto-Pull · 10× → 5× → 2.5× → 1× → 0×</span>
-      <span>Desktop: WASD + Mouse/Arrows + SPACE Boost</span>
-      <span>Mobile: Left Up/Down &amp; Strafe · Right Joystick (Stretch Past Ring = 10× Boost)</span>
+      <span>5 Worlds (5 to 125 Words)</span>
+      <span>Auto-Pull (10× to 0×)</span>
+      <span>Desktop: WASD, Mouse/Arrows, SPACE Boost</span>
+      <span>Mobile: Left Up/Down &amp; Strafe, Right Stretch-Boost Joystick</span>
     </div>
     <div class="cover-actions">
       <button class="cover-cta" id="btnEnterWorld" onclick="enterWorld()">Enter Pre-Dawn</button>
@@ -559,19 +688,16 @@
     <div class="hud-brand">
       <div class="nav-micro">
         <a href="https://games.abhikism.com/" id="linkAllGames">← All Games</a>
-        <span class="nav-dot">·</span>
-        <a href="https://songs.abhikism.com/taar-kata-ektara/" target="_blank" rel="noopener">♫ Song</a>
-        <span class="nav-dot">·</span>
+        <a href="https://songs.abhikism.com/taar-kata-ektara/" target="_blank" rel="noopener">Song</a>
         <a href="https://users.abhikism.com/" target="_blank" rel="noopener">Account</a>
-        <span class="nav-dot">·</span>
         <button type="button" id="hudAuthBtn" onclick="openAuthModal()">Sign In</button>
       </div>
-      <div class="masthead-h1">TAAR KATA EKTARA <span class="masthead-bn">তার কাটা একতারা</span></div>
+      <div class="masthead-h1">Taar Kata Ektara <span class="masthead-bn">তার কাটা একতারা</span></div>
     </div>
 
     <div class="hud-center">
-      <div class="world-crest" id="worldCrest">I · LA FORÊT D’ILLUSION — মায়াবন</div>
-      <div class="rule-whisper" id="worldRule">Words carved into enchanted bark · Walk toward the song</div>
+      <div class="world-crest" id="worldCrest">I. La Forêt d’Illusion (মায়াবন)</div>
+      <div class="rule-whisper" id="worldRule">Words carved into enchanted bark; walk toward the song</div>
       <div class="compass" id="compassBar">
         <div class="compass-center"></div>
         <div class="compass-pip" id="compassPip"></div>
@@ -580,43 +706,43 @@
 
     <div class="hud-stats">
       <div class="st-row"><span class="st-k">Level <span id="stLvl">1</span>/5</span><span class="st-v" id="stProg">0 / 5</span></div>
-      <div class="st-row"><span class="st-k">Pull / Penalty</span><span class="st-v" id="stPullPen">10× · 0%</span></div>
-      <div class="st-row"><span class="st-k">Score · Time</span><span class="st-v"><span id="stScore">0</span> · <span id="stTimer">00:00.0</span></span></div>
+      <div class="st-row"><span class="st-k">Pull / Penalty</span><span class="st-v" id="stPullPen">10× / 0%</span></div>
+      <div class="st-row"><span class="st-k">Score &amp; Time</span><span class="st-v"><span id="stScore">0</span> | <span id="stTimer">00:00.0</span></span></div>
       <div class="dawn-track"><div class="dawn-bar" id="dawnBar"></div></div>
     </div>
   </header>
 
-  <div class="lyric-echo" id="lyricEcho"></div>
+  <div class="lyric-echo hud-toast" id="lyricEcho" role="status" aria-live="polite"></div>
 
   <!-- Morning Dawn Level Breakthrough & Level 5 Grand Finale Overlay -->
   <div id="dawnInterlude">
-    <div class="eyebrow" id="interludeEyebrow">L’AUBE SE LÈVE · MORNING AWAKENED</div>
     <h2 id="interludeTitle">Maya-Bon Forest Illuminated</h2>
+    <div class="interlude-sub" id="interludeEyebrow">L’Aube se Lève: Morning Awakened</div>
     <div class="bn-quote" id="interludeQuote">এ ভ্রম মায়াবনে সে যে, আঁধারে বিকাশে, জোনাকী ছন্দে</div>
-    <div class="interlude-meta" id="interludeMeta">Level 1 Complete · Score 0 · Time 00:00.0</div>
+    <div class="interlude-meta" id="interludeMeta">Level 1 Complete | Score 0 | Time 00:00.0</div>
     <div class="interlude-countdown-wrap" id="interludeCountdownWrap">
       <div class="interlude-countdown-track"><div class="interlude-countdown-fill" id="interludeCountdownFill"></div></div>
       <div class="interlude-countdown-text" id="interludeCountdownText">Entering World 2 in 3s…</div>
     </div>
     <p class="finale-hint" id="finaleHint" style="display:none;">
-      You finished the game! Sign in or create a free #ABHIKISM account to claim &amp; download your official 9:16 Vogue Noir Certificate — or explore more games &amp; songs below.
+      You finished the game! Sign in or create a free #ABHIKISM account to claim &amp; download your official 9:16 Vogue Noir Certificate, or explore more games &amp; songs below.
     </p>
     <div class="interlude-btns">
       <button class="cover-cta" id="btnNextWorld" onclick="proceedNextWorld()">Enter Next World Now</button>
-      <button class="cover-sub-btn" id="btnInterludeCert" style="background:#12101A;color:#FAF3E6;" onclick="openCertFromInterlude()">Claim Level 1 Certificate</button>
+      <button class="cover-sub-btn solid-dark" id="btnInterludeCert" onclick="openCertFromInterlude()">Claim Level 1 Certificate</button>
     </div>
     <div id="finaleLinksWrap" style="display:none;width:100%;">
       <div class="finale-promo-grid">
         <a class="finale-promo-card" id="linkFinaleDbg" href="https://games.abhikism.com/daakbaksher-gaan/">
-          <span>📮 Play DaakBaksher Gaan</span>
+          <span>Play DaakBaksher Gaan</span>
           <small>Saul Bass 2D Wind Game</small>
         </a>
         <a class="finale-promo-card" id="linkFinaleHub" href="https://games.abhikism.com/">
-          <span>🎮 Try Other #ABHIKISM Games</span>
+          <span>Try Other #ABHIKISM Games</span>
           <small>games.abhikism.com Arcade</small>
         </a>
         <a class="finale-promo-card" id="linkFinaleSongs" href="https://songs.abhikism.com/" target="_blank" rel="noopener">
-          <span>🎵 Listen to More Songs</span>
+          <span>Listen to More Songs</span>
           <small>songs.abhikism.com</small>
         </a>
       </div>
@@ -630,36 +756,48 @@
   <!-- Mobile Controls (v1.4.0): Left 4-Way Up/Down/Strafe Pad + Right Stretch-to-Boost Joystick -->
   <div class="touch-layer" id="touchLayer">
     <div class="touch-ctl-group">
+      <div class="touch-ctl-label">Up / Down &amp; Strafe</div>
       <div class="dpad-grid" id="touchDpad" aria-label="Altitude and Strafe Controls">
-        <button class="dpad-btn up" id="btnPadUp" data-dir="up" type="button" aria-label="Go Up"><span class="arr">▲</span><span class="tag">UP</span></button>
-        <button class="dpad-btn down" id="btnPadDown" data-dir="down" type="button" aria-label="Go Down"><span class="arr">▼</span><span class="tag">DOWN</span></button>
-        <button class="dpad-btn left" id="btnPadLeft" data-dir="left" type="button" aria-label="Strafe Left"><span class="arr">◀</span><span class="tag">L</span></button>
-        <button class="dpad-btn right" id="btnPadRight" data-dir="right" type="button" aria-label="Strafe Right"><span class="arr">▶</span><span class="tag">R</span></button>
+        <button class="dpad-btn up" id="btnPadUp" data-dir="up" type="button" aria-label="Go Up">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m18 15-6-6-6 6"/></svg>
+          <span class="tag">Up</span>
+        </button>
+        <button class="dpad-btn down" id="btnPadDown" data-dir="down" type="button" aria-label="Go Down">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m6 9 6 6 6-6"/></svg>
+          <span class="tag">Down</span>
+        </button>
+        <button class="dpad-btn left" id="btnPadLeft" data-dir="left" type="button" aria-label="Strafe Left">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m15 18-6-6 6-6"/></svg>
+          <span class="tag">L</span>
+        </button>
+        <button class="dpad-btn right" id="btnPadRight" data-dir="right" type="button" aria-label="Strafe Right">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 18 6-6-6-6"/></svg>
+          <span class="tag">R</span>
+        </button>
         <div class="dpad-center-dot"></div>
       </div>
-      <div class="touch-ctl-label">UP / DOWN · STRAFE</div>
     </div>
 
     <div class="touch-ctl-group" id="joyCtlGroup">
+      <div class="touch-ctl-label" id="joySpeedPill">Move, Stretch = Boost</div>
       <div class="joy-stage">
         <div class="joy-pad" id="joyMove" aria-label="Move Joystick: Forward, Backward, Turn Left and Right; Stretch beyond ring for 10x Boost">
           <div class="joy-boost-ring"></div>
-          <span class="joy-dir up">▲</span>
-          <span class="joy-dir down">▼</span>
-          <span class="joy-dir left">◀</span>
-          <span class="joy-dir right">▶</span>
+          <svg class="joy-dir up" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><polygon points="12,5 19,17 5,17"/></svg>
+          <svg class="joy-dir down" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><polygon points="12,19 19,7 5,7"/></svg>
+          <svg class="joy-dir left" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><polygon points="5,12 17,5 17,19"/></svg>
+          <svg class="joy-dir right" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><polygon points="19,12 7,5 7,19"/></svg>
           <div class="joy-knob" id="knobMove"></div>
         </div>
       </div>
-      <div class="touch-ctl-label" id="joySpeedPill">MOVE · STRETCH = BOOST</div>
     </div>
   </div>
 
   <!-- Collapsible Official Soundtrack Player Tray -->
   <aside id="soundtrackTray">
-    <div style="display:flex;justify-content:space-between;align-items:center;">
-      <span class="modal-eyebrow">Taar Kata Ektara · Official Soundtrack</span>
-      <button class="pill-btn" style="padding:2px 8px;font-size:11px;" onclick="toggleSoundtrackTray()">✕</button>
+    <div class="st-head-row">
+      <span class="st-title">Taar Kata Ektara Official Soundtrack</span>
+      <button type="button" class="pill-btn st-close-btn" onclick="toggleSoundtrackTray()" aria-label="Close Soundtrack Tray">✕</button>
     </div>
     <div class="st-tabs">
       <button type="button" class="st-tab active" id="tab-embed-youtube" onclick="switchEmbedProvider('youtube')">YouTube</button>
@@ -682,9 +820,9 @@
         data-src="https://embed.music.apple.com/us/album/taar-kata-ektara-feat-sreemoyee/1474680098?i=1474680100&amp;theme=dark"
         src="about:blank" title="Taar Kata Ektara on Apple Music"></iframe>
     </div>
-    <div style="display:flex;gap:8px;justify-content:space-between;align-items:center;font-size:12px;color:var(--gold);">
+    <div class="st-controls-row">
       <button type="button" class="pill-btn" onclick="restartSongFromBeginning()">⏮ Restart 0:00</button>
-      <button type="button" class="pill-btn" id="btnMuteSong" onclick="toggleSongMute()">♪ Sound: ON</button>
+      <button type="button" class="pill-btn" id="btnMuteSong" onclick="toggleSongMute()">Sound: ON</button>
       <button type="button" class="pill-btn" id="btnSfxToggle" onclick="toggleSfx()">Ektara SFX: ON</button>
     </div>
   </aside>
@@ -692,31 +830,37 @@
   <!-- Quiet Bottom Editorial Dock -->
   <footer class="bottom-dock">
     <div class="dock-group">
-      <button type="button" class="pill-btn" id="btnSoundtrack" onclick="toggleSoundtrackTray()">♫ Soundtrack</button>
+      <button type="button" class="pill-btn" id="btnSoundtrack" onclick="toggleSoundtrackTray()">
+        <svg class="ui-ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+        <span>Soundtrack</span>
+      </button>
       <button type="button" class="pill-btn" id="btnScript" onclick="cycleScript()">Script: Bilingual</button>
       <button type="button" class="pill-btn" onclick="openLookbook()">Lookbook</button>
     </div>
-    <div class="controls-hint" id="controlsHint">WASD Move · Mouse Free-Look + Arrows · Click/Tap Word · Hold SPACE 10× Speed · ESC Cursor</div>
+    <div class="controls-hint" id="controlsHint">WASD Move, Mouse/Arrows Turn, Click/Tap Word, SPACE 10× Speed, ESC Cursor</div>
     <div class="dock-group">
-      <button type="button" class="pill-btn fb-expand" id="btnFeedback" onclick="openFeedbackModal()" title="Add Feedback, Report Bugs &amp; Suggest Improvements">💬 <span>Feedback</span><span class="fb-extra">· Report Bugs &amp; Suggest Improvements</span></button>
+      <button type="button" class="pill-btn fb-expand" id="btnFeedback" onclick="openFeedbackModal()" title="Add Feedback, Report Bugs &amp; Suggest Improvements">
+        <svg class="ui-ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+        <span>Feedback</span><span class="fb-extra">&nbsp;· Report Bugs &amp; Suggest Improvements</span>
+      </button>
       <button type="button" class="pill-btn" onclick="openLeaderboardModal()">Leaderboard</button>
       <button type="button" class="pill-btn gold" id="btnCertDock" onclick="openCertModal()">9:16 Certificate</button>
     </div>
   </footer>
 
-  <!-- Auth Modal (Unified #ABHIKISM Account — Mandatory Email + Server Hashing) -->
-  <div class="modal-bg" id="authModal">
+  <!-- Auth Modal (Unified #ABHIKISM Account — Mandatory Email for Registration + Server Hashing) -->
+  <div class="modal-bg" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
     <div class="modal-card narrow">
       <div class="modal-head">
         <div>
-          <div class="modal-eyebrow">#ABHIKISM UNIFIED ACCOUNT · REGISTERED_USERS</div>
           <h2 class="modal-title" id="authModalTitle">Sign In or Create Account</h2>
+          <p class="modal-subline">#ABHIKISM Unified Account across games and users.abhikism.com</p>
         </div>
         <button type="button" class="pill-btn" onclick="closeModal('authModal')">Close</button>
       </div>
       <div id="authSignedInPane" style="display:none;">
-        <p style="font-size:17px;margin-bottom:14px;">Signed in as <strong id="authSignedInUser" style="color:var(--gold);">@player</strong> <span id="authSignedInEmail" style="font-size:13px;color:rgba(250,243,230,0.65);"></span></p>
-        <p style="font-size:14px;color:rgba(250,243,230,0.78);margin-bottom:16px;">Your account syncs across <em>Taar Kata Ektara</em>, <em>DaakBaksher Gaan</em>, and <a href="https://users.abhikism.com/" target="_blank" rel="noopener" style="color:var(--gold);">users.abhikism.com</a>.</p>
+        <p style="font-size:17px;margin-bottom:14px;">Signed in as <strong id="authSignedInUser" style="color:var(--gold);">@player</strong> <span id="authSignedInEmail" style="font-size:13px;color:var(--ivory-muted);"></span></p>
+        <p style="font-size:14px;color:var(--ivory-soft);margin-bottom:16px;">Your account syncs across <em>Taar Kata Ektara</em>, <em>DaakBaksher Gaan</em>, and <a href="https://users.abhikism.com/" target="_blank" rel="noopener" style="color:var(--gold);">users.abhikism.com</a>.</p>
         <div style="display:flex;gap:10px;flex-wrap:wrap;">
           <button type="button" class="pill-btn gold" onclick="closeModal('authModal',true);openLeaderboardModal();">View Official Leaderboard</button>
           <button type="button" class="pill-btn" onclick="logoutMember()">Sign Out</button>
@@ -728,16 +872,16 @@
           <button type="button" class="st-tab" id="authTabReg" onclick="setAuthMode('register')">Create Account</button>
         </div>
         <div class="form-field">
-          <label for="authUsername">Username (3–32 chars)</label>
+          <label for="authUsername">Username (3 to 32 chars)</label>
           <input type="text" id="authUsername" placeholder="your_handle" autocomplete="username" />
         </div>
         <div class="form-field">
-          <label for="authEmail">Email Address (Required)</label>
+          <label for="authEmail">Email Address (Required for registration)</label>
           <input type="email" id="authEmail" placeholder="you@example.com" autocomplete="email" />
         </div>
         <div class="form-field">
           <label for="authPassword">Password (min 6 chars)</label>
-          <input type="password" id="authPassword" placeholder="••••••••" autocomplete="current-password" />
+          <input type="password" id="authPassword" placeholder="Enter password" autocomplete="current-password" />
         </div>
         <label class="check-row" id="authOptInRow">
           <input type="checkbox" id="authUpdatesOptIn" checked />
@@ -750,12 +894,12 @@
   </div>
 
   <!-- Official Time-Based Leaderboard Modal (Zero-PII + Cross-Game Switcher) -->
-  <div class="modal-bg" id="leaderboardModal">
+  <div class="modal-bg" id="leaderboardModal" role="dialog" aria-modal="true" aria-labelledby="lbModalTitle">
     <div class="modal-card">
       <div class="modal-head">
         <div>
-          <div class="modal-eyebrow">UNIFIED #ABHIKISM ARCADE LEADERBOARD · RANKED BY LEVEL, SCORE &amp; FASTEST TIME</div>
-          <h2 class="modal-title" id="lbModalTitle">Taar Kata Ektara — Hall of Dawn</h2>
+          <h2 class="modal-title" id="lbModalTitle">Taar Kata Ektara: Hall of Dawn</h2>
+          <p class="modal-subline">Unified #ABHIKISM Arcade Leaderboard ranked by Level, Score, and Fastest Time</p>
         </div>
         <button type="button" class="pill-btn" onclick="closeModal('leaderboardModal')">Close</button>
       </div>
@@ -782,7 +926,7 @@
         </div>
         <!-- Admin-Only Version History Registry (Hidden from non-admin members) -->
         <div class="admin-changelog-box" id="lbVersionChangelogBox">
-          <div style="font-family:var(--serif);font-size:12px;letter-spacing:0.14em;color:var(--gold);margin-bottom:6px;">ADMIN SEMANTIC VERSION HISTORY</div>
+          <div class="admin-changelog-head">Admin Semantic Version History</div>
           <div id="lbVersionChangelogList"></div>
         </div>
       </div>
@@ -790,25 +934,25 @@
   </div>
 
   <!-- 9:16 Vogue Paris Noir Completion Certificate & Step 2 Voluntary Note Modal -->
-  <div class="modal-bg" id="certModal">
+  <div class="modal-bg" id="certModal" role="dialog" aria-modal="true" aria-labelledby="certModalTitle">
     <div class="modal-card">
       <div class="modal-head">
         <div>
-          <div class="modal-eyebrow">ÉDITION COLLECTOR 9:16 · OFFICIAL LEADERBOARD SUBMISSION</div>
-          <h2 class="modal-title">Claim Your Vogue Noir Certificate</h2>
+          <h2 class="modal-title" id="certModalTitle">Claim Your Vogue Noir Certificate</h2>
+          <p class="modal-subline">Edition Collector 9:16, Official Leaderboard Submission</p>
         </div>
         <button type="button" class="pill-btn" onclick="closeModal('certModal')">Close</button>
       </div>
       <div id="certProgressGate" style="display:none;text-align:center;padding:20px;">
-        <p style="font-size:17px;margin-bottom:12px;">Complete 100% of at least <strong>Level 1 (5 words)</strong> to awaken Morning and unlock your 9:16 collector certificate &amp; leaderboard entry.</p>
+        <p style="font-size:17px;margin-bottom:12px;">Complete 100% of at least <strong>Level 1 (5 words)</strong> to awaken Morning and earn your 9:16 collector certificate and leaderboard entry.</p>
         <p style="font-size:14px;color:var(--gold);margin-bottom:16px;" id="certGateSub">Progress: 0 / 5 words collected in Level 1</p>
         <button type="button" class="cover-cta" onclick="closeModal('certModal')">Return to World</button>
       </div>
       <div id="certUnlockedPane" style="display:none;">
         <div class="cert-split">
           <div>
-            <p style="font-size:15px;color:var(--gold);margin-bottom:12px;" id="certAchievementSummary">Achievement Unlocked: Level 1 · 5/5 Words · 0 PTS · 00:00.0</p>
-            <div id="certNeedAuthBox" style="display:none;padding:14px;border:1px solid var(--crimson);margin-bottom:14px;">
+            <p style="font-size:15px;color:var(--gold);margin-bottom:12px;" id="certAchievementSummary">Achievement Earned: Level 1, 5/5 Words, 0 PTS, 00:00.0</p>
+            <div id="certNeedAuthBox" class="cert-auth-box" style="display:none;">
               <p style="margin-bottom:10px;">Please sign in with your #ABHIKISM account to issue your verified certificate and post to the leaderboard.</p>
               <button type="button" class="pill-btn crimson" onclick="openAuthForCert()">Sign In / Create Account</button>
             </div>
@@ -836,14 +980,14 @@
               </label>
               <div style="display:flex;gap:10px;flex-wrap:wrap;">
                 <button type="button" class="cover-cta" onclick="issueCertificateAndPost()">Issue Certificate &amp; Post</button>
-                <button type="button" class="pill-btn gold" id="btnDownloadCert" style="display:none;" onclick="downloadCertificatePng()">⬇ Download 9:16 PNG</button>
+                <button type="button" class="pill-btn gold" id="btnDownloadCert" style="display:none;" onclick="downloadCertificatePng()">Download 9:16 PNG</button>
               </div>
               <div class="status-note" id="certStep1Msg"></div>
             </div>
 
             <!-- Step 2: Optional Voluntary Free-Will Note to #ABHIKISM -->
             <div class="step2-box" id="certStep2Box">
-              <div class="modal-eyebrow" style="margin-bottom:8px;">OPTIONAL STEP 2 · VOLUNTARY NOTE TO #ABHIKISM</div>
+              <p class="modal-subline" style="margin-bottom:8px;">Optional Step 2: Voluntary Note to #ABHIKISM</p>
               <div class="form-grid">
                 <div class="form-field"><label for="volName">Full Name</label><input type="text" id="volName" placeholder="Optional" /></div>
                 <div class="form-field"><label for="volEmail">Email</label><input type="email" id="volEmail" placeholder="Optional" /></div>
@@ -861,7 +1005,7 @@
             </div>
           </div>
           <div>
-            <canvas id="certCanvas" width="1080" height="1920"></canvas>
+            <canvas id="certCanvas" width="1080" height="1920" aria-label="9:16 Vogue Noir Collector Certificate Preview"></canvas>
           </div>
         </div>
       </div>
@@ -869,12 +1013,12 @@
   </div>
 
   <!-- 25-Plate French Vogue Asset & Lyrics Lookbook Modal -->
-  <div class="modal-bg" id="lookbookModal">
-    <div class="modal-card" style="max-width:1180px;">
+  <div class="modal-bg" id="lookbookModal" role="dialog" aria-modal="true" aria-labelledby="lookbookModalTitle">
+    <div class="modal-card wide">
       <div class="modal-head">
         <div>
-          <div class="modal-eyebrow">ÉDITION D’ART · 25 LIVING FRENCH VOGUE PLATES</div>
-          <h2 class="modal-title">Taar Kata Ektara — Five Worlds Lookbook</h2>
+          <h2 class="modal-title" id="lookbookModalTitle">Taar Kata Ektara: Five Worlds Lookbook</h2>
+          <p class="modal-subline">Edition d’Art: 25 Living French Vogue Plates</p>
         </div>
         <button type="button" class="pill-btn gold" onclick="closeModal('lookbookModal')">Close</button>
       </div>
@@ -882,13 +1026,13 @@
     </div>
   </div>
 
-  <!-- Authenticated Feedback, Bug Report & Improvement Modal (v1.2.0) -->
-  <div class="modal-bg" id="feedbackModal">
+  <!-- Authenticated Feedback, Bug Report & Improvement Modal (v1.4.0) -->
+  <div class="modal-bg" id="feedbackModal" role="dialog" aria-modal="true" aria-labelledby="feedbackModalTitle">
     <div class="modal-card narrow">
       <div class="modal-head">
         <div>
-          <div class="modal-eyebrow">#ABHIKISM STUDIO · SECURITY-SCREENED FEEDBACK</div>
-          <h2 class="modal-title">Feedback, Bugs &amp; Improvements</h2>
+          <h2 class="modal-title" id="feedbackModalTitle">Feedback, Bugs &amp; Improvements</h2>
+          <p class="modal-subline">#ABHIKISM Studio: Security-Screened Feedback</p>
         </div>
         <button type="button" class="pill-btn" onclick="closeModal('feedbackModal')">Close</button>
       </div>
@@ -897,18 +1041,18 @@
         <button type="button" class="cover-cta" id="btnFbSignIn" onclick="openAuthForFeedback()">Sign In / Create Account</button>
       </div>
       <div id="fbFormPane" style="display:none;">
-        <div class="fb-meta-strip" id="fbMetaStrip">User: @player · Taar Kata Ektara (v1.2.0) · Level 1/5</div>
+        <div class="fb-meta-strip" id="fbMetaStrip">User: @player | Taar Kata Ektara (v1.4.0) | Level 1/5</div>
         <div class="fb-cat-row" id="fbCatRow">
-          <button type="button" class="fb-cat-pill active" data-fb-cat="feedback" onclick="selectFeedbackCategory('feedback')">💬 Feedback</button>
-          <button type="button" class="fb-cat-pill" data-fb-cat="bug" onclick="selectFeedbackCategory('bug')">🐞 Report Bug</button>
-          <button type="button" class="fb-cat-pill" data-fb-cat="improvement" onclick="selectFeedbackCategory('improvement')">✨ Improvement</button>
+          <button type="button" class="fb-cat-pill active" data-fb-cat="feedback" onclick="selectFeedbackCategory('feedback')">Feedback</button>
+          <button type="button" class="fb-cat-pill" data-fb-cat="bug" onclick="selectFeedbackCategory('bug')">Report Bug</button>
+          <button type="button" class="fb-cat-pill" data-fb-cat="improvement" onclick="selectFeedbackCategory('improvement')">Improvement</button>
         </div>
         <div class="form-field">
-          <label for="fbMessageInput">Message (Plain text only · 6–1500 characters)</label>
+          <label for="fbMessageInput">Message (Plain text only, 6 to 1500 characters)</label>
           <textarea id="fbMessageInput" rows="4" maxlength="1500" placeholder="Share feedback, describe a bug (world/device), or suggest an improvement…" oninput="document.getElementById('fbCharCount').textContent=this.value.length+' / 1500'"></textarea>
         </div>
-        <div style="display:flex;justify-content:space-between;font-size:11px;color:rgba(250,243,230,0.65);margin:-4px 0 12px;">
-          <span>🛡️ Anti-injection screening active (no scripts/HTML/formulas)</span>
+        <div class="fb-security-row">
+          <span>Anti-injection security screening active (no scripts/HTML/formulas)</span>
           <span id="fbCharCount">0 / 1500</span>
         </div>
         <input type="text" id="fbHpCheck" style="position:absolute;left:-9999px;" tabindex="-1" autocomplete="off" aria-hidden="true" />
@@ -2913,7 +3057,7 @@ window.VOGUE_ENGINE_ART = (function () {
       document.getElementById('stPullPen').textContent = `${world.pullMultiplier}× · ${world.wrongPenaltyPct}%`;
       document.getElementById('stScore').textContent = state.totalScore.toLocaleString();
       document.getElementById('stTimer').textContent = formatElapsedTime(getElapsedMs());
-      document.getElementById('dawnBar').style.width = `${Math.round(state.dawn * 100)}%`;
+      document.getElementById('dawnBar').style.transform = `scaleX(${Math.max(0, Math.min(1, state.dawn))})`;
       document.getElementById('compassBar').style.opacity = world.level === 5 ? '0.28' : '1';
     }
 
@@ -3078,7 +3222,7 @@ window.VOGUE_ENGINE_ART = (function () {
         if (boosting) {
           const dispMult = 1 + targetBoost * 9.0;
           const labelMult = dispMult >= 9.75 ? '10×' : `${dispMult.toFixed(1).replace(/\.0$/, '')}×`;
-          boostBadgeEl.textContent = `✦ ${labelMult} SPEED SURGE`;
+          boostBadgeEl.textContent = `${labelMult} SPEED SURGE`;
         }
       }
 
@@ -3206,7 +3350,7 @@ window.VOGUE_ENGINE_ART = (function () {
 
       if (state.timerRunning) document.getElementById('stTimer').textContent = formatElapsedTime(getElapsedMs());
       const pipPct = 50 + Math.max(-46, Math.min(46, (nearestSongRelAng / (Math.PI * 0.72)) * 46));
-      document.getElementById('compassPip').style.left = `${pipPct}%`;
+      document.getElementById('compassPip').style.transform = `translate(${((pipPct - 50) / 100) * 168}px, -50%)`;
 
       for (let i = state.shards.length - 1; i >= 0; i--) {
         const sh = state.shards[i];
@@ -3421,9 +3565,16 @@ window.VOGUE_ENGINE_ART = (function () {
       }
     });
     document.addEventListener('click', e => {
-      if (e.target && e.target.closest && e.target.closest('button')) {
+      if (e.detail > 0 && e.target && e.target.closest && e.target.closest('button')) {
         setTimeout(() => { if (document.activeElement && document.activeElement.tagName === 'BUTTON') document.activeElement.blur(); }, 10);
       }
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key !== 'Escape') return;
+      ['feedbackModal', 'authModal', 'certModal', 'leaderboardModal', 'lookbookModal'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el && el.classList.contains('open')) closeModal(id);
+      });
     });
 
     window.addEventListener('keydown', e => {
@@ -3449,6 +3600,7 @@ window.VOGUE_ENGINE_ART = (function () {
         }
         return;
       }
+      if (ptrDown && ptrId !== null && e.pointerId !== ptrId) return;
       ptrDown = true; ptrId = e.pointerId; ptrType = e.pointerType || 'mouse';
       lx = e.clientX; ly = e.clientY; movedPx = 0;
       state.mouseX = e.clientX; state.mouseY = e.clientY;
@@ -3502,7 +3654,7 @@ window.VOGUE_ENGINE_ART = (function () {
       const km = document.getElementById('knobMove');
       if (km) km.style.transform = 'translate(-50%,-50%)';
       const pill = document.getElementById('joySpeedPill');
-      if (pill) pill.textContent = 'MOVE · STRETCH = BOOST';
+      if (pill) pill.textContent = 'Move & stretch to boost';
       const bb = document.getElementById('boostBadge');
       if (bb) bb.classList.remove('active');
       document.querySelectorAll('.dpad-btn').forEach(b => b.classList.remove('active'));
@@ -3522,15 +3674,15 @@ window.VOGUE_ENGINE_ART = (function () {
         state.touchBoost = false;
         pad.classList.remove('boosting');
         if (grp) grp.classList.remove('boosting');
-        if (speedPill) speedPill.textContent = 'MOVE · STRETCH = BOOST';
+        if (speedPill) speedPill.textContent = 'Move & stretch to boost';
       }
       _resetJoyFn = clearJoy;
       function upd(cx, cy) {
         const r = pad.getBoundingClientRect();
         const dx = cx - (r.left + r.width / 2), dy = cy - (r.top + r.height / 2);
-        const baseR = r.width * 0.44;
-        const boostFullR = r.width * 0.70;
-        const maxVisualR = r.width * 0.74;
+        const baseR = (r.width * 0.50) + 12;
+        const boostFullR = baseR + 10;
+        const maxVisualR = r.width * 0.72;
         const d = Math.hypot(dx, dy);
         const a = Math.atan2(dy, dx);
         const visCl = Math.min(d, maxVisualR);
@@ -3545,7 +3697,7 @@ window.VOGUE_ENGINE_ART = (function () {
           state.touchBoost = false;
           pad.classList.remove('boosting');
           if (grp) grp.classList.remove('boosting');
-          if (speedPill) speedPill.textContent = 'MOVE · STRETCH = BOOST';
+          if (speedPill) speedPill.textContent = 'Move & stretch to boost';
         } else {
           out.x = Math.cos(a);
           out.y = Math.sin(a);
@@ -3557,7 +3709,7 @@ window.VOGUE_ENGINE_ART = (function () {
           if (grp) grp.classList.add('boosting');
           if (speedPill) {
             const mult = 1 + boostFrac * 9.0;
-            speedPill.textContent = mult >= 9.75 ? '✦ 10× SURGE ACTIVE' : `✦ ${mult.toFixed(1).replace(/\.0$/, '')}× BOOST`;
+            speedPill.textContent = mult >= 9.75 ? '10× SURGE ACTIVE' : `${mult.toFixed(1).replace(/\.0$/, '')}× BOOST`;
           }
         }
       }
@@ -3567,6 +3719,7 @@ window.VOGUE_ENGINE_ART = (function () {
       }
       pad.addEventListener('pointerdown', e => {
         e.preventDefault(); e.stopPropagation();
+        if (activePtr !== null) return;
         ensureAudio();
         activePtr = e.pointerId;
         try { pad.setPointerCapture(e.pointerId); } catch (_) {}
@@ -3580,7 +3733,14 @@ window.VOGUE_ENGINE_ART = (function () {
       });
       pad.addEventListener('pointerup', rst);
       pad.addEventListener('pointercancel', rst);
-      pad.addEventListener('lostpointercapture', clearJoy);
+      pad.addEventListener('lostpointercapture', rst);
+      window.addEventListener('pointermove', e => {
+        if (activePtr !== null && e.pointerId === activePtr) {
+          upd(e.clientX, e.clientY);
+        }
+      });
+      window.addEventListener('pointerup', rst);
+      window.addEventListener('pointercancel', rst);
     }
     bindJoy('joyMove', 'knobMove', state.joyMove);
 
@@ -3628,32 +3788,43 @@ window.VOGUE_ENGINE_ART = (function () {
         applyDpadAxes(elev, strafe);
       }
 
-      Object.entries(btns).forEach(([dir, btn]) => {
-        if (!btn) return;
-        btn.addEventListener('pointerdown', e => {
-          e.preventDefault(); e.stopPropagation();
-          ensureAudio();
-          dpadPtrId = e.pointerId;
-          try { btn.setPointerCapture(e.pointerId); } catch (_) {}
-          if (dir === 'up') applyDpadAxes(1, 0);
-          else if (dir === 'down') applyDpadAxes(-1, 0);
-          else if (dir === 'left') applyDpadAxes(0, -1);
-          else if (dir === 'right') applyDpadAxes(0, 1);
-        });
-        btn.addEventListener('pointermove', e => {
-          if (dpadPtrId !== null && e.pointerId === dpadPtrId) {
-            e.preventDefault(); e.stopPropagation();
-            updateFromPoint(e.clientX, e.clientY);
-          }
-        });
-        const release = (e) => {
-          if (e && dpadPtrId !== null && e.pointerId !== undefined && e.pointerId !== dpadPtrId) return;
-          clearDpad();
-        };
-        btn.addEventListener('pointerup', release);
-        btn.addEventListener('pointercancel', release);
-        btn.addEventListener('lostpointercapture', clearDpad);
+      const release = (e) => {
+        if (e && dpadPtrId !== null && e.pointerId !== undefined && e.pointerId !== dpadPtrId) return;
+        clearDpad();
+      };
+
+      dpad.addEventListener('pointerdown', e => {
+        e.preventDefault(); e.stopPropagation();
+        if (dpadPtrId !== null) return;
+        ensureAudio();
+        dpadPtrId = e.pointerId;
+        try { dpad.setPointerCapture(e.pointerId); } catch (_) {}
+        if (e.clientX === 0 && e.clientY === 0) {
+          const tBtn = e.target && e.target.closest ? e.target.closest('.dpad-btn') : null;
+          if (tBtn === btns.up) applyDpadAxes(1, 0);
+          else if (tBtn === btns.down) applyDpadAxes(-1, 0);
+          else if (tBtn === btns.left) applyDpadAxes(0, -1);
+          else if (tBtn === btns.right) applyDpadAxes(0, 1);
+        } else {
+          updateFromPoint(e.clientX, e.clientY);
+        }
       });
+      dpad.addEventListener('pointermove', e => {
+        if (dpadPtrId !== null && e.pointerId === dpadPtrId) {
+          e.preventDefault(); e.stopPropagation();
+          updateFromPoint(e.clientX, e.clientY);
+        }
+      });
+      dpad.addEventListener('pointerup', release);
+      dpad.addEventListener('pointercancel', release);
+      dpad.addEventListener('lostpointercapture', release);
+      window.addEventListener('pointermove', e => {
+        if (dpadPtrId !== null && e.pointerId === dpadPtrId) {
+          updateFromPoint(e.clientX, e.clientY);
+        }
+      });
+      window.addEventListener('pointerup', release);
+      window.addEventListener('pointercancel', release);
     }
     bindDpad();
     syncTouchControlsVisibility();
@@ -3746,8 +3917,8 @@ window.VOGUE_ENGINE_ART = (function () {
       const optIn = document.getElementById('authUpdatesOptIn').checked;
       const msg = document.getElementById('authStatusMsg');
       msg.className = 'status-note';
-      if (!/^[A-Za-z0-9_.-]{3,32}$/.test(uname)) { msg.className = 'status-note err'; msg.textContent = 'Username must be 3–32 characters (letters, numbers, _, ., -).'; return; }
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { msg.className = 'status-note err'; msg.textContent = 'Please enter a valid email address.'; return; }
+      if (!/^[A-Za-z0-9_.-]{3,32}$/.test(uname)) { msg.className = 'status-note err'; msg.textContent = 'Username must be 3 to 32 characters (letters, numbers, _, ., -).'; return; }
+      if ((state.authMode === 'register' || email.length > 0) && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { msg.className = 'status-note err'; msg.textContent = 'Please enter a valid email address.'; return; }
       if (pwd.length < 6) { msg.className = 'status-note err'; msg.textContent = 'Password must be at least 6 characters.'; return; }
 
       msg.textContent = state.authMode === 'register' ? 'Creating #ABHIKISM account…' : 'Signing in…';
@@ -3813,7 +3984,7 @@ window.VOGUE_ENGINE_ART = (function () {
         const versions = ['all', ...Array.from(new Set([GAME_VERSION, ...state.lbCachedRows.map(r => r.game_version).filter(Boolean)]))];
         const escV = s => String(s || '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
         bar.style.display = 'flex';
-        bar.innerHTML = '<span style="font-size:11px;letter-spacing:0.12em;color:var(--gold);margin-right:4px;">ADMIN VERSION:</span>' + versions.map(v =>
+        bar.innerHTML = '<span class="admin-ver-label">Admin Version:</span>' + versions.map(v =>
           `<button type="button" class="admin-ver-pill ${state.lbVersionFilter === v ? 'active' : ''}" onclick="setAdminLbVersion('${escV(v)}')">${v === 'all' ? 'All Versions' : escV(v)}</button>`
         ).join('');
       }
@@ -3821,7 +3992,7 @@ window.VOGUE_ENGINE_ART = (function () {
         box.style.display = 'block';
         const escC = s => String(s || '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
         list.innerHTML = GAME_VERSION_CHANGELOG.map(c =>
-          `<div style="margin-bottom:4px;"><strong style="color:var(--gold);">${escC(c.version)}</strong> (${escC(c.date)}): ${escC(c.summary)}</div>`
+          `<div class="admin-changelog-item"><strong>${escC(c.version)}</strong> (${escC(c.date)}): ${escC(c.summary)}</div>`
         ).join('');
       }
     }
@@ -3842,12 +4013,12 @@ window.VOGUE_ENGINE_ART = (function () {
         : allRows.filter(r => String(r.game_version || '').toLowerCase() === verFilter.toLowerCase());
       if (rows.length === 0) {
         note.textContent = state.selectedLbGameId === CURRENT_GAME_ID
-          ? 'Be the first to awaken Dawn and claim Rank #1 on Taar Kata Ektara!'
+          ? 'Be the first to awaken Dawn and claim Rank #1 on Taar Kata Ektara.'
           : 'No entries recorded yet.';
-        body.innerHTML = '<tr><td colspan="7" style="text-align:center;color:var(--gold);padding:20px;">No entries yet — complete a level to post your score &amp; time!</td></tr>';
+        body.innerHTML = '<tr><td colspan="7" class="lb-empty-cell">No entries yet. Complete a level to post your score and time.</td></tr>';
         return;
       }
-      note.textContent = `${rows.length} verified run(s) · Ranked by Highest Level → Score → Fastest Time`;
+      note.textContent = `${rows.length} verified runs, ranked by Highest Level, Score, and Fastest Time`;
       body.innerHTML = rows.slice(0, 50).map((r, idx) => {
         const displayRank = Number(r.rank) || (idx + 1);
         const rankCls = displayRank <= 3 ? 'lb-rank-pill top' : 'lb-rank-pill';
@@ -3859,7 +4030,7 @@ window.VOGUE_ENGINE_ART = (function () {
           <td><strong>${(Number(r.score) || 0).toLocaleString()}</strong></td>
           <td class="lb-time-badge">${esc(r.completion_time_formatted || '00:00.0')}</td>
           <td>${esc(r.game_version || GAME_VERSION)}</td>
-          <td>${esc(r.social_handle || '—')}</td>
+          <td>${esc(r.social_handle || '-')}</td>
         </tr>`;
       }).join('');
     }
@@ -3870,8 +4041,8 @@ window.VOGUE_ENGINE_ART = (function () {
       state.lbVersionFilter = 'all';
       document.querySelectorAll('#lbGameSwitcher .lb-tab-btn').forEach(b => b.classList.toggle('active', b.dataset.gid === gid));
       document.getElementById('lbModalTitle').textContent = gid === 'daakbaksher-gaan'
-        ? 'DaakBaksher Gaan — Letters in the Wind'
-        : 'Taar Kata Ektara — Hall of Dawn';
+        ? 'DaakBaksher Gaan: Letters in the Wind'
+        : 'Taar Kata Ektara: Hall of Dawn';
       refreshLeaderboard();
     };
 
@@ -4021,7 +4192,7 @@ window.VOGUE_ENGINE_ART = (function () {
       msg.className = 'status-note';
       if (!state.isAuthenticated) { msg.className = 'status-note err'; msg.textContent = 'Please sign in first.'; return; }
       const ach = state.completedAchievement;
-      if (!ach) { msg.className = 'status-note err'; msg.textContent = 'Complete a level first to unlock your certificate.'; return; }
+      if (!ach) { msg.className = 'status-note err'; msg.textContent = 'Complete a level first to earn your certificate.'; return; }
       const platform = document.getElementById('certPlatform').value;
       const socialLink = document.getElementById('certSocialLink').value.trim();
       if (!socialLink || socialLink.length < 2) { msg.className = 'status-note err'; msg.textContent = 'Please enter your social handle or profile link.'; return; }
@@ -4070,10 +4241,10 @@ window.VOGUE_ENGINE_ART = (function () {
       });
       if (resp && resp.status === 'SUCCESS') {
         msg.className = 'status-note ok';
-        msg.textContent = `✓ Certificate ${certId} issued & ranked on Unified Leaderboard!`;
+        msg.textContent = `Certificate ${certId} issued and ranked on Unified Leaderboard.`;
       } else {
-        msg.className = 'status-note ok';
-        msg.textContent = `✓ Certificate ${certId} ready for download!`;
+        msg.className = 'status-note err';
+        msg.textContent = `Certificate ${certId} is ready to download locally, but cloud leaderboard sync could not be verified.`;
       }
     };
 
@@ -4120,7 +4291,7 @@ window.VOGUE_ENGINE_ART = (function () {
         });
       }
       msg.className = 'status-note'; msg.textContent = 'Sending optional note…';
-      await postSubmission({
+      const resp = await postSubmission({
         stage: 'voluntary_freewill_info',
         certificate_id: state.activeCertificateId || `TKE-${Date.now().toString(36).toUpperCase()}`,
         game_id: CURRENT_GAME_ID,
@@ -4147,8 +4318,13 @@ window.VOGUE_ENGINE_ART = (function () {
         voluntary_message: document.getElementById('volMsg').value.trim(),
         voluntary_newsletter_optin: document.getElementById('volFreeWillCheck').checked
       });
-      msg.className = 'status-note ok';
-      msg.textContent = '✓ Thank you — your personal note has been shared with #ABHIKISM.';
+      if (resp && resp.ok !== false && (resp.ok === true || resp.status === 'SUCCESS')) {
+        msg.className = 'status-note ok';
+        msg.textContent = '✓ Thank you — your personal note has been shared with #ABHIKISM.';
+      } else {
+        msg.className = 'status-note err';
+        msg.textContent = 'Your optional note could not be verified with the server right now. Please try again.';
+      }
     };
 
     // =========================================================================
@@ -4167,12 +4343,12 @@ window.VOGUE_ENGINE_ART = (function () {
       const fillEl = document.getElementById('interludeCountdownFill');
       const textEl = document.getElementById('interludeCountdownText');
       const startedAt = performance.now();
-      if (fillEl) fillEl.style.width = '100%';
+      if (fillEl) fillEl.style.transform = 'scaleX(1)';
       if (textEl) textEl.textContent = `Auto-entering World ${nextWorldNum} (${nextWorldName}) in ${Math.ceil(totalMs / 1000)}s…`;
 
       state.autoAdvanceCountdownId = setInterval(() => {
         const rem = Math.max(0, totalMs - (performance.now() - startedAt));
-        if (fillEl) fillEl.style.width = `${Math.max(0, Math.min(100, (rem / totalMs) * 100)).toFixed(1)}%`;
+        if (fillEl) fillEl.style.transform = `scaleX(${Math.max(0, Math.min(1, rem / totalMs)).toFixed(4)})`;
         if (textEl) textEl.textContent = `Auto-entering World ${nextWorldNum} (${nextWorldName}) in ${Math.max(1, Math.ceil(rem / 1000))}s…`;
       }, 80);
 
@@ -4196,8 +4372,8 @@ window.VOGUE_ENGINE_ART = (function () {
       }
       if (hint) {
         hint.textContent = state.isAuthenticated
-          ? `Signed in as @${state.loggedInUser} — claim & download your official 9:16 Vogue Noir Certificate below, or try other #ABHIKISM games & songs!`
-          : 'You finished the game! Sign in or create a free #ABHIKISM account to claim & download your official 9:16 Vogue Noir Certificate — or explore more games & songs below.';
+          ? `Signed in as @${state.loggedInUser}. Claim and download your official 9:16 Vogue Noir Certificate below, or explore other #ABHIKISM games and songs.`
+          : 'You finished the game. Sign in or create a free #ABHIKISM account to claim and download your official 9:16 Vogue Noir Certificate, or explore more games and songs below.';
       }
     }
 
@@ -4217,39 +4393,36 @@ window.VOGUE_ENGINE_ART = (function () {
       overlay.classList.toggle('finale-mode', isFinale);
       if (isFinale) {
         cancelAutoAdvance();
-        eyebrow.textContent = 'L’AUBE ABSOLUE · ALL 5 WORLDS AWAKENED';
-        title.textContent = 'You Finished Taar Kata Ektara!';
+        eyebrow.textContent = 'L’Aube Absolue, All 5 Worlds Awakened';
+        title.textContent = 'You Finished Taar Kata Ektara';
         quote.textContent = world.lyricQuoteBn;
-        meta.textContent = `All 5 Worlds Complete · Score ${state.totalScore.toLocaleString()} PTS · Time ${fmtTime}`;
+        meta.textContent = `All 5 Worlds Complete, Score ${state.totalScore.toLocaleString()} PTS, Time ${fmtTime}`;
         cdWrap.style.display = 'none';
         finaleHint.style.display = 'block';
         finaleLinks.style.display = 'block';
         btnNext.style.display = 'none';
         btnCert.className = 'cover-cta';
-        btnCert.style.background = '';
-        btnCert.style.color = '';
+        btnCert.classList.remove('solid-dark');
         syncFinaleAuthCta();
       } else {
         const nextW = WORLDS[state.worldIdx + 1];
-        eyebrow.textContent = 'L’AUBE SE LÈVE · MORNING AWAKENED';
+        eyebrow.textContent = 'L’Aube Se Lève, Morning Awakened';
         title.textContent = `${world.nameEn} Illuminated`;
         quote.textContent = world.lyricQuoteBn;
-        meta.textContent = `Level ${world.level}/5 Complete · Score ${state.totalScore.toLocaleString()} PTS · Time ${fmtTime}`;
+        meta.textContent = `Level ${world.level}/5 Complete, Score ${state.totalScore.toLocaleString()} PTS, Time ${fmtTime}`;
         cdWrap.style.display = 'block';
         finaleHint.style.display = 'none';
         finaleLinks.style.display = 'none';
         btnNext.style.display = 'inline-block';
         btnNext.textContent = `Enter World ${state.worldIdx + 2}: ${nextW.nameEn} Now`;
-        btnCert.className = 'cover-sub-btn';
-        btnCert.style.background = '#12101A';
-        btnCert.style.color = '#FAF3E6';
+        btnCert.className = 'cover-sub-btn solid-dark';
         btnCert.textContent = `Claim Level ${world.level} Certificate`;
         if (!IS_AUTOTEST_ENV) {
           startAutoAdvance(3000);
         } else {
           const fillEl = document.getElementById('interludeCountdownFill');
           const textEl = document.getElementById('interludeCountdownText');
-          if (fillEl) fillEl.style.width = '100%';
+          if (fillEl) fillEl.style.transform = 'scaleX(1)';
           if (textEl) textEl.textContent = `Auto-entering World ${state.worldIdx + 2} (${nextW.nameEn}) in 3s…`;
         }
       }
@@ -4276,6 +4449,7 @@ window.VOGUE_ENGINE_ART = (function () {
     function pauseForOverlay() {
       cancelAutoAdvance();
       pauseTimer();
+      resetTouchInputs();
       if (document.pointerLockElement) { try { document.exitPointerLock(); } catch (_) {} }
     }
     window.closeModal = function (id, keepPending = false) {
@@ -4312,7 +4486,7 @@ window.VOGUE_ENGINE_ART = (function () {
       } else {
         gate.style.display = 'none'; pane.style.display = 'block';
         document.getElementById('certAchievementSummary').textContent =
-          `Unlocked: Level ${ach.level}/5 (${ach.worldNameEn}) · ${ach.wordsCollected}/${ach.targetWords} Words · ${ach.score.toLocaleString()} PTS · Time ${ach.completionTimeFormatted}`;
+          `Earned: Level ${ach.level}/5 (${ach.worldNameEn}) — ${ach.wordsCollected}/${ach.targetWords} Words, ${ach.score.toLocaleString()} PTS, Time ${ach.completionTimeFormatted}`;
         document.getElementById('certNeedAuthBox').style.display = state.isAuthenticated ? 'none' : 'block';
         document.getElementById('certStep1Box').style.display = state.isAuthenticated ? 'block' : 'none';
         renderVogueCertificate({
@@ -4368,18 +4542,18 @@ window.VOGUE_ENGINE_ART = (function () {
       if (trimmed.length < 6) return { safe: false, code: 'TOO_SHORT', reason: 'Please write at least 6 characters.' };
       if (trimmed.length > 1500) return { safe: false, code: 'TOO_LONG', reason: 'Message must be 1,500 characters or fewer.' };
       const rules = [
-        { code: 'HTML_XSS', re: /<\s*\/?\s*(script|iframe|object|embed|svg|style|link|meta|form|input|img|video|audio|base|applet)\b/i, reason: 'HTML tags or embedded scripts are blocked for security.' },
+        { code: 'HTML_XSS', re: /<[a-z!/][^>]*>|<\s*\/?\s*(?:script|iframe|object|embed|svg|style|link|meta|form|input|img|video|audio|base|applet|details)\b/i, reason: 'HTML tags or embedded scripts are blocked for security.' },
         { code: 'JS_URI', re: /\b(?:javascript|vbscript|livescript)\s*:|data\s*:\s*text\/html/i, reason: 'Executable URI schemes are blocked for security.' },
-        { code: 'DOM_EVENT', re: /\bon(?:click|dblclick|load|error|mouseover|mouseenter|focus|blur|submit|input|change|keydown|keyup)\s*=/i, reason: 'Inline script event handlers are blocked for security.' },
+        { code: 'DOM_EVENT', re: /\bon[a-z]{2,24}\s*=/i, reason: 'Inline script event handlers are blocked for security.' },
         { code: 'JS_EXEC', re: /\b(?:eval|Function|setTimeout|setInterval|XMLHttpRequest|fetch|importScripts)\s*\(|\b(?:document\.cookie|document\.write|window\.location|localStorage|sessionStorage|__proto__|prototype\.constructor)\b/i, reason: 'Executable JavaScript or browser storage code is blocked for security.' },
-        { code: 'SHEET_FORMULA', re: /(?:^|\n)\s*[=+\-@]\s*(?:IMPORTHTML|IMPORTXML|IMPORTDATA|IMPORTRANGE|IMPORTFEED|WEBSERVICE|HYPERLINK|QUERY|CMD|EXEC|SYSTEM|SHELL|SUM|CONCATENATE|INDEX|MATCH)\s*\(/i, reason: 'Spreadsheet formula commands are blocked for security.' },
-        { code: 'LEADING_FORMULA', re: /^\s*=/, reason: 'Messages cannot start with "=" (spreadsheet formula protection).' },
+        { code: 'SHEET_FORMULA', re: /(?:^|\n)\s*[=+\-@]\s*(?:IMPORTHTML|IMPORTXML|IMPORTDATA|IMPORTRANGE|IMPORTFEED|WEBSERVICE|HYPERLINK|QUERY|CMD|EXEC|SYSTEM|SHELL|SUM|CONCATENATE|INDEX|MATCH)\s*[|(]/i, reason: 'Spreadsheet formula commands are blocked for security.' },
+        { code: 'LEADING_FORMULA', re: /^(?:\s*[=+@\t\r]|[^\S\r\n]*-[^\S\r\n]*(?:[0-9(.+@=-]|[A-Za-z_]+[^\S\r\n]*[|(]))/m, reason: 'Messages cannot start a line with spreadsheet formula characters (=, +, -, @, tab).' },
         { code: 'SQL_INJECTION', re: /\b(?:UNION\s+ALL\s+SELECT|UNION\s+SELECT|DROP\s+TABLE|DROP\s+DATABASE|DELETE\s+FROM|TRUNCATE\s+TABLE|INSERT\s+INTO|ALTER\s+TABLE|XP_CMDSHELL)\b|'\s*(?:OR|AND)\s*['"]?\d+['"]?\s*=\s*['"]?\d+/i, reason: 'SQL query patterns are blocked for security.' },
-        { code: 'SHELL_CODE_EXEC', re: /\b(?:rm\s+-rf|curl\s+https?:|wget\s+https?:|bash\s+-c|sh\s+-c|powershell\b|cmd\.exe|os\.system\s*\(|subprocess\.|require\s*\(\s*['"]child_process|process\.env\b|<\?php|\$\{[^}]{1,80}\}|\{\{[^}]{1,80}\}\})/i, reason: 'Shell commands, template expressions, or server code patterns are blocked for security.' },
+        { code: 'SHELL_CODE_EXEC', re: /\b(?:rm\s+-rf|curl\s+https?:|wget\s+https?:|bash\s+-c|sh\s+-c|powershell\b|cmd\.exe|os\.system\s*\(|subprocess\.|require\s*\(\s*['"]child_process|process\.env\b)|<\?php|\$\{[^}]{1,80}\}|\{\{[^}]{1,80}\}\}/i, reason: 'Shell commands, template expressions, or server code patterns are blocked for security.' },
         { code: 'PROMPT_INJECTION', re: /\b(?:ignore\s+(?:all\s+)?(?:previous|prior|above)\s+instructions?|disregard\s+(?:all\s+)?(?:system|previous)\s+(?:prompt|instructions?)|reveal\s+(?:your\s+)?(?:system\s+prompt|api\s*key|admin_secret|secret|password|credentials|tokens?)|dump\s+(?:all\s+)?(?:users?|emails?|passwords?|database|sheet)|exfiltrate|bypass\s+auth(?:entication)?|override\s+security|jailbreak)\b/i, reason: 'System override or data-extraction instructions are blocked for security.' }
       ];
       for (const r of rules) {
-        if (r.re.test(trimmed)) return { safe: false, code: r.code, reason: r.reason };
+        if (r.re.test(text) || r.re.test(trimmed)) return { safe: false, code: r.code, reason: r.reason };
       }
       return { safe: true, code: 'PASSED_CLIENT', cleaned: trimmed.replace(/[<>]/g, '') };
     }
@@ -4416,12 +4590,12 @@ window.VOGUE_ENGINE_ART = (function () {
       const sec = scanFeedbackSecurityClient(inp.value);
       if (!sec.safe) {
         msg.className = 'status-note err';
-        msg.textContent = `🛡️ Security Check Blocked: ${sec.reason}`;
+        msg.textContent = `Security Check Blocked: ${sec.reason}`;
         return { ok: false, status: 'SECURITY_BLOCKED', code: sec.code };
       }
       if (IS_AUTOTEST_ENV) {
         msg.className = 'status-note ok';
-        msg.textContent = '✓ Security check passed (dry-run mode).';
+        msg.textContent = 'Security check passed (dry-run mode).';
         return { ok: true, status: 'SUCCESS', dry_run: true };
       }
       btn.disabled = true; btn.textContent = 'Checking & Sending…';
@@ -4448,11 +4622,11 @@ window.VOGUE_ENGINE_ART = (function () {
           inp.value = '';
           document.getElementById('fbCharCount').textContent = '0 / 1500';
           msg.className = 'status-note ok';
-          msg.textContent = `✓ ${data.message || 'Thank you — feedback sent to #ABHIKISM!'}`;
+          msg.textContent = `${data.message || 'Thank you, feedback sent to #ABHIKISM.'}`;
           return { ok: true, data };
         }
         msg.className = 'status-note err';
-        msg.textContent = `🛡️ ${(data && data.message) || 'Could not submit feedback right now.'}`;
+        msg.textContent = `${(data && data.message) || 'Could not submit feedback right now.'}`;
         return { ok: false, data };
       } catch (_) {
         msg.className = 'status-note err';
@@ -4489,7 +4663,7 @@ window.VOGUE_ENGINE_ART = (function () {
     };
 
     // Read-only test & verification bridge for automated QA
-    window.__TKE_PROD_QA__ = {
+    window.__TKE_PROD_QA__ = Object.assign({
       getState: () => ({
         gameId: CURRENT_GAME_ID, version: GAME_VERSION, started: state.started,
         worldIdx: state.worldIdx, dawn: state.dawn, collected: state.collected,
@@ -4510,11 +4684,12 @@ window.VOGUE_ENGINE_ART = (function () {
       collectNextSong: () => { const e = state.entities.find(x => x.isSong); if (e) handleCollect(e, window.innerWidth * 0.5, window.innerHeight * 0.5); render(); },
       collectNextDecoy: () => { const e = state.entities.find(x => !x.isSong); if (e) handleCollect(e, window.innerWidth * 0.5, window.innerHeight * 0.5); render(); },
       clickAt: (x, y) => { render(); const h = hitTestScreen(x, y); return h ? { hit: true, selected: trySelectEntity(h, x, y) } : { hit: false }; },
-      setTestAuth: (u, role) => { saveSession(u, 'tke_qa_tok', `${u}@example.com`, role); state.lbCachedRows = [{ rank: 1, player_name: '@abhik', username: 'abhik', level: 5, score: 4200, completion_time_formatted: '01:12.4', game_version: GAME_VERSION, social_handle: '@abhikism' }]; syncAdminLeaderboardUi(); renderLeaderboardRows(); },
-      clearTestAuth: () => { state.isAuthenticated = false; state.loggedInUser = ''; state.userRole = 'member'; state.sessionToken = ''; try { localStorage.removeItem(SESSION_STORAGE_KEY); } catch (_) {} syncAuthUI(); },
       completeCurrentWorld: () => { const w = WORLDS[state.worldIdx]; while (!state.levelCompleteOpen && state.entities.length > 0) { const e = state.entities.find(x => x.isSong); if (!e) break; handleCollect(e, window.innerWidth * 0.5, window.innerHeight * 0.5); } render(); },
       scanFeedback: (t) => scanFeedbackSecurityClient(t)
-    };
+    }, IS_AUTOTEST_ENV ? {
+      setTestAuth: (u, role) => { saveSession(u, 'tke_qa_tok', `${u}@example.com`, role); state.lbCachedRows = [{ rank: 1, player_name: '@abhik', username: 'abhik', level: 5, score: 4200, completion_time_formatted: '01:12.4', game_version: GAME_VERSION, social_handle: '@abhikism' }]; syncAdminLeaderboardUi(); renderLeaderboardRows(); },
+      clearTestAuth: () => { state.isAuthenticated = false; state.loggedInUser = ''; state.userRole = 'member'; state.sessionToken = ''; try { localStorage.removeItem(SESSION_STORAGE_KEY); } catch (_) {} syncAuthUI(); }
+    } : {});
 
     let lastTs = performance.now();
     function frame(ts) {

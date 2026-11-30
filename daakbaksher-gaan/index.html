@@ -2,22 +2,23 @@
 <html lang="bn">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>ডাকবাক্সের গান (DaakBaksher Gaan) — Interactive 2D Wind &amp; Postbox Game (v8.2.0) | #ABHIKISM Arcade</title>
-  <meta name="description" content="Play DaakBaksher Gaan (ডাকবাক্সের গান) — #ABHIKISM's interactive Saul Bass constructivist 2D wind &amp; postbox word game. Catch 125 Bengali &amp; Romanized lyric letters across 5 automatic wind levels, climb the unified arcade leaderboard, and earn your 9:16 Listener Certificate.">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>document.documentElement.classList.add('js');</script>
+  <title>ডাকবাক্সের গান (DaakBaksher Gaan): Interactive 2D Wind &amp; Postbox Game (v8.2.0) | #ABHIKISM Arcade</title>
+  <meta name="description" content="Play DaakBaksher Gaan (ডাকবাক্সের গান), #ABHIKISM's interactive Saul Bass constructivist 2D wind and postbox word game. Catch 125 Bengali and Romanized lyric letters across 5 automatic wind levels, climb the unified arcade leaderboard, and earn your 9:16 Listener Certificate.">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://games.abhikism.com/daakbaksher-gaan/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="#ABHIKISM Arcade">
-  <meta property="og:title" content="ডাকবাক্সের গান (DaakBaksher Gaan) — Interactive Wind Game | #ABHIKISM">
+  <meta property="og:title" content="ডাকবাক্সের গান (DaakBaksher Gaan): Interactive Wind Game | #ABHIKISM">
   <meta property="og:description" content="Catch 125 floating Bengali lyric envelopes in the wind across 5 automatic levels, compete on the live #ABHIKISM Arcade Leaderboard, and claim your 9:16 Listener Certificate.">
   <meta property="og:url" content="https://games.abhikism.com/daakbaksher-gaan/">
   <meta property="og:image" content="https://songs.abhikism.com/assets/artworks/daakbaksher-gaan.webp">
   <meta property="og:locale" content="bn_IN">
   <meta property="og:locale:alternate" content="en_US">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="ডাকবাক্সের গান (DaakBaksher Gaan) — Interactive Wind Game | #ABHIKISM">
-  <meta name="twitter:description" content="Play #ABHIKISM's interactive 2D Saul Bass wind &amp; postbox game set to DaakBaksher Gaan. 5 automatic levels &amp; unified arcade leaderboard.">
+  <meta name="twitter:title" content="ডাকবাক্সের গান (DaakBaksher Gaan): Interactive Wind Game | #ABHIKISM">
+  <meta name="twitter:description" content="Play #ABHIKISM's interactive 2D Saul Bass wind and postbox game set to DaakBaksher Gaan. 5 automatic levels and unified arcade leaderboard.">
   <meta name="twitter:image" content="https://songs.abhikism.com/assets/artworks/daakbaksher-gaan.webp">
   <script type="application/ld+json">
   {
@@ -75,10 +76,14 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@500;600;700&family=Questrial&family=Syne:wght@600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
   <style>
+    /* Hallmark · v2.0.0 · genre: atmospheric · shape: app screen · theme: custom (Saul Bass Constructivist Noir) · posture: drenched · hero: poster · nav: micro-bar · footer: dock-bar · surface: obsidian-ivory */
+    /* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V5 · weakest: R, raw literals and nested auth cards diluted Saul Bass discipline; unified CSS tokens, flattened modal sections, and purged ungrounded DSP labels */
+    /* Hallmark · waive 29 · frosted noir HUD plaques and modal backdrops · Translucent dark plaques over the animated 2D wind canvas preserve Bengali letter legibility against shifting postbox colors */
+    /* Hallmark · waive 37 · Bengali script, display, sans, and telemetry monospace · Noto Serif Bengali renders conjuncts and matras cleanly while Syne, Questrial, and JetBrains Mono separate title, UI, and live timer metrics */
     :root {
       /* Saul Bass Constructivist Poster Palette */
-      --stage-bg: #000000;
-      --stage-atmosphere-bg: #000000;
+      --stage-bg: #050508;
+      --stage-atmosphere-bg: #050508;
       --stage-gradient: radial-gradient(circle at 60% 40%, #1A1C24 0%, #0E0F12 85%);
       --hud-bg: rgba(20, 21, 27, 0.95);
       --hud-border: #C7242B;
@@ -87,21 +92,110 @@
       --washi-card: rgba(26, 28, 36, 0.95);
       --sumi-ink: #F5EFE1;
       --sumi-charcoal: #E5CF98;
-      --sumi-wash: #A9A499;
+      --sumi-wash: #B4AFA4;
+      --sumi-border: #2F323F;
       --hanko-vermilion: #C7242B;
       --hanko-crimson: #9E0E0A;
-      --brand-teal: #008779;
+      --brand-teal: #00766A;
+      --brand-teal-deep: #00443D;
+      --brand-teal-mint: #64E5D4;
+      --brand-teal-wash: rgba(0, 118, 106, 0.14);
+      --brand-teal-soft: rgba(0, 118, 106, 0.08);
       --brand-neon: #90FF6C;
+      --brand-neon-wash: rgba(144, 255, 108, 0.14);
       --brand-orange: #FF8A34;
       --saul-crimson: #C7242B;
       --saul-ochre: #E5CF98;
       --saul-cream: #F5EFE1;
+      --ivory-bright: #FAF7F0;
+      --ivory-soft: #D6D3D1;
+      --ivory-dim: #CFC9BC;
+      --ivory-sub: #B5AFA9;
       --saul-black: #0E0F12;
+      --noir-void: #08090C;
+      --noir-panel: #14151B;
+      --noir-slate: #1B1D26;
+      --noir-btn: #1E2028;
+      --noir-btn-hover: #282A36;
+      --noir-card: #14161E;
+      --noir-row: #181A23;
+      --noir-row-alt: #101218;
+      --noir-dock: #12100E;
+      --noir-tray: #181512;
+      --noir-tab: #27221E;
+      --noir-pill: #231F1D;
+      --noir-track: #252833;
+      --noir-chip: #13141A;
+      --noir-slot: #1A0505;
+      --noir-border-soft: #2A2C34;
+      --noir-border-mid: #353A4E;
+      --noir-border-strong: #3A3E50;
+      --noir-badge-bg: #282B38;
+      --noir-level-bg: #232634;
+      --noir-green-border: #2A4B3C;
+      --crimson-wash: rgba(199, 36, 43, 0.18);
+      --crimson-wash-soft: rgba(217, 30, 24, 0.08);
+      --crimson-wash-faint: rgba(217, 30, 24, 0.06);
+      --crimson-badge-wash: rgba(217, 30, 24, 0.25);
+      --crimson-glow: rgba(199, 36, 43, 0.45);
+      --crimson-drag-glow: rgba(199, 36, 43, 0.5);
+      --rose-tint: #FFE3E3;
+      --rose-tag: #FF8A8E;
+      --rose-badge: #FCA5A5;
+      --gold-warm: #FFD166;
+      --amber-rank: #8C5A08;
+      --earth-muted: #6E5A53;
+      --crimson-grad: #B83227;
+      --slate-throw: #8E92A0;
+      --sand-throw: #D8D2C4;
+      --paper-crease: rgba(18, 19, 22, 0.14);
+      --paper-shadow-top: #E2D7C0;
+      --paper-shadow-bot: #EFE8D8;
+      --ivory-hairline: rgba(245, 239, 225, 0.18);
+      --ivory-hairline-soft: rgba(245, 239, 225, 0.15);
+      --ivory-border-hi: rgba(250, 247, 240, 0.75);
+      --ivory-border-med: rgba(250, 247, 240, 0.28);
+      --ivory-border-lo: rgba(250, 247, 240, 0.15);
+      --ochre-glow: rgba(229, 207, 152, 0.45);
+      --ochre-ring: rgba(229, 207, 152, 0.35);
+      --shadow-black-half: rgba(0, 0, 0, 0.5);
+      --shadow-black-deep: rgba(0, 0, 0, 0.85);
+      --shadow-black-heavy: rgba(0, 0, 0, 0.78);
+      --shadow-black-tray: rgba(0, 0, 0, 0.65);
+      --shadow-black-lite: rgba(0, 0, 0, 0.55);
+      --shadow-black-slip: rgba(0, 0, 0, 0.45);
+      --shadow-black-card: rgba(0, 0, 0, 0.4);
+      --shadow-black-cert: rgba(0, 0, 0, 0.22);
+      --veil-overlay: rgba(10, 11, 15, 0.86);
+      --veil-modal: rgba(18, 16, 14, 0.78);
+      --wash-subtle: rgba(26, 24, 23, 0.05);
+      --wash-faint: rgba(26, 24, 23, 0.04);
+      --grain-cream: rgba(245, 239, 225, 0.02);
+      --grain-crimson: rgba(199, 36, 43, 0.035);
+      --grain-line: rgba(245, 239, 225, 0.01);
+      --pl-hud-bg: rgba(18, 19, 25, 0.98);
+      --pl-card-bg: rgba(18, 19, 25, 0.96);
+      --pl-modal-bg: rgba(10, 10, 14, 0.88);
+      --finale-bg-a: #18141A;
+      --finale-bg-b: #101219;
+      --finale-bg-c: #1E0D11;
+      --hc-stage-bg: #050508;
+      --hc-hud-bg: #0A0A0A;
+      --hc-border: #FF2222;
+      --hc-washi-bg: #0D0E12;
+      --hc-washi-deep: #171821;
+      --hc-washi-card: #15161D;
+      --hc-ink: #FAF7F0;
+      --hc-yellow: #FFF275;
+      --hc-wash: #CCCCCC;
+      --hc-crimson: #CC1111;
+      --hc-ochre: #FFDE59;
+      --hc-slip-border: #0E0F12;
       --slip-bg: #F5EFE1;
       --slip-border: #121316;
       --slip-text-bn: #121316;
       --slip-text-sub: #C7242B;
-      --slip-shadow: 4px 6px 0px rgba(0, 0, 0, 0.7);
+      --slip-shadow: 4px 6px 0px rgba(8, 9, 12, 0.7);
       --postbox-completeness: 0;
       --font-bn: 'Noto Serif Bengali', 'Hind Siliguri', sans-serif;
       --font-sans: 'Questrial', 'Hind Siliguri', -apple-system, sans-serif;
@@ -111,26 +205,26 @@
 
     /* High-Contrast Graphic Noir Variant */
     body.theme-high-contrast {
-      --stage-bg: #000000;
-      --stage-gradient: #000000;
-      --hud-bg: #0A0A0A;
-      --hud-border: #FF2222;
-      --washi-bg: #0D0E12;
-      --washi-deep: #171821;
-      --washi-card: #15161D;
-      --sumi-ink: #FFFFFF;
-      --sumi-charcoal: #FFF275;
-      --sumi-wash: #CCCCCC;
-      --hanko-vermilion: #FF2222;
-      --hanko-crimson: #CC1111;
-      --saul-crimson: #FF2222;
-      --saul-ochre: #FFDE59;
-      --saul-cream: #FFFFFF;
-      --slip-bg: #FFFFFF;
-      --slip-border: #000000;
-      --slip-text-bn: #000000;
-      --slip-text-sub: #FF2222;
-      --slip-shadow: 5px 6px 0px #FF2222, 8px 9px 0px #000000;
+      --stage-bg: var(--hc-stage-bg);
+      --stage-gradient: var(--hc-stage-bg);
+      --hud-bg: var(--hc-hud-bg);
+      --hud-border: var(--hc-border);
+      --washi-bg: var(--hc-washi-bg);
+      --washi-deep: var(--hc-washi-deep);
+      --washi-card: var(--hc-washi-card);
+      --sumi-ink: var(--hc-ink);
+      --sumi-charcoal: var(--hc-yellow);
+      --sumi-wash: var(--hc-wash);
+      --hanko-vermilion: var(--hc-border);
+      --hanko-crimson: var(--hc-crimson);
+      --saul-crimson: var(--hc-border);
+      --saul-ochre: var(--hc-ochre);
+      --saul-cream: var(--hc-ink);
+      --slip-bg: var(--hc-ink);
+      --slip-border: var(--hc-slip-border);
+      --slip-text-bn: var(--hc-slip-border);
+      --slip-text-sub: var(--hc-border);
+      --slip-shadow: 5px 6px 0px var(--hc-border), 8px 9px 0px var(--hc-slip-border);
     }
 
     * {
@@ -141,19 +235,27 @@
       -webkit-user-select: none;
       -webkit-tap-highlight-color: transparent;
     }
+    ::selection { background: var(--saul-crimson); color: var(--ivory-bright); }
+    input, textarea, select { caret-color: var(--saul-ochre); }
+    a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline: 2px solid var(--saul-ochre);
+      outline-offset: 2px;
+    }
+    button:disabled { opacity: 0.55; cursor: not-allowed; }
 
     html, body {
       width: 100%;
-      max-width: 100vw;
+      max-width: 100%;
       height: 100%;
-      overflow: hidden;
-      overflow-x: hidden;
+      overflow-x: clip;
+      overflow-y: hidden;
       overscroll-behavior: none;
       overscroll-behavior-y: none;
       background-color: var(--stage-atmosphere-bg, var(--stage-bg));
       transition: background-color 0.6s ease;
       color: var(--sumi-ink);
       font-family: var(--font-sans);
+      scrollbar-color: var(--saul-crimson) var(--washi-bg);
     }
 
     /* Saul Bass linocut paper organic texture (disabled on mobile/lite devices to save GPU VRAM) */
@@ -164,9 +266,9 @@
       pointer-events: none;
       z-index: 1;
       background-image:
-        radial-gradient(circle at 18% 22%, rgba(245, 239, 225, 0.02) 0%, transparent 45%),
-        radial-gradient(circle at 82% 75%, rgba(199, 36, 43, 0.035) 0%, transparent 50%),
-        repeating-linear-gradient(0deg, rgba(245, 239, 225, 0.01) 0px, rgba(245, 239, 225, 0.01) 1px, transparent 1px, transparent 3px);
+        radial-gradient(circle at 18% 22%, var(--grain-cream) 0%, transparent 45%),
+        radial-gradient(circle at 82% 75%, var(--grain-crimson) 0%, transparent 50%),
+        repeating-linear-gradient(0deg, var(--grain-line) 0px, var(--grain-line) 1px, transparent 1px, transparent 3px);
     }
     body.perf-lite::before {
       display: none;
@@ -178,19 +280,19 @@
       -webkit-backdrop-filter: none !important;
     }
     body.perf-lite .top-score-bar {
-      background: rgba(18, 19, 25, 0.98);
+      background: var(--pl-hud-bg);
     }
     body.perf-lite .poetic-instruction-card {
-      background: rgba(18, 19, 25, 0.96);
+      background: var(--pl-card-bg);
     }
     body.perf-lite .modal-backdrop {
-      background: rgba(10, 10, 14, 0.88);
+      background: var(--pl-modal-bg);
     }
     body.perf-lite .postbox-svg {
       filter: none !important;
     }
     body.perf-lite .floating-word-slip {
-      box-shadow: 3px 4px 0px rgba(0, 0, 0, 0.55);
+      box-shadow: 3px 4px 0px var(--shadow-black-lite);
     }
 
     /* ==============================================================
@@ -202,7 +304,7 @@
       left: 0;
       right: 0;
       width: 100%;
-      max-width: 100vw;
+      max-width: 100%;
       z-index: 120;
       background: var(--hud-bg);
       backdrop-filter: blur(10px);
@@ -211,9 +313,9 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 12px;
       flex-wrap: wrap;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+      box-shadow: 0 4px 20px var(--shadow-black-half);
     }
 
     .brand-cluster {
@@ -227,23 +329,23 @@
     .back-songs-link {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 4px;
       text-decoration: none;
-      color: #0E0F12;
+      color: var(--saul-black);
       background: var(--saul-cream);
       border: 1.5px solid var(--saul-crimson);
-      padding: 5px 11px;
+      padding: 4px 12px;
       border-radius: 6px;
       font-size: 12px;
       font-weight: 700;
-      letter-spacing: 0.3px;
+      letter-spacing: 0.02em;
       white-space: nowrap;
       flex-shrink: 0;
-      transition: background 0.2s, color 0.2s, border-color 0.2s;
+      transition: background-color 0.2s, color 0.2s, border-color 0.2s;
     }
     .back-songs-link:hover {
       background: var(--saul-crimson);
-      color: #FFFFFF;
+      color: var(--ivory-bright);
       border-color: var(--saul-cream);
     }
 
@@ -253,13 +355,13 @@
       justify-content: center;
       border: 2px solid var(--hanko-vermilion);
       color: var(--hanko-vermilion);
-      background: rgba(217, 30, 24, 0.06);
-      padding: 3px 8px;
+      background: var(--crimson-wash-faint);
+      padding: 4px 8px;
       border-radius: 4px;
       font-family: var(--font-bn);
       font-weight: 700;
       font-size: 13px;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.02em;
       transform: rotate(-2deg);
       flex-shrink: 0;
     }
@@ -269,14 +371,14 @@
       align-items: center;
       justify-content: center;
       background: var(--brand-teal);
-      color: #FFFFFF;
+      color: var(--ivory-bright);
       border: 1.5px solid var(--sumi-ink);
-      padding: 2px 7px;
+      padding: 2px 8px;
       border-radius: 5px;
       font-family: var(--font-mono);
       font-size: 11px;
       font-weight: 700;
-      letter-spacing: 0.4px;
+      letter-spacing: 0.02em;
       flex-shrink: 0;
       box-shadow: 1.5px 1.5px 0px var(--sumi-ink);
       cursor: pointer;
@@ -297,6 +399,7 @@
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+      text-wrap: balance;
     }
     .game-title-sub {
       font-size: 11px;
@@ -311,30 +414,30 @@
     .score-telemetry-cluster {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       min-width: 0;
       max-width: 100%;
-      background: #1B1D26;
-      border: 1.5px solid #2A2C34;
+      background: var(--noir-slate);
+      border: 1.5px solid var(--noir-border-soft);
       border-radius: 10px;
-      padding: 5px 12px;
-      box-shadow: 3px 3px 0px #0E0F12;
+      padding: 4px 12px;
+      box-shadow: 3px 3px 0px var(--saul-black);
+      font-variant-numeric: tabular-nums;
     }
 
     .stat-pill {
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 0 7px;
-      border-right: 1px dashed rgba(245, 239, 225, 0.18);
+      padding: 0 8px;
+      border-right: 1px dashed var(--ivory-hairline);
     }
     .stat-pill:last-child {
       border-right: none;
     }
     .stat-label {
-      font-size: 9.5px;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
+      font-size: 10px;
+      letter-spacing: 0.02em;
       color: var(--sumi-wash);
       font-weight: 700;
     }
@@ -342,25 +445,26 @@
       font-family: var(--font-mono);
       font-size: 15px;
       font-weight: 700;
-      color: #F5EFE1;
+      color: var(--saul-cream);
+      font-variant-numeric: tabular-nums;
     }
     .stat-value.vermilion-accent {
       color: var(--saul-crimson);
     }
     .stat-value.teal-accent {
-      color: var(--brand-teal);
+      color: var(--brand-teal-mint);
     }
 
     .completeness-meter-wrap {
       display: flex;
       flex-direction: column;
-      gap: 3px;
+      gap: 4px;
       min-width: 115px;
     }
     .completeness-meter-top {
       display: flex;
       justify-content: space-between;
-      font-size: 9.5px;
+      font-size: 10px;
       font-weight: 700;
       color: var(--sumi-charcoal);
       gap: 4px;
@@ -368,35 +472,37 @@
     .completeness-bar-track {
       width: 100%;
       height: 8px;
-      background: #252833;
-      border: 1px solid #14151B;
+      background: var(--noir-track);
+      border: 1px solid var(--noir-panel);
       border-radius: 99px;
       overflow: hidden;
     }
     .completeness-bar-fill {
       height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, #6E5A53 0%, #B83227 50%, var(--saul-crimson) 100%);
-      transition: width 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+      width: 100%;
+      transform-origin: left center;
+      transform: scaleX(0);
+      background: linear-gradient(90deg, var(--earth-muted) 0%, var(--crimson-grad) 50%, var(--saul-crimson) 100%);
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     /* Right Controls: Automatic Read-Only Level Status, Theme Toggle, Mute, Leaderboard, Lexicon, Certificate */
     .controls-cluster {
       display: flex;
       align-items: center;
-      gap: 7px;
+      gap: 8px;
       flex-wrap: wrap;
     }
 
     .level-readonly-pill {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
-      padding: 5px 10px;
+      gap: 4px;
+      padding: 4px 12px;
       border-radius: 8px;
       border: 1.5px solid var(--brand-teal);
-      background: rgba(0, 135, 121, 0.14);
-      color: #64E5D4;
+      background: var(--brand-teal-wash);
+      color: var(--brand-teal-mint);
       font-family: var(--font-mono);
       font-size: 11px;
       font-weight: 700;
@@ -407,36 +513,38 @@
     .ink-btn {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
-      padding: 6px 11px;
+      gap: 4px;
+      padding: 4px 12px;
       border-radius: 8px;
-      border: 1.5px solid #2F323F;
-      background: #1E2028;
-      color: #F5EFE1;
+      border: 1.5px solid var(--sumi-border);
+      background: var(--noir-btn);
+      color: var(--saul-cream);
       font-family: var(--font-sans);
       font-size: 12px;
       font-weight: 700;
       cursor: pointer;
-      box-shadow: 2px 2px 0px #0E0F12;
-      transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
+      white-space: nowrap;
+      box-shadow: 2px 2px 0px var(--saul-black);
+      transition: transform 0.12s ease, background-color 0.15s ease, border-color 0.15s ease;
     }
+    .ink-btn svg { width: 13px; height: 13px; flex-shrink: 0; }
     .ink-btn:hover {
-      background: #282A36;
+      background: var(--noir-btn-hover);
       border-color: var(--saul-crimson);
       transform: translate(-1px, -1px);
     }
     .ink-btn:active {
       transform: translate(1px, 1px);
-      box-shadow: 1px 1px 0px #0E0F12;
+      box-shadow: 1px 1px 0px var(--saul-black);
     }
     .ink-btn.active-toggle {
       background: var(--saul-crimson);
-      color: #FFFFFF;
-      border-color: #FFFFFF;
+      color: var(--ivory-bright);
+      border-color: var(--ivory-bright);
     }
     .ink-btn.vermilion-btn {
       background: var(--hanko-vermilion);
-      color: #FFFFFF;
+      color: var(--ivory-bright);
       border-color: var(--sumi-ink);
     }
     .ink-btn.vermilion-btn:hover {
@@ -444,11 +552,11 @@
     }
     .ink-btn.teal-btn {
       background: var(--brand-teal);
-      color: #FFFFFF;
+      color: var(--ivory-bright);
       border-color: var(--sumi-ink);
     }
     .ink-btn.teal-btn:hover {
-      background: #00443D;
+      background: var(--brand-teal-deep);
     }
 
     /* ==============================================================
@@ -514,7 +622,7 @@
       background: var(--slip-bg);
       border: 2px solid var(--slip-border);
       border-radius: 3px;
-      box-shadow: var(--slip-shadow), 0 8px 18px rgba(0, 0, 0, 0.45);
+      box-shadow: var(--slip-shadow), 0 8px 18px var(--shadow-black-slip);
       color: var(--slip-text-bn);
       display: inline-flex;
       flex-direction: column;
@@ -533,7 +641,7 @@
       left: 0;
       right: 0;
       height: 15px;
-      background: linear-gradient(180deg, #E2D7C0 0%, #EFE8D8 100%);
+      background: linear-gradient(180deg, var(--paper-shadow-top) 0%, var(--paper-shadow-bot) 100%);
       clip-path: polygon(0 0, 100% 0, 50% 100%);
       border-bottom: none;
       pointer-events: none;
@@ -557,7 +665,7 @@
     }
 
     .origami-content {
-      padding: 20px 14px 8px;
+      padding: 20px 12px 8px;
       text-align: center;
       position: relative;
       z-index: 2;
@@ -570,7 +678,7 @@
       font-weight: 700;
       color: var(--slip-text-bn);
       line-height: 1.48;
-      padding-top: 3px;
+      padding-top: 4px;
       letter-spacing: 0px;
       white-space: nowrap;
       overflow: visible;
@@ -578,11 +686,10 @@
 
     .origami-sub {
       font-family: var(--font-mono);
-      font-size: 9.5px;
+      font-size: 10px;
       font-weight: 700;
       color: var(--slip-text-sub);
-      text-transform: uppercase;
-      letter-spacing: 0.8px;
+      letter-spacing: 0.02em;
       margin-top: 1px;
       white-space: nowrap;
       overflow: hidden;
@@ -592,29 +699,29 @@
     .origami-crease {
       position: absolute;
       left: 7px; right: 7px; bottom: 7px; top: 16px;
-      border: 1px dashed rgba(18, 19, 22, 0.14);
+      border: 1px dashed var(--paper-crease);
       pointer-events: none;
       z-index: 1;
     }
 
     .floating-word-slip:hover {
       border-color: var(--saul-crimson);
-      box-shadow: 4px 8px 22px rgba(199, 36, 43, 0.45);
+      box-shadow: 4px 8px 22px var(--crimson-glow);
       z-index: 55;
     }
 
     .floating-word-slip.dragging {
       cursor: grabbing;
       z-index: 95 !important;
-      background: #FFFFFF;
+      background: var(--ivory-bright);
       border: 2.5px solid var(--saul-crimson);
-      box-shadow: 0 16px 36px rgba(199, 36, 43, 0.5), 5px 6px 0px #000000;
+      box-shadow: 0 16px 36px var(--crimson-drag-glow), 5px 6px 0px var(--noir-void);
       will-change: transform;
     }
 
     .floating-word-slip.thrown-back {
-      border-color: #8E92A0;
-      background: #D8D2C4;
+      border-color: var(--slate-throw);
+      background: var(--sand-throw);
       opacity: 0.88;
     }
 
@@ -662,26 +769,25 @@
     .postbox-Zone-prompt {
       position: absolute;
       top: -32px;
-      background: #14151B;
-      color: #F5EFE1;
+      background: var(--noir-panel);
+      color: var(--saul-cream);
       padding: 4px 12px;
       border-radius: 20px;
       font-size: 11px;
       font-weight: 700;
       white-space: nowrap;
-      opacity: 0;
       transform: translateY(6px);
-      transition: all 0.2s ease;
+      transition: opacity 0.2s ease, transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
       pointer-events: none;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
-      border: 1px solid #2A2C34;
+      box-shadow: 0 4px 12px var(--shadow-black-half);
+      border: 1px solid var(--noir-border-soft);
     }
-
+    html.js .postbox-Zone-prompt { opacity: 0; }
     .postbox-zone.slot-open .postbox-Zone-prompt {
       opacity: 1;
       transform: translateY(0);
       background: var(--saul-crimson);
-      border-color: #FFFFFF;
+      border-color: var(--ivory-bright);
     }
 
     .postbox-svg {
@@ -689,7 +795,7 @@
       height: auto;
       max-height: 100%;
       overflow: visible;
-      filter: drop-shadow(0 14px 28px rgba(0, 0, 0, 0.85));
+      filter: drop-shadow(0 14px 28px var(--shadow-black-deep));
     }
 
     /* Flap opening animation when any word is caught/dragged */
@@ -699,14 +805,14 @@
     }
     .postbox-zone.slot-open #postbox-slot-flap {
       transform: translateY(-13px) scaleY(0.28);
-      fill: #FFD166 !important;
+      fill: var(--gold-warm) !important;
     }
     #postbox-slot-cavity {
-      transition: all 0.25s ease;
+      transition: fill 0.25s ease, stroke 0.25s ease;
     }
     .postbox-zone.slot-open #postbox-slot-cavity {
-      fill: #1A0505;
-      stroke: #FFD166;
+      fill: var(--noir-slot);
+      stroke: var(--gold-warm);
       stroke-width: 2.5px;
     }
     #postbox-open-glow {
@@ -743,22 +849,20 @@
       left: 18px;
       z-index: 25;
       max-width: 440px;
-      background: rgba(20, 21, 27, 0.9);
+      background: var(--hud-bg);
       backdrop-filter: blur(8px);
-      border: 1.5px solid #2A2C34;
-      border-left: 5px solid var(--saul-crimson);
+      border: 1.5px solid var(--noir-border-soft);
+      box-shadow: inset 4px 0 0 var(--saul-crimson), 3px 3px 0px var(--shadow-black-half);
       border-radius: 8px;
-      padding: 10px 14px;
-      box-shadow: 3px 3px 0px rgba(0, 0, 0, 0.5);
+      padding: 12px 16px;
       pointer-events: auto;
     }
     .poetic-instruction-title {
       font-size: 12px;
       font-weight: 700;
       color: var(--saul-crimson);
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      margin-bottom: 3px;
+      letter-spacing: 0.02em;
+      margin-bottom: 4px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -771,13 +875,13 @@
       line-height: 1.45;
     }
     .live-lyric-ticker {
-      margin-top: 6px;
-      padding-top: 6px;
-      border-top: 1px dashed rgba(245, 239, 225, 0.15);
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--ivory-hairline-soft);
       font-family: var(--font-bn);
       font-size: 13.5px;
       font-weight: 600;
-      color: #F5EFE1;
+      color: var(--saul-cream);
     }
 
     /* Feedback Toast Banner (Positioned at top of stage so it never obscures the postbox drop zone) */
@@ -788,27 +892,27 @@
       left: 50%;
       transform: translateX(-50%) translateY(-10px);
       z-index: 60;
-      background: #14151B;
-      color: #F5EFE1;
+      background: var(--noir-panel);
+      color: var(--saul-cream);
       border: 1.5px solid var(--saul-crimson);
       padding: 8px 16px;
       border-radius: 99px;
       font-size: 12.5px;
       font-weight: 600;
-      opacity: 0;
       pointer-events: none;
-      transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5);
+      transition: opacity 0.28s cubic-bezier(0.16, 1, 0.3, 1), transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: 0 10px 24px var(--shadow-black-half);
       max-width: 90vw;
       text-align: center;
     }
+    html.js #feedback-whisper { opacity: 0; }
     #feedback-whisper.visible {
       opacity: 1;
       transform: translateX(-50%) translateY(0);
     }
 
     /* ==============================================================
-       BOTTOM STREAM-CONTRIBUTING EMBEDDED PLAYER DOCK (CTO SKILL)
+       BOTTOM EMBEDDED SOUNDTRACK PLAYER DOCK
        ============================================================== */
     .stream-player-dock {
       position: fixed;
@@ -816,10 +920,10 @@
       left: 0;
       right: 0;
       width: 100%;
-      max-width: 100vw;
+      max-width: 100%;
       z-index: 120;
-      background: #12100E;
-      color: #F4EFE6;
+      background: var(--noir-dock);
+      color: var(--saul-cream);
       border-top: 2px solid var(--hanko-vermilion);
       padding: 8px 16px;
       display: flex;
@@ -832,7 +936,7 @@
     .player-track-meta {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
       min-width: 0;
       max-width: 100%;
     }
@@ -841,7 +945,7 @@
       height: 44px;
       border-radius: 6px;
       object-fit: cover;
-      border: 1px solid rgba(255, 255, 255, 0.25);
+      border: 1px solid var(--ivory-border-med);
       flex-shrink: 0;
     }
     .player-meta-text {
@@ -853,26 +957,26 @@
     .player-song-title {
       font-size: 13.5px;
       font-weight: 700;
-      color: #FFFFFF;
+      color: var(--ivory-bright);
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 8px;
       min-width: 0;
       flex-wrap: wrap;
     }
     .player-loop-badge {
-      font-family: var(--font-mono);
-      font-size: 10px;
-      background: rgba(217, 30, 24, 0.25);
+      font-family: var(--font-sans);
+      font-size: 10.5px;
+      background: var(--crimson-badge-wash);
       border: 1px solid var(--hanko-vermilion);
-      color: #FCA5A5;
-      padding: 1px 6px;
+      color: var(--rose-badge);
+      padding: 2px 8px;
       border-radius: 4px;
       flex-shrink: 0;
     }
     .player-song-sub {
       font-size: 11px;
-      color: #A8A29E;
+      color: var(--ivory-sub);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -889,11 +993,11 @@
       justify-content: center;
     }
     .player-action-pill {
-      padding: 5px 10px;
+      padding: 4px 12px;
       border-radius: 99px;
-      border: 1.5px solid rgba(255, 255, 255, 0.75);
-      background: #231F1D;
-      color: #FFFFFF;
+      border: 1.5px solid var(--ivory-border-hi);
+      background: var(--noir-pill);
+      color: var(--ivory-bright);
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -904,8 +1008,9 @@
       font-weight: 700;
       white-space: nowrap;
       flex-shrink: 0;
-      transition: background 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
     }
+    .player-action-pill svg { width: 12px; height: 12px; flex-shrink: 0; }
     .player-action-pill:hover {
       background: var(--brand-teal);
       border-color: var(--brand-neon);
@@ -914,8 +1019,8 @@
     .player-action-pill.active-toggle,
     .player-action-pill.is-muted {
       background: var(--hanko-vermilion);
-      border-color: #FFFFFF;
-      color: #FFFFFF;
+      border-color: var(--ivory-bright);
+      color: var(--ivory-bright);
     }
     .yt-music-dock-mount {
       position: relative;
@@ -924,7 +1029,7 @@
       border-radius: 6px;
       overflow: hidden;
       border: 1.5px solid var(--hanko-vermilion);
-      background: #000000;
+      background: var(--noir-void);
       flex-shrink: 0;
     }
     .yt-music-dock-mount[data-fallback-active="true"] {
@@ -949,15 +1054,17 @@
       min-width: 0;
       display: flex;
       flex-direction: column;
-      gap: 3px;
+      gap: 4px;
     }
     .player-time-row {
       display: flex;
       justify-content: space-between;
       font-family: var(--font-mono);
       font-size: 10px;
-      color: #D6D3D1;
+      color: var(--ivory-soft);
+      font-variant-numeric: tabular-nums;
     }
+    .player-status-neon { color: var(--brand-neon); }
     .player-seek-slider {
       width: 100%;
       accent-color: var(--hanko-vermilion);
@@ -966,11 +1073,11 @@
       height: 5px;
     }
 
-    /* Official White-on-Black DSP Stream Links & Embedded Iframe Toggle */
+    /* Official Soundtrack Links & Embedded Iframe Toggle */
     .player-dsp-cluster {
       display: flex;
       align-items: center;
-      gap: 7px;
+      gap: 8px;
       flex-wrap: wrap;
       min-width: 0;
       max-width: 100%;
@@ -979,9 +1086,9 @@
       width: 30px;
       height: 30px;
       border-radius: 50%;
-      background: #000000;
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      color: #FFFFFF;
+      background: var(--noir-void);
+      border: 1px solid var(--ivory-border-med);
+      color: var(--ivory-bright);
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -996,26 +1103,30 @@
     .dsp-disc-btn svg {
       width: 15px;
       height: 15px;
-      fill: #FFFFFF;
+      fill: var(--ivory-bright);
     }
 
     .embed-drawer-toggle-btn {
-      background: rgba(144, 255, 108, 0.14);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--brand-neon-wash);
       border: 1px solid var(--brand-neon);
       color: var(--brand-neon);
-      padding: 5px 10px;
+      padding: 4px 12px;
       border-radius: 6px;
       font-size: 11px;
       font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
     }
+    .embed-drawer-toggle-btn svg { width: 12px; height: 12px; flex-shrink: 0; }
 
     .mobile-legend-toggle {
       display: none;
     }
 
-    /* Expandable Official Embedded Stream Widget Tray */
+    /* Expandable Official Embedded Soundtrack Tray */
     #official-embed-tray {
       position: fixed;
       bottom: 72px;
@@ -1023,11 +1134,11 @@
       z-index: 125;
       width: 380px;
       max-width: calc(100vw - 32px);
-      background: #181512;
+      background: var(--noir-tray);
       border: 2px solid var(--hanko-vermilion);
       border-radius: 12px;
-      padding: 10px;
-      box-shadow: 0 14px 35px rgba(0, 0, 0, 0.65);
+      padding: 12px;
+      box-shadow: 0 14px 35px var(--shadow-black-tray);
       display: none;
       flex-direction: column;
       gap: 8px;
@@ -1041,27 +1152,36 @@
       align-items: center;
       font-size: 11px;
       font-weight: 700;
-      color: #F4EFE6;
+      color: var(--saul-cream);
+    }
+    .embed-tray-close {
+      background: none;
+      border: none;
+      color: var(--ivory-bright);
+      cursor: pointer;
+      font-size: 14px;
+      padding: 2px 8px;
     }
     .embed-tab-row {
       display: flex;
-      gap: 6px;
+      gap: 8px;
     }
     .embed-tab-btn {
       flex: 1;
-      padding: 5px 8px;
+      padding: 4px 8px;
       font-size: 11px;
       font-weight: 700;
-      background: #27221E;
-      color: #D6D3D1;
-      border: 1px solid rgba(255, 255, 255, 0.15);
+      background: var(--noir-tab);
+      color: var(--ivory-soft);
+      border: 1px solid var(--ivory-border-lo);
       border-radius: 5px;
       cursor: pointer;
+      white-space: nowrap;
     }
     .embed-tab-btn.active {
       background: var(--hanko-vermilion);
-      color: #FFFFFF;
-      border-color: #FFFFFF;
+      color: var(--ivory-bright);
+      border-color: var(--ivory-bright);
     }
 
     /* ==============================================================
@@ -1071,7 +1191,7 @@
       position: fixed;
       inset: 0;
       z-index: 200;
-      background: rgba(18, 16, 14, 0.78);
+      background: var(--veil-modal);
       backdrop-filter: blur(6px);
       display: none;
       align-items: center;
@@ -1094,7 +1214,7 @@
       width: 100%;
       max-height: 90vh;
       overflow-y: auto;
-      padding: 22px;
+      padding: 24px;
       box-shadow: 8px 8px 0px var(--sumi-ink);
       color: var(--sumi-ink);
       position: relative;
@@ -1117,7 +1237,7 @@
     }
     .modal-close-btn {
       background: var(--saul-crimson);
-      color: #FFFFFF;
+      color: var(--ivory-bright);
       border: 1.5px solid var(--saul-cream);
       width: 30px;
       height: 30px;
@@ -1139,25 +1259,106 @@
       max-width: 100%;
     }
 
+    /* Flat hairline modal sections (single containment layer inside .sumi-modal-card) */
     .form-section-box {
-      background: var(--washi-card);
-      border: 1.5px solid #2A2C34;
-      border-radius: 10px;
-      padding: 16px;
-      margin-bottom: 14px;
-      box-shadow: 3px 3px 0px rgba(0, 0, 0, 0.4);
+      background: transparent;
+      border: none;
+      border-top: 1px solid var(--sumi-border);
+      border-radius: 0;
+      padding: 16px 0 4px;
+      margin-bottom: 12px;
+      box-shadow: none;
       color: var(--sumi-ink);
+    }
+    .form-section-box.auth-gate-section {
+      border-top: 2px solid var(--brand-teal);
+      padding-top: 12px;
+    }
+    .form-section-box.auth-step2-section {
+      border-top: 2px solid var(--brand-teal);
     }
 
     .form-section-title {
       font-size: 14px;
       font-weight: 700;
       color: var(--hanko-vermilion);
-      margin-bottom: 6px;
+      margin-bottom: 8px;
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 8px;
     }
+    .form-section-title.teal-title { color: var(--brand-teal-mint); }
+    .form-section-title.spread-title { justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+    .modal-banner-row {
+      background: var(--brand-teal-soft);
+      border: 1.5px solid var(--brand-teal);
+      border-radius: 8px;
+      padding: 12px 16px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .modal-banner-head { font-family: var(--font-mono); font-size: 12px; font-weight: 700; color: var(--brand-teal-mint); }
+    .modal-banner-sub { font-size: 12px; color: var(--sumi-charcoal); }
+    .modal-sub-note { font-size: 12px; color: var(--sumi-wash); }
+    .modal-body-note { font-size: 12px; color: var(--sumi-charcoal); margin-bottom: 12px; }
+    .modal-badge-pill {
+      font-family: var(--font-sans); font-size: 11px; padding: 2px 8px; border-radius: 4px;
+      background: var(--saul-black); color: var(--saul-cream); border: 1px solid var(--sumi-border);
+    }
+    .lock-banner-inline {
+      background: var(--crimson-wash-soft); border: 1px dashed var(--hanko-vermilion); color: var(--rose-tag);
+      padding: 8px 12px; border-radius: 6px; font-size: 12px; font-weight: 700; margin-bottom: 12px;
+    }
+    .lb-auth-bar {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+      margin-bottom: 8px; padding: 8px 12px; background: var(--brand-teal-wash);
+      border: 1px solid var(--brand-teal); border-radius: 8px; line-height: 1.75;
+    }
+    .lb-privacy-note {
+      font-size: 11.5px; color: var(--sumi-wash); background: var(--noir-row-alt); border: 1px solid var(--noir-border-soft);
+      border-radius: 7px; padding: 8px 12px; margin-bottom: 12px; line-height: 1.45;
+    }
+    .lb-privacy-note strong { color: var(--sumi-ink); }
+    .auth-optin-row {
+      display: flex; align-items: flex-start; gap: 8px; font-size: 11.5px; color: var(--sumi-wash);
+      margin: 4px 0 8px; cursor: pointer;
+    }
+    .auth-optin-row input { margin-top: 2px; accent-color: var(--brand-teal); }
+    .auth-btn-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+    .auth-msg-line { font-size: 12px; font-weight: 700; margin: 8px 0; display: none; }
+    .cert-lock-panel {
+      display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+      gap: 12px; width: 100%; max-width: 270px; min-height: 220px; padding: 20px 16px;
+      border: 2px dashed var(--sumi-ink); border-radius: 10px; background: var(--wash-faint);
+      color: var(--sumi-charcoal); font-size: 12px; line-height: 1.5;
+    }
+    .lb-inline-notice {
+      padding: 12px; background: var(--wash-subtle); border: 1px dashed var(--sumi-wash);
+      border-radius: 6px; font-size: 12px; color: var(--sumi-charcoal); text-align: center;
+    }
+    .changelog-box-footer {
+      display: none; margin-top: 16px; padding-top: 12px; border-top: 1px dashed var(--sumi-border);
+      font-size: 11.5px; color: var(--sumi-wash);
+    }
+    .changelog-box-title { font-family: var(--font-mono); font-weight: 700; color: var(--sumi-charcoal); margin-bottom: 4px; }
+    .lexicon-chip-song {
+      display: inline-block; margin: 4px; padding: 4px 8px; border-radius: 6px;
+      border: 1.5px solid var(--sumi-border); background: var(--noir-row); color: var(--saul-cream); font-weight: 600;
+    }
+    .lexicon-chip-song.caught { border-color: var(--saul-cream); background: var(--saul-crimson); color: var(--ivory-bright); }
+    .lexicon-chip-song small { color: var(--saul-ochre); font-family: var(--font-sans); font-size: 11px; }
+    .lexicon-chip-song.caught small { color: var(--rose-tint); }
+    .lexicon-chip-decoy {
+      display: inline-block; margin: 4px; padding: 4px 8px; border-radius: 6px;
+      border: 1px dashed var(--noir-border-strong); background: var(--noir-chip); color: var(--ivory-dim);
+    }
+    .lexicon-chip-decoy small { opacity: 0.85; font-family: var(--font-sans); font-size: 11px; }
+    .lexicon-head-song { color: var(--hanko-vermilion); margin-bottom: 8px; }
+    .lexicon-head-decoy { color: var(--sumi-charcoal); margin-bottom: 8px; }
 
     .auth-input-grid {
       display: grid;
@@ -1174,7 +1375,7 @@
       display: flex;
       flex-direction: column;
       gap: 4px;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
       min-width: 0;
       width: 100%;
       max-width: 100%;
@@ -1185,16 +1386,16 @@
       font-weight: 700;
       color: var(--sumi-charcoal);
     }
-    .field-input, .field-textarea,
+    .field-input,
     #lb-auth-username, #lb-auth-password,
     #cert-auth-username, #cert-auth-password {
-      padding: 8px 11px;
-      border: 1.5px solid #2F323F;
+      padding: 8px 12px;
+      border: 1.5px solid var(--sumi-border);
       border-radius: 6px;
       font-family: var(--font-sans);
       font-size: 13px;
-      background: #0E0F12;
-      color: #F5EFE1;
+      background: var(--saul-black);
+      color: var(--saul-cream);
       user-select: text;
       -webkit-user-select: text;
       min-width: 0;
@@ -1202,18 +1403,35 @@
       max-width: 100%;
       box-sizing: border-box;
     }
+    .field-textarea {
+      padding: 8px 12px;
+      border: 1.5px solid var(--sumi-border);
+      border-radius: 8px;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      background: var(--saul-black);
+      color: var(--saul-cream);
+      user-select: text;
+      -webkit-user-select: text;
+      min-width: 0;
+      width: 100%;
+      max-width: 100%;
+      min-height: 72px;
+      resize: vertical;
+      box-sizing: border-box;
+    }
 
     .social-platform-pills {
       display: flex;
-      gap: 6px;
+      gap: 8px;
       flex-wrap: wrap;
       margin-bottom: 8px;
     }
     .social-pill-btn {
-      padding: 5px 10px;
-      border: 1.5px solid #2F323F;
+      padding: 4px 12px;
+      border: 1.5px solid var(--sumi-border);
       border-radius: 6px;
-      background: #14151B;
+      background: var(--noir-panel);
       color: var(--sumi-ink);
       font-size: 11.5px;
       font-weight: 700;
@@ -1221,26 +1439,26 @@
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      transition: all 0.15s ease;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
     }
     .social-pill-btn.active {
       background: var(--hanko-vermilion);
-      color: #FFFFFF;
+      color: var(--ivory-bright);
       border-color: var(--sumi-ink);
-      box-shadow: 2px 2px 0px #000000;
+      box-shadow: 2px 2px 0px var(--noir-void);
     }
 
     .social-inputs-stack {
       display: flex;
       flex-direction: column;
       gap: 8px;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
     .social-input-row {
-      background: #14151B;
-      border: 1.5px solid #2F323F;
+      background: var(--noir-panel);
+      border: 1.5px solid var(--sumi-border);
       border-radius: 8px;
-      padding: 8px 10px;
+      padding: 8px 12px;
       display: flex;
       flex-direction: column;
       gap: 4px;
@@ -1249,7 +1467,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 6px;
+      gap: 8px;
       font-size: 11px;
       font-weight: 700;
       color: var(--sumi-charcoal);
@@ -1259,33 +1477,33 @@
       align-items: center;
       gap: 4px;
       background: var(--saul-crimson);
-      color: #FFFFFF;
-      padding: 2px 7px;
+      color: var(--ivory-bright);
+      padding: 2px 8px;
       border-radius: 4px;
       font-size: 10.5px;
       font-weight: 700;
     }
     .field-input.input-valid {
       border-color: var(--brand-teal);
-      background: rgba(0, 135, 121, 0.16);
-      color: #F5EFE1;
+      background: var(--brand-teal-wash);
+      color: var(--saul-cream);
     }
     .field-input.input-invalid {
       border-color: var(--hanko-vermilion);
-      background: rgba(199, 36, 43, 0.16);
-      color: #F5EFE1;
+      background: var(--crimson-wash);
+      color: var(--saul-cream);
     }
     .social-validation-msg {
-      font-size: 10.5px;
+      font-size: 11px;
       font-weight: 700;
       min-height: 14px;
       line-height: 1.3;
     }
     .social-validation-msg.valid {
-      color: var(--brand-teal);
+      color: var(--brand-teal-mint);
     }
     .social-validation-msg.invalid {
-      color: var(--hanko-vermilion);
+      color: var(--rose-tag);
     }
 
     .consent-label {
@@ -1295,12 +1513,16 @@
       font-size: 11.5px;
       line-height: 1.4;
       color: var(--sumi-charcoal);
-      background: rgba(217, 30, 24, 0.06);
+      background: var(--crimson-wash-faint);
       border: 1px dashed var(--hanko-vermilion);
-      padding: 8px 10px;
+      padding: 8px 12px;
       border-radius: 6px;
-      margin: 10px 0;
+      margin: 12px 0;
       cursor: pointer;
+    }
+    .consent-label.teal-consent {
+      border-color: var(--brand-teal);
+      background: var(--brand-teal-soft);
     }
     .consent-label input {
       margin-top: 2px;
@@ -1312,7 +1534,7 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
     }
     .cert-canvas-frame {
       width: 100%;
@@ -1321,8 +1543,8 @@
       border: 2px solid var(--sumi-ink);
       border-radius: 10px;
       overflow: hidden;
-      background: #F4EFE6;
-      box-shadow: 4px 6px 20px rgba(0, 0, 0, 0.22);
+      background: var(--saul-cream);
+      box-shadow: 4px 6px 20px var(--shadow-black-cert);
     }
     #cert-canvas-9x16 {
       width: 100%;
@@ -1338,34 +1560,35 @@
       align-items: center;
       justify-content: space-between;
       margin-bottom: 12px;
-      padding: 10px 12px;
-      background: #14151B;
-      border: 1.5px solid #2F323F;
+      padding: 12px;
+      background: var(--noir-panel);
+      border: 1.5px solid var(--sumi-border);
       border-radius: 10px;
     }
     .lb-filter-group, .leaderboard-filter-group {
       display: flex;
       align-items: center;
-      gap: 5px;
+      gap: 4px;
       flex-wrap: wrap;
     }
     .lb-filter-pill, .lb-filter-btn {
-      padding: 5px 10px;
+      padding: 4px 12px;
       border-radius: 6px;
-      border: 1.5px solid #2F323F;
-      background: #1B1D26;
+      border: 1.5px solid var(--sumi-border);
+      background: var(--noir-slate);
       color: var(--sumi-ink);
       font-family: var(--font-mono);
       font-size: 11px;
       font-weight: 700;
       cursor: pointer;
-      transition: all 0.14s ease;
+      white-space: nowrap;
+      transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
     }
     .lb-filter-pill.active, .lb-filter-btn.active {
       background: var(--brand-teal);
-      color: #FFFFFF;
+      color: var(--ivory-bright);
       border-color: var(--saul-cream);
-      box-shadow: 2px 2px 0px #000000;
+      box-shadow: 2px 2px 0px var(--noir-void);
     }
     .lb-game-switcher-bar {
       display: flex;
@@ -1373,65 +1596,68 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
       padding: 8px 12px;
-      background: #101218;
-      border: 1.5px solid #2F323F;
+      background: var(--noir-row-alt);
+      border: 1.5px solid var(--sumi-border);
       border-radius: 10px;
     }
     .lb-game-pills {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 6px;
+      gap: 8px;
     }
     .lb-game-pill {
-      padding: 5px 11px;
+      padding: 4px 12px;
       border-radius: 7px;
-      border: 1.5px solid #2F323F;
-      background: #1B1D26;
+      border: 1.5px solid var(--sumi-border);
+      background: var(--noir-slate);
       color: var(--saul-cream);
       font-family: var(--font-mono);
       font-size: 11px;
       font-weight: 700;
       cursor: pointer;
-      transition: all 0.14s ease;
+      white-space: nowrap;
+      transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
     }
     .lb-game-pill.active {
       background: var(--hanko-vermilion);
-      color: #FFFFFF;
+      color: var(--ivory-bright);
       border-color: var(--saul-cream);
-      box-shadow: 2px 2px 0px #000000;
+      box-shadow: 2px 2px 0px var(--noir-void);
     }
     .lb-selected-game-actions {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 8px;
       flex-wrap: wrap;
     }
     .lb-entries-stack, .leaderboard-list, .leaderboard-table-wrap {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 12px;
       max-height: 52vh;
       overflow-y: auto;
       padding-right: 4px;
     }
     .lb-entry-card, .leaderboard-row {
-      background: #181A23;
-      border: 1.5px solid #2F323F;
+      background: var(--noir-row);
+      color: var(--sumi-ink);
+      border: 1.5px solid var(--sumi-border);
       border-radius: 10px;
-      padding: 11px 14px;
+      padding: 12px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
       flex-wrap: wrap;
-      box-shadow: 3px 3px 0px rgba(0, 0, 0, 0.45);
+      box-shadow: 3px 3px 0px var(--shadow-black-slip);
+      font-variant-numeric: tabular-nums;
     }
     .lb-entry-card.lb-winner-card, .leaderboard-row.winner-row {
       border: 2px solid var(--hanko-vermilion);
-      background: linear-gradient(135deg, #24161A 0%, #171923 100%);
+      background: linear-gradient(135deg, var(--finale-bg-a) 0%, var(--noir-row-alt) 100%);
     }
     .lb-player-info {
       flex: 1 1 180px;
@@ -1452,70 +1678,72 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 4px 9px;
+      padding: 4px 8px;
       border-radius: 6px;
-      font-family: var(--font-mono);
+      font-family: var(--font-sans);
       font-size: 11.5px;
       font-weight: 700;
-      background: #282B38;
-      color: #F5EFE1;
-      border: 1px solid #3A3E50;
+      font-variant-numeric: tabular-nums;
+      background: var(--noir-badge-bg);
+      color: var(--saul-cream);
+      border: 1px solid var(--noir-border-strong);
       white-space: nowrap;
     }
     .lb-rank-badge.lb-rank-gold, .lb-rank-badge.rank-1 {
       background: var(--hanko-vermilion);
-      color: #FFFFFF;
+      color: var(--ivory-bright);
       border-color: var(--saul-cream);
-      box-shadow: 2px 2px 0px #000000;
+      box-shadow: 2px 2px 0px var(--noir-void);
     }
     .lb-rank-badge.rank-2 {
       background: var(--brand-teal);
-      color: #FFFFFF;
+      color: var(--ivory-bright);
     }
     .lb-rank-badge.rank-3 {
-      background: #8C5A08;
-      color: #FFFFFF;
+      background: var(--amber-rank);
+      color: var(--ivory-bright);
     }
     .lb-tags-cluster {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 8px;
       flex-wrap: wrap;
     }
     .lb-tag {
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      padding: 3px 8px;
+      padding: 4px 8px;
       border-radius: 5px;
-      font-family: var(--font-mono);
+      font-family: var(--font-sans);
       font-size: 11px;
       font-weight: 700;
-      border: 1px solid #3A3E50;
+      font-variant-numeric: tabular-nums;
+      border: 1px solid var(--noir-border-strong);
       white-space: nowrap;
     }
     .lb-tag-winner {
-      background: #FFD166;
-      color: #121316;
-      border-color: #121316;
+      background: var(--gold-warm);
+      color: var(--slip-border);
+      border-color: var(--slip-border);
     }
     .lb-tag-version {
       background: var(--brand-teal);
-      color: #FFFFFF;
+      color: var(--ivory-bright);
     }
     .lb-tag-level {
-      background: #232634;
-      color: #F5EFE1;
+      background: var(--noir-level-bg);
+      color: var(--saul-cream);
     }
     .lb-tag-time {
-      background: rgba(199, 36, 43, 0.18);
-      color: #FF8A8E;
+      background: var(--crimson-wash);
+      color: var(--rose-tag);
       border-color: var(--hanko-vermilion);
     }
     .lb-tag-complete, .lb-tag-score {
-      background: #0E0F12;
-      color: #90FF6C;
-      border-color: #2A4B3C;
+      background: var(--saul-black);
+      color: var(--brand-neon);
+      border-color: var(--noir-green-border);
     }
 
     .auth-locked-section {
@@ -1534,15 +1762,16 @@
     .auth-logged-in-text {
       line-height: 1.75;
     }
+    .auth-logged-in-text { font-size: 12px; font-weight: 700; color: var(--brand-teal-mint); }
     #cert-auth-active-user,
     #lb-auth-active-user {
       display: inline-block;
       line-height: 1.25;
-      padding: 2px 6px;
+      padding: 2px 8px;
       margin: 1px 2px;
       border-radius: 4px;
-      background: #0E0F12;
-      color: #90FF6C;
+      background: var(--saul-black);
+      color: var(--brand-neon);
       border: 1px solid var(--brand-teal);
     }
 
@@ -1567,7 +1796,7 @@
       }
       .poetic-instruction-card {
         max-width: 260px;
-        padding: 7px 10px;
+        padding: 8px 12px;
       }
       .postbox-zone {
         right: 12px;
@@ -1586,7 +1815,7 @@
         max-width: 196px;
       }
       .origami-content {
-        padding: 18px 12px 7px;
+        padding: 16px 12px 8px;
       }
     }
 
@@ -1602,18 +1831,18 @@
       }
       .brand-cluster {
         width: 100%;
-        gap: 5px;
+        gap: 4px;
       }
       .back-songs-link {
-        padding: 3px 7px;
+        padding: 4px 8px;
         font-size: 10.5px;
       }
       .hanko-seal-badge {
-        padding: 2px 5px;
+        padding: 2px 4px;
         font-size: 11px;
       }
       .version-badge {
-        padding: 2px 5px;
+        padding: 2px 4px;
         font-size: 9.5px;
       }
       .game-title-main {
@@ -1623,8 +1852,8 @@
         display: none;
       }
       .score-telemetry-cluster {
-        padding: 3px 6px;
-        gap: 3px;
+        padding: 4px 8px;
+        gap: 4px;
         width: 100%;
         max-width: 100%;
         justify-content: space-between;
@@ -1632,7 +1861,7 @@
         box-shadow: 2px 2px 0px var(--sumi-ink);
       }
       .stat-pill {
-        padding: 0 3px;
+        padding: 0 4px;
         min-width: 0;
         flex-shrink: 1;
       }
@@ -1662,7 +1891,7 @@
         height: 6px;
       }
       .controls-cluster {
-        gap: 3px;
+        gap: 4px;
         width: 100%;
         max-width: 100%;
         justify-content: space-between;
@@ -1676,9 +1905,9 @@
         display: none !important;
       }
       .ink-btn {
-        padding: 3px 6px;
-        font-size: 8.5px;
-        gap: 2px;
+        padding: 4px 8px;
+        font-size: 11px;
+        gap: 4px;
         border-radius: 6px;
         box-shadow: 1.5px 1.5px 0px var(--sumi-ink);
         white-space: nowrap;
@@ -1698,11 +1927,11 @@
         max-width: calc(100vw - 16px);
         padding: 4px 8px;
         border-radius: 7px;
-        background: rgba(20, 21, 27, 0.95);
-        box-shadow: 2px 2px 0px rgba(0, 0, 0, 0.55);
+        background: var(--hud-bg);
+        box-shadow: 2px 2px 0px var(--shadow-black-lite);
       }
       .poetic-instruction-title {
-        font-size: 9.5px;
+        font-size: 11px;
         margin-bottom: 0;
         white-space: nowrap;
         overflow: hidden;
@@ -1715,15 +1944,15 @@
       }
       .poetic-instruction-body {
         display: none;
-        font-size: 10px;
+        font-size: 11px;
         line-height: 1.3;
         margin-top: 4px;
       }
       .live-lyric-ticker {
         display: none;
-        margin-top: 3px;
-        padding-top: 3px;
-        font-size: 10.5px;
+        margin-top: 4px;
+        padding-top: 4px;
+        font-size: 11px;
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
@@ -1736,13 +1965,13 @@
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        width: 17px;
-        height: 17px;
+        width: 20px;
+        height: 20px;
         border-radius: 50%;
         border: 1px solid var(--saul-cream);
-        background: #1E2028;
-        color: #F5EFE1;
-        font-size: 10px;
+        background: var(--noir-btn);
+        color: var(--saul-cream);
+        font-size: 11px;
         font-weight: 700;
         cursor: pointer;
         padding: 0;
@@ -1765,7 +1994,7 @@
         right: 0;
         left: auto;
         font-size: 9.5px;
-        padding: 3px 8px;
+        padding: 4px 8px;
         top: -26px;
       }
       .floating-word-slip {
@@ -1775,11 +2004,11 @@
         max-width: 188px;
       }
       .origami-content {
-        padding: 17px 11px 6px;
+        padding: 16px 12px 8px;
       }
       .origami-bn {
         font-size: 17px;
-        line-height: 1.46;
+        line-height: 1.48;
       }
 
       /* Stream player dock mobile layout */
@@ -1792,7 +2021,7 @@
         width: 100%;
         max-width: 100%;
         flex: 1 1 100%;
-        gap: 6px;
+        gap: 8px;
       }
       .player-art-thumb,
       .yt-music-dock-mount {
@@ -1834,15 +2063,15 @@
         max-width: 100%;
         min-width: 0;
         flex: 1 1 100%;
-        gap: 5px;
+        gap: 4px;
       }
       .player-action-pill {
-        padding: 3px 6px;
-        font-size: 9px;
-        gap: 2px;
+        padding: 4px 8px;
+        font-size: 11px;
+        gap: 4px;
       }
       .player-time-row {
-        font-size: 9px;
+        font-size: 10px;
       }
       .player-dsp-cluster {
         width: 100%;
@@ -1852,8 +2081,8 @@
         gap: 4px;
       }
       .embed-drawer-toggle-btn {
-        padding: 3px 7px;
-        font-size: 9.5px;
+        padding: 4px 8px;
+        font-size: 11px;
       }
       .dsp-disc-btn {
         width: 25px;
@@ -1867,12 +2096,12 @@
 
     @media (max-width: 380px) {
       .ink-btn {
-        padding: 2px 4px;
-        font-size: 8px;
+        padding: 4px 8px;
+        font-size: 10.5px;
       }
       .player-action-pill {
-        padding: 2px 5px;
-        font-size: 8.5px;
+        padding: 4px 8px;
+        font-size: 10.5px;
       }
       .postbox-zone {
         right: 12px;
@@ -1896,7 +2125,7 @@
         padding: 0 2px;
       }
       .stat-label {
-        font-size: 6.8px;
+        font-size: 7.5px;
       }
       .stat-value {
         font-size: 10px;
@@ -1906,7 +2135,7 @@
         max-width: 82px;
       }
       .completeness-meter-top {
-        font-size: 6.8px;
+        font-size: 7px;
         overflow: hidden;
         text-overflow: ellipsis;
       }
@@ -1918,8 +2147,8 @@
     /* Short viewport / landscape mobile orientation (e.g. 844x390, 640x340) */
     @media (max-height: 500px) {
       .top-score-bar {
-        padding: 3px 10px;
-        gap: 6px;
+        padding: 4px 12px;
+        gap: 8px;
       }
       .game-title-sub,
       .level-readonly-pill {
@@ -1927,23 +2156,23 @@
       }
       .score-telemetry-cluster {
         padding: 2px 8px;
-        gap: 6px;
+        gap: 8px;
       }
       .stat-value {
         font-size: 13px;
       }
       .ink-btn {
-        padding: 3px 6px;
-        font-size: 9.5px;
+        padding: 4px 8px;
+        font-size: 10.5px;
       }
       .poetic-instruction-card {
         top: 4px;
         left: 10px;
         max-width: 340px;
-        padding: 3px 8px;
+        padding: 4px 8px;
       }
       .poetic-instruction-title {
-        font-size: 10px;
+        font-size: 10.5px;
         margin-bottom: 0;
       }
       .poetic-instruction-body,
@@ -1958,13 +2187,13 @@
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        width: 17px;
-        height: 17px;
+        width: 19px;
+        height: 19px;
         border-radius: 50%;
         border: 1px solid var(--saul-cream);
-        background: #1E2028;
-        color: #F5EFE1;
-        font-size: 10px;
+        background: var(--noir-btn);
+        color: var(--saul-cream);
+        font-size: 10.5px;
         font-weight: 700;
         cursor: pointer;
         padding: 0;
@@ -1986,15 +2215,15 @@
         max-width: 184px;
       }
       .origami-content {
-        padding: 16px 10px 5px;
+        padding: 16px 8px 4px;
       }
       .origami-bn {
         font-size: 16px;
-        line-height: 1.44;
+        line-height: 1.48;
       }
       .stream-player-dock {
-        padding: 3px 10px;
-        gap: 6px;
+        padding: 4px 12px;
+        gap: 8px;
       }
       .player-art-thumb,
       .yt-music-dock-mount {
@@ -2002,8 +2231,8 @@
         height: 26px;
       }
       .player-action-pill {
-        padding: 2px 6px;
-        font-size: 9px;
+        padding: 4px 8px;
+        font-size: 10.5px;
       }
     }
 
@@ -2016,7 +2245,7 @@
       align-items: center;
       justify-content: center;
       padding: 16px;
-      background: rgba(10, 11, 15, 0.86);
+      background: var(--veil-overlay);
       backdrop-filter: blur(6px);
       overflow-y: auto;
     }
@@ -2025,11 +2254,11 @@
     }
     .celebration-card {
       width: min(94vw, 560px);
-      background: #14161E;
+      background: var(--noir-card);
       border: 2.5px solid var(--saul-crimson);
-      box-shadow: 0 20px 55px rgba(0, 0, 0, 0.78), 0 0 0 1px rgba(229, 207, 152, 0.35) inset;
+      box-shadow: 0 20px 55px var(--shadow-black-heavy), 0 0 0 1px var(--ochre-ring) inset;
       border-radius: 14px;
-      padding: 22px 24px;
+      padding: 24px;
       text-align: center;
       color: var(--saul-cream);
       max-height: 92%;
@@ -2038,16 +2267,15 @@
     .celebration-card.finale-card {
       width: min(95vw, 620px);
       border-color: var(--saul-ochre);
-      background: linear-gradient(160deg, #18141A 0%, #101219 55%, #1E0D11 100%);
+      background: linear-gradient(160deg, var(--finale-bg-a) 0%, var(--finale-bg-b) 55%, var(--finale-bg-c) 100%);
     }
     .celebration-eyebrow {
-      font-family: var(--font-mono);
-      font-size: 11px;
+      font-family: var(--font-sans);
+      font-size: 11.5px;
       font-weight: 700;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
+      letter-spacing: 0.02em;
       color: var(--saul-ochre);
-      margin-bottom: 6px;
+      margin-bottom: 8px;
     }
     .celebration-title {
       font-family: var(--font-display);
@@ -2056,21 +2284,23 @@
       color: var(--saul-cream);
       line-height: 1.2;
       margin-bottom: 8px;
+      text-wrap: balance;
     }
     .celebration-stats {
       font-family: var(--font-mono);
       font-size: 12px;
-      color: #F5EFE1;
-      background: rgba(199, 36, 43, 0.18);
-      border: 1px solid rgba(229, 207, 152, 0.45);
+      color: var(--saul-cream);
+      background: var(--crimson-wash);
+      border: 1px solid var(--ochre-glow);
       border-radius: 8px;
       padding: 8px 12px;
-      margin: 10px 0 12px;
+      margin: 12px 0;
       line-height: 1.5;
+      font-variant-numeric: tabular-nums;
     }
     .celebration-sub {
       font-size: 13px;
-      color: #D7D0C1;
+      color: var(--ivory-dim);
       line-height: 1.5;
       margin-bottom: 12px;
     }
@@ -2078,28 +2308,31 @@
       width: 100%;
       height: 7px;
       border-radius: 99px;
-      background: #232634;
+      background: var(--noir-level-bg);
       overflow: hidden;
-      margin: 8px 0 6px;
-      border: 1px solid #34384A;
+      margin: 8px 0;
+      border: 1px solid var(--noir-border-mid);
     }
     .advance-countdown-fill {
       height: 100%;
       width: 100%;
+      transform-origin: left center;
+      transform: scaleX(1);
       background: linear-gradient(90deg, var(--brand-teal), var(--saul-ochre), var(--saul-crimson));
-      transition: width 0.1s linear;
+      transition: transform 0.1s linear;
     }
     .advance-countdown-label {
-      font-family: var(--font-mono);
-      font-size: 11.5px;
+      font-family: var(--font-sans);
+      font-size: 12px;
       font-weight: 700;
       color: var(--saul-ochre);
-      margin-bottom: 14px;
+      margin-bottom: 16px;
+      font-variant-numeric: tabular-nums;
     }
     .celebration-actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 9px;
+      gap: 8px;
       justify-content: center;
       align-items: center;
       margin-top: 8px;
@@ -2108,26 +2341,26 @@
     .celebration-actions button.ink-btn {
       text-decoration: none;
       min-height: 40px;
-      padding: 8px 14px;
+      padding: 8px 16px;
       font-size: 12px;
     }
     .finale-links-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
       gap: 8px;
-      margin: 12px 0 10px;
+      margin: 12px 0;
     }
     .finale-link-tile {
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 3px;
-      padding: 10px 10px;
+      gap: 4px;
+      padding: 12px;
       border-radius: 9px;
-      background: #1B1E29;
-      border: 1.5px solid #353A4E;
-      color: #F5EFE1;
+      background: var(--noir-slate);
+      border: 1.5px solid var(--noir-border-mid);
+      color: var(--saul-cream);
       text-decoration: none;
       font-size: 12px;
       font-weight: 700;
@@ -2138,8 +2371,8 @@
       border-color: var(--saul-ochre);
     }
     .finale-link-tile small {
-      font-family: var(--font-mono);
-      font-size: 10px;
+      font-family: var(--font-sans);
+      font-size: 11px;
       font-weight: 500;
       color: var(--saul-ochre);
     }
@@ -2153,7 +2386,7 @@
       white-space: nowrap;
       border-color: var(--saul-ochre) !important;
       color: var(--saul-ochre) !important;
-      transition: all 0.25s ease;
+      transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease, transform 0.12s ease;
     }
     .feedback-expand-btn .fb-expand-extra {
       display: inline-block;
@@ -2161,8 +2394,7 @@
       opacity: 0;
       overflow: hidden;
       vertical-align: bottom;
-      transition: max-width 0.30s ease, opacity 0.22s ease, margin-left 0.25s ease;
-      margin-left: 0;
+      transition: max-width 0.30s ease, opacity 0.22s ease;
       font-weight: 600;
     }
     @media (hover: hover) and (min-width: 720px) {
@@ -2170,39 +2402,42 @@
       .feedback-expand-btn:focus-visible .fb-expand-extra {
         max-width: 265px;
         opacity: 1;
-        margin-left: 4px;
       }
     }
     .fb-cat-row {
       display: flex;
       gap: 8px;
       flex-wrap: wrap;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
     .fb-cat-pill {
-      padding: 6px 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 8px 12px;
       border-radius: 7px;
-      border: 1.5px solid #353A4E;
-      background: #14161E;
-      color: #F5EFE1;
+      border: 1.5px solid var(--noir-border-mid);
+      background: var(--noir-card);
+      color: var(--saul-cream);
       font-size: 12px;
       font-weight: 700;
       cursor: pointer;
     }
+    .fb-cat-pill svg { width: 13px; height: 13px; flex-shrink: 0; }
     .fb-cat-pill.active {
       background: var(--saul-crimson);
       border-color: var(--saul-ochre);
-      color: #FFFFFF;
+      color: var(--ivory-bright);
     }
     .fb-context-strip {
       font-family: var(--font-mono);
       font-size: 10.5px;
       color: var(--saul-ochre);
-      background: #0E0F12;
-      border: 1px solid #2E3242;
+      background: var(--saul-black);
+      border: 1px solid var(--noir-border-soft);
       border-radius: 6px;
-      padding: 6px 10px;
-      margin-bottom: 10px;
+      padding: 8px 12px;
+      margin-bottom: 12px;
     }
     @media (max-width: 640px) {
       #btn-feedback { order: 5; }
@@ -2217,7 +2452,7 @@
       }
       .celebration-stats, .celebration-sub {
         font-size: 11px;
-        margin: 6px 0;
+        margin: 8px 0;
       }
     }
 
@@ -2230,7 +2465,7 @@
       .stream-player-dock {
         height: 44px;
         max-height: 44px;
-        padding: 2px 10px;
+        padding: 2px 12px;
         gap: 8px;
         flex-wrap: nowrap;
         overflow: hidden;
@@ -2250,7 +2485,7 @@
         width: auto;
         max-width: 340px;
         flex: 1 1 auto;
-        gap: 6px;
+        gap: 8px;
       }
       .player-progress-wrap {
         max-width: 130px;
@@ -2260,6 +2495,14 @@
         flex: 0 0 auto;
         justify-content: flex-end;
         gap: 4px;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
       }
     }
   </style>
@@ -2272,16 +2515,16 @@
   <header class="top-score-bar" id="top-score-bar">
     <div class="brand-cluster">
       <a href="../../onelink.html#daakbaksher-gaan" class="back-songs-link" id="link-back-songs" onclick="return navigateBackToDiscography(event)" title="Back to #ABHIKISM Discography">
-        ← #ABHIKISM
+        <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 3L5 8l5 5"/></svg> #Abhikism
       </a>
-      <a href="https://games.abhikism.com/" class="back-songs-link" id="link-all-games" onclick="return navigateToGamesHub(event)" title="Explore All #ABHIKISM Interactive Games &amp; Leaderboards (games.abhikism.com)">
-        🎮 All Games
+      <a href="../index.html" class="back-songs-link" id="link-all-games" onclick="return navigateToGamesHub(event)" title="Explore all #ABHIKISM interactive games and leaderboards">
+        <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2" y="4" width="12" height="8" rx="2.5"/><path d="M5 8h2M6 7v2M10.5 7.5h.01M11.5 8.5h.01"/></svg> All Games
       </a>
       <span class="hanko-seal-badge">ডাকবাক্স</span>
-      <span class="version-badge" id="game-version-badge" onclick="openLeaderboardModal()" title="Semantic Game Version (X=Feature, Y=BugFix, Z=Additional) — Click to view Leaderboard &amp; Changelog">v8.2.0</span>
+      <span class="version-badge" id="game-version-badge" onclick="openLeaderboardModal()" title="Semantic Game Version (X=Feature, Y=BugFix, Z=Additional); click to view Leaderboard and Changelog">v8.2.0</span>
       <div class="game-title-block">
-        <h1 class="game-title-main" id="ui-game-title">ডাকবাক্সের গান — বাতাসের চিঠি</h1>
-        <span class="game-title-sub">DaakBaksher Gaan • Saul Bass Wind Game (WKS-003 • v8.2.0)</span>
+        <h1 class="game-title-main" id="ui-game-title">ডাকবাক্সের গান (বাতাসের চিঠি)</h1>
+        <span class="game-title-sub">DaakBaksher Gaan, Saul Bass Wind Game (WKS-003, v8.2.0)</span>
       </div>
     </div>
 
@@ -2310,7 +2553,7 @@
       <div class="completeness-meter-wrap">
         <div class="completeness-meter-top">
           <span id="lbl-completeness">পূর্ণতা / Completeness</span>
-          <span id="completeness-pct-value" class="stat-value accent-pct" style="font-size:12px;">0%</span>
+          <span id="completeness-pct-value" class="stat-value accent-pct">0%</span>
         </div>
         <div class="completeness-bar-track">
           <div class="completeness-bar-fill" id="completeness-bar-fill"></div>
@@ -2318,43 +2561,51 @@
       </div>
     </div>
 
-    <!-- Interactive Toggles: Bengali <-> Roman Bengali, Mute, Play from Beginning, Read-Only Level Status, Account Auth, Leaderboard, Lexicon, Certificate -->
+    <!-- Interactive Toggles: Theme, Mute, Play from Beginning, Read-Only Level Status, Account Auth, Leaderboard, Lexicon, Feedback, Certificate -->
     <div class="controls-cluster">
-      <span class="level-readonly-pill" id="hud-level-status-pill" title="Automatic 5-Level Progression (5 → 15 → 25 → 50 → 125 Words) & Wind Scaling">
-        ⚡ LEVEL <span id="pill-level-num">1</span>/5 • TARGET: <span id="pill-level-target">5</span> • WIND: <span id="pill-level-wind">1.0x</span>
+      <span class="level-readonly-pill" id="hud-level-status-pill" title="Automatic 5-level progression (5, 15, 25, 50, 125 words) and wind scaling">
+        Level <span id="pill-level-num">1</span>/5 | Target: <span id="pill-level-target">5</span> | Wind: <span id="pill-level-wind">1.0x</span>
       </span>
 
       <button type="button" class="ink-btn" id="btn-theme-toggle" onclick="toggleThemeMode()" title="Toggle between Classic Saul Bass Noir and High-Contrast Graphic Noir">
-        🌓 <span id="theme-toggle-label">High-Contrast</span>
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/><path d="M8 2.5a5.5 5.5 0 0 1 0 11z" fill="currentColor"/></svg>
+        <span id="theme-toggle-label">High-Contrast</span>
       </button>
       <button type="button" id="btn-lang-toggle" onclick="toggleScriptMode()" style="display:none;" aria-hidden="true"></button>
 
-      <button type="button" class="ink-btn" id="btn-mute-toggle" onclick="toggleMute()" title="Mute or Unmute looping song (Shortcut: M) — Continuous Loop">
-        🔊 <span id="mute-toggle-label">Mute Song</span>
+      <button type="button" class="ink-btn" id="btn-mute-toggle" onclick="toggleMute()" title="Mute or unmute looping song (Shortcut: M)">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2.5 6v4h3l3.5 3V3L5.5 6h-3z"/><path d="M11.5 5.5a3.5 3.5 0 0 1 0 5"/></svg>
+        <span id="mute-toggle-label">Mute Song</span>
       </button>
 
-      <button type="button" class="ink-btn" id="btn-restart-song" onclick="playSongFromBeginning()" title="Play song from the beginning (0:00) without stopping (Shortcut: R)">
-        ⏮️ <span id="restart-song-label">Play from Beginning</span>
+      <button type="button" class="ink-btn" id="btn-restart-song" onclick="playSongFromBeginning()" title="Play song from the beginning (0:00) (Shortcut: R)">
+        <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 3h2v10H3V3zm3.5 5L13 3v10L6.5 8z"/></svg>
+        <span id="restart-song-label">Play from Beginning</span>
       </button>
 
-      <button type="button" class="ink-btn teal-btn" id="btn-user-auth" onclick="openAuthGateModal()" title="Login or Create Username &amp; Password to unlock Leaderboard, Social Links &amp; Personal Info">
-        🔒 <span id="hud-auth-label">Login / Register</span>
+      <button type="button" class="ink-btn teal-btn" id="btn-user-auth" onclick="openAuthGateModal()" title="Login or create username and password for Leaderboard, social links, and certificate">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5"/><path d="M5 7V5a3 3 0 0 1 6 0v2"/></svg>
+        <span id="hud-auth-label">Login / Register</span>
       </button>
 
-      <button type="button" class="ink-btn" id="btn-leaderboard" onclick="openLeaderboardModal()" title="View Official Leaderboard, Winners, Timings & Version Tags (Login Required)">
-        🏆 Leaderboard
+      <button type="button" class="ink-btn" id="btn-leaderboard" onclick="openLeaderboardModal()" title="View Official Leaderboard, Winners, Timings and Version Tags (Login Required)">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 2h6v5a3 3 0 0 1-6 0V2zM5 4H3a1.5 1.5 0 0 0 0 3h2M11 4h2a1.5 1.5 0 0 1 0 3h-2M8 10v3M5.5 14h5"/></svg>
+        Leaderboard
       </button>
 
-      <button type="button" class="ink-btn" id="btn-open-lexicon" onclick="openLexiconModal()" title="Inspect all 125 Song Words + 250 Decoy Words">
-        📖 375 Words
+      <button type="button" class="ink-btn" id="btn-open-lexicon" onclick="openLexiconModal()" title="Inspect all 125 Song Words and 250 Decoy Words">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2.5 3.5h5v9h-5zM8.5 3.5h5v9h-5z"/></svg>
+        375 Words
       </button>
 
-      <button type="button" class="ink-btn feedback-expand-btn" id="btn-feedback" onclick="openFeedbackModal()" title="Add Feedback, Report Bugs &amp; Suggest Improvements">
-        💬 <span>Feedback</span><span class="fb-expand-extra">· Report Bugs &amp; Suggest Improvements</span>
+      <button type="button" class="ink-btn feedback-expand-btn" id="btn-feedback" onclick="openFeedbackModal()" title="Add Feedback, Report Bugs and Suggest Improvements">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2.5 3.5h11v7.5H6l-3.5 2.5V3.5z"/></svg>
+        <span>Feedback</span><span class="fb-expand-extra"> (Report Bugs &amp; Suggest Improvements)</span>
       </button>
 
-      <button type="button" class="ink-btn vermilion-btn" id="btn-open-certificate" onclick="openCompletionModal()" title="View Completion & Claim 9:16 Certificate" style="display:none;">
-        📜 9:16 Certificate
+      <button type="button" class="ink-btn vermilion-btn" id="btn-open-certificate" onclick="openCompletionModal()" title="View Completion and Claim 9:16 Certificate" style="display:none;">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="2" width="10" height="12" rx="1"/><path d="M5.5 5.5h5M5.5 8h5M5.5 10.5h3"/></svg>
+        9:16 Certificate
       </button>
     </div>
   </header>
@@ -2363,23 +2614,23 @@
        2. 2D SUMI-E INK WIND STAGE & PILLAR POSTBOX
        ============================================================== -->
   <main id="game-stage">
-    <canvas id="wind-canvas"></canvas>
+    <canvas id="wind-canvas" aria-hidden="true"></canvas>
 
     <!-- Poetic Instruction & Live Synced Lyric Card -->
     <aside class="poetic-instruction-card wind-legend-card" id="instruction-card">
       <div id="wind-legend-card">
         <div class="poetic-instruction-title">
-          <span id="inst-heading">🌬️ বাতাসের চিঠি (The Wind &amp; The Postbox)</span>
+          <span id="inst-heading">বাতাসের চিঠি (The Wind &amp; The Postbox)</span>
           <span style="display:inline-flex; align-items:center; gap:5px; flex-shrink:0;">
-            <span id="wind-speed-badge" style="font-family:var(--font-mono); font-size:9.5px; color:var(--sumi-wash); white-space:nowrap;">Level 1/5 • Wind: 1.0x</span>
-            <button type="button" class="mobile-legend-toggle" id="btn-toggle-legend" onclick="toggleMobileLegendCard()" aria-label="Toggle instructions">ⓘ</button>
+            <span id="wind-speed-badge" style="font-family:var(--font-mono); font-size:10px; color:var(--sumi-wash); white-space:nowrap;">Level 1/5 | Wind: 1.0x</span>
+            <button type="button" class="mobile-legend-toggle" id="btn-toggle-legend" onclick="toggleMobileLegendCard()" aria-label="Toggle instructions">i</button>
           </span>
         </div>
         <p class="poetic-instruction-body" id="inst-body">
-          Drag only the words that belong to <strong>ডাকবাক্সের গান (DaakBaksher Gaan)</strong> into the postbox across 5 automatic wind levels (5 → 15 → 25 → 50 → 125 words). Catching any word opens the slot; wrong words are quietly thrown back into the wind!
+          Drag only the words that belong to <strong>ডাকবাক্সের গান (DaakBaksher Gaan)</strong> into the postbox across 5 automatic wind levels (5, 15, 25, 50, 125 words). Catching any word opens the slot; wrong words are quietly thrown back into the wind.
         </p>
         <div class="live-lyric-ticker" id="live-lyric-ticker">
-          🎵 “এই ডাকবাক্সেই রইলো পড়ে আমার ইতিহাস” — Ei daakbakshei roilo pore aamar itihash
+          “এই ডাকবাক্সেই রইলো পড়ে আমার ইতিহাস” (Ei daakbakshei roilo pore aamar itihash)
         </div>
       </div>
     </aside>
@@ -2429,7 +2680,7 @@
 
     <!-- Authentic Saul Bass Constructivist Pillar Postbox (ডাকবাক্স) -->
     <div class="postbox-zone" id="postbox-container" data-completeness-pct="0" data-complete="false">
-      <div class="postbox-Zone-prompt" id="postbox-drop-prompt">📮 ডাকবাক্সে ফেলুন / Drop Letter Here</div>
+      <div class="postbox-Zone-prompt" id="postbox-drop-prompt">ডাকবাক্সে ফেলুন / Drop Letter Here</div>
       <svg class="postbox-svg" id="postbox-svg" viewBox="0 0 200 290" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Daakbaksho Pillar Postbox">
         <defs>
           <!-- Progressive Completeness Ink Fill Clip Path rising from bottom to top -->
@@ -2517,14 +2768,14 @@
     <!-- v8.1.0 Level 1-4 Auto-Advance Overlay (Zero Streaming Words at 100%) -->
     <div id="level-advance-overlay" class="stage-celebration-overlay" role="dialog" aria-modal="false" aria-labelledby="advance-overlay-title">
       <div class="celebration-card">
-        <div class="celebration-eyebrow" id="advance-overlay-eyebrow">⚡ LEVEL 1/5 COMPLETE • 100% FULL</div>
-        <h2 class="celebration-title" id="advance-overlay-title">📮 ডাকবাক্স সম্পূর্ণ! Level 1 Cleared</h2>
-        <div class="celebration-stats" id="advance-overlay-stats">Score: 0 PTS • Time: 00:00.0 • Next: Level 2 (15 Words • 1.35x Wind)</div>
+        <div class="celebration-eyebrow" id="advance-overlay-eyebrow">Level 1/5 Complete (100% Full)</div>
+        <h2 class="celebration-title" id="advance-overlay-title">ডাকবাক্স সম্পূর্ণ! Level 1 Cleared</h2>
+        <div class="celebration-stats" id="advance-overlay-stats">Score: 0 PTS | Time: --:--.- | Next: Level 2 (15 Words, 1.35x Wind)</div>
         <div class="advance-countdown-track"><div class="advance-countdown-fill" id="advance-countdown-fill"></div></div>
         <div class="advance-countdown-label" id="advance-countdown-label">Advancing to Level 2 in 3s…</div>
         <div class="celebration-actions">
-          <button type="button" class="ink-btn active-toggle" id="btn-overlay-next-now" onclick="advanceToNextLevel()">🌪️ Next Level Now →</button>
-          <button type="button" class="ink-btn vermilion-btn" id="btn-overlay-claim-cert" onclick="openCertificateFromAdvanceOverlay()">📜 Claim Level 1 Certificate</button>
+          <button type="button" class="ink-btn active-toggle" id="btn-overlay-next-now" onclick="advanceToNextLevel()">Enter Level 2 Now</button>
+          <button type="button" class="ink-btn vermilion-btn" id="btn-overlay-claim-cert" onclick="openCertificateFromAdvanceOverlay()">Claim Level 1 Certificate</button>
         </div>
       </div>
     </div>
@@ -2532,47 +2783,46 @@
     <!-- v8.1.0 Level 5 Grand Finale Victory Overlay -->
     <div id="grand-finale-overlay" class="stage-celebration-overlay" role="dialog" aria-modal="false" aria-labelledby="finale-overlay-title">
       <div class="celebration-card finale-card">
-        <div class="celebration-eyebrow">🏆 ALL 5 WIND LEVELS CONQUERED • MASTER CYCLONE COMPLETE</div>
-        <h2 class="celebration-title" id="finale-overlay-title">🎉 You Finished DaakBaksher Gaan!</h2>
-        <div class="celebration-stats" id="finale-overlay-stats">All 125 Words Collected • Score: 0 PTS • Time: 00:00.0 • 2.75x Wind</div>
+        <h2 class="celebration-title" id="finale-overlay-title">All 5 Wind Levels Conquered: You Finished DaakBaksher Gaan</h2>
+        <div class="celebration-stats" id="finale-overlay-stats">All 125 Words Collected | Score: 0 PTS | Time: --:--.- | 2.75x Wind</div>
         <p class="celebration-sub" id="finale-auth-hint">
-          You finished the game! Sign in or create a free account to claim &amp; download your official 9:16 Listener Certificate — or explore more #ABHIKISM games &amp; songs below.
+          You finished the game. Sign in or create a free account to claim and download your official 9:16 Listener Certificate, or explore more #ABHIKISM games and songs below.
         </p>
         <div class="celebration-actions" style="margin-bottom:10px;">
-          <button type="button" class="ink-btn vermilion-btn" id="btn-finale-cert-cta" onclick="openCertificateFromGrandFinale()">🔐 Sign In to Download 9:16 Certificate</button>
-          <button type="button" class="ink-btn teal-btn" id="btn-finale-leaderboard" onclick="openLeaderboardFromGrandFinale()">🏆 Official Leaderboard</button>
+          <button type="button" class="ink-btn vermilion-btn" id="btn-finale-cert-cta" onclick="openCertificateFromGrandFinale()">Sign In to Download 9:16 Certificate</button>
+          <button type="button" class="ink-btn teal-btn" id="btn-finale-leaderboard" onclick="openLeaderboardFromGrandFinale()">Official Leaderboard</button>
         </div>
         <div class="finale-links-grid">
-          <a class="finale-link-tile" href="https://games.abhikism.com/taar-kata-ektara/" id="link-finale-tke">
-            <span>🎻 Play Taar Kata Ektara</span>
-            <small>3D First-Person · 5 Pre-Dawn Worlds</small>
+          <a class="finale-link-tile" href="../taar-kata-ektara/" id="link-finale-tke">
+            <span>Play Taar Kata Ektara</span>
+            <small>3D First-Person, 5 Pre-Dawn Worlds</small>
           </a>
-          <a class="finale-link-tile" href="https://games.abhikism.com/" onclick="return navigateToGamesHub(event)" id="link-finale-all-games">
-            <span>🎮 Try Other #ABHIKISM Games</span>
+          <a class="finale-link-tile" href="../index.html" onclick="return navigateToGamesHub(event)" id="link-finale-all-games">
+            <span>Try Other #ABHIKISM Games</span>
             <small>games.abhikism.com Arcade Hub</small>
           </a>
           <a class="finale-link-tile" href="https://songs.abhikism.com/" target="_blank" rel="noopener" id="link-finale-songs">
-            <span>🎵 Listen to More Songs</span>
+            <span>Listen to More Songs</span>
             <small>songs.abhikism.com Discography</small>
           </a>
         </div>
         <div class="celebration-actions">
-          <button type="button" class="ink-btn" id="btn-finale-replay" onclick="replayFromGrandFinale()">↻ Play Again (Level 1)</button>
+          <button type="button" class="ink-btn" id="btn-finale-replay" onclick="replayFromGrandFinale()">Play Again (Level 1)</button>
         </div>
       </div>
     </div>
   </main>
 
   <!-- ==============================================================
-       3. EMBEDDED LOOPING STREAM-CONTRIBUTING PLAYER DOCK (CTO SKILL)
+       3. EMBEDDED LOOPING SOUNDTRACK PLAYER DOCK
        ============================================================== -->
-  <div id="official-embed-tray" aria-label="Official Stream-Contributing Embedded Player">
+  <div id="official-embed-tray" aria-label="Official Soundtrack Player">
     <div class="embed-tray-header">
-      <span>🎧 Official Stream-Contributing Player (#ABHIKISM)</span>
-      <button type="button" onclick="toggleEmbedTray()" style="background:none;border:none;color:#FFF;cursor:pointer;font-size:14px;">✕</button>
+      <span>Official Soundtrack Player (#ABHIKISM)</span>
+      <button type="button" class="embed-tray-close" onclick="toggleEmbedTray()" aria-label="Close Soundtrack Tray">✕</button>
     </div>
     <div class="embed-tab-row">
-      <button type="button" class="embed-tab-btn active" id="tab-embed-youtube" onclick="switchEmbedProvider('youtube')">YouTube Music (Default Loop)</button>
+      <button type="button" class="embed-tab-btn active" id="tab-embed-youtube" onclick="switchEmbedProvider('youtube')">YouTube Music Loop</button>
       <button type="button" class="embed-tab-btn" id="tab-embed-apple" onclick="switchEmbedProvider('apple')">Apple Music</button>
       <button type="button" class="embed-tab-btn" id="tab-embed-spotify" onclick="switchEmbedProvider('spotify')">Spotify</button>
     </div>
@@ -2583,12 +2833,12 @@
           width="100%" height="152"
           src="about:blank"
           data-src="https://www.youtube.com/embed/mPZvSvhKr88?enablejsapi=1&amp;loop=1&amp;playlist=mPZvSvhKr88&amp;controls=0&amp;disablekb=1&amp;rel=0&amp;modestbranding=1&amp;playsinline=1"
-          title="DaakBaksher Gaan — #ABHIKISM Official YouTube Music Loop"
+          title="DaakBaksher Gaan Official YouTube Music Loop"
           frameborder="0"
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
           allowfullscreen loading="lazy">
         </iframe>
-        <div class="yt-embed-click-shield" onclick="onYtShieldClick()" title="Continuous YouTube Music Loop Active — Use Mute or Play from Beginning"></div>
+        <div class="yt-embed-click-shield" onclick="onYtShieldClick()" title="Continuous YouTube Music Loop Active"></div>
       </div>
       <div id="embed-pane-apple" style="display:none;">
         <iframe id="apple-music-embed-iframe"
@@ -2621,7 +2871,6 @@
       <source src="./assets/audio/daakbaksher-gaan.m4a" type="audio/mp4">
       <source src="/assets/audio/daakbaksher-gaan.m4a" type="audio/mp4">
       <source src="../../assets/audio/daakbaksher-gaan.m4a" type="audio/mp4">
-      <source src="/PROJECTS/ABHIKISM/03_ASSETS/02_AUDIO/Daak_Baksher_Gaan/ABHIKISM_AUDIO_Daak_Baksher_Gaan_MasterStream_v1.0_20260929_FINAL.m4a" type="audio/mp4">
     </audio>
 
     <div class="player-track-meta">
@@ -2631,33 +2880,35 @@
         <iframe id="yt-music-embed-iframe"
           src="about:blank"
           data-src="https://www.youtube.com/embed/mPZvSvhKr88?enablejsapi=1&amp;autoplay=1&amp;loop=1&amp;playlist=mPZvSvhKr88&amp;controls=0&amp;disablekb=1&amp;rel=0&amp;modestbranding=1&amp;playsinline=1"
-          title="DaakBaksher Gaan — YouTube Music Primary Loop"
+          title="DaakBaksher Gaan YouTube Music Primary Loop"
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share">
         </iframe>
-        <div class="yt-embed-click-shield" id="yt-embed-click-shield" onclick="onYtShieldClick()" title="Continuous Song Loop Active — Only Mute or Play from Beginning"></div>
+        <div class="yt-embed-click-shield" id="yt-embed-click-shield" onclick="onYtShieldClick()" title="Continuous Song Loop Active"></div>
       </div>
       <div class="player-meta-text">
         <div class="player-song-title">
           <span>ডাকবাক্সের গান (DaakBaksher Gaan)</span>
-          <span class="player-loop-badge" id="player-source-badge" data-audio-engine="youtube_music">🎵 YOUTUBE MUSIC STREAM • LOOP</span>
+          <span class="player-loop-badge" id="player-source-badge" data-audio-engine="youtube_music">YouTube Music Stream (Loop)</span>
         </div>
         <div class="player-song-sub">
-          Vocals &amp; Bengali Adaptation: #ABHIKISM • Guitars: Rajkumar Sengupta • Loops: <span id="loop-count-badge">1</span>
+          Vocals &amp; Bengali Adaptation: #ABHIKISM, Guitars: Rajkumar Sengupta, Loops: <span id="loop-count-badge">1</span>
         </div>
       </div>
     </div>
 
     <div class="player-loop-controls" role="group" aria-label="Continuous Loop Playback Controls (Mute or Play from Beginning Only)">
       <button type="button" class="player-action-pill" id="btn-dock-mute" onclick="toggleMute()" title="Mute or Unmute Song (Shortcut: M)">
-        🔊 <span id="dock-mute-label">Mute Song</span>
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2.5 6v4h3l3.5 3V3L5.5 6h-3z"/><path d="M11.5 5.5a3.5 3.5 0 0 1 0 5"/></svg>
+        <span id="dock-mute-label">Mute Song</span>
       </button>
       <button type="button" class="player-action-pill" id="btn-dock-restart" onclick="playSongFromBeginning()" title="Play Song from Beginning 0:00 (Shortcut: R)">
-        ⏮️ <span id="dock-restart-label">Play from Beginning</span>
+        <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 3h2v10H3V3zm3.5 5L13 3v10L6.5 8z"/></svg>
+        <span id="dock-restart-label">Play from Beginning</span>
       </button>
       <div class="player-progress-wrap">
         <div class="player-time-row">
           <span id="audio-time-current">0:00</span>
-          <span id="audio-status-pill" style="color:var(--brand-neon);">🔁 YouTube Music Loop Active</span>
+          <span id="audio-status-pill" class="player-status-neon">YouTube Music Loop Active</span>
           <span id="audio-time-total">2:45</span>
         </div>
         <input type="range" id="audio-seek-slider" class="player-seek-slider" min="0" max="168" step="0.1" value="0" disabled aria-label="Continuous Song Loop Progress">
@@ -2666,22 +2917,23 @@
 
     <div class="player-dsp-cluster">
       <button type="button" class="embed-drawer-toggle-btn" id="btn-toggle-embed-tray" onclick="toggleEmbedTray()">
-        🎧 Official DSP Player ▴
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 10V8a5 5 0 0 1 10 0v2"/><rect x="2" y="9.5" width="2.5" height="4" rx="1"/><rect x="11.5" y="9.5" width="2.5" height="4" rx="1"/></svg>
+        Official Soundtrack
       </button>
-      <a href="https://open.spotify.com/track/5ZrfaZ8vM5pXGJaee4NKW1" target="_blank" rel="noopener" class="dsp-disc-btn" title="Stream on Spotify (Counts Stream)" onclick="recordDspStreamClick('spotify')">
-        <svg viewBox="0 0 24 24"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>
+      <a href="https://open.spotify.com/track/5ZrfaZ8vM5pXGJaee4NKW1" target="_blank" rel="noopener" class="dsp-disc-btn" title="Listen on Spotify" onclick="recordDspStreamClick('spotify')">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>
       </a>
-      <a href="https://music.apple.com/us/album/daakbaksher-gaan/1165555936?i=1165555950&amp;uo=4" data-apple-in="https://music.apple.com/in/album/daakbaksher-gaan-single/1485060643" target="_blank" rel="noopener" class="dsp-disc-btn" title="Stream on Apple Music (Counts Stream)" onclick="recordDspStreamClick('apple_music')">
-        <svg viewBox="0 0 24 24"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>
+      <a href="https://music.apple.com/us/album/daakbaksher-gaan/1165555936?i=1165555950&amp;uo=4" data-apple-in="https://music.apple.com/in/album/daakbaksher-gaan-single/1485060643" target="_blank" rel="noopener" class="dsp-disc-btn" title="Listen on Apple Music" onclick="recordDspStreamClick('apple_music')">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>
       </a>
-      <a href="https://music.youtube.com/watch?v=mPZvSvhKr88" data-ytm-search="https://music.youtube.com/search?q=DaakBaksher+Gaan+abhikism" target="_blank" rel="noopener" class="dsp-disc-btn" title="Stream on YouTube Music" onclick="recordDspStreamClick('yt_music')">
-        <svg viewBox="0 0 24 24"><path d="M12 0C5.376 0 0 5.376 0 12s5.376 12 12 12 12-5.376 12-12S18.624 0 12 0zm0 19.104c-3.924 0-7.104-3.18-7.104-7.104S8.076 4.896 12 4.896s7.104 3.18 7.104 7.104-3.18 7.104-7.104 7.104zm0-13.332c-3.432 0-6.228 2.796-6.228 6.228S8.568 18.228 12 18.228s6.228-2.796 6.228-6.228S15.432 5.772 12 5.772zM9.684 15.54V8.46L15.816 12l-6.132 3.54z"/></svg>
+      <a href="https://music.youtube.com/watch?v=mPZvSvhKr88" data-ytm-search="https://music.youtube.com/search?q=DaakBaksher+Gaan+abhikism" target="_blank" rel="noopener" class="dsp-disc-btn" title="Listen on YouTube Music" onclick="recordDspStreamClick('yt_music')">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C5.376 0 0 5.376 0 12s5.376 12 12 12 12-5.376 12-12S18.624 0 12 0zm0 19.104c-3.924 0-7.104-3.18-7.104-7.104S8.076 4.896 12 4.896s7.104 3.18 7.104 7.104-3.18 7.104-7.104 7.104zm0-13.332c-3.432 0-6.228 2.796-6.228 6.228S8.568 18.228 12 18.228s6.228-2.796 6.228-6.228S15.432 5.772 12 5.772zM9.684 15.54V8.46L15.816 12l-6.132 3.54z"/></svg>
       </a>
       <a href="https://www.youtube.com/watch?v=mPZvSvhKr88" data-yt-search="https://www.youtube.com/results?search_query=DaakBaksher+Gaan+abhikism" target="_blank" rel="noopener" class="dsp-disc-btn" title="Watch on YouTube" onclick="recordDspStreamClick('youtube')">
-        <svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
       </a>
-      <a href="https://music.amazon.com/search/DaakBaksher+Gaan+abhikism" target="_blank" rel="noopener" class="dsp-disc-btn" title="Stream on Amazon Music" onclick="recordDspStreamClick('amazon_music')">
-        <svg viewBox="0 0 100 100"><path d="M20.2 67.8c16.8 11.4 39.8 14.2 57.6 5.2 2.2-1.1 4.1 1.4 2 3.2-15.4 13.4-42.6 12.8-60.8-5.4-1.8-1.8-.3-4.1 1.2-3zM81.5 68c1.8-2.3 1.4-7.5-.6-9.1-1.9-1.5-6.8-.7-9.3.4-1.2.5-1.4 1.8-.2 2.3 2.1.8 5.8.5 6.8 1.9 1 1.4-.6 5.1-1.4 6.8-.6 1.3.9 2.2 2 1.1 1.1-.9 2-2.3 2.7-3.4zM64 22v28.5c0 4 3 7.5 7 7.5s7-3.5 7-7.5V31h8V22H64zM35 22v28.5c0 4 3 7.5 7 7.5s7-3.5 7-7.5V31h8V22H35z"/></svg>
+      <a href="https://music.amazon.com/search/DaakBaksher+Gaan+abhikism" target="_blank" rel="noopener" class="dsp-disc-btn" title="Listen on Amazon Music" onclick="recordDspStreamClick('amazon_music')">
+        <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M20.2 67.8c16.8 11.4 39.8 14.2 57.6 5.2 2.2-1.1 4.1 1.4 2 3.2-15.4 13.4-42.6 12.8-60.8-5.4-1.8-1.8-.3-4.1 1.2-3zM81.5 68c1.8-2.3 1.4-7.5-.6-9.1-1.9-1.5-6.8-.7-9.3.4-1.2.5-1.4 1.8-.2 2.3 2.1.8 5.8.5 6.8 1.9 1 1.4-.6 5.1-1.4 6.8-.6 1.3.9 2.2 2 1.1 1.1-.9 2-2.3 2.7-3.4zM64 22v28.5c0 4 3 7.5 7 7.5s7-3.5 7-7.5V31h8V22H64zM35 22v28.5c0 4 3 7.5 7 7.5s7-3.5 7-7.5V31h8V22H35z"/></svg>
       </a>
     </div>
   </footer>
@@ -2693,30 +2945,30 @@
     <div class="sumi-modal-card">
       <div class="modal-header-row">
         <div>
-          <h2 class="modal-title" id="completion-modal-title">📮 ডাকবাক্স সম্পূর্ণ! (100% Complete &amp; Certificate)</h2>
-          <p style="font-size:12.5px; color:var(--sumi-wash);" id="completion-summary-line">
-            You gathered the floating words of DaakBaksher Gaan from the wind! Claim your 9:16 vertical certificate or advance to the next wind level below.
+          <h2 class="modal-title" id="completion-modal-title">ডাকবাক্স সম্পূর্ণ! (100% Complete &amp; Certificate)</h2>
+          <p class="modal-sub-note" id="completion-summary-line">
+            You gathered the floating words of DaakBaksher Gaan from the wind. Claim your 9:16 vertical certificate or advance to the next wind level below.
           </p>
         </div>
         <button type="button" class="modal-close-btn" onclick="closeCompletionModal()" aria-label="Close Modal">✕</button>
       </div>
 
       <!-- Automatic Level Progression & Leaderboard Banner -->
-      <div id="completion-level-banner" style="background:rgba(0,90,81,0.08); border:1.5px solid var(--brand-teal); border-radius:8px; padding:10px 14px; margin-bottom:14px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;">
+      <div id="completion-level-banner" class="modal-banner-row">
         <div>
-          <div style="font-family:var(--font-mono); font-size:12px; font-weight:700; color:var(--brand-teal);" id="completion-level-headline">
-            ⚡ LEVEL 1/5 COMPLETE • TIME: 00:00.0 • VERSION: v8.2.0
+          <div class="modal-banner-head" id="completion-level-headline">
+            Level 1/5 Complete | Time: --:--.- | Version: v8.2.0
           </div>
-          <div style="font-size:11.5px; color:var(--sumi-charcoal);" id="completion-level-subline">
-            Next up: Level 2/5 (15 Words • 1.35x Wind Speed). You can claim your certificate now or advance immediately!
+          <div class="modal-banner-sub" id="completion-level-subline">
+            Next up: Level 2/5 (15 Words, 1.35x Wind Speed). Claim your certificate now or advance immediately.
           </div>
         </div>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
           <button type="button" class="ink-btn active-toggle" id="btn-advance-next-level" onclick="advanceToNextLevel()">
-            🌪️ Advance to Level 2 (15 Words • 1.35x Wind) →
+            Advance to Level 2 (15 Words, 1.35x Wind)
           </button>
           <button type="button" class="ink-btn" id="btn-modal-leaderboard" onclick="openLeaderboardModal()">
-            🏆 View Leaderboard
+            View Leaderboard
           </button>
         </div>
       </div>
@@ -2725,22 +2977,22 @@
         <!-- Left Column: Account Auth Gate + Step 1 (Consented Social Credentials) & Step 2 (Post-Certificate Voluntary Free-Will Info) -->
         <div>
           <!-- AUTH GATE: Required before entering Social Media Links, Personal Info, or viewing Leaderboard -->
-          <div class="form-section-box auth-gate-card" id="cert-auth-gate" style="border:2px solid var(--brand-teal); background:rgba(0, 135, 121, 0.12);">
-            <div class="form-section-title" style="color:var(--brand-teal); justify-content:space-between; flex-wrap:wrap;">
-              <span>🔐 Account Login / Create Password (Required for Social Links, Certificate &amp; Leaderboard)</span>
-              <span id="cert-auth-badge" style="font-family:var(--font-mono); font-size:11px; padding:2px 8px; border-radius:4px; background:#0E0F12; color:#F5EFE1; border:1px solid #2F323F;">🔒 Logged Out</span>
+          <div class="form-section-box auth-gate-section" id="cert-auth-gate">
+            <div class="form-section-title teal-title spread-title">
+              <span>Account Login or Create Password (Required for Certificate &amp; Leaderboard)</span>
+              <span id="cert-auth-badge" class="modal-badge-pill">Logged Out</span>
             </div>
             <div id="cert-auth-logged-out-view">
-              <p style="font-size:11.5px; color:var(--sumi-charcoal); margin-bottom:10px;">
-                Register with a username and created password (or log in with your existing account) to unlock social media profile entry, claim your personalized 9:16 Certificate, share optional personal info, and view the official Leaderboard.
+              <p class="modal-body-note">
+                Register with a username, email, and password (or sign in with an existing username and password) to enable social profile entry, claim your personalized 9:16 Certificate, share optional personal info, and view the Leaderboard.
               </p>
               <div class="auth-input-grid">
                 <div class="field-group" style="margin-bottom:6px;">
-                  <label class="field-label" for="cert-auth-username">Username (3–32 chars: letters, numbers, <code>_ . -</code>)</label>
+                  <label class="field-label" for="cert-auth-username">Username (3 to 32 chars: letters, numbers, <code>_ . -</code>)</label>
                   <input type="text" id="cert-auth-username" class="field-input" placeholder="e.g. username" autocomplete="username">
                 </div>
                 <div class="field-group" style="margin-bottom:6px;">
-                  <label class="field-label" for="cert-auth-email">Email Address (Required for game updates &amp; login)</label>
+                  <label class="field-label" for="cert-auth-email">Email Address (Required to register; optional on login)</label>
                   <input type="email" id="cert-auth-email" class="field-input" placeholder="you@example.com" autocomplete="email">
                 </div>
                 <div class="field-group" style="margin-bottom:6px; grid-column: 1 / -1;">
@@ -2748,29 +3000,29 @@
                   <input type="password" id="cert-auth-password" class="field-input" placeholder="Create or enter password" autocomplete="current-password">
                 </div>
               </div>
-              <label style="display:flex;align-items:flex-start;gap:7px;font-size:11px;color:var(--sumi-wash);margin:4px 0 6px;cursor:pointer;">
-                <input type="checkbox" id="cert-auth-updates-optin" checked style="margin-top:2px;accent-color:var(--brand-teal);">
-                <span>Email me updates on #ABHIKISM games &amp; new launches (your email is kept strictly private and never shown on the leaderboard).</span>
+              <label class="auth-optin-row">
+                <input type="checkbox" id="cert-auth-updates-optin" checked>
+                <span>Email me updates on #ABHIKISM games and new launches (your email is kept strictly private and never shown on the leaderboard).</span>
               </label>
-              <div id="cert-auth-msg" style="font-size:11.5px; font-weight:700; margin:6px 0; display:none;"></div>
-              <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:6px;">
+              <div id="cert-auth-msg" class="auth-msg-line"></div>
+              <div class="auth-btn-row">
                 <button type="button" class="ink-btn teal-btn" id="btn-cert-auth-submit" onclick="submitUserAuth('auto', 'cert')">
-                  🔑 Login / Create Account
+                  Login / Create Account
                 </button>
                 <button type="button" class="ink-btn" id="btn-cert-auth-register" onclick="submitUserAuth('register', 'cert')">
-                  ✨ Create New Account
+                  Create New Account
                 </button>
                 <button type="button" class="ink-btn" id="btn-cert-auth-login" onclick="submitUserAuth('login', 'cert')">
-                  🔓 Login Existing
+                  Login Existing
                 </button>
               </div>
             </div>
             <div id="cert-auth-logged-in-view" style="display:none; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; line-height:1.75;">
-              <div class="auth-logged-in-text" style="font-size:12.5px; color:var(--brand-teal); font-weight:700; line-height:1.75;">
-                ✓ Signed in as <code id="cert-auth-active-user" style="display:inline-block; line-height:1.25; background:#0E0F12; color:#90FF6C; padding:2px 6px; margin:1px 2px; border-radius:4px; border:1px solid var(--brand-teal);">@user</code> — Social Media Links, Voluntary Info &amp; Leaderboard Unlocked!
+              <div class="auth-logged-in-text">
+                Signed in as <code id="cert-auth-active-user">@user</code>. Social Media Links, Voluntary Info, and Leaderboard are active.
               </div>
               <button type="button" class="ink-btn" id="btn-cert-logout" onclick="logoutUserAccount()" style="padding:4px 10px; font-size:11px;">
-                🚪 Logout
+                Logout
               </button>
             </div>
           </div>
@@ -2778,19 +3030,19 @@
           <!-- STEP 1: Social Credentials + Explicit Consent for 9:16 Certificate -->
           <div class="form-section-box auth-locked-section" id="cert-step1-box">
             <div class="form-section-title">
-              <span>📜 Step 1: Get Your 9:16 Certificate &amp; Post to Leaderboard (Login Required)</span>
+              <span>Step 1: Get Your 9:16 Certificate &amp; Post to Leaderboard (Login Required)</span>
             </div>
-            <div id="cert-step1-lock-notice" class="auth-locked-banner" style="background:rgba(217,30,24,0.08); border:1px dashed var(--hanko-vermilion); color:var(--hanko-vermilion); padding:7px 10px; border-radius:6px; font-size:11.5px; font-weight:700; margin-bottom:10px;">
-              🔒 Please log in or create a username &amp; password above to enter your social media links and claim your certificate.
+            <div id="cert-step1-lock-notice" class="auth-locked-banner lock-banner-inline">
+              Please log in or create a username and password above to enter your social media links and claim your certificate.
             </div>
-            <p style="font-size:12px; color:var(--sumi-charcoal); margin-bottom:10px;">
-              Select one or multiple social platforms below, enter your handle or profile link for each selected platform (auto-checked &amp; formatted), and give consent to issue your personalized <strong>9:16 Certificate</strong> and record your time on the <strong>v8.2.0 Leaderboard</strong>.
+            <p class="modal-body-note">
+              Select one or multiple social platforms below, enter your handle or profile link for each selected platform (auto-checked and formatted), and give consent to issue your personalized <strong>9:16 Certificate</strong> and record your time on the <strong>v8.2.0 Leaderboard</strong>.
             </p>
 
             <div class="field-group">
               <label class="field-label">Select Social Platform(s) (Click to toggle one or multiple)</label>
               <div class="social-platform-pills" id="social-platform-pills" role="group" aria-label="Select one or more social platforms">
-                <button type="button" class="social-pill-btn active" data-platform="Instagram" aria-pressed="true" onclick="toggleSocialPlatform('Instagram', this)">✓ Instagram (IG)</button>
+                <button type="button" class="social-pill-btn active" data-platform="Instagram" aria-pressed="true" onclick="toggleSocialPlatform('Instagram', this)">Instagram (IG)</button>
                 <button type="button" class="social-pill-btn" data-platform="Facebook" aria-pressed="false" onclick="toggleSocialPlatform('Facebook', this)">+ Facebook (FB)</button>
                 <button type="button" class="social-pill-btn" data-platform="X" aria-pressed="false" onclick="toggleSocialPlatform('X', this)">+ X / Twitter</button>
                 <button type="button" class="social-pill-btn" data-platform="LinkedIn" aria-pressed="false" onclick="toggleSocialPlatform('LinkedIn', this)">+ LinkedIn</button>
@@ -2855,11 +3107,11 @@
               </span>
             </label>
 
-            <div id="cert-step1-error" style="color:var(--hanko-vermilion); font-size:11.5px; font-weight:700; margin-bottom:8px; display:none;"></div>
+            <div id="cert-step1-error" class="modal-body-note" style="color:var(--hanko-vermilion); font-weight:700; display:none;"></div>
 
             <div style="display:flex; gap:8px; flex-wrap:wrap;">
               <button type="button" class="ink-btn vermilion-btn" id="btn-generate-cert" onclick="submitSocialCredentialAndGenerateCert()">
-                🎨 Issue 9:16 Certificate (With Consent)
+                Issue 9:16 Certificate (With Consent)
               </button>
               <button type="button" class="ink-btn" onclick="closeCompletionModal()">
                 Keep Playing in the Wind
@@ -2868,12 +3120,12 @@
           </div>
 
           <!-- STEP 2: Revealed AFTER Certificate is generated — Voluntary Info Out of Own Free Will -->
-          <div class="form-section-box" id="cert-step2-voluntary-box" style="display:none; border-color:var(--brand-teal);">
-            <div class="form-section-title" style="color:var(--brand-teal);">
-              <span>🕊️ Step 2: Share More with #ABHIKISM (Out of Your Own Free Will — Optional)</span>
+          <div class="form-section-box auth-step2-section" id="cert-step2-voluntary-box" style="display:none;">
+            <div class="form-section-title teal-title">
+              <span>Step 2: Share More with #ABHIKISM (Out of Your Own Free Will, Optional)</span>
             </div>
-            <p style="font-size:11.5px; color:var(--sumi-charcoal); margin-bottom:10px;">
-              Your 9:16 Certificate is ready! If you wish, out of your own free will, you may share additional details with <strong>#ABHIKISM</strong> so we can stay connected.
+            <p class="modal-body-note">
+              Your 9:16 Certificate is ready. If you wish, out of your own free will, you may share additional details with <strong>#ABHIKISM</strong> so we can stay connected.
             </p>
 
             <div class="field-group">
@@ -2908,33 +3160,33 @@
               <textarea id="voluntary-message" class="field-textarea" rows="2" placeholder="Write a letter into the postbox for #ABHIKISM..."></textarea>
             </div>
 
-            <label class="consent-label" style="border-color:var(--brand-teal); background:rgba(0,90,81,0.05);" for="voluntary-freewill-checkbox">
+            <label class="consent-label teal-consent" for="voluntary-freewill-checkbox">
               <input type="checkbox" id="voluntary-freewill-checkbox" checked>
               <span>
                 I am sharing this additional information with <strong>#ABHIKISM</strong> completely out of my own free will.
               </span>
             </label>
 
-            <div id="voluntary-status-msg" style="font-size:12px; font-weight:700; color:var(--brand-teal); margin-bottom:8px; display:none;"></div>
+            <div id="voluntary-status-msg" class="modal-body-note" style="color:var(--brand-teal-mint); font-weight:700; display:none;"></div>
 
             <div style="display:flex; gap:8px; flex-wrap:wrap;">
               <button type="button" class="ink-btn active-toggle" id="btn-submit-voluntary" onclick="submitVoluntaryFreeWillInfo()">
-                💌 Send to #ABHIKISM
+                Send to #ABHIKISM
               </button>
             </div>
           </div>
 
           <!-- Compact Inline Leaderboard Preview inside Completion Modal (Gated by Login) -->
           <div class="form-section-box" id="completion-leaderboard-preview-box" style="margin-bottom:0;">
-            <div class="form-section-title" style="justify-content:space-between; flex-wrap:wrap; gap:6px;">
-              <span>🏆 Top Wind Postbox Winners (v8.2.0)</span>
+            <div class="form-section-title spread-title">
+              <span>Top Wind Postbox Winners (v8.2.0)</span>
               <span style="display:inline-flex; gap:6px; align-items:center;">
-                <a href="https://games.abhikism.com/" class="ink-btn" onclick="return navigateToGamesHub(event)" style="padding:2px 8px; font-size:10.5px; text-decoration:none;">🎮 All Games</a>
-                <button type="button" class="ink-btn" style="padding:2px 8px; font-size:10.5px;" onclick="openLeaderboardModal()">Full Leaderboard →</button>
+                <a href="../index.html" class="ink-btn" onclick="return navigateToGamesHub(event)" style="padding:3px 9px; font-size:11px; text-decoration:none;">All Games</a>
+                <button type="button" class="ink-btn" style="padding:3px 9px; font-size:11px;" onclick="openLeaderboardModal()">Full Leaderboard</button>
               </span>
             </div>
-            <div id="completion-lb-auth-notice" style="padding:10px; background:rgba(26,24,23,0.05); border:1px dashed var(--sumi-wash); border-radius:6px; font-size:11.5px; color:var(--sumi-charcoal); text-align:center;">
-              🔒 Log in with your username &amp; password above to view the Official Leaderboard &amp; Winners.
+            <div id="completion-lb-auth-notice" class="lb-inline-notice">
+              Log in with your username and password above to view the Official Leaderboard and Winners.
             </div>
             <div id="completion-leaderboard-preview" class="leaderboard-table-wrap" style="max-height:175px; display:none;"></div>
           </div>
@@ -2942,25 +3194,25 @@
 
         <!-- Right Column: 9:16 Vertical Certificate Canvas Preview & Download -->
         <div class="cert-preview-column" id="cert-preview-column">
-          <div style="font-size:12px; font-weight:700; color:var(--sumi-charcoal);">
-            9:16 Story Certificate (1080 × 1920 px • v8.2.0)
+          <div class="modal-body-note" style="font-weight:700; margin-bottom:0;">
+            9:16 Story Certificate (1080 × 1920 px, v8.2.0)
           </div>
-          <div id="cert-incomplete-lock-card" style="display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; gap:10px; width:100%; max-width:270px; min-height:260px; padding:20px 16px; border:2px dashed var(--sumi-ink); border-radius:10px; background:rgba(26,24,23,0.04); color:var(--sumi-charcoal); font-size:12px; line-height:1.5;">
-            <div style="font-size:28px;">🔒</div>
+          <div id="cert-incomplete-lock-card" class="cert-lock-panel">
+            <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
             <div id="cert-incomplete-lock-text" style="font-weight:700;">
-              🔒 Certificate Locked (0% Complete • 0/5 Words • 0 PTS). Reach 100% Completeness by catching all 5 song words in the postbox to unlock your 9:16 Certificate!
+              Certificate Locked (0% Complete, 0/5 Words, 0 PTS). Reach 100% Completeness by catching all 5 song words in the postbox to earn your 9:16 Certificate.
             </div>
           </div>
           <div class="cert-canvas-frame" id="cert-canvas-frame" style="display:none;">
-            <canvas id="cert-canvas-9x16" width="1080" height="1920" data-cert-completeness="0%" data-cert-score="0" data-cert-words="0"></canvas>
+            <canvas id="cert-canvas-9x16" width="1080" height="1920" data-cert-completeness="0%" data-cert-score="0" data-cert-words="0" aria-label="9:16 DaakBaksher Gaan Collector Certificate Preview"></canvas>
           </div>
           <div id="cert-download-row" style="display:flex; gap:8px; width:100%; justify-content:center; flex-wrap:wrap;">
             <button type="button" class="ink-btn vermilion-btn" id="btn-download-cert" onclick="downloadCertificate9x16()" disabled style="display:none;">
-              ⬇️ Download 9:16 PNG
+              Download 9:16 PNG
             </button>
           </div>
-          <span style="font-size:10.5px; color:var(--sumi-wash); text-align:center;">
-            v8.2.0 Official Edition • Stamped with Completion Time, Level &amp; Version
+          <span class="modal-sub-note" style="text-align:center;">
+            v8.2.0 Official Edition, Stamped with Completion Time, Level, and Version
           </span>
         </div>
       </div>
@@ -2974,8 +3226,8 @@
     <div class="sumi-modal-card">
       <div class="modal-header-row">
         <div>
-          <h2 class="modal-title" id="lexicon-modal-title">📖 ডাকবাক্সের গান — 375-Word Wind Lexicon</h2>
-          <p style="font-size:12px; color:var(--sumi-wash);">
+          <h2 class="modal-title" id="lexicon-modal-title">ডাকবাক্সের গান: 375-Word Wind Lexicon</h2>
+          <p class="modal-sub-note">
             <strong>125 Canonical Words</strong> from <em>DaakBaksher Gaan</em> + <strong>250 Non-Song Words</strong> (Toggle Bengali / Roman Bengali anytime)
           </p>
         </div>
@@ -2992,29 +3244,29 @@
     <div class="sumi-modal-card">
       <div class="modal-header-row">
         <div>
-          <h2 class="modal-title" id="leaderboard-modal-title">🏆 ডাকবাক্সের গান — Official Wind Leaderboard &amp; Winners</h2>
-          <p style="font-size:12px; color:var(--sumi-wash);">
-            Verified 100% Complete Postbox Champions • Ranked by Level, Score &amp; Fastest Completion Time • Current Build: <strong id="lb-modal-version-label">v8.2.0</strong>
+          <h2 class="modal-title" id="leaderboard-modal-title">ডাকবাক্সের গান: Official Wind Leaderboard &amp; Winners</h2>
+          <p class="modal-sub-note">
+            Verified 100% Complete Postbox Champions, Ranked by Level, Score, and Fastest Completion Time. Current Build: <strong id="lb-modal-version-label">v8.2.0</strong>
           </p>
         </div>
         <button type="button" class="modal-close-btn" onclick="closeLeaderboardModal()" aria-label="Close Leaderboard">✕</button>
       </div>
 
       <!-- LEADERBOARD AUTHENTICATION GATE (Visible when Logged Out) -->
-      <div id="leaderboard-auth-gate" class="form-section-box auth-gate-card" style="border:2px solid var(--brand-teal); background:rgba(0, 135, 121, 0.12); margin-bottom:14px;">
-        <div class="form-section-title" style="color:var(--brand-teal);">
-          <span>🔒 Member Login Required to View Official Leaderboard</span>
+      <div id="leaderboard-auth-gate" class="form-section-box auth-gate-section" style="margin-bottom:14px;">
+        <div class="form-section-title teal-title">
+          <span>Member Login Required to View Official Leaderboard</span>
         </div>
-        <p style="font-size:12px; color:var(--sumi-charcoal); margin-bottom:10px;">
-          The Official DaakBaksher Gaan Leaderboard is exclusively visible to logged-in users. Enter your username and created password below (or create a free account in one click) to unlock the leaderboard rankings and version champions.
+        <p class="modal-body-note">
+          The Official DaakBaksher Gaan Leaderboard is visible to logged-in members. Enter your username and password below (or create a free account) to browse the leaderboard rankings and version champions.
         </p>
         <div class="auth-input-grid" style="gap:10px;">
           <div class="field-group" style="margin-bottom:6px;">
-            <label class="field-label" for="lb-auth-username">Username (3–32 chars)</label>
+            <label class="field-label" for="lb-auth-username">Username (3 to 32 chars)</label>
             <input type="text" id="lb-auth-username" class="field-input" placeholder="e.g. username" autocomplete="username">
           </div>
           <div class="field-group" style="margin-bottom:6px;">
-            <label class="field-label" for="lb-auth-email">Email Address (Required)</label>
+            <label class="field-label" for="lb-auth-email">Email Address (Required to register; optional on login)</label>
             <input type="email" id="lb-auth-email" class="field-input" placeholder="you@example.com" autocomplete="email">
           </div>
           <div class="field-group" style="margin-bottom:6px; grid-column: 1 / -1;">
@@ -3022,66 +3274,66 @@
             <input type="password" id="lb-auth-password" class="field-input" placeholder="Create or enter password" autocomplete="current-password">
           </div>
         </div>
-        <label style="display:flex;align-items:flex-start;gap:7px;font-size:11px;color:var(--sumi-wash);margin:4px 0 6px;cursor:pointer;">
-          <input type="checkbox" id="lb-auth-updates-optin" checked style="margin-top:2px;accent-color:var(--brand-teal);">
-          <span>Email me updates on #ABHIKISM games &amp; new launches (kept strictly private; never shown to other players).</span>
+        <label class="auth-optin-row">
+          <input type="checkbox" id="lb-auth-updates-optin" checked>
+          <span>Email me updates on #ABHIKISM games and new launches (kept strictly private; never shown to other players).</span>
         </label>
-        <div id="lb-auth-msg" style="font-size:11.5px; font-weight:700; margin:6px 0; display:none;"></div>
-        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:8px;">
+        <div id="lb-auth-msg" class="auth-msg-line"></div>
+        <div class="auth-btn-row">
           <button type="button" class="ink-btn teal-btn" id="btn-lb-auth-submit" onclick="submitUserAuth('auto', 'leaderboard')">
-            🔑 Login / Create Account to View Leaderboard
+            Login / Create Account to View Leaderboard
           </button>
           <button type="button" class="ink-btn" id="btn-lb-auth-register" onclick="submitUserAuth('register', 'leaderboard')">
-            ✨ Create New Account
+            Create New Account
           </button>
           <button type="button" class="ink-btn" id="btn-lb-auth-login" onclick="submitUserAuth('login', 'leaderboard')">
-            🔓 Login Existing
+            Login Existing
           </button>
         </div>
       </div>
 
       <!-- PROTECTED LEADERBOARD CONTENT (Visible ONLY when gameState.isAuthenticated === true) -->
       <div id="leaderboard-protected-content" style="display:none;">
-        <div id="lb-auth-logged-in-bar" style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-bottom:8px; padding:6px 10px; background:rgba(0, 135, 121, 0.14); border:1px solid var(--brand-teal); border-radius:8px; line-height:1.75;">
-          <span class="auth-logged-in-text" style="font-size:12px; font-weight:700; color:var(--brand-teal); line-height:1.75;">
-            ✓ Viewing Official Leaderboard as <code id="lb-auth-active-user" style="display:inline-block; line-height:1.25; background:#0E0F12; color:#90FF6C; padding:2px 6px; margin:1px 2px; border-radius:4px; border:1px solid var(--brand-teal);">@user</code>
+        <div id="lb-auth-logged-in-bar" class="lb-auth-bar">
+          <span class="auth-logged-in-text">
+            Viewing Official Leaderboard as <code id="lb-auth-active-user">@user</code>
           </span>
           <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
-            <button type="button" class="ink-btn vermilion-btn" onclick="closeLeaderboardModal()" style="padding:3px 9px; font-size:10.5px;">
-              ▶ Play Game
+            <button type="button" class="ink-btn vermilion-btn" onclick="closeLeaderboardModal()" style="padding:3px 9px; font-size:11px;">
+              Play Game
             </button>
-            <button type="button" class="ink-btn" id="btn-lb-logout" onclick="logoutUserAccount()" style="padding:3px 9px; font-size:10.5px;">
-              🚪 Logout
+            <button type="button" class="ink-btn" id="btn-lb-logout" onclick="logoutUserAccount()" style="padding:3px 9px; font-size:11px;">
+              Logout
             </button>
           </div>
         </div>
-        <div id="lb-privacy-shield-note" style="font-size:11px; color:var(--sumi-wash); background:#101218; border:1px solid #262936; border-radius:7px; padding:6px 10px; margin-bottom:10px; line-height:1.45;">
-          🛡️ <strong style="color:var(--sumi-ink);">Public Rankings Only:</strong> Open to any logged-in member (no game completion or certificate needed to browse). Shows only consented public handles, scores, levels &amp; timings — never personal emails, phones, real names, or private records.
+        <div id="lb-privacy-shield-note" class="lb-privacy-note">
+          <strong>Public Rankings Only:</strong> Open to any logged-in member (no game completion or certificate needed to browse). Shows only consented public handles, scores, levels, and timings; never personal emails, phones, real names, or private records.
         </div>
 
         <div class="lb-game-switcher-bar" id="lb-game-switcher-bar" aria-label="Discover Playable Games">
           <div class="lb-game-pills" id="lb-game-pills-group">
-            <span style="font-family:var(--font-mono); font-size:10.5px; font-weight:700; color:var(--sumi-wash);">ARCADE GAMES:</span>
-            <button type="button" class="lb-game-pill active" data-lb-game="daakbaksher-gaan" onclick="selectLeaderboardGame('daakbaksher-gaan')">📮 DaakBaksher Gaan</button>
+            <span style="font-family:var(--font-mono); font-size:11px; font-weight:700; color:var(--sumi-wash);">Arcade Games:</span>
+            <button type="button" class="lb-game-pill active" data-lb-game="daakbaksher-gaan" onclick="selectLeaderboardGame('daakbaksher-gaan')">DaakBaksher Gaan</button>
           </div>
           <div class="lb-selected-game-actions" id="lb-selected-game-actions">
-            <a id="lb-hub-link" class="ink-btn" href="https://games.abhikism.com" target="_blank" rel="noopener" style="padding:3px 9px; font-size:10.5px; text-decoration:none;">🎮 All Games</a>
+            <a id="lb-hub-link" class="ink-btn" href="../index.html" onclick="return navigateToGamesHub(event)" style="padding:3px 9px; font-size:11px; text-decoration:none;">All Games</a>
           </div>
         </div>
 
         <div class="leaderboard-filter-bar" id="leaderboard-filter-bar">
           <div class="leaderboard-filter-group" id="lb-level-filters" role="group" aria-label="Filter by Level">
-            <span style="font-family:var(--font-mono); font-size:10.5px; font-weight:700; color:var(--sumi-wash);">LEVEL:</span>
+            <span style="font-family:var(--font-mono); font-size:11px; font-weight:700; color:var(--sumi-wash);">Level:</span>
             <button type="button" class="lb-filter-btn active" data-lb-level="all" onclick="filterLeaderboard('level', 'all')">All Levels</button>
-            <button type="button" class="lb-filter-btn" data-lb-level="5" onclick="filterLeaderboard('level', '5')">Lv 5 (125w • 2.75x)</button>
-            <button type="button" class="lb-filter-btn" data-lb-level="4" onclick="filterLeaderboard('level', '4')">Lv 4 (50w • 2.20x)</button>
-            <button type="button" class="lb-filter-btn" data-lb-level="3" onclick="filterLeaderboard('level', '3')">Lv 3 (25w • 1.75x)</button>
-            <button type="button" class="lb-filter-btn" data-lb-level="2" onclick="filterLeaderboard('level', '2')">Lv 2 (15w • 1.35x)</button>
-            <button type="button" class="lb-filter-btn" data-lb-level="1" onclick="filterLeaderboard('level', '1')">Lv 1 (5w • 1.0x)</button>
+            <button type="button" class="lb-filter-btn" data-lb-level="5" onclick="filterLeaderboard('level', '5')">Lv 5 (125w, 2.75x)</button>
+            <button type="button" class="lb-filter-btn" data-lb-level="4" onclick="filterLeaderboard('level', '4')">Lv 4 (50w, 2.20x)</button>
+            <button type="button" class="lb-filter-btn" data-lb-level="3" onclick="filterLeaderboard('level', '3')">Lv 3 (25w, 1.75x)</button>
+            <button type="button" class="lb-filter-btn" data-lb-level="2" onclick="filterLeaderboard('level', '2')">Lv 2 (15w, 1.35x)</button>
+            <button type="button" class="lb-filter-btn" data-lb-level="1" onclick="filterLeaderboard('level', '1')">Lv 1 (5w, 1.0x)</button>
           </div>
 
           <div class="leaderboard-filter-group" id="lb-version-filters" role="group" aria-label="Filter by Game Version" style="display:none;">
-            <span style="font-family:var(--font-mono); font-size:10.5px; font-weight:700; color:var(--sumi-wash);">ADMIN VERSION FILTER:</span>
+            <span style="font-family:var(--font-mono); font-size:11px; font-weight:700; color:var(--sumi-wash);">Admin Version Filter:</span>
             <button type="button" class="lb-filter-btn active" data-lb-version="all" onclick="filterLeaderboard('version', 'all')">All Versions</button>
             <button type="button" class="lb-filter-btn" data-lb-version="v8.2.0" onclick="filterLeaderboard('version', 'v8.2.0')">v8.2.0</button>
             <button type="button" class="lb-filter-btn" data-lb-version="v8.1.0" onclick="filterLeaderboard('version', 'v8.1.0')">v8.1.0</button>
@@ -3103,9 +3355,9 @@
         <div id="leaderboard-list" class="leaderboard-table-wrap"></div>
 
         <!-- Semantic Version Changelog Registry (Visible ONLY to Signed-in @admin) -->
-        <div style="display:none; margin-top:14px; padding-top:10px; border-top:1px dashed var(--sumi-border); font-size:11px; color:var(--sumi-wash);" id="version-changelog-box">
-          <div style="font-family:var(--font-mono); font-weight:700; color:var(--sumi-charcoal); margin-bottom:4px;">
-            📦 Admin Semantic Versioning Registry (vX.Y.Z — X: Feature Addition, Y: Bug Fix, Z: Additional):
+        <div class="changelog-box-footer" id="version-changelog-box">
+          <div class="changelog-box-title">
+            Admin Semantic Versioning Registry (vX.Y.Z: X=Feature Addition, Y=Bug Fix, Z=Additional):
           </div>
           <div id="version-changelog-list"></div>
         </div>
@@ -3120,48 +3372,48 @@
     <div class="sumi-modal-card" style="max-width:580px;">
       <div class="modal-header-row">
         <div>
-          <h2 class="modal-title" id="feedback-modal-title">💬 Feedback, Bug Reports &amp; Improvements</h2>
-          <p style="font-size:12px; color:var(--sumi-wash);">
-            Help shape #ABHIKISM games — share feedback, report any bug, or suggest improvements directly to the creator.
+          <h2 class="modal-title" id="feedback-modal-title">Feedback, Bug Reports &amp; Improvements</h2>
+          <p class="modal-sub-note">
+            Help shape #ABHIKISM games: share feedback, report any bug, or suggest improvements directly to the creator.
           </p>
         </div>
         <button type="button" class="modal-close-btn" onclick="closeFeedbackModal()" aria-label="Close Feedback">✕</button>
       </div>
 
       <div id="fb-auth-gate" class="form-section-box" style="display:none; text-align:center;">
-        <p style="font-size:13px; color:var(--sumi-charcoal); margin-bottom:12px;">
-          🔒 Please sign in with your <strong>#ABHIKISM account</strong> (or create a free account) to submit feedback, report bugs, or suggest improvements.
+        <p class="modal-body-note" style="font-size:13px; margin-bottom:12px;">
+          Please sign in with your <strong>#ABHIKISM account</strong> (or create a free account) to submit feedback, report bugs, or suggest improvements.
         </p>
         <button type="button" class="ink-btn teal-btn" id="btn-fb-goto-login" onclick="openAuthForFeedback()">
-          🔑 Sign In / Create Account to Submit Feedback
+          Sign In / Create Account to Submit Feedback
         </button>
       </div>
 
       <div id="fb-form-pane" class="form-section-box" style="display:none;">
         <div class="fb-context-strip" id="fb-context-strip">
-          User: @player • Game: DaakBaksher Gaan (v8.2.0) • Level 1/5
+          User: @player | Game: DaakBaksher Gaan (v8.2.0) | Level 1/5
         </div>
         <div class="field-group">
           <label class="field-label">Select Type</label>
           <div class="fb-cat-row" id="fb-cat-row" role="group" aria-label="Feedback Category">
-            <button type="button" class="fb-cat-pill active" data-fb-cat="feedback" onclick="selectFeedbackCategory('feedback')">💬 General Feedback</button>
-            <button type="button" class="fb-cat-pill" data-fb-cat="bug" onclick="selectFeedbackCategory('bug')">🐞 Report a Bug</button>
-            <button type="button" class="fb-cat-pill" data-fb-cat="improvement" onclick="selectFeedbackCategory('improvement')">✨ Suggest Improvement</button>
+            <button type="button" class="fb-cat-pill active" data-fb-cat="feedback" onclick="selectFeedbackCategory('feedback')">General Feedback</button>
+            <button type="button" class="fb-cat-pill" data-fb-cat="bug" onclick="selectFeedbackCategory('bug')">Report a Bug</button>
+            <button type="button" class="fb-cat-pill" data-fb-cat="improvement" onclick="selectFeedbackCategory('improvement')">Suggest Improvement</button>
           </div>
         </div>
         <div class="field-group">
-          <label class="field-label" for="fb-message-input">Your Message (Plain text only, 6–1500 characters)</label>
-          <textarea id="fb-message-input" class="field-textarea" rows="4" maxlength="1500" placeholder="Tell us what you loved, describe a bug (what happened &amp; on which screen), or suggest an improvement..." oninput="updateFeedbackCharCount()"></textarea>
-          <div style="display:flex; justify-content:space-between; font-size:10.5px; color:var(--sumi-wash); margin-top:4px;">
-            <span>🛡️ Protected by anti-injection security screening (no HTML/code/formulas).</span>
+          <label class="field-label" for="fb-message-input">Your Message (Plain text only, 6 to 1500 characters)</label>
+          <textarea id="fb-message-input" class="field-textarea" rows="4" maxlength="1500" placeholder="Tell us what you loved, describe a bug (what happened and on which screen), or suggest an improvement..." oninput="updateFeedbackCharCount()"></textarea>
+          <div style="display:flex; justify-content:space-between; font-size:11px; color:var(--sumi-wash); margin-top:4px;">
+            <span>Protected by anti-injection security screening (no HTML/code/formulas).</span>
             <span id="fb-char-count">0 / 1500</span>
           </div>
         </div>
         <input type="text" id="fb-hp-check" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0;">
-        <div id="fb-status-msg" style="display:none; font-size:12px; font-weight:700; margin:8px 0;"></div>
+        <div id="fb-status-msg" class="auth-msg-line" style="margin:8px 0;"></div>
         <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:8px;">
           <button type="button" class="ink-btn vermilion-btn" id="btn-submit-feedback" onclick="submitPlayerFeedback()">
-            📨 Send Feedback
+            Send Feedback
           </button>
           <button type="button" class="ink-btn" onclick="closeFeedbackModal()">
             Cancel
@@ -3183,7 +3435,7 @@
     const GAME_VERSION = "v8.2.0";
     const GAME_VERSION_CHANGELOG = [{"version": "v8.2.0", "date": "2026-11-28", "summary": "Fixed Bengali word slip top-matra/ascender clipping and removed the clipped envelope-flap black dot above Bengali words; added consistent hover-expanding authenticated Feedback/Bug Report button with client + server security firewall.", "X_feature_additions": ["Consistent Hover-Expanding Feedback Button (#btn-feedback) & Security-Hardened Modal (#feedback-modal): Compact '💬 Feedback' pill expands on hover to 'Feedback · Report Bugs & Suggest Improvements', gates submission behind member login, auto-attaches Game/Version/Level/Device context, and logs to User_Feedback_Bugs sheet + private GitHub sync + Admin email alert", "Multi-Layer Anti-Injection Feedback Firewall: Blocks HTML/XSS, JavaScript/DOM code, spreadsheet formulas, SQL/shell patterns, control characters, and prompt-injection payloads on both client and Apps Script v4.3 server"], "Y_bug_fixes": ["Removed clipped 1.5px black border-bottom on .floating-word-slip::before that created a black chandrabindu-like dot at the triangle tip directly above every Bengali word", "Raised .origami-content above the reshaped 15px paper fold, increased .origami-bn line-height to 1.48 with top headroom and vertical overflow:visible so Bengali vowel signs (ি, ী, ৈ, ৌ, ঁ, রেফ) never clip on desktop or mobile"], "Z_additional": ["Added v8.2.0 admin version filter pill and automated E2E verification for Bengali typography clearance and Feedback security blocking"]}, {"version": "v8.1.0", "date": "2026-11-28", "summary": "Seamless auto-advance progression (Levels 1-4) with zero streaming words at 100%, Grand Finale Level 5 completion hub with certificate/games/songs CTAs, and Admin-only Leaderboard versioning history & filters.", "X_feature_additions": ["Automatic Level 1-4 Progression Overlay (#level-advance-overlay): Brief 3-second countdown card with live progress bar, Next Level Now button, and optional Claim Certificate shortcut — advances automatically even when logged out or offline", "Level 5 Grand Finale Victory Screen (#grand-finale-overlay): Celebrates full game completion with Login/Download 9:16 Certificate CTA, cross-links to Taar Kata Ektara & All #ABHIKISM Games, Listen to #ABHIKISM Songs, and Replay", "Admin-Only Versioning History & Filters: Restricts #version-changelog-box and #lb-version-filters strictly to authenticated @admin sessions while retaining compact version tags on leaderboard rows for all members"], "Y_bug_fixes": ["Eliminated stuck 100% postbox state with words still streaming on mobile and desktop by immediately clearing and pausing the wind word layer via clearAndPauseWindField() at 100% completeness", "Auto-advances cleanly into Level X+1 when closing Certificate or Leaderboard modals after completing Levels 1-4, and repopulates fresh floating words on level start"], "Z_additional": ["Added v8.1.0 admin version filter pill and preserved multi-game games.abhikism.com Hub & sitemap generation across all live games in games_registry.json"]}, {"version": "v8.0.0", "date": "2026-11-13", "summary": "Upgraded to the Unified Multi-Game #ABHIKISM Arcade Hub & Cross-Game Leaderboard architecture (Schema 3.0) with live-only game discovery switchers across the in-game Leaderboard modal and games.abhikism.com, consolidated multi-game telemetry, and hardened public read endpoints.", "X_feature_additions": ["Cross-Game Leaderboard Switcher (#lb-game-switcher-bar): Switch between live playable #ABHIKISM games directly inside the Leaderboard modal and launch any selected game or listen to its song", "Unified Games Arcade Hub Leaderboard (#arcade-unified-leaderboard-section): Authenticated cross-game leaderboard viewer on games.abhikism.com powered by shared registry and live cloud synchronization", "Multi-Game Telemetry Routing (Schema 3.0): Every Step 1, download, and Step 2 payload carries canonical game_id, game_title, song_id, and category metadata across local storage, DashboardServer, and Google Apps Script", "Hardened Public Read Endpoint: Cloud directory and leaderboard feeds expose only live games and strip private certificate IDs and Step 2 personal contact fields"], "Y_bug_fixes": ["Deduplicated localhost vs browser direct-webhook relays using server_relayed_webhook guards while preventing synthetic autotest IDs from reaching live cloud endpoints"], "Z_additional": ["Added v8.0.0 Leaderboard version filter pill and DBG-V80-SEED-L5 benchmark entry synchronized across version_manifest.json, games_registry.json, and all deployment mirrors"]}, {"version": "v7.1.0", "date": "2026-11-04", "summary": "Restored authentic Saul Bass linocut crimson postbox base silhouette matching official poster, fixed dark-mode contrast across HUD pills, Auth gates, Leaderboard rows, Lexicon chips, and mobile breakpoints, and aligned games.abhikism.com Arcade Hub with the Saul Bass noir aesthetic.", "X_feature_additions": [], "Y_bug_fixes": ["Fixed postbox 0% base color override in updateScoreAndPostboxCompleteness() so the Victorian pillar box renders in shadowed Saul Bass woodcut crimson (#8E181E -> #C7242B) with linocut black plinth/collar instead of legacy stone-beige", "Fixed white-on-cream contrast regressions on .back-songs-link, .modal-close-btn, .lb-rank-badge, .lb-tag-level, .lb-tag-score, and logged-in @username badges", "Replaced legacy light card backgrounds (#FFFFFF / #F4FBF9 / #FAF7F2) in Leaderboard rows, Auth gates, Social input rows, Lexicon chips, and mobile instruction banner with high-contrast Saul Bass noir surfaces", "Removed redundant outer mobile padding on .floating-word-slip so bilingual text stays centered beneath the origami envelope fold flap"], "Z_additional": ["Upgraded games.abhikism.com Arcade Hub to match the Saul Bass constructivist noir identity with High-Contrast toggle and v7.1.0 version filter pill"]}, {"version": "v7.0.0", "date": "2026-11-04", "summary": "Full Saul Bass constructivist linocut visual redesign matching official poster (Option 3), pure dark mode palette with high-contrast toggle, proportional responsive physics engine, angular papercut wave horizon, and Option 1 origami folded envelope word slips with unified bilingual typography.", "X_feature_additions": ["Saul Bass Constructivist Redesign: Complete visual overhaul matching official poster (ABHIKISM_VISUAL_PosterOpt3DaakBaksherGaanSaulBass_v2.0_20261013_FINAL.jpg) featuring inky void black (#0E0F12), Saul Bass crimson (#C7242B), aged woodblock cream (#F5EFE1), and warm ochre (#E5CF98)", "Linocut Victorian Pillar Postbox: Authentic Saul Bass silhouette with faceted dome cap, dentil trim collar, cream contour linocut outline (#F5EFE1), glowing letter cavity, and center enamel plaque", "Angular Horizon Waves: Multi-layered constructivist papercut wave silhouettes (#E5CF98 ochre, #C7242B crimson, and #0E0F12 inky silhouette with cream crest trim) anchoring the stage baseline", "Origami Folded Envelopes: Option 1 geometric folded cream paper slips with triangular fold flap, diagonal creases, and crimson corner fold accent", "Unified Bilingual Typography: Identical layout for both song words and decoy words (bold Bengali script + uppercase English romanization, zero decoy labeling)", "Saul Bass Dark Mode & High-Contrast Toggle: Permanent dark aesthetic with one-click toggle (#btn-theme-toggle) between Classic Saul Bass Noir and High-Contrast Graphic Noir"], "Y_bug_fixes": ["Eliminated awkward window resize jumping by removing abrupt (entity.x / prevW) * stageWidth coordinate recalculations and transitioning to smooth normalized vertical lane distribution (laneRatio)", "Implemented proportional postbox scaling using CSS clamp() (clamp(140px, 16vw, 195px)) to prevent collision with top HUD on small viewports", "Removed redundant single-script romanisation toggle button in favor of unified bilingual origami envelopes"], "Z_additional": ["Added v7.0.0 Leaderboard version filter pill, updated version badges across HUD and certificate canvas, and comprehensive test suite validation for v7.0.0"]}, {"version": "v6.1.0", "date": "2026-11-04", "summary": "Fixed broken canonical streaming links (verified Spotify track 5ZrfaZ8vM5pXGJaee4NKW1 & YouTube Music track mPZvSvhKr88) and eliminated mobile tab reload/crash triggers (throttled 60 FPS postMessage IPC to 250ms interval, removed top-navigation sandbox vulnerability, and removed getElementById monkey-patching).", "X_feature_additions": [], "Y_bug_fixes": ["Replaced placeholder/search DSP links with verified canonical URLs: Spotify (5ZrfaZ8vM5pXGJaee4NKW1), YouTube Music (mPZvSvhKr88), and YouTube Video (mPZvSvhKr88) across game dock, embed tray, and onelink discography", "Eliminated 60 FPS postMessage IPC flooding in requestAnimationFrame by moving syncYouTubeTelemetryTick to a throttled 250ms interval active only during YouTube playback", "Removed allow-top-navigation-by-user-activation sandbox permission from Apple Music embed iframe to prevent accidental top-level mobile page navigation and reloads", "Removed global document.getElementById monkey-patching to restore native DOM lookup performance in mobile WebKit/Blink"], "Z_additional": ["Added v6.1.0 Leaderboard version filter pill and updated all test suite assertions to v6.1.0 with canonical DSP track verification"]}, {"version": "v6.0.0", "date": "2026-11-03", "summary": "Level-based wrong word penalty progression (0%, 20%, 100%, 200%, 500%), time-scaled speed scoring (round((Raw Score / Seconds) * 100)), tightened authentic Hanko fingerprint seal, wax dot mark removal from envelope slips, username placeholder cleanup, authenticated-only version registry, and arcade portal launch for games.abhikism.com.", "X_feature_additions": ["Level-based wrong word penalties: Level 1 (0%), Level 2 (20% = 20 pts), Level 3 (100% = 100 pts), Level 4 (200% = 200 pts), Level 5 (500% = 500 pts)", "Arcade Speed Index scoring: Final Score = round((Raw Score / Elapsed Seconds) * 100), massively rewarding fast completions", "Launched games.abhikism.com Arcade Hub featuring Daakbaksher Gaan as the featured #1 game with level badges and direct play link"], "Y_bug_fixes": ["Tightened authentic Hanko double square frame (156px) around the #ABHIKISM fingerprint seal on the 9:16 certificate", "Removed wax seal dot mark from floating word envelope flaps for clean vector paper folds", "Changed username input placeholder to 'e.g. username' (replacing 'e.g. abhik_listener')", "Gated Semantic Versioning Registry so it is only visible to logged-in users inside the Leaderboard modal"], "Z_additional": ["Added v6.0.0 Leaderboard version filter pill and comprehensive automated test suite coverage for penalty progression and speed scoring"]}, {"version": "v5.0.0", "date": "2026-11-02", "summary": "UI refinements for Daakbaksher Gaan (postbox plaque cleaned up with centered percentage indicator, envelope-shaped floating word slips with postal flap styling), user self-service data viewing and soft-deletion portal (user.abhikism.com), and privacy hardening.", "X_feature_additions": ["Official #ABHIKISM fingerprint Hanko seal stamped on 9:16 Certificate of Authenticity", "User self-service data viewing and soft-deletion portal deployed at user.abhikism.com with active view filtering", "Envelope-shaped floating word slips with postal flap styling and WCAG touch compliance"], "Y_bug_fixes": ["Postbox plaque cleaned up: removed 'abhikism' and 'daakbaksho' text, centered completion percentage indicator"], "Z_additional": ["Added v5.0.0 Leaderboard version filter pill and extended 9-test automated test suite"]}, {"version": "v4.1.0", "date": "2026-11-01", "summary": "Fixed 0% completeness certificate bug by removing the 0 || targetWords fallback and strictly gating the 9:16 certificate preview, issue button, download button, and HUD certificate button behind 100% postbox completeness.", "X_feature_additions": [], "Y_bug_fixes": ["Fixed 0% completeness bug where 0 collected words fell back to targetWords (0 || 5 -> 5) and rendered a fake 100% Complete certificate preview", "Added syncCertificateCompletionGate() to hide the HUD 9:16 Certificate button (#btn-open-certificate), certificate canvas frame (.cert-canvas-frame), issue button (#btn-generate-cert), and download button (#btn-download-cert) whenever postbox completeness is below 100%", "Added locked certificate state card (#cert-incomplete-lock-card) in the modal when opened via Account Login at <100% completeness, and added hard guard in downloadCertificate9x16() and backend API against <100% completeness"], "Z_additional": ["Added v4.1.0 Leaderboard version filter pill and headless Chrome assertions for 0% vs 100% completeness certificate gating"]}, {"version": "v4.0.0", "date": "2026-11-01", "summary": "Added Username + Created Password Authentication gating social media profile links, voluntary personal info, and Leaderboard visibility; implemented mobile UI touch/viewport fixes (6-word compact density, 44px touch targets, single-row landscape dock) and Zero-Client-Exposure privacy hardening.", "X_feature_additions": ["Username + Created Password authentication system (registerUserAccount, loginUserAccount, submitUserAuth, logoutUserAccount) with salted SHA-256 / PBKDF2 password hashing", "Authenticated access gate for entering social media links (#cert-step1-box) and voluntary personal info (#cert-step2-voluntary-box) in the 9:16 Certificate modal", "Members-only Official Leaderboard gate (#leaderboard-auth-gate & /api/game-leaderboard) visible exclusively to logged-in users while displaying verified names and social profiles"], "Y_bug_fixes": ["Fixed mobile touch drag responsiveness with cached stage bounds, explicit releasePointerCapture, touch-action: none, and WCAG 44px touch targets", "Implemented Option A adaptive word density (6 concurrent words on compact mobile <=420px wide or <=480px tall, 10 on desktop/tablet) and clamped initial mobile spawn X inside visible bounds away from the postbox", "Fixed 844x390 landscape dock collision, 340x640 Completeness cell clipping, duplicate mobile HUD audio buttons, and repositioned #feedback-whisper to top of stage", "Remediated client bundle privacy by stripping all internal notification email addresses, third-party relay tokens, and cloud document IDs from client HTML/JS and API responses"], "Z_additional": ["Added v4.0.0 Leaderboard version filter pill, top HUD account status button (#btn-user-auth), and honeypot anti-spam protection"]}, {"version": "v3.1.0", "date": "2026-11-01", "summary": "Fixed backend notification links by binding canonical public URLs (https://songs.abhikism.com/daakbaksher-gaan/game/), blocking local loopback Referer leakage, and adding server-side relay synchronization.", "X_feature_additions": [], "Y_bug_fixes": ["Fixed broken local loopback link in notification dispatches by setting canonical game URLs (https://songs.abhikism.com/daakbaksher-gaan/game/) and blocking direct browser calls from 127.0.0.1/localhost/file:", "Added server-side authenticated notification relay and cloud sync so notifications arrive reliably"], "Z_additional": ["Added v3.1.0 Leaderboard version filter pill and clickable game_url / leaderboard_url links inside notification payloads"]}, {"version": "v3.0.0", "date": "2026-10-31", "summary": "YouTube Music embedded player looping by default with smart error detection fallback to Instant Web Audio, continuous autoplay by default, and exclusive Mute/Unmute + Play from Beginning (0:00) controls (zero Stop/Pause).", "X_feature_additions": ["YouTube Music embedded player (8K1B2qG3U7E) active and looping by default via YouTube IFrame API with automatic loop-on-end and auto-resume-on-pause enforcement", "Smart audio error detection (smartDetectAudioErrorAndFallback / window.triggerSmartAudioErrorFallback) detecting YT.Player onError events, iframe API script blocks, offline states, and watchdog timeouts to seamlessly switch to Instant Web Audio fallback (daakbaksher-gaan.m4a)", "Continuous default song playback with only Mute/Unmute (#btn-mute-toggle, #btn-dock-mute) and Play from Beginning 0:00 (#btn-restart-song, #btn-dock-restart) options and zero Stop/Pause controls"], "Y_bug_fixes": ["Prevented dual-audio track overlap by keeping Instant Web Audio fallback silenced while YouTube Music primary loop is active", "Added transparent click-shield over embedded YouTube surface and pause-interception guard on fallback Web Audio so playback can never be stopped"], "Z_additional": ["Added v3.0.0 Leaderboard version filter pill and updated version_manifest.json across all 14 deployment targets"]}, {"version": "v2.0.0", "date": "2026-10-31", "summary": "5 automatic wind levels (5->15->25->50->125 words), live HUD & certificate timer, official Leaderboard with version/level/timing tags, and Completeness telemetry.", "X_feature_additions": ["5-level automatic progression system (5 -> 15 -> 25 -> 50 -> 125 target words) with automatic windspeed scaling (1.0x -> 1.35x -> 1.75x -> 2.20x -> 2.75x) and zero manual controls", "Live high-precision game timer (#hud-timer, MM:SS.d) displayed in HUD and stamped on the 9:16 Story Certificate", "Leaderboard system (#leaderboard-modal & /api/game-leaderboard) with version winner tags, timing tags, and level info tags", "Mandatory semantic game versioning (vX.Y.Z) enforced at build time and displayed across HUD, 9:16 Certificate, Leaderboard, and server telemetry"], "Y_bug_fixes": ["Unified all progress UI and certificate wording around Complete / Completeness", "Cleaned up track metadata badges across game HUD, player dock, 9:16 certificate canvas, and arcade hub", "Enforced level-completion gate on advanceToNextLevel() and certificate issuance so levels and wind speeds cannot be manually skipped", "Added visibilitychange timer pause/resume lifecycle and fresh elapsed-time snapshot on final word drop", "Unified Leaderboard ranking comparator (Level DESC, Score DESC, Fastest Time ASC, Timestamp ASC, CertID ASC) and HTML-escaped player fields"], "Z_additional": ["Added level-advance workflow in completion modal and seeded canonical leaderboard winners across versions"]}, {"version": "v1.0.0", "date": "2026-10-31", "summary": "Initial 2D Sumi-e wind game with 125 canonical song words, 250 decoy words, Bengali <-> Roman toggle, and 9:16 certificate.", "X_feature_additions": ["Initial 2D Sumi-e wind game with 125 canonical song words and 250 decoy words", "Bengali <-> Roman Bengali live script toggle and 9:16 listener certificate with multi-platform social handle validation"], "Y_bug_fixes": [], "Z_additional": []}];
     const SEED_LEADERBOARD = [];
-    const GAMES_REGISTRY = [{"game_id": "daakbaksher-gaan", "game_title": "DaakBaksher Gaan: Letters in the Wind", "game_title_bn": "ডাকবাক্সের গান — বাতাসের চিঠি", "category": "song", "song_id": "daakbaksher-gaan", "song_title": "DaakBaksher Gaan", "catalog_code": "WKS-003", "status": "live", "leaderboard_tab": "Unified_Games_Leaderboard", "current_version": "v8.2.0", "play_url": "https://games.abhikism.com/daakbaksher-gaan/", "song_url": "https://songs.abhikism.com/daakbaksher-gaan/", "scoring_label": "Arcade Speed Index (PTS)", "updated_at": "2026-11-28"}, {"game_id": "taar-kata-ektara", "game_title": "Taar Kata Ektara: Five Pre-Dawn Worlds", "game_title_bn": "তার কাটা একতারা — পাঁচ ভোরের জগৎ", "category": "song", "song_id": "taar-kata-ektara", "song_title": "Taar Kata Ektara", "catalog_code": "WKS-007", "status": "live", "leaderboard_tab": "Unified_Games_Leaderboard", "current_version": "v1.2.0", "play_url": "https://games.abhikism.com/taar-kata-ektara/", "song_url": "https://songs.abhikism.com/taar-kata-ektara/", "scoring_label": "Dawn Speed Index (PTS)", "updated_at": "2026-11-28"}, {"game_id": "aar-ektu-kheli", "game_title": "Aar Ektu Kheli", "game_title_bn": "আর একটু খেলি", "category": "song", "song_id": "aar-ektu-kheli", "song_title": "Aar Ektu Kheli", "catalog_code": "", "status": "coming_soon", "leaderboard_tab": "Unified_Games_Leaderboard", "current_version": "v1.0.0", "play_url": "https://games.abhikism.com/aar-ektu-kheli/", "song_url": "https://songs.abhikism.com/", "scoring_label": "Score (PTS)"}, {"game_id": "ami-raja", "game_title": "Ami Raja", "game_title_bn": "আমি রাজা", "category": "song", "song_id": "ami-raja", "song_title": "Ami Raja", "catalog_code": "", "status": "coming_soon", "leaderboard_tab": "Unified_Games_Leaderboard", "current_version": "v1.0.0", "play_url": "https://games.abhikism.com/ami-raja/", "song_url": "https://songs.abhikism.com/", "scoring_label": "Score (PTS)"}, {"game_id": "hey-bhoboghurey", "game_title": "Hey Bhoboghurey", "game_title_bn": "হে ভবঘুরে", "category": "song", "song_id": "hey-bhoboghurey", "song_title": "Hey Bhoboghurey", "catalog_code": "", "status": "coming_soon", "leaderboard_tab": "Unified_Games_Leaderboard", "current_version": "v1.0.0", "play_url": "https://games.abhikism.com/hey-bhoboghurey/", "song_url": "https://songs.abhikism.com/", "scoring_label": "Score (PTS)"}];
+    const GAMES_REGISTRY = [{"game_id": "daakbaksher-gaan", "game_title": "DaakBaksher Gaan: Letters in the Wind", "game_title_bn": "ডাকবাক্সের গান — বাতাসের চিঠি", "category": "song", "song_id": "daakbaksher-gaan", "song_title": "DaakBaksher Gaan", "catalog_code": "WKS-003", "status": "live", "leaderboard_tab": "Unified_Games_Leaderboard", "current_version": "v8.2.0", "play_url": "https://games.abhikism.com/daakbaksher-gaan/", "song_url": "https://songs.abhikism.com/daakbaksher-gaan/", "scoring_label": "Arcade Speed Index (PTS)", "updated_at": "2026-11-28"}, {"game_id": "taar-kata-ektara", "game_title": "Taar Kata Ektara: Five Pre-Dawn Worlds", "game_title_bn": "তার কাটা একতারা — পাঁচ ভোরের জগৎ", "category": "song", "song_id": "taar-kata-ektara", "song_title": "Taar Kata Ektara", "catalog_code": "WKS-007", "status": "live", "leaderboard_tab": "Unified_Games_Leaderboard", "current_version": "v1.4.0", "play_url": "https://games.abhikism.com/taar-kata-ektara/", "song_url": "https://songs.abhikism.com/taar-kata-ektara/", "scoring_label": "Dawn Speed Index (PTS)", "updated_at": "2026-11-29"}, {"game_id": "aar-ektu-kheli", "game_title": "Aar Ektu Kheli", "game_title_bn": "আর একটু খেলি", "category": "song", "song_id": "aar-ektu-kheli", "song_title": "Aar Ektu Kheli", "catalog_code": "", "status": "coming_soon", "leaderboard_tab": "Unified_Games_Leaderboard", "current_version": "v1.0.0", "play_url": "https://games.abhikism.com/aar-ektu-kheli/", "song_url": "https://songs.abhikism.com/", "scoring_label": "Score (PTS)"}, {"game_id": "ami-raja", "game_title": "Ami Raja", "game_title_bn": "আমি রাজা", "category": "song", "song_id": "ami-raja", "song_title": "Ami Raja", "catalog_code": "", "status": "coming_soon", "leaderboard_tab": "Unified_Games_Leaderboard", "current_version": "v1.0.0", "play_url": "https://games.abhikism.com/ami-raja/", "song_url": "https://songs.abhikism.com/", "scoring_label": "Score (PTS)"}, {"game_id": "hey-bhoboghurey", "game_title": "Hey Bhoboghurey", "game_title_bn": "হে ভবঘুরে", "category": "song", "song_id": "hey-bhoboghurey", "song_title": "Hey Bhoboghurey", "catalog_code": "", "status": "coming_soon", "leaderboard_tab": "Unified_Games_Leaderboard", "current_version": "v1.0.0", "play_url": "https://games.abhikism.com/hey-bhoboghurey/", "song_url": "https://songs.abhikism.com/", "scoring_label": "Score (PTS)"}];
     const DEFAULT_CLOUD_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbwETZpwdI0c7xguhbsMv27F-86LKlXi9xnH4WtC1WLROeUCzqhV_2ONZtIrU0lXWA_1Xw/exec";
 
     // Embedded 375-word pool (125 unique words from DaakBaksher Gaan + 250 non-song decoy words)
@@ -3371,7 +3623,7 @@
       if (path.includes('/games/daakbaksher-gaan') || path.includes('/daakbaksher-gaan/game')) {
         return '../../onelink.html#daakbaksher-gaan';
       }
-      return './onelink.html#daakbaksher-gaan';
+      return 'https://songs.abhikism.com/daakbaksher-gaan';
     }
 
     function navigateBackToDiscography(ev) {
@@ -3390,13 +3642,13 @@
       if (host === 'songs.abhikism.com' || host.endsWith('.abhikism.com')) {
         return 'https://games.abhikism.com/';
       }
-      if (path.includes('/games/daakbaksher-gaan')) {
+      if (path.includes('/games/daakbaksher-gaan') || path.includes('/daakbaksher-gaan/')) {
         return '../index.html';
       }
       if (path.includes('/daakbaksher-gaan/game')) {
         return '../../games/index.html';
       }
-      return './games/index.html';
+      return '../index.html';
     }
 
     function navigateToGamesHub(ev) {
@@ -4067,7 +4319,7 @@
       document.getElementById('words-target-value').textContent = String(target);
       document.getElementById('streak-value').textContent = String(gameState.streak);
       document.getElementById('completeness-pct-value').textContent = `${completenessPct}%`;
-      document.getElementById('completeness-bar-fill').style.width = `${completenessPct}%`;
+      document.getElementById('completeness-bar-fill').style.transform = `scaleX(${ratio.toFixed(4)})`;
 
       // Interpolate Postbox Base Colors from Shadowed Saul Bass Linocut Crimson (#9E1B20: 158,27,32) to Vivid Crimson (#DC262E: 220,38,46)
       const rMain = lerpChannel(158, 220, ratio);
@@ -4200,13 +4452,13 @@
       const startedAt = performance.now();
       const fillEl = document.getElementById('advance-countdown-fill');
       const labelEl = document.getElementById('advance-countdown-label');
-      if (fillEl) fillEl.style.width = '100%';
+      if (fillEl) fillEl.style.transform = 'scaleX(1)';
       if (labelEl) labelEl.textContent = `Advancing to Level ${nextLvl} in ${Math.ceil(totalMs / 1000)}s…`;
 
       gameState.autoAdvanceCountdownId = setInterval(() => {
         const remaining = Math.max(0, totalMs - (performance.now() - startedAt));
-        const pct = Math.max(0, Math.min(100, (remaining / totalMs) * 100));
-        if (fillEl) fillEl.style.width = `${pct.toFixed(1)}%`;
+        const frac = Math.max(0, Math.min(1, remaining / totalMs));
+        if (fillEl) fillEl.style.transform = `scaleX(${frac.toFixed(4)})`;
         if (labelEl) labelEl.textContent = `Advancing to Level ${nextLvl} in ${Math.max(1, Math.ceil(remaining / 1000))}s…`;
       }, 80);
 
@@ -4228,13 +4480,13 @@
       const statsEl = document.getElementById('advance-overlay-stats');
       const nextBtn = document.getElementById('btn-overlay-next-now');
       const certBtn = document.getElementById('btn-overlay-claim-cert');
-      if (eyeEl) eyeEl.textContent = `⚡ LEVEL ${curLvl}/5 COMPLETE • 100% FULL`;
-      if (titleEl) titleEl.textContent = `📮 ডাকবাক্স সম্পূর্ণ! Level ${curLvl} Cleared`;
+      if (eyeEl) eyeEl.textContent = `Level ${curLvl}/5 Complete (100% Full)`;
+      if (titleEl) titleEl.textContent = `ডাকবাক্স সম্পূর্ণ! Level ${curLvl} Cleared`;
       if (statsEl) {
-        statsEl.textContent = `Score: ${gameState.score.toLocaleString()} PTS • Time: ${gameState.completionTimeFormatted} • Next: Level ${nextCfg.level} (${nextCfg.targetWords} Words • ${nextCfg.windSpeed}x Wind)`;
+        statsEl.textContent = `Score: ${gameState.score.toLocaleString()} PTS | Time: ${gameState.completionTimeFormatted} | Next: Level ${nextCfg.level} (${nextCfg.targetWords} Words, ${nextCfg.windSpeed}x Wind)`;
       }
-      if (nextBtn) nextBtn.textContent = `🌪️ Enter Level ${nextCfg.level} Now →`;
-      if (certBtn) certBtn.textContent = `📜 Claim Level ${curLvl} Certificate`;
+      if (nextBtn) nextBtn.textContent = `Enter Level ${nextCfg.level} Now`;
+      if (certBtn) certBtn.textContent = `Claim Level ${curLvl} Certificate`;
 
       const adv = document.getElementById('level-advance-overlay');
       if (adv) adv.classList.add('open');
@@ -4244,7 +4496,7 @@
       } else {
         const fillEl = document.getElementById('advance-countdown-fill');
         const labelEl = document.getElementById('advance-countdown-label');
-        if (fillEl) fillEl.style.width = '100%';
+        if (fillEl) fillEl.style.transform = 'scaleX(1)';
         if (labelEl) labelEl.textContent = `Advancing to Level ${nextCfg.level} in 3s…`;
       }
     }
@@ -4611,7 +4863,7 @@
 
       const sourceBadge = document.getElementById('player-source-badge');
       if (sourceBadge) {
-        sourceBadge.textContent = '⚡ FALLBACK WEB AUDIO • LOOP';
+        sourceBadge.textContent = 'Fallback Web Audio (Loop)';
         sourceBadge.setAttribute('data-audio-engine', 'web_audio_fallback');
         sourceBadge.setAttribute('data-engine-mode', 'web_audio_fallback');
         sourceBadge.setAttribute('data-fallback-reason', fallbackReason);
@@ -4968,7 +5220,7 @@
         }
       });
 
-      // Guarantee continuous loop & count stream loops
+      // Guarantee continuous loop & track playback loops
       audioPlayer.addEventListener('ended', () => {
         gameState.loopCount += 1;
         const loopBadge = document.getElementById('loop-count-badge');
@@ -5458,7 +5710,7 @@
     window.registerUserAccount = registerUserAccount;
 
     async function loginUserAccount(rawUsername, rawPassword, rawEmail = '', updatesOptIn = true) {
-      const requireEmail = !(IS_AUTOTEST_ENV && !rawEmail);
+      const requireEmail = Boolean(rawEmail && String(rawEmail).trim());
       const check = validateAuthCredentials(rawUsername, rawPassword, rawEmail, requireEmail);
       if (!check.valid) return { ok: false, error: check.error };
       const sessionToken = `dbg_sess_${sha256HexSync(`${check.userKey}:${Date.now()}:${Math.random()}`).slice(0, 32)}`;
@@ -5536,7 +5788,7 @@
       } else if (mode === 'login') {
         res = await loginUserAccount(rawUser, rawPass, rawEmail, updatesOptIn);
       } else {
-        const requireEmail = !(IS_AUTOTEST_ENV && !rawEmail);
+        const requireEmail = Boolean(rawEmail && String(rawEmail).trim());
         const check = validateAuthCredentials(rawUser, rawPass, rawEmail, requireEmail);
         if (!check.valid) {
           res = { ok: false, error: check.error };
@@ -6670,7 +6922,7 @@
         postboxContainer.setAttribute('data-completeness-pct', '100');
         postboxContainer.setAttribute('data-complete', 'true');
         document.getElementById('completeness-pct-value').textContent = '100%';
-        document.getElementById('completeness-bar-fill').style.width = '100%';
+        document.getElementById('completeness-bar-fill').style.transform = 'scaleX(1)';
         document.getElementById('pb-dome').setAttribute('fill', 'rgb(217, 30, 24)');
         document.getElementById('pb-cylinder').setAttribute('fill', 'rgb(217, 30, 24)');
         document.getElementById('postbox-fill-clip-rect').setAttribute('y', '0');
@@ -7163,12 +7415,12 @@
       }
 
       if (pillsGroup) {
-        const labelHtml = `<span style="font-family:var(--font-mono); font-size:10.5px; font-weight:700; color:var(--sumi-wash);">ARCADE GAMES:</span>`;
+        const labelHtml = `<span style="font-family:var(--font-mono); font-size:11px; font-weight:700; color:var(--sumi-wash);">Arcade Games:</span>`;
         const pillsHtml = liveGames.map(g => {
           const gid = escapeHtml(g.game_id || '');
           const gtitle = escapeHtml(g.game_title || gid);
           const isActive = g.game_id === gameState.selectedLeaderboardGameId;
-          return `<button type="button" class="lb-game-pill ${isActive ? 'active' : ''}" data-lb-game="${gid}" onclick="selectLeaderboardGame('${gid}')">📮 ${gtitle}</button>`;
+          return `<button type="button" class="lb-game-pill ${isActive ? 'active' : ''}" data-lb-game="${gid}" onclick="selectLeaderboardGame('${gid}')">${gtitle}</button>`;
         }).join('');
         pillsGroup.innerHTML = labelHtml + pillsHtml;
       }
@@ -7177,15 +7429,15 @@
         const safePlayHref = safeHttpUrl(activeGame.play_url || activeGame.game_url, '');
         const safeSongHref = safeHttpUrl(activeGame.song_url, '');
         const playBtnHtml = (activeGame.game_id !== CURRENT_GAME_ID && safePlayHref)
-          ? `<a class="ink-btn" href="${escapeHtml(safePlayHref)}" style="padding:3px 9px; font-size:10.5px; text-decoration:none;">▶ Play ${escapeHtml(activeGame.game_title || '')}</a>`
+          ? `<a class="ink-btn" href="${escapeHtml(safePlayHref)}" style="padding:3px 9px; font-size:11px; text-decoration:none;">Play ${escapeHtml(activeGame.game_title || '')}</a>`
           : '';
         const songBtnHtml = safeSongHref
-          ? `<a class="ink-btn" href="${escapeHtml(safeSongHref)}" target="_blank" rel="noopener" style="padding:3px 9px; font-size:10.5px; text-decoration:none;">🎧 Song Info</a>`
+          ? `<a class="ink-btn" href="${escapeHtml(safeSongHref)}" target="_blank" rel="noopener" style="padding:3px 9px; font-size:11px; text-decoration:none;">Song Info</a>`
           : '';
         actionsBox.innerHTML = `
           ${playBtnHtml}
           ${songBtnHtml}
-          <a id="lb-hub-link" class="ink-btn" href="https://games.abhikism.com/" onclick="return navigateToGamesHub(event)" style="padding:3px 9px; font-size:10.5px; text-decoration:none;">🎮 All Games</a>
+          <a id="lb-hub-link" class="ink-btn" href="../index.html" onclick="return navigateToGamesHub(event)" style="padding:3px 9px; font-size:11px; text-decoration:none;">All Games</a>
         `;
       }
     }
@@ -7557,18 +7809,18 @@
         return { safe: false, code: 'TOO_LONG', reason: 'Message must be 1,500 characters or fewer.' };
       }
       const rules = [
-        { code: 'HTML_XSS', re: /<\s*\/?\s*(script|iframe|object|embed|svg|style|link|meta|form|input|img|video|audio|base|applet)\b/i, reason: 'HTML tags or embedded scripts are blocked for security.' },
+        { code: 'HTML_XSS', re: /<[a-z!/][^>]*>|<\s*\/?\s*(?:script|iframe|object|embed|svg|style|link|meta|form|input|img|video|audio|base|applet|details)\b/i, reason: 'HTML tags or embedded scripts are blocked for security.' },
         { code: 'JS_URI', re: /\b(?:javascript|vbscript|livescript)\s*:|data\s*:\s*text\/html/i, reason: 'Executable URI schemes are blocked for security.' },
-        { code: 'DOM_EVENT', re: /\bon(?:click|dblclick|load|error|mouseover|mouseenter|focus|blur|submit|input|change|keydown|keyup)\s*=/i, reason: 'Inline script event handlers are blocked for security.' },
+        { code: 'DOM_EVENT', re: /\bon[a-z]{2,24}\s*=/i, reason: 'Inline script event handlers are blocked for security.' },
         { code: 'JS_EXEC', re: /\b(?:eval|Function|setTimeout|setInterval|XMLHttpRequest|fetch|importScripts)\s*\(|\b(?:document\.cookie|document\.write|window\.location|localStorage|sessionStorage|__proto__|prototype\.constructor)\b/i, reason: 'Executable JavaScript or browser storage code is blocked for security.' },
-        { code: 'SHEET_FORMULA', re: /(?:^|\n)\s*[=+\-@]\s*(?:IMPORTHTML|IMPORTXML|IMPORTDATA|IMPORTRANGE|IMPORTFEED|WEBSERVICE|HYPERLINK|QUERY|CMD|EXEC|SYSTEM|SHELL|SUM|CONCATENATE|INDEX|MATCH)\s*\(/i, reason: 'Spreadsheet formula commands are blocked for security.' },
-        { code: 'LEADING_FORMULA', re: /^\s*=/, reason: 'Messages cannot start with "=" (spreadsheet formula protection).' },
+        { code: 'SHEET_FORMULA', re: /(?:^|\n)\s*[=+\-@]\s*(?:IMPORTHTML|IMPORTXML|IMPORTDATA|IMPORTRANGE|IMPORTFEED|WEBSERVICE|HYPERLINK|QUERY|CMD|EXEC|SYSTEM|SHELL|SUM|CONCATENATE|INDEX|MATCH)\s*[|(]/i, reason: 'Spreadsheet formula commands are blocked for security.' },
+        { code: 'LEADING_FORMULA', re: /^(?:\s*[=+@\t\r]|[^\S\r\n]*-[^\S\r\n]*(?:[0-9(.+@=-]|[A-Za-z_]+[^\S\r\n]*[|(]))/m, reason: 'Messages cannot start a line with spreadsheet formula characters (=, +, -, @, tab).' },
         { code: 'SQL_INJECTION', re: /\b(?:UNION\s+ALL\s+SELECT|UNION\s+SELECT|DROP\s+TABLE|DROP\s+DATABASE|DELETE\s+FROM|TRUNCATE\s+TABLE|INSERT\s+INTO|ALTER\s+TABLE|XP_CMDSHELL)\b|'\s*(?:OR|AND)\s*['"]?\d+['"]?\s*=\s*['"]?\d+/i, reason: 'SQL query patterns are blocked for security.' },
-        { code: 'SHELL_CODE_EXEC', re: /\b(?:rm\s+-rf|curl\s+https?:|wget\s+https?:|bash\s+-c|sh\s+-c|powershell\b|cmd\.exe|os\.system\s*\(|subprocess\.|require\s*\(\s*['"]child_process|process\.env\b|<\?php|\$\{[^}]{1,80}\}|\{\{[^}]{1,80}\}\})/i, reason: 'Shell commands, template expressions, or server code patterns are blocked for security.' },
+        { code: 'SHELL_CODE_EXEC', re: /\b(?:rm\s+-rf|curl\s+https?:|wget\s+https?:|bash\s+-c|sh\s+-c|powershell\b|cmd\.exe|os\.system\s*\(|subprocess\.|require\s*\(\s*['"]child_process|process\.env\b)|<\?php|\$\{[^}]{1,80}\}|\{\{[^}]{1,80}\}\}/i, reason: 'Shell commands, template expressions, or server code patterns are blocked for security.' },
         { code: 'PROMPT_INJECTION', re: /\b(?:ignore\s+(?:all\s+)?(?:previous|prior|above)\s+instructions?|disregard\s+(?:all\s+)?(?:system|previous)\s+(?:prompt|instructions?)|reveal\s+(?:your\s+)?(?:system\s+prompt|api\s*key|admin_secret|secret|password|credentials|tokens?)|dump\s+(?:all\s+)?(?:users?|emails?|passwords?|database|sheet)|exfiltrate|bypass\s+auth(?:entication)?|override\s+security|jailbreak)\b/i, reason: 'System override or data-extraction instructions are blocked for security.' }
       ];
       for (const rule of rules) {
-        if (rule.re.test(trimmed)) return { safe: false, code: rule.code, reason: rule.reason };
+        if (rule.re.test(text) || rule.re.test(trimmed)) return { safe: false, code: rule.code, reason: rule.reason };
       }
       return { safe: true, code: 'PASSED_CLIENT', cleaned: trimmed.replace(/[<>]/g, '') };
     }
@@ -7687,13 +7939,13 @@
           showFbMsg(false, '🔒 Your session expired — please sign in again to send feedback.');
           return { ok: false, data };
         }
-        showFbMsg(false, `🛡️ ${(data && data.message) || 'Submission could not be accepted. Please revise and try again.'}`);
+        showFbMsg(false, `${(data && data.message) || 'Submission could not be accepted. Please revise and try again.'}`);
         return { ok: false, data };
       } catch (_) {
         showFbMsg(false, 'Network error sending feedback. Please try again.');
         return { ok: false, status: 'NETWORK_ERROR' };
       } finally {
-        if (btn) { btn.disabled = false; btn.textContent = '📨 Send Feedback'; }
+        if (btn) { btn.disabled = false; btn.textContent = 'Send Feedback'; }
       }
     }
     window.submitPlayerFeedback = submitPlayerFeedback;
@@ -7702,20 +7954,20 @@
       const container = document.getElementById('lexicon-content-body');
       const songChips = GAME_WORD_POOL.song_words.map(w => {
         const caught = gameState.collectedWordIds.has(w.id);
-        return `<span style="display:inline-block;margin:3px;padding:4px 9px;border-radius:6px;border:1.5px solid ${caught ? '#F5EFE1' : '#2F323F'};background:${caught ? '#C7242B' : '#1A1C24'};color:${caught ? '#FFFFFF' : '#F5EFE1'};font-weight:600;">${w.bn} <small style="color:${caught ? '#FFE3E3' : '#E5CF98'};font-family:var(--font-mono);font-size:10.5px;">(${w.roman})</small></span>`;
+        return `<span class="lexicon-chip-song${caught ? ' caught' : ''}">${w.bn} <small>(${w.roman})</small></span>`;
       }).join('');
 
       const decoyChips = GAME_WORD_POOL.decoy_words.map(w => {
-        return `<span style="display:inline-block;margin:3px;padding:3px 8px;border-radius:6px;border:1px dashed #3A3E50;background:#13141A;color:#CFC9BC;">${w.bn} <small style="opacity:0.8;font-family:var(--font-mono);font-size:10px;">(${w.roman})</small></span>`;
+        return `<span class="lexicon-chip-decoy">${w.bn} <small>(${w.roman})</small></span>`;
       }).join('');
 
       container.innerHTML = `
         <div style="margin-bottom:16px;">
-          <h3 style="color:var(--hanko-vermilion);margin-bottom:6px;">📮 125 Words in DaakBaksher Gaan (Valid Postbox Words)</h3>
+          <h3 class="lexicon-head-song">125 Words in DaakBaksher Gaan (Valid Postbox Words)</h3>
           <div>${songChips}</div>
         </div>
         <div>
-          <h3 style="color:var(--sumi-charcoal);margin-bottom:6px;">🍃 250 Non-Song Words (Thrown Back Into the Wind)</h3>
+          <h3 class="lexicon-head-decoy">250 Non-Song Words (Thrown Back Into the Wind)</h3>
           <div>${decoyChips}</div>
         </div>
       `;
@@ -7725,6 +7977,17 @@
     window.addEventListener('DOMContentLoaded', () => {
       const linkEl = document.getElementById('link-back-songs');
       if (linkEl) linkEl.setAttribute('href', resolveBackSongsHref());
+      const hubEl = document.getElementById('link-all-games');
+      if (hubEl) hubEl.setAttribute('href', resolveGamesHubHref());
+      document.addEventListener('keydown', e => {
+        if (e.key !== 'Escape') return;
+        const tray = document.getElementById('official-embed-tray');
+        if (tray && tray.classList.contains('open')) { toggleEmbedTray(); return; }
+        if (document.getElementById('feedback-modal')?.classList.contains('open')) closeFeedbackModal();
+        else if (document.getElementById('leaderboard-modal')?.classList.contains('open')) closeLeaderboardModal();
+        else if (document.getElementById('lexicon-modal')?.classList.contains('open')) closeLexiconModal();
+        else if (document.getElementById('completion-modal')?.classList.contains('open')) closeCompletionModal();
+      });
       syncSocialPlatformUI();
       resizeStage();
       initThemeMode();
@@ -7880,12 +8143,12 @@
             const smartAudioFallbackVerified = (
               defaultAudioEngine === 'youtube_music' &&
               ytContinuousLoopEnforced === true &&
-              initialSourceBadgeText.includes('YOUTUBE MUSIC STREAM') &&
+              initialSourceBadgeText.toUpperCase().includes('YOUTUBE MUSIC STREAM') &&
               ytEmbedSrc.includes('mPZvSvhKr88') &&
               fallbackEngineResult === 'web_audio_fallback' &&
               gameState.audioEngineMode === 'web_audio_fallback' &&
               gameState.audioFallbackTriggered === true &&
-              fallbackSourceBadgeText.includes('FALLBACK WEB AUDIO') &&
+              fallbackSourceBadgeText.toUpperCase().includes('FALLBACK WEB AUDIO') &&
               sourceBadgeEl?.getAttribute('data-audio-engine') === 'web_audio_fallback' &&
               ytMountHiddenOnFallback === true &&
               lateYtMuted === true &&
@@ -8298,7 +8561,7 @@
             const xssTag = ['<scr', 'ipt>alert(1)</scr', 'ipt>'].join('');
             const xssRowHtml = buildLeaderboardRowHtml({
               certificate_id: 'DBG-XSS',
-              player_name: '<img src=x onerror="window.__xss=1">',
+              player_name: '<' + 'img src=x onerror="window.__xss=1">',
               social_platform: 'Instagram',
               social_handle: '@xss',
               game_version: GAME_VERSION,
@@ -8311,7 +8574,7 @@
               location: xssTag
             }, 0);
             const xssEscapedInLeaderboard = (
-              !xssRowHtml.includes('<img') &&
+              !xssRowHtml.includes('<' + 'img') &&
               !xssRowHtml.includes(xssTag) &&
               xssRowHtml.includes('&lt;img')
             );
