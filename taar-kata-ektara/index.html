@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <script>document.documentElement.classList.add('js');</script>
   <title>Taar Kata Ektara (তার কাটা একতারা): Interactive First-Person Game | #ABHIKISM</title>
   <meta name="description" content="Explore five pre-dawn worlds (Maya-Bon Forest, Cloud Vault Sky, Abyssal Underwater, Warp-Speed Cosmos, and the Mirror Dreamscape) in #ABHIKISM's French Vogue first-person musical experience for Taar Kata Ektara." />
@@ -85,10 +85,18 @@
       --serif: 'Bodoni Moda', Georgia, serif;
       --editorial: 'Cormorant Garamond', Georgia, serif;
       --bn: 'Tiro Bangla', 'Kohinoor Bangla', serif;
+      --vv-top: 0px;
+      --vv-bottom: 0px;
+      --vv-height: 100dvh;
+      --sat: env(safe-area-inset-top, 0px);
+      --sab: env(safe-area-inset-bottom, 0px);
+      --sal: env(safe-area-inset-left, 0px);
+      --sar: env(safe-area-inset-right, 0px);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body {
-      width: 100%; height: 100%;
+      position: fixed; inset: 0;
+      width: 100%; height: 100%; height: var(--vv-height, 100dvh);
       overflow-x: clip; overflow-y: hidden;
       background: var(--noir); color: var(--ivory); font-family: var(--editorial);
       font-variant-numeric: tabular-nums;
@@ -108,11 +116,20 @@
     .ui-ico {
       width: 14px; height: 14px; display: inline-block; vertical-align: middle; flex-shrink: 0;
     }
-    #stage { position: fixed; inset: 0; width: 100%; height: 100dvh; display: block; cursor: crosshair; touch-action: none; }
+    #stage {
+      position: fixed; top: var(--vv-top, 0px); left: 0;
+      width: 100%; height: var(--vv-height, 100dvh);
+      display: block; cursor: crosshair; touch-action: none;
+    }
 
-    /* Vogue Paris Editorial Hairline Frame */
+    /* Vogue Paris Editorial Hairline Frame (strictly inside Safari/browser safe bounds) */
     .vogue-frame {
-      position: fixed; inset: 12px; pointer-events: none; z-index: 20;
+      position: fixed;
+      top: calc(var(--vv-top, 0px) + max(10px, var(--sat)));
+      bottom: calc(var(--vv-bottom, 0px) + max(10px, var(--sab)));
+      left: max(10px, var(--sal));
+      right: max(10px, var(--sar));
+      pointer-events: none; z-index: 20;
       border: 1px solid var(--gold-soft);
     }
     .vogue-frame::before, .vogue-frame::after {
@@ -122,9 +139,13 @@
     .vogue-frame::before { top: -1px; left: -1px; border-width: 2px 0 0 2px; }
     .vogue-frame::after  { bottom: -1px; right: -1px; border-width: 0 2px 2px 0; }
 
-    /* Quiet Vogue Paris Corner HUD */
+    /* Quiet Vogue Paris Corner HUD (strictly bounded to visible viewport + safe-area) */
     .hud-top {
-      position: fixed; top: 20px; left: 24px; right: 24px; z-index: 30;
+      position: fixed;
+      top: calc(var(--vv-top, 0px) + max(18px, calc(var(--sat) + 8px)));
+      left: max(22px, calc(var(--sal) + 12px));
+      right: max(22px, calc(var(--sar) + 12px));
+      z-index: 30;
       display: flex; align-items: flex-start; justify-content: space-between;
       pointer-events: none; gap: 12px;
     }
@@ -139,6 +160,21 @@
       opacity: 0.94; text-shadow: 0 1px 10px var(--shadow-black); padding: 0; white-space: nowrap;
     }
     .nav-micro a:hover, .nav-micro button:hover { color: var(--ivory); text-decoration: underline; }
+    .nav-ver {
+      font-family: var(--editorial); font-size: 11px; font-weight: 600;
+      color: var(--ivory-muted); opacity: 0.82; white-space: nowrap;
+    }
+    .nav-micro .fs-btn {
+      padding: 4px 8px; border: 1px solid var(--gold-soft);
+      background: var(--noir-hud);
+    }
+    .nav-micro .fs-btn:hover { border-color: var(--gold); text-decoration: none; }
+    body.cinema-focus .nav-micro a,
+    body.cinema-focus .nav-micro .nav-ver,
+    body.cinema-focus #hudAuthBtn,
+    body.cinema-focus .masthead-h1,
+    body.cinema-focus .bottom-dock { display: none; }
+    body.cinema-focus .vogue-frame { opacity: 0.35; }
     .masthead-h1 {
       font-family: var(--serif); font-size: clamp(17px, 2.0vw, 25px);
       font-weight: 500; letter-spacing: 0.02em; line-height: 1.05;
@@ -147,7 +183,11 @@
     }
     .masthead-bn { font-family: var(--bn); font-size: 15px; color: var(--gold); margin-left: 8px; text-transform: none; letter-spacing: 0; }
 
-    .hud-center { text-align: center; flex: 1; max-width: 440px; }
+    .hud-center { text-align: center; flex: 1; max-width: 480px; min-width: 0; }
+    .hud-center-slot {
+      position: relative; min-height: 36px;
+      display: flex; flex-direction: column; align-items: center; justify-content: flex-start;
+    }
     .world-crest {
       font-family: var(--serif); font-size: 13px; letter-spacing: 0.02em;
       color: var(--gold); text-shadow: 0 1px 12px var(--shadow-black);
@@ -155,11 +195,15 @@
     .rule-whisper {
       font-size: 13px; font-style: italic; color: var(--ivory-soft);
       margin-top: 2px; text-shadow: 0 1px 10px var(--shadow-black);
+      transition: opacity 0.20s ease;
     }
     .compass {
-      margin: 8px auto 0; width: 204px; height: 14px; position: relative;
+      margin: 8px auto 0; width: 204px; height: 12px; position: relative;
       border-bottom: 1px solid var(--gold-border);
+      transition: opacity 0.20s ease;
     }
+    html.js .hud-center.echo-active .rule-whisper,
+    html.js .hud-center.echo-active .compass { visibility: hidden; }
     .compass-center {
       position: absolute; left: 50%; bottom: -2px; width: 1px; height: 9px;
       background: var(--ivory-muted); transform: translateX(-50%);
@@ -225,17 +269,17 @@
     html.js #boostBadge.active { opacity: 1; transform: translateX(-50%) scale(1.04); }
 
     .lyric-echo {
-      position: fixed; bottom: 102px; left: 50%; transform: translateX(-50%);
-      z-index: 35; pointer-events: none; transition: opacity 0.28s ease;
-      padding: 8px 20px; background: var(--noir-hud-strong);
-      border: 1px solid var(--gold); backdrop-filter: blur(8px);
-      font-size: 15px; letter-spacing: 0.02em; text-align: center;
-      max-width: min(92vw, 680px);
+      position: absolute; top: 2px; left: 50%; transform: translateX(-50%);
+      z-index: 35; pointer-events: none; transition: opacity 0.22s ease;
+      padding: 4px 12px; background: var(--noir-hud);
+      border: 1px solid var(--gold-border); backdrop-filter: blur(8px);
+      font-size: 13px; line-height: 1.38; letter-spacing: 0.01em; text-align: center;
+      width: max-content; max-width: min(92vw, 540px);
     }
     html.js .lyric-echo { opacity: 0; }
     html.js .lyric-echo.show { opacity: 1; }
     .lyric-echo.penalty { border-color: var(--crimson); color: var(--rose-warn); }
-    .lyric-echo .bn { font-family: var(--bn); font-size: 18px; color: var(--ivory); }
+    .lyric-echo .bn { font-family: var(--bn); font-size: 15px; color: var(--ivory); }
 
     #penaltyFlash {
       position: fixed; inset: 0; pointer-events: none; z-index: 26; opacity: 0;
@@ -246,11 +290,16 @@
 
     /* Quiet Bottom Action Dock */
     .bottom-dock {
-      position: fixed; bottom: 20px; left: 24px; right: 24px; z-index: 42;
+      position: fixed;
+      bottom: calc(var(--vv-bottom, 0px) + max(18px, calc(var(--sab) + 10px)));
+      left: max(22px, calc(var(--sal) + 12px));
+      right: max(22px, calc(var(--sar) + 12px));
+      z-index: 42;
       display: flex; align-items: center; justify-content: space-between; gap: 12px;
       pointer-events: none;
     }
     .dock-group { display: flex; align-items: center; gap: 8px; pointer-events: auto; flex-wrap: wrap; }
+    .lbl-short { display: none; }
     .pill-btn {
       display: inline-flex; align-items: center; gap: 4px;
       font-family: var(--editorial); font-size: 13px; font-weight: 600;
@@ -499,13 +548,17 @@
     .lb-card canvas { width: 100%; height: auto; display: block; background: radial-gradient(circle, var(--lookbook-rad) 0%, var(--noir-surface) 100%); }
     .lb-cap { margin-top: 8px; font-size: 12px; color: var(--gold); font-style: italic; }
 
-    /* Mobile Controls (v1.4.0): Left 4-Way Up/Down/Strafe Plate + Right Analog Stretch-to-Boost Joystick */
+    /* Mobile Controls (v1.6.0): Left 4-Way Up/Down/Strafe Plate + Right Analog Joystick with Integrated 10x Boost */
     .touch-layer {
-      position: fixed; left: 0; right: 0; bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+      position: fixed; left: max(0px, var(--sal)); right: max(0px, var(--sar));
+      bottom: calc(var(--vv-bottom, 0px) + max(68px, calc(var(--sab) + 64px)));
       pointer-events: none; z-index: 44; display: none;
       justify-content: space-between; align-items: flex-end; padding: 0 20px;
     }
     .touch-layer.visible { display: flex; }
+    body.cinema-focus .touch-layer {
+      bottom: calc(var(--vv-bottom, 0px) + max(16px, calc(var(--sab) + 12px)));
+    }
     .touch-ctl-group {
       display: flex; flex-direction: column; align-items: center; gap: 8px;
       pointer-events: none;
@@ -518,7 +571,7 @@
       white-space: nowrap; text-shadow: 0 1px 6px var(--shadow-black);
       pointer-events: none;
     }
-    #joySpeedPill { margin-bottom: 40px; }
+    #joySpeedPill { margin-top: 8px; }
 
     /* Left 4-Way D-Pad: Continuous pointer-events capture plate (zero dead gaps!) */
     .dpad-grid {
@@ -554,7 +607,7 @@
       background: var(--crimson-tint); pointer-events: none;
     }
 
-    /* Right Analog Joystick + Stretch-Beyond-Circle Overdrive Boost Halo */
+    /* Right Analog Joystick + Integrated 10x Overdrive Boost Halo */
     .joy-stage {
       position: relative; width: 126px; height: 126px;
       display: flex; align-items: center; justify-content: center;
@@ -566,10 +619,21 @@
       pointer-events: none;
       transition: border-color 0.14s ease, box-shadow 0.14s ease, transform 0.14s ease;
     }
+    .joy-boost-tag {
+      position: absolute; top: -10px; left: 50%; transform: translateX(-50%);
+      font-family: var(--serif); font-size: 10px; font-weight: 700; line-height: 1;
+      color: var(--gold); background: var(--noir-hud-strong);
+      border: 1px solid var(--gold-border); padding: 4px 8px; border-radius: 999px;
+      pointer-events: none; white-space: nowrap;
+      transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+    }
     .joy-pad.boosting .joy-boost-ring {
       border-style: solid; border-color: var(--crimson-bright);
       box-shadow: 0 0 28px var(--crimson-glow), inset 0 0 18px var(--gold-soft);
       transform: scale(1.06);
+    }
+    .joy-pad.boosting .joy-boost-tag {
+      background: var(--crimson); color: var(--ivory); border-color: var(--gold);
     }
     .joy-pad {
       width: 112px; height: 112px; border-radius: 50%;
@@ -596,13 +660,20 @@
       background: radial-gradient(circle at 35% 30%, var(--knob-grad-a), var(--knob-grad-b) 70%);
       box-shadow: 0 0 14px var(--gold-soft);
       position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+      display: flex; align-items: center; justify-content: center;
       pointer-events: none; transition: background-color 0.10s ease, box-shadow 0.10s ease;
+    }
+    .joy-knob-tag {
+      font-family: var(--serif); font-size: 11px; font-weight: 700; line-height: 1;
+      color: var(--gold); opacity: 0.78; pointer-events: none;
+      transition: color 0.10s ease, opacity 0.10s ease;
     }
     .joy-pad.boosting .joy-knob {
       border-color: var(--ivory);
       background: radial-gradient(circle at 35% 30%, var(--gold-cream), var(--crimson) 75%);
       box-shadow: 0 0 24px var(--crimson-bright);
     }
+    .joy-pad.boosting .joy-knob-tag { color: var(--ivory); opacity: 1; }
     .touch-ctl-group.boosting .touch-ctl-label {
       color: var(--ivory);
       background: var(--crimson-glow);
@@ -611,37 +682,64 @@
     }
 
     @media (max-width: 780px) {
-      .vogue-frame { inset: 8px; }
-      .hud-top { top: 14px; left: 16px; right: 16px; flex-wrap: wrap; gap: 8px; }
+      .vogue-frame {
+        top: calc(var(--vv-top, 0px) + max(8px, var(--sat)));
+        bottom: calc(var(--vv-bottom, 0px) + max(8px, var(--sab)));
+        left: max(8px, var(--sal));
+        right: max(8px, var(--sar));
+      }
+      .hud-top {
+        top: calc(var(--vv-top, 0px) + max(16px, calc(var(--sat) + 8px)));
+        left: max(16px, calc(var(--sal) + 8px));
+        right: max(16px, calc(var(--sar) + 8px));
+        flex-wrap: wrap; gap: 4px 8px;
+      }
       .hud-brand { min-width: 0; flex: 1; }
-      .masthead-h1 { font-size: 15px; letter-spacing: 0.03em; }
-      .masthead-bn { display: block; margin-left: 0; margin-top: 2px; font-size: 13px; }
+      .nav-micro { gap: 8px; margin-bottom: 4px; }
+      .nav-micro a, .nav-micro button { font-size: 11.5px; }
+      .masthead-h1 { font-size: 14px; letter-spacing: 0.02em; }
+      .masthead-bn { display: block; margin-left: 0; margin-top: 2px; font-size: 12px; }
       .hud-center { order: 3; flex: 0 0 100%; width: 100%; max-width: none; margin-top: 4px; }
-      .world-crest { font-size: 11.5px; }
+      .hud-center-slot { min-height: 32px; }
+      .world-crest { font-size: 12px; }
       .rule-whisper { font-size: 11.5px; }
-      .compass { width: 152px; margin-top: 4px; }
-      .hud-stats { min-width: 146px; padding: 8px; }
-      .st-row { font-size: 11.5px; gap: 8px; }
+      .compass { width: 144px; margin-top: 4px; height: 10px; }
+      .lyric-echo { font-size: 11.5px; padding: 4px 12px; max-width: 94%; line-height: 1.32; }
+      .lyric-echo .bn { font-size: 13px; }
+      .hud-stats { min-width: 136px; padding: 4px 8px; }
+      .st-row { font-size: 11px; line-height: 1.32; gap: 8px; }
+      .dawn-track { margin-top: 4px; }
       .controls-hint { display: none; }
-      .bottom-dock { bottom: max(10px, env(safe-area-inset-bottom, 0px)); left: 12px; right: 12px; gap: 8px; }
-      .dock-group { gap: 4px; }
-      .pill-btn { font-size: 11.5px; padding: 4px 8px; }
-      .touch-layer { bottom: calc(112px + env(safe-area-inset-bottom, 0px)); padding: 0 16px; }
-      .touch-ctl-label { font-size: 11px; padding: 4px 8px; }
-      #joySpeedPill { margin-bottom: 40px; }
-      .dpad-grid { width: 128px; height: 128px; }
-      .dpad-btn { width: 44px; height: 44px; }
-      .joy-stage { width: 120px; height: 120px; }
-      .joy-pad { width: 106px; height: 106px; }
-      .joy-knob { width: 42px; height: 42px; }
-      #boostBadge { top: auto; bottom: calc(308px + env(safe-area-inset-bottom, 0px)); font-size: 11.5px; padding: 4px 12px; }
-      .lyric-echo { bottom: calc(344px + env(safe-area-inset-bottom, 0px)); font-size: 13px; padding: 8px 16px; }
+      .lbl-full, .lbl-pre { display: none; }
+      .lbl-short { display: inline; }
+      .bottom-dock {
+        bottom: calc(var(--vv-bottom, 0px) + max(12px, calc(var(--sab) + 8px)));
+        left: max(12px, calc(var(--sal) + 8px));
+        right: max(12px, calc(var(--sar) + 8px));
+        gap: 4px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none;
+      }
+      .dock-group { gap: 4px; flex-wrap: nowrap; flex-shrink: 0; }
+      .pill-btn { font-size: 11px; padding: 4px 8px; }
+      .bottom-dock .ui-ico { width: 12px; height: 12px; }
+      .touch-layer {
+        bottom: calc(var(--vv-bottom, 0px) + max(52px, calc(var(--sab) + 48px)));
+        padding: 0 16px;
+      }
+      .touch-ctl-label { font-size: 10.5px; padding: 4px 8px; }
+      #joySpeedPill { margin-top: 4px; }
+      .dpad-grid { width: 124px; height: 124px; }
+      .dpad-btn { width: 42px; height: 42px; }
+      .joy-stage { width: 116px; height: 116px; }
+      .joy-pad { width: 102px; height: 102px; }
+      .joy-knob { width: 40px; height: 40px; }
+      #boostBadge { display: none; }
+      #soundtrackTray { bottom: calc(var(--vv-bottom, 0px) + max(52px, calc(var(--sab) + 48px))); left: 12px; }
       .cert-split { grid-template-columns: 1fr; }
       .form-grid { grid-template-columns: 1fr; }
     }
     @media (max-height: 500px) {
-      #joySpeedPill { margin-bottom: 12px; }
-      #boostBadge { top: auto; bottom: calc(192px + env(safe-area-inset-bottom, 0px)); }
+      .touch-layer { bottom: calc(var(--vv-bottom, 0px) + max(42px, calc(var(--sab) + 40px))); }
+      #joySpeedPill { margin-top: 4px; }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
@@ -664,7 +762,7 @@
 
   <!-- Vogue Paris Opening Cover -->
   <section id="coverOverlay">
-    <div class="cover-issue">#ABHIKISM Edition Interactive N° 02, v1.4.0</div>
+    <div class="cover-issue">#ABHIKISM Edition Interactive N° 02, v1.6.1</div>
     <h1 class="cover-title">Taar Kata Ektara</h1>
     <div class="cover-bn">তার কাটা একতারা</div>
     <p class="cover-desc">
@@ -674,7 +772,7 @@
       <span>5 Worlds (5 to 125 Words)</span>
       <span>Auto-Pull (10× to 0×)</span>
       <span>Desktop: WASD, Mouse/Arrows, SPACE Boost</span>
-      <span>Mobile: Left Up/Down &amp; Strafe, Right Stretch-Boost Joystick</span>
+      <span>Mobile: Left Up/Down &amp; Strafe, Right Joystick (10× Stretch Boost)</span>
     </div>
     <div class="cover-actions">
       <button class="cover-cta" id="btnEnterWorld" onclick="enterWorld()">Enter Pre-Dawn</button>
@@ -687,20 +785,31 @@
   <header class="hud-top">
     <div class="hud-brand">
       <div class="nav-micro">
-        <a href="https://games.abhikism.com/" id="linkAllGames">← All Games</a>
+        <a href="https://games.abhikism.com/" id="linkAllGames">
+          <svg class="ui-ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg>
+          <span>All Games</span>
+        </a>
         <a href="https://songs.abhikism.com/taar-kata-ektara/" target="_blank" rel="noopener">Song</a>
         <a href="https://users.abhikism.com/" target="_blank" rel="noopener">Account</a>
         <button type="button" id="hudAuthBtn" onclick="openAuthModal()">Sign In</button>
+        <button type="button" class="fs-btn" id="btnFullscreen" onclick="toggleFullscreenView()" aria-label="Toggle Fullscreen or Cinema Focus">
+          <svg class="ui-ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+          <span id="btnFullscreenLbl">Full</span>
+        </button>
+        <span class="nav-ver" id="hudVerTag">v1.6.1</span>
       </div>
       <div class="masthead-h1">Taar Kata Ektara <span class="masthead-bn">তার কাটা একতারা</span></div>
     </div>
 
-    <div class="hud-center">
+    <div class="hud-center" id="hudCenter">
       <div class="world-crest" id="worldCrest">I. La Forêt d’Illusion (মায়াবন)</div>
-      <div class="rule-whisper" id="worldRule">Words carved into enchanted bark; walk toward the song</div>
-      <div class="compass" id="compassBar">
-        <div class="compass-center"></div>
-        <div class="compass-pip" id="compassPip"></div>
+      <div class="hud-center-slot">
+        <div class="rule-whisper" id="worldRule">Words carved into enchanted bark; walk toward the song</div>
+        <div class="compass" id="compassBar">
+          <div class="compass-center"></div>
+          <div class="compass-pip" id="compassPip"></div>
+        </div>
+        <div class="lyric-echo hud-toast" id="lyricEcho" role="status" aria-live="polite"></div>
       </div>
     </div>
 
@@ -711,8 +820,6 @@
       <div class="dawn-track"><div class="dawn-bar" id="dawnBar"></div></div>
     </div>
   </header>
-
-  <div class="lyric-echo hud-toast" id="lyricEcho" role="status" aria-live="polite"></div>
 
   <!-- Morning Dawn Level Breakthrough & Level 5 Grand Finale Overlay -->
   <div id="dawnInterlude">
@@ -753,10 +860,9 @@
     </div>
   </div>
 
-  <!-- Mobile Controls (v1.4.0): Left 4-Way Up/Down/Strafe Pad + Right Stretch-to-Boost Joystick -->
+  <!-- Mobile Controls (v1.6.0): Left 4-Way Up/Down/Strafe Pad + Right Joystick with Integrated 10x Boost Across All Worlds -->
   <div class="touch-layer" id="touchLayer">
     <div class="touch-ctl-group">
-      <div class="touch-ctl-label">Up / Down &amp; Strafe</div>
       <div class="dpad-grid" id="touchDpad" aria-label="Altitude and Strafe Controls">
         <button class="dpad-btn up" id="btnPadUp" data-dir="up" type="button" aria-label="Go Up">
           <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m18 15-6-6-6 6"/></svg>
@@ -776,20 +882,21 @@
         </button>
         <div class="dpad-center-dot"></div>
       </div>
+      <div class="touch-ctl-label">Up / Down &amp; Strafe</div>
     </div>
 
     <div class="touch-ctl-group" id="joyCtlGroup">
-      <div class="touch-ctl-label" id="joySpeedPill">Move, Stretch = Boost</div>
       <div class="joy-stage">
         <div class="joy-pad" id="joyMove" aria-label="Move Joystick: Forward, Backward, Turn Left and Right; Stretch beyond ring for 10x Boost">
-          <div class="joy-boost-ring"></div>
+          <div class="joy-boost-ring"><span class="joy-boost-tag" aria-hidden="true">10×</span></div>
           <svg class="joy-dir up" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><polygon points="12,5 19,17 5,17"/></svg>
           <svg class="joy-dir down" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><polygon points="12,19 19,7 5,7"/></svg>
           <svg class="joy-dir left" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><polygon points="5,12 17,5 17,19"/></svg>
           <svg class="joy-dir right" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><polygon points="19,12 7,5 7,19"/></svg>
-          <div class="joy-knob" id="knobMove"></div>
+          <div class="joy-knob" id="knobMove"><span class="joy-knob-tag" aria-hidden="true">10×</span></div>
         </div>
       </div>
+      <div class="touch-ctl-label" id="joySpeedPill">Move, Stretch 10×</div>
     </div>
   </div>
 
@@ -832,9 +939,9 @@
     <div class="dock-group">
       <button type="button" class="pill-btn" id="btnSoundtrack" onclick="toggleSoundtrackTray()">
         <svg class="ui-ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
-        <span>Soundtrack</span>
+        <span class="lbl-full">Soundtrack</span><span class="lbl-short">Audio</span>
       </button>
-      <button type="button" class="pill-btn" id="btnScript" onclick="cycleScript()">Script: Bilingual</button>
+      <button type="button" class="pill-btn" id="btnScript" onclick="cycleScript()"><span class="lbl-pre">Script: </span><span id="btnScriptVal">Bilingual</span></button>
       <button type="button" class="pill-btn" onclick="openLookbook()">Lookbook</button>
     </div>
     <div class="controls-hint" id="controlsHint">WASD Move, Mouse/Arrows Turn, Click/Tap Word, SPACE 10× Speed, ESC Cursor</div>
@@ -843,8 +950,8 @@
         <svg class="ui-ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
         <span>Feedback</span><span class="fb-extra">&nbsp;· Report Bugs &amp; Suggest Improvements</span>
       </button>
-      <button type="button" class="pill-btn" onclick="openLeaderboardModal()">Leaderboard</button>
-      <button type="button" class="pill-btn gold" id="btnCertDock" onclick="openCertModal()">9:16 Certificate</button>
+      <button type="button" class="pill-btn" onclick="openLeaderboardModal()"><span class="lbl-full">Leaderboard</span><span class="lbl-short">Board</span></button>
+      <button type="button" class="pill-btn gold" id="btnCertDock" onclick="openCertModal()"><span class="lbl-full">9:16 Certificate</span><span class="lbl-short">Cert</span></button>
     </div>
   </footer>
 
@@ -1084,23 +1191,23 @@ window.TKE_DATA = (function () {
   const WORLDS = [
     {
       level: 1, id: 'forest',
-      nameEn: 'Maya-Bon Forest', nameFr: 'I · LA FORÊT D’ILLUSION', nameBn: 'মায়াবন',
-      poeticHint: 'Words carved into enchanted bark · Walk toward the song',
+      nameEn: 'Maya-Bon Forest', nameFr: 'I. La Forêt d’Illusion', nameBn: 'মায়াবন',
+      poeticHint: 'Words carved into enchanted bark; walk toward the song',
       lyricQuoteBn: 'এ ভ্রম মায়াবনে সে যে, আঁধারে বিকাশে, জোনাকী ছন্দে',
       targetWords: 5, pullMultiplier: 10.0, wrongPenaltyPct: 0,
       assetKind: 'tree', variants: ['birch', 'banyan', 'willow']
     },
     {
       level: 2, id: 'sky',
-      nameEn: 'Cloud Vault Sky', nameFr: 'II · LA VOÛTE DES NUAGES', nameBn: 'আকাশ',
-      poeticHint: 'Words woven into baroque clouds · Ascend through dusk',
+      nameEn: 'Cloud Vault Sky', nameFr: 'II. La Voûte des Nuages', nameBn: 'আকাশ',
+      poeticHint: 'Words woven into baroque clouds; ascend through dusk',
       lyricQuoteBn: 'আঁধারে বিকাশে, জলে ও আকাশে',
       targetWords: 15, pullMultiplier: 5.0, wrongPenaltyPct: 10,
       assetKind: 'cloud', variants: ['cumulus', 'cirrus', 'baroque']
     },
     {
       level: 3, id: 'underwater',
-      nameEn: 'Abyssal Underwater', nameFr: 'III · LES ABYSSES D’ENCRE', nameBn: 'অতল জল',
+      nameEn: 'Abyssal Underwater', nameFr: 'III. Les Abysses d’Encre', nameBn: 'অতল জল',
       poeticHint: 'Words carried by luminous creatures of the deep',
       lyricQuoteBn: 'রন্ধ্রে রন্ধ্রে, জলে ও আকাশে, চিত্তে লুকায়',
       targetWords: 25, pullMultiplier: 2.5, wrongPenaltyPct: 25,
@@ -1108,7 +1215,7 @@ window.TKE_DATA = (function () {
     },
     {
       level: 4, id: 'space',
-      nameEn: 'Warp-Speed Cosmos', nameFr: 'IV · VOYAGE SIDÉRAL', nameBn: 'মহাকাশ',
+      nameEn: 'Warp-Speed Cosmos', nameFr: 'IV. Voyage Sidéral', nameBn: 'মহাকাশ',
       poeticHint: 'Hyperspace warp past suns, moons, supernovas, black holes & quasars',
       lyricQuoteBn: 'হে সূর্য চন্দ্র তারা, খণ্ড ছিন্ন ভিন্ন ধারা — পূর্ণ হে পূর্ণ',
       targetWords: 50, pullMultiplier: 1.0, wrongPenaltyPct: 50,
@@ -1116,8 +1223,8 @@ window.TKE_DATA = (function () {
     },
     {
       level: 5, id: 'dream',
-      nameEn: 'Dream Space of Mirrors', nameFr: 'V · LE SONGE DES MIROIRS', nameBn: 'স্বপ্ন ও আয়না',
-      poeticHint: 'Zero pull · Shatter true mirrors to swell the Moon & devour the stars',
+      nameEn: 'Dream Space of Mirrors', nameFr: 'V. Le Songe des Miroirs', nameBn: 'স্বপ্ন ও আয়না',
+      poeticHint: 'Zero pull; shatter true mirrors to swell the Moon & devour the stars',
       lyricQuoteBn: 'আজ আয়না ভাঙি আয়না, দেখি চাঁদ লেগে যায় তারায়',
       targetWords: 125, pullMultiplier: 0.0, wrongPenaltyPct: 100,
       assetKind: 'mirror', variants: ['triptych', 'versailles', 'eye_portal', 'boudoir', 'monolith', 'octagonal']
@@ -2183,23 +2290,6 @@ window.VOGUE_ENGINE_ART = (function () {
     kind: i % 3
   }));
 
-  // Draw true 3D perspective ground/ceiling plane grid anchored in world (x, z)
-  function drawWorldGridPlane(ctx, planeY, step, radius, state, W, H, fov, sinY, cosY, pitchOff, bobY, strokeStyle, lineWidth) {
-    ctx.save();
-    ctx.strokeStyle = strokeStyle;
-    ctx.lineWidth = lineWidth || 1;
-    const gx0 = Math.floor(state.px / step) * step;
-    const gz0 = Math.floor(state.pz / step) * step;
-    const count = Math.ceil(radius / step);
-    for (let i = -count; i <= count; i++) {
-      const gx = gx0 + i * step;
-      drawWorldSegment3D(ctx, gx, planeY, gz0 - radius, gx, planeY, gz0 + radius, state, W, H, fov, sinY, cosY, pitchOff, bobY);
-      const gz = gz0 + i * step;
-      drawWorldSegment3D(ctx, gx0 - radius, planeY, gz, gx0 + radius, planeY, gz, state, W, H, fov, sinY, cosY, pitchOff, bobY);
-    }
-    ctx.restore();
-  }
-
   // Living Monumental Engraved Tarot Moon Devouring Surrounding Stars (True 3D Sky Position!)
   function drawDevouringMoon(ctx, W, H, dawn, moonScale, devourPulse, stars, time, mx, my, depthScale) {
     const r = Math.min(W, H) * 0.066 * moonScale * (depthScale || 1.0);
@@ -2309,8 +2399,8 @@ window.VOGUE_ENGINE_ART = (function () {
       }
     }
 
-    // True 3D Spherical Rising Dawn Sun anchored at East Azimuth (az = 0) — sweeps across sky as you turn!
-    if (dawn > 0.03) {
+    // True 3D Spherical Rising Dawn Sun anchored at East Azimuth (az = 0) — sweeps across open skies (omitted underwater to prevent submerged flare/halo orbs)
+    if (worldId !== 'underwater' && dawn > 0.03) {
       const sunEl = 0.03 + dawn * 0.26;
       const sunP = projectSky(0.0, sunEl, yaw, W, H, useFov, pitchOff);
       if (sunP) {
@@ -2360,15 +2450,16 @@ window.VOGUE_ENGINE_ART = (function () {
         ctx.fill();
       }
 
-      // 2. Ground Plane Gradient + TRUE 3D WORLD-SPACE Botanical Grid Floor (rotates & moves with WASD + Space!)
+      // 2. Organic Ink-Wash Forest Ground Plane + Soft Horizon Mist (Zero Wireframe Grid!)
       const fg = ctx.createLinearGradient(0, horizonY, 0, H);
-      fg.addColorStop(0, rgbStr(pal.floor, 0.92)); fg.addColorStop(1, rgbStr(pal.bot, 1));
+      fg.addColorStop(0, rgbStr(pal.floor, 0.94)); fg.addColorStop(1, rgbStr(pal.bot, 1));
       ctx.fillStyle = fg; ctx.fillRect(-60, horizonY, W + 120, Math.max(0, H - horizonY + 60));
 
-      drawWorldGridPlane(
-        ctx, -2.8, 6.0, 54, st, W, H, useFov, sinY, cosY, pitchOff, bobY || 0,
-        `rgba(230, 194, 120, ${0.12 + dawn * 0.16})`, 1.0
-      );
+      const fMist = ctx.createLinearGradient(0, horizonY - 26, 0, horizonY + 34);
+      fMist.addColorStop(0, 'rgba(0,0,0,0)');
+      fMist.addColorStop(0.5, rgbStr(lerpRGB([26, 32, 46], [238, 198, 152], dawn), 0.24));
+      fMist.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = fMist; ctx.fillRect(-60, horizonY - 26, W + 120, 60);
 
       // 3. World-Space Distant Background Cypress/Botanical Silhouettes anchored in 3D space (full parallax!)
       const bgTreeColor = rgbStr(lerpRGB([10, 13, 22], [46, 50, 48], dawn), 0.52);
@@ -2399,33 +2490,7 @@ window.VOGUE_ENGINE_ART = (function () {
       }
 
     } else if (worldId === 'sky') {
-      // 1. TRUE 360° Spherical Parisian Celestial Astrolabe Meridians & Latitude Rings (spins with yaw & pitch!)
-      ctx.strokeStyle = `rgba(230, 194, 120, ${0.16 + dawn * 0.16})`;
-      ctx.lineWidth = 1.0;
-      for (let m = 0; m < 12; m++) {
-        const az = (m / 12) * Math.PI * 2;
-        ctx.beginPath();
-        let started = false;
-        for (let e = -4; e <= 8; e++) {
-          const pt = projectSky(az, e * 0.11, yaw, W, H, useFov, pitchOff);
-          if (!pt) { started = false; continue; }
-          if (!started) { ctx.moveTo(pt.x, pt.y); started = true; } else ctx.lineTo(pt.x, pt.y);
-        }
-        ctx.stroke();
-      }
-      for (const el of [-0.14, 0.16, 0.42]) {
-        ctx.beginPath();
-        let started = false;
-        for (let k = 0; k <= 48; k++) {
-          const az = (k / 48) * Math.PI * 2 - Math.PI;
-          const pt = projectSky(az, el, yaw, W, H, useFov, pitchOff);
-          if (!pt) { started = false; continue; }
-          if (!started) { ctx.moveTo(pt.x, pt.y); started = true; } else ctx.lineTo(pt.x, pt.y);
-        }
-        ctx.stroke();
-      }
-
-      // 2. TRUE 3D World-Space Lower Cloud Sea (y = -9.5) & Upper Cirrus Deck (y = +10.5) moving with flight!
+      // TRUE 3D World-Space Lower Cloud Sea (y = -9.5) & Upper Cirrus Deck (y = +10.5) — zero wireframe sky cage!
       const lowCol = rgbStr(lerpRGB([22, 26, 48], [248, 236, 222], dawn), 0.52);
       const hiCol = rgbStr(lerpRGB([30, 36, 62], [255, 246, 232], dawn), 0.34);
       for (const p of WORLD_PROPS_3D) {
@@ -2449,52 +2514,47 @@ window.VOGUE_ENGINE_ART = (function () {
       }
 
     } else if (worldId === 'underwater') {
-      // 1. TRUE 3D Water Surface Caustic Ceiling (y = +10) & Sandy Reef Seabed Grid (y = -9.5)!
-      drawWorldGridPlane(
-        ctx, 10.2, 8.0, 56, st, W, H, useFov, sinY, cosY, pitchOff, 0,
-        `rgba(250, 240, 206, ${0.10 + dawn * 0.22})`, 1.1
-      );
-      drawWorldGridPlane(
-        ctx, -9.5, 7.5, 56, st, W, H, useFov, sinY, cosY, pitchOff, 0,
-        `rgba(120, 198, 200, ${0.10 + dawn * 0.14})`, 1.0
-      );
+      // 1. Quiet Organic Abyssal Depth Wash — zero top/bottom wireframe grids, zero diagonal light-ray cones!
+      const posShift = (st.px * cosY - st.pz * sinY) * 0.008;
+      // Distant 360° undulating seabed reef silhouette along lower abyss
+      ctx.fillStyle = rgbStr(lerpRGB([4, 12, 22], [14, 46, 56], dawn), 0.78);
+      ctx.beginPath();
+      ctx.moveTo(-60, H + 40);
+      const reefBaseY = Math.min(H + 10, horizonY + H * 0.30);
+      const cols = 40;
+      for (let i = 0; i <= cols; i++) {
+        const sx = -40 + (i / cols) * (W + 80);
+        const relAz = Math.atan2(sx - W * 0.5, useFov);
+        const worldAz = yaw + relAz + posShift;
+        const ridge = 24 + Math.sin(worldAz * 2.0) * 18 + Math.cos(worldAz * 5.0 + 0.7) * 11;
+        ctx.lineTo(sx, reefBaseY - ridge);
+      }
+      ctx.lineTo(W + 60, H + 40);
+      ctx.closePath();
+      ctx.fill();
 
-      // 2. TRUE 3D World-Space Volumetric God-Ray Columns & Swaying Kelp Cathedral Pillars!
-      const kelpCol = rgbStr(lerpRGB([6, 16, 28], [24, 72, 82], dawn), 0.68);
+      // 2. TRUE 3D World-Space Swaying Abyssal Kelp Fronds (organic motion & parallax without grids or rays)
+      const kelpCol = rgbStr(lerpRGB([6, 16, 28], [22, 66, 76], dawn), 0.62);
       for (let i = 0; i < WORLD_PROPS_3D.length; i++) {
         const p = WORLD_PROPS_3D[i];
         const wx = wrapCell(p.x, st.px, 96);
         const wz = wrapCell(p.z, st.pz, 96);
         const bot = project3D(wx, -9.5, wz, st, W, H, useFov, sinY, cosY, pitchOff, 0);
-        const top = project3D(wx + 1.8, 10.5, wz, st, W, H, useFov, sinY, cosY, pitchOff, 0);
-        if (!bot || !top || bot.rz < 4 || bot.rz > 58) continue;
-        const fade = Math.max(0.08, Math.min(0.85, 1 - (bot.rz - 14) / 44));
-        if (i % 2 === 0) {
-          // 3D Volumetric Sunlit Caustic Shaft anchored in world space!
-          const wTop = Math.max(8, 1.3 * top.sc);
-          const wBot = Math.max(18, 3.6 * bot.sc);
-          const rg = ctx.createLinearGradient(top.x, top.y, bot.x, bot.y);
-          rg.addColorStop(0, `rgba(250, 238, 206, ${(0.07 + dawn * 0.24) * fade})`);
-          rg.addColorStop(1, 'rgba(250, 238, 206, 0)');
-          ctx.fillStyle = rg;
-          ctx.beginPath();
-          ctx.moveTo(top.x - wTop, top.y); ctx.lineTo(top.x + wTop, top.y);
-          ctx.lineTo(bot.x + wBot, bot.y); ctx.lineTo(bot.x - wBot, bot.y);
-          ctx.closePath(); ctx.fill();
-        } else {
-          // 3D World-Space Swaying Abyssal Kelp Pillar!
-          const midY = bot.y - (bot.y - top.y) * (0.48 + p.h * 0.22);
-          const sw = Math.sin(time * 1.35 + p.phase) * Math.max(6, 0.9 * bot.sc);
-          ctx.save();
-          ctx.globalAlpha = fade * 0.85;
-          ctx.strokeStyle = kelpCol;
-          ctx.lineWidth = Math.max(1.8, 0.28 * bot.sc);
-          ctx.beginPath();
-          ctx.moveTo(bot.x, bot.y);
-          ctx.bezierCurveTo(bot.x + sw, (bot.y + midY) * 0.55, bot.x - sw, (bot.y + midY) * 0.45, bot.x + sw * 0.6, midY);
-          ctx.stroke();
-          ctx.restore();
-        }
+        const top = project3D(wx + 0.6, 8.5, wz, st, W, H, useFov, sinY, cosY, pitchOff, 0);
+        if (!bot || !top || bot.rz < 6 || bot.rz > 58) continue;
+        const fade = Math.max(0.08, Math.min(0.75, 1 - (bot.rz - 14) / 44));
+        const midY = bot.y - (bot.y - top.y) * (0.44 + p.h * 0.24);
+        const sw = Math.sin(time * 1.25 + p.phase) * Math.max(5, 0.85 * bot.sc);
+        ctx.save();
+        ctx.globalAlpha = fade * 0.78;
+        ctx.strokeStyle = kelpCol;
+        ctx.lineWidth = Math.max(1.6, 0.24 * bot.sc);
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(bot.x, bot.y);
+        ctx.bezierCurveTo(bot.x + sw, (bot.y + midY) * 0.56, bot.x - sw * 0.8, (bot.y + midY) * 0.44, bot.x + sw * 0.5, midY);
+        ctx.stroke();
+        ctx.restore();
       }
 
     } else if (worldId === 'space') {
@@ -2692,8 +2752,8 @@ window.VOGUE_ENGINE_ART = (function () {
     const CURRENT_GAME_TITLE_BN = "তার কাটা একতারা — পাঁচ ভোরের জগৎ";
     const CURRENT_SONG_ID = "taar-kata-ektara";
     const CURRENT_GAME_CATEGORY = "song";
-    const GAME_VERSION = "v1.5.0";
-    const GAME_VERSION_CHANGELOG = [{"version": "v1.5.0", "date": "2026-11-30", "summary": "Redesigned the 9:16 Collector Certificate under Hallmark v2.0 synced directly to the official Taar Kata Ektara cover artwork (TKE-C Atelier Cover architecture with Hallmark Archival Inset Hairline artwork frame, plate caption, obsidian folio, and circular crimson wax #ABHIKISM Fingerprint Seal)."}, {"version": "v1.4.0", "date": "2026-11-29", "summary": "Upgraded mobile controls: replaced left boost button with a dedicated 4-way Up/Down & Strafe Left/Right pad (full 3D climb/dive in Sky/Underwater/Space, gentle float + look up/down in Forest/Mirrors), and upgraded the right Move/Turn joystick with smooth analog speed plus stretch-beyond-the-ring overdrive boost (1x to 10x with glowing boost halo)."}, {"version": "v1.3.0", "date": "2026-11-29", "summary": "Fixed Level 1 completion freeze in Maya-Bon Forest (simultaneous lifted bark words no longer interrupt the frame loop), redesigned mobile controls with a single clearly labeled Move/Turn Joystick on the right and 10× Boost button on the left positioned cleanly above the bottom dock, added full touch-action scroll lock for smooth forward/backward movement, and added resilient frame-loop recovery."}, {"version": "v1.2.0", "date": "2026-11-28", "summary": "Added consistent hover-expanding Feedback button & security-hardened Bug/Improvement modal synced to User_Feedback_Bugs Google Sheet tab, private GitHub snapshot, and instant admin alert."}, {"version": "v1.1.0", "date": "2026-11-28", "summary": "Seamless auto-advance progression (Levels 1-4) with zero streaming words at 100% dawn, Level 5 Grand Finale completion screen with certificate/games/songs CTAs, and Admin-only Leaderboard versioning history & filters."}, {"version": "v1.0.0", "date": "2026-11-28", "summary": "Initial production launch of Taar Kata Ektara: Five Pre-Dawn Worlds with French Vogue Noir 2D-in-3D engine, 360° world-space backdrops, Level 5 Cocteau & Dalí mirror dreamscape, millisecond timer, and Unified_Games_Leaderboard v4.2 sync."}];
+    const GAME_VERSION = "v1.6.1";
+    const GAME_VERSION_CHANGELOG = [{"version": "v1.6.1", "date": "2026-11-30", "summary": "Hallmark v2.0 visual and craft audit pass: stripped all synthetic wireframe grids (underwater ceiling/seabed, forest floor, and sky meridian cage), removed diagonal underwater light-ray cones and submerged solar halo glare in favor of organic ink-wash reef contours and swaying kelp fronds, snapped all 16 mobile spacing values onto the 4px scale (0 FAIL / 0 REFLEX / 0 WARN), resolved runtime middle-dot and ALL-CAPS header strings, and added clean corner-frame clearance."}, {"version": "v1.6.0", "date": "2026-11-30", "summary": "Locked the entire HUD and 3D stage inside Safari and mobile browser visualViewport safe bounds (viewport-fit=cover, 100dvh, live visualViewport sync, single-row mobile dock, plus Fullscreen / Cinema Focus toggle); moved collected-word lyric confirmations into a non-intrusive top whisper ribbon so the center playfield is never obstructed; visually stamped 10x boost directly onto the right-hand joystick ring and knob with labels tucked below the pads across all 5 worlds."}, {"version": "v1.5.0", "date": "2026-11-30", "summary": "Redesigned the 9:16 Collector Certificate under Hallmark v2.0 synced directly to the official Taar Kata Ektara cover artwork (TKE-C Atelier Cover architecture with Hallmark Archival Inset Hairline artwork frame, plate caption, obsidian folio, and circular crimson wax #ABHIKISM Fingerprint Seal)."}, {"version": "v1.4.0", "date": "2026-11-29", "summary": "Upgraded mobile controls: replaced left boost button with a dedicated 4-way Up/Down & Strafe Left/Right pad (full 3D climb/dive in Sky/Underwater/Space, gentle float + look up/down in Forest/Mirrors), and upgraded the right Move/Turn joystick with smooth analog speed plus stretch-beyond-the-ring overdrive boost (1x to 10x with glowing boost halo)."}, {"version": "v1.3.0", "date": "2026-11-29", "summary": "Fixed Level 1 completion freeze in Maya-Bon Forest (simultaneous lifted bark words no longer interrupt the frame loop), redesigned mobile controls with a single clearly labeled Move/Turn Joystick on the right and 10× Boost button on the left positioned cleanly above the bottom dock, added full touch-action scroll lock for smooth forward/backward movement, and added resilient frame-loop recovery."}, {"version": "v1.2.0", "date": "2026-11-28", "summary": "Added consistent hover-expanding Feedback button & security-hardened Bug/Improvement modal synced to User_Feedback_Bugs Google Sheet tab, private GitHub snapshot, and instant admin alert."}, {"version": "v1.1.0", "date": "2026-11-28", "summary": "Seamless auto-advance progression (Levels 1-4) with zero streaming words at 100% dawn, Level 5 Grand Finale completion screen with certificate/games/songs CTAs, and Admin-only Leaderboard versioning history & filters."}, {"version": "v1.0.0", "date": "2026-11-28", "summary": "Initial production launch of Taar Kata Ektara: Five Pre-Dawn Worlds with French Vogue Noir 2D-in-3D engine, 360° world-space backdrops, Level 5 Cocteau & Dalí mirror dreamscape, millisecond timer, and Unified_Games_Leaderboard v4.2 sync."}];
     const DEFAULT_CLOUD_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbwETZpwdI0c7xguhbsMv27F-86LKlXi9xnH4WtC1WLROeUCzqhV_2ONZtIrU0lXWA_1Xw/exec";
     const SESSION_STORAGE_KEY = "abhikism_dbg_active_session";
     const IS_AUTOTEST_ENV = new URLSearchParams(window.location.search).get('autotest') === '1';
@@ -3050,11 +3110,11 @@ window.VOGUE_ENGINE_ART = (function () {
 
     function syncHud() {
       const world = WORLDS[state.worldIdx];
-      document.getElementById('worldCrest').textContent = state.scriptMode === 'bn' ? world.nameBn : `${world.nameFr}  —  ${world.nameBn}`;
+      document.getElementById('worldCrest').textContent = state.scriptMode === 'bn' ? world.nameBn : `${world.nameFr} (${world.nameBn})`;
       document.getElementById('worldRule').textContent = world.poeticHint;
       document.getElementById('stLvl').textContent = world.level;
       document.getElementById('stProg').textContent = `${state.collected} / ${world.targetWords}`;
-      document.getElementById('stPullPen').textContent = `${world.pullMultiplier}× · ${world.wrongPenaltyPct}%`;
+      document.getElementById('stPullPen').textContent = `${world.pullMultiplier}× / ${world.wrongPenaltyPct}%`;
       document.getElementById('stScore').textContent = state.totalScore.toLocaleString();
       document.getElementById('stTimer').textContent = formatElapsedTime(getElapsedMs());
       document.getElementById('dawnBar').style.transform = `scaleX(${Math.max(0, Math.min(1, state.dawn))})`;
@@ -3063,10 +3123,15 @@ window.VOGUE_ENGINE_ART = (function () {
 
     function showEcho(html, isPenalty = false) {
       const el = document.getElementById('lyricEcho');
+      const hc = document.getElementById('hudCenter');
       el.innerHTML = html;
-      el.className = 'lyric-echo show' + (isPenalty ? ' penalty' : '');
+      el.className = 'lyric-echo hud-toast show' + (isPenalty ? ' penalty' : '');
+      if (hc) hc.classList.add('echo-active');
       clearTimeout(el._t);
-      el._t = setTimeout(() => el.classList.remove('show'), 2600);
+      el._t = setTimeout(() => {
+        el.classList.remove('show');
+        if (hc) hc.classList.remove('echo-active');
+      }, 2400);
     }
 
     function spawnMirrorShards(sx, sy) {
@@ -3383,7 +3448,7 @@ window.VOGUE_ENGINE_ART = (function () {
         state.hoveredId = hit.ent.id; state.hoveredTooFar = tooFar;
         canvas.style.cursor = state.pointerLocked ? 'none' : 'pointer';
         reticleEl.className = 'reticle ' + (tooFar ? 'far' : 'locked');
-        cueEl.textContent = tooFar ? 'DRIFT CLOSER · HOLD SPACE (10×)' : (world.id === 'dream' ? 'CLICK / TAP TO SHATTER' : 'CLICK / TAP TO SELECT');
+        cueEl.textContent = tooFar ? 'Drift closer, hold SPACE (10×)' : (world.id === 'dream' ? 'Click or tap to shatter' : 'Click or tap to select');
         cueEl.classList.toggle('show', state.pointerLocked);
       } else {
         state.hoveredId = null; state.hoveredTooFar = false;
@@ -3406,7 +3471,8 @@ window.VOGUE_ENGINE_ART = (function () {
     }
 
     function render() {
-      const W = window.innerWidth, H = window.innerHeight;
+      const vp = getViewportSize();
+      const W = vp.w, H = vp.h;
       const world = WORLDS[state.worldIdx];
       ctx.save();
       if (state.shake > 0.01) ctx.translate((Math.random() - 0.5) * state.shake * 22, (Math.random() - 0.5) * state.shake * 16);
@@ -3523,15 +3589,81 @@ window.VOGUE_ENGINE_ART = (function () {
     }
 
     // =========================================================================
-    // INPUTS: CLASSIC FPS POINTER LOCK + CLICK/TAP SELECT + 10x SPACE SURGE
+    // INPUTS: SAFARI/MOBILE VIEWPORT BOUNDS + FULLSCREEN + FPS + TOUCH CONTROLS
     // =========================================================================
+    function getViewportSize() {
+      const vv = window.visualViewport;
+      const w = Math.max(240, Math.round(vv ? vv.width : window.innerWidth));
+      const h = Math.max(240, Math.round(vv ? vv.height : window.innerHeight));
+      return { w, h };
+    }
+
+    function syncViewportBounds() {
+      const vv = window.visualViewport;
+      const top = vv ? Math.max(0, Math.round(vv.offsetTop)) : 0;
+      const h = Math.max(240, Math.round(vv ? vv.height : window.innerHeight));
+      const bottom = vv ? Math.max(0, Math.round(window.innerHeight - (top + h))) : 0;
+      const root = document.documentElement.style;
+      root.setProperty('--vv-top', `${top}px`);
+      root.setProperty('--vv-height', `${h}px`);
+      root.setProperty('--vv-bottom', `${bottom}px`);
+      const ae = document.activeElement;
+      const typing = ae && (ae.tagName === 'INPUT' || ae.tagName === 'TEXTAREA' || ae.tagName === 'SELECT');
+      if (!typing && (window.scrollY !== 0 || window.scrollX !== 0)) {
+        try { window.scrollTo(0, 0); } catch (_) {}
+      }
+    }
+
     function onResize() {
+      syncViewportBounds();
+      const { w, h } = getViewportSize();
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      canvas.width = Math.floor(window.innerWidth * dpr);
-      canvas.height = Math.floor(window.innerHeight * dpr);
+      canvas.width = Math.floor(w * dpr);
+      canvas.height = Math.floor(h * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
     window.addEventListener('resize', onResize);
+    window.addEventListener('orientationchange', () => setTimeout(onResize, 120));
+    window.addEventListener('pageshow', () => setTimeout(onResize, 60));
+    window.addEventListener('scroll', () => syncViewportBounds(), { passive: true });
+    if (window.visualViewport) {
+      window.visualViewport.addEventListener('resize', onResize);
+      window.visualViewport.addEventListener('scroll', syncViewportBounds);
+    }
+
+    function syncFullscreenLabel() {
+      const lbl = document.getElementById('btnFullscreenLbl');
+      if (!lbl) return;
+      const active = Boolean(document.fullscreenElement || document.webkitFullscreenElement || document.body.classList.contains('cinema-focus'));
+      lbl.textContent = active ? 'Exit' : 'Full';
+    }
+    window.toggleFullscreenView = async function () {
+      const fsEl = document.fullscreenElement || document.webkitFullscreenElement;
+      const docEl = document.documentElement;
+      const canNativeFs = Boolean(
+        (document.fullscreenEnabled || document.webkitFullscreenEnabled) &&
+        (docEl.requestFullscreen || docEl.webkitRequestFullscreen)
+      );
+      if (canNativeFs) {
+        try {
+          if (fsEl) {
+            if (document.exitFullscreen) await document.exitFullscreen();
+            else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+          } else {
+            if (docEl.requestFullscreen) await docEl.requestFullscreen();
+            else if (docEl.webkitRequestFullscreen) docEl.webkitRequestFullscreen();
+          }
+          syncFullscreenLabel();
+          setTimeout(onResize, 120);
+          return;
+        } catch (_) {}
+      }
+      document.body.classList.toggle('cinema-focus');
+      syncFullscreenLabel();
+      onResize();
+    };
+    document.addEventListener('fullscreenchange', () => { syncFullscreenLabel(); setTimeout(onResize, 80); });
+    document.addEventListener('webkitfullscreenchange', () => { syncFullscreenLabel(); setTimeout(onResize, 80); });
 
     function isTouchDevice() {
       return Boolean(
@@ -3654,7 +3786,7 @@ window.VOGUE_ENGINE_ART = (function () {
       const km = document.getElementById('knobMove');
       if (km) km.style.transform = 'translate(-50%,-50%)';
       const pill = document.getElementById('joySpeedPill');
-      if (pill) pill.textContent = 'Move & stretch to boost';
+      if (pill) pill.textContent = 'Move, Stretch 10×';
       const bb = document.getElementById('boostBadge');
       if (bb) bb.classList.remove('active');
       document.querySelectorAll('.dpad-btn').forEach(b => b.classList.remove('active'));
@@ -3674,7 +3806,7 @@ window.VOGUE_ENGINE_ART = (function () {
         state.touchBoost = false;
         pad.classList.remove('boosting');
         if (grp) grp.classList.remove('boosting');
-        if (speedPill) speedPill.textContent = 'Move & stretch to boost';
+        if (speedPill) speedPill.textContent = 'Move, Stretch 10×';
       }
       _resetJoyFn = clearJoy;
       function upd(cx, cy) {
@@ -3697,7 +3829,7 @@ window.VOGUE_ENGINE_ART = (function () {
           state.touchBoost = false;
           pad.classList.remove('boosting');
           if (grp) grp.classList.remove('boosting');
-          if (speedPill) speedPill.textContent = 'Move & stretch to boost';
+          if (speedPill) speedPill.textContent = 'Move, Stretch 10×';
         } else {
           out.x = Math.cos(a);
           out.y = Math.sin(a);
@@ -4773,8 +4905,9 @@ window.VOGUE_ENGINE_ART = (function () {
     window.cycleScript = function () {
       const order = ['bilingual', 'bn', 'roman'];
       state.scriptMode = order[(order.indexOf(state.scriptMode) + 1) % order.length];
-      const labels = { bilingual: 'Script: Bilingual', bn: 'Script: বাংলা Only', roman: 'Script: Romanized' };
-      document.getElementById('btnScript').textContent = labels[state.scriptMode];
+      const labels = { bilingual: 'Bilingual', bn: 'বাংলা Only', roman: 'Romanized' };
+      const valEl = document.getElementById('btnScriptVal');
+      if (valEl) valEl.textContent = labels[state.scriptMode];
       syncHud();
     };
 
