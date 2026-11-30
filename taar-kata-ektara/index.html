@@ -4,6 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <script>document.documentElement.classList.add('js');</script>
+  <script src="../shared/abhikism-perf-governor.js"></script>
+  <script src="../shared/abhikism-cert-export.js"></script>
+  <script src="../shared/abhikism-social-identity.js"></script>
+  <script src="../shared/abhikism-arcade-modals.js"></script>
+  <link rel="stylesheet" href="../shared/abhikism-game-shell.css" />
   <title>Taar Kata Ektara (তার কাটা একতারা): Interactive First-Person Game | #ABHIKISM</title>
   <meta name="description" content="Explore five pre-dawn worlds (Maya-Bon Forest, Cloud Vault Sky, Abyssal Underwater, Warp-Speed Cosmos, and the Mirror Dreamscape) in #ABHIKISM's French Vogue first-person musical experience for Taar Kata Ektara." />
   <link rel="canonical" href="https://games.abhikism.com/taar-kata-ektara/" />
@@ -85,6 +90,37 @@
       --serif: 'Bodoni Moda', Georgia, serif;
       --editorial: 'Cormorant Garamond', Georgia, serif;
       --bn: 'Tiro Bangla', 'Kohinoor Bangla', serif;
+      --mono-shell: ui-monospace, SFMono-Regular, Menlo, monospace;
+      /* Semantic #ABHIKISM Unified Game Shell Tokens (French Vogue Noir Skin) */
+      --abk-bg: var(--noir);
+      --abk-hud-bg: var(--noir-hud-strong);
+      --abk-surface: var(--noir-card);
+      --abk-surface-2: var(--noir-btn);
+      --abk-ink: var(--ivory);
+      --abk-ink-muted: var(--ivory-muted);
+      --abk-accent: var(--gold);
+      --abk-accent-ink: var(--noir);
+      --abk-accent-2: var(--crimson);
+      --abk-accent-2-ink: var(--ivory);
+      --abk-border: var(--gold-soft);
+      --abk-border-strong: var(--gold);
+      --abk-ok: var(--mint-ok);
+      --abk-err: var(--rose-err);
+      --abk-radius-btn: 4px;
+      --abk-radius-panel: 6px;
+      --abk-shadow-panel: 0 14px 36px var(--shadow-black);
+      --abk-shadow-btn: none;
+      --abk-font-display: var(--serif);
+      --abk-font-body: var(--editorial);
+      --abk-font-bn: var(--bn);
+      --abk-font-mono: var(--mono-shell);
+      --abk-bar-fill: linear-gradient(90deg, var(--crimson), var(--gold));
+      --abk-tag-bg: var(--gold-tint);
+      --abk-modal-backdrop: var(--noir-overlay);
+      --hc-noir: #030306;
+      --hc-surface: #090A10;
+      --hc-ivory: #FAF7F0;
+      --hc-gold: #FFE066;
       --vv-top: 0px;
       --vv-bottom: 0px;
       --vv-height: 100dvh;
@@ -92,6 +128,17 @@
       --sab: env(safe-area-inset-bottom, 0px);
       --sal: env(safe-area-inset-left, 0px);
       --sar: env(safe-area-inset-right, 0px);
+    }
+    body.abk-high-contrast,
+    body.theme-high-contrast {
+      --abk-bg: var(--hc-noir);
+      --abk-hud-bg: var(--hc-noir);
+      --abk-surface: var(--hc-surface);
+      --abk-ink: var(--hc-ivory);
+      --abk-ink-muted: var(--hc-ivory);
+      --abk-accent: var(--hc-gold);
+      --abk-border: var(--hc-ivory);
+      --abk-border-strong: var(--hc-gold);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body {
@@ -139,15 +186,45 @@
     .vogue-frame::before { top: -1px; left: -1px; border-width: 2px 0 0 2px; }
     .vogue-frame::after  { bottom: -1px; right: -1px; border-width: 0 2px 2px 0; }
 
-    /* Quiet Vogue Paris Corner HUD (strictly bounded to visible viewport + safe-area) */
-    .hud-top {
+    /* Quiet Vogue Paris Corner HUD (Unified #ABHIKISM Edge-Framed Shell) */
+    .hud-top.abk-topbar {
       position: fixed;
-      top: calc(var(--vv-top, 0px) + max(18px, calc(var(--sat) + 8px)));
-      left: max(22px, calc(var(--sal) + 12px));
-      right: max(22px, calc(var(--sar) + 12px));
+      top: calc(var(--vv-top, 0px) + max(10px, var(--sat)));
+      left: max(10px, var(--sal));
+      right: max(10px, var(--sar));
+      width: auto;
+      padding: 8px 12px;
       z-index: 30;
-      display: flex; align-items: flex-start; justify-content: space-between;
-      pointer-events: none; gap: 12px;
+      pointer-events: none;
+    }
+    .hud-top.abk-topbar .abk-t1,
+    .hud-top.abk-topbar .abk-t3 { pointer-events: auto; }
+    .hud-top.abk-topbar .abk-t2 { pointer-events: none; }
+    .bottom-dock.abk-dock {
+      position: fixed;
+      bottom: calc(var(--vv-bottom, 0px) + max(10px, var(--sab)));
+      left: max(10px, var(--sal));
+      right: max(10px, var(--sar));
+      width: auto;
+      z-index: 30;
+      border-top: 1px solid var(--abk-border);
+      background: var(--abk-hud-bg);
+    }
+    @media (max-height: 520px) and (orientation: landscape) {
+      .hud-top.abk-topbar {
+        top: calc(var(--vv-top, 0px) + max(4px, var(--sat)));
+        left: max(8px, var(--sal));
+        right: max(8px, var(--sar));
+        padding: 4px 10px;
+      }
+      .bottom-dock.abk-dock {
+        left: 50%; right: auto; transform: translateX(-50%);
+        bottom: calc(var(--vv-bottom, 0px) + max(4px, var(--sab)));
+        max-width: calc(100% - 268px);
+        width: auto;
+        border: 1px solid var(--abk-border);
+        border-radius: var(--abk-radius-btn);
+      }
     }
     .hud-brand { pointer-events: auto; }
     .nav-micro {
@@ -169,6 +246,25 @@
       background: var(--noir-hud);
     }
     .nav-micro .fs-btn:hover { border-color: var(--gold); text-decoration: none; }
+    .nav-micro .fs-btn.is-muted {
+      border-color: var(--crimson);
+      background: var(--crimson-tint);
+      color: var(--ivory);
+    }
+    /* Adaptive GPU Governor: strip CoreAnimation backdrop-filter blur over live 2D canvas + video on mobile/constrained GPUs */
+    body.perf-no-blur .hud-stats,
+    body.perf-no-blur .lyric-echo,
+    body.perf-no-blur .pill-btn,
+    body.perf-no-blur #soundtrackTray,
+    body.perf-no-blur #coverOverlay,
+    body.perf-no-blur .modal-bg {
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+    }
+    body.perf-no-blur .hud-stats,
+    body.perf-no-blur .pill-btn:not(.gold) {
+      background: var(--noir-hud-strong);
+    }
     body.cinema-focus .nav-micro a,
     body.cinema-focus .nav-micro .nav-ver,
     body.cinema-focus #hudAuthBtn,
@@ -363,14 +459,14 @@
     .st-pane { width: 100%; border: 1px solid var(--gold-soft); background: var(--noir-deep); overflow: hidden; }
     .st-pane iframe { width: 100%; display: block; border: 0; }
     .st-controls-row { display: flex; gap: 8px; justify-content: space-between; align-items: center; font-size: 12px; color: var(--gold); }
-    /* Hidden active YouTube API container keeps soundtrack looping seamlessly even while tray is closed */
-    #ytApiHost { position: fixed; left: -9999px; top: -9999px; width: 220px; height: 124px; opacity: 0.01; pointer-events: none; }
+    /* Minimal in-viewport YouTube API container satisfies mobile/desktop intersection autoplay checks cleanly behind canvas */
+    #ytApiHost { position: fixed; right: 0; bottom: 0; width: 200px; height: 113px; opacity: 0.004; pointer-events: none; z-index: 0; overflow: hidden; }
 
     /* Vogue Paris Opening Cover Overlay */
     #coverOverlay {
       position: fixed; inset: 0; z-index: 55;
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      text-align: center; padding: 24px; overflow-y: auto; touch-action: pan-y;
+      display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start;
+      text-align: center; padding: 0; overflow-y: auto; touch-action: pan-y;
       background: radial-gradient(circle at 50% 42%, var(--cover-rad-a) 0%, var(--cover-rad-b) 85%);
       backdrop-filter: blur(6px);
     }
@@ -529,13 +625,48 @@
     }
     .lb-rank-pill.top { background: var(--crimson); color: var(--ivory); border-color: var(--gold); }
     .lb-time-badge { color: var(--rose-warn); font-family: var(--serif); font-weight: 600; }
+    .lb-loading-wave {
+      display: inline-flex; align-items: center; gap: 4px;
+      color: var(--gold); font-style: italic;
+    }
+    .lb-dots { display: inline-flex; align-items: center; gap: 4px; margin-left: 2px; }
+    .lb-dots span {
+      width: 5px; height: 5px; border-radius: 50%; background: var(--gold); display: inline-block;
+      animation: lbDotBounce 1.15s ease-in-out infinite;
+    }
+    .lb-dots span:nth-child(2) { animation-delay: 0.16s; }
+    .lb-dots span:nth-child(3) { animation-delay: 0.32s; }
+    @keyframes lbDotBounce {
+      0%, 80%, 100% { opacity: 0.25; transform: translateY(0); }
+      40% { opacity: 1; transform: translateY(-3px); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .lb-dots span { animation: none; opacity: 0.8; }
+    }
 
     /* Certificate 9:16 Split Layout */
-    .cert-split { display: grid; grid-template-columns: 1fr 270px; gap: 24px; align-items: start; }
-    #certCanvas {
+    .cert-split { display: grid; grid-template-columns: minmax(0, 1fr) 270px; gap: 24px; align-items: start; }
+    .cert-preview-wrap { position: relative; width: 100%; max-width: 270px; margin: 0 auto; }
+    #certCanvas,
+    #certPreviewImg {
       width: 100%; max-width: 270px; aspect-ratio: 9 / 16; display: block; margin: 0 auto;
       border: 1px solid var(--gold); background: var(--noir-field);
     }
+    #certPreviewImg {
+      position: absolute; inset: 0; height: 100%; object-fit: contain; display: none;
+      -webkit-touch-callout: default; user-select: auto;
+    }
+    .cert-save-hint {
+      margin-top: 8px; text-align: center; font-size: 12px; color: var(--ivory-muted);
+      font-style: italic; line-height: 1.4;
+    }
+    .social-val-msg {
+      margin-top: 4px; font-size: 12px; min-height: 16px; color: var(--ivory-muted);
+    }
+    .social-val-msg.ok { color: var(--mint-ok); }
+    .social-val-msg.err { color: var(--rose-err); }
+    .form-field input.input-valid { border-color: var(--mint-ok); }
+    .form-field input.input-invalid { border-color: var(--rose-err); }
     .cert-auth-box { padding: 16px; border: 1px solid var(--crimson); margin-bottom: 16px; }
     .step2-box {
       margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--gold-soft); display: none;
@@ -688,39 +819,20 @@
         left: max(8px, var(--sal));
         right: max(8px, var(--sar));
       }
-      .hud-top {
-        top: calc(var(--vv-top, 0px) + max(16px, calc(var(--sat) + 8px)));
-        left: max(16px, calc(var(--sal) + 8px));
-        right: max(16px, calc(var(--sar) + 8px));
-        flex-wrap: wrap; gap: 4px 8px;
+      .hud-top.abk-topbar {
+        top: calc(var(--vv-top, 0px) + max(8px, var(--sat)));
+        left: max(8px, var(--sal));
+        right: max(8px, var(--sar));
       }
-      .hud-brand { min-width: 0; flex: 1; }
-      .nav-micro { gap: 8px; margin-bottom: 4px; }
-      .nav-micro a, .nav-micro button { font-size: 11.5px; }
-      .masthead-h1 { font-size: 14px; letter-spacing: 0.02em; }
-      .masthead-bn { display: block; margin-left: 0; margin-top: 2px; font-size: 12px; }
-      .hud-center { order: 3; flex: 0 0 100%; width: 100%; max-width: none; margin-top: 4px; }
       .hud-center-slot { min-height: 32px; }
-      .world-crest { font-size: 12px; }
-      .rule-whisper { font-size: 11.5px; }
       .compass { width: 144px; margin-top: 4px; height: 10px; }
       .lyric-echo { font-size: 11.5px; padding: 4px 12px; max-width: 94%; line-height: 1.32; }
       .lyric-echo .bn { font-size: 13px; }
-      .hud-stats { min-width: 136px; padding: 4px 8px; }
-      .st-row { font-size: 11px; line-height: 1.32; gap: 8px; }
-      .dawn-track { margin-top: 4px; }
-      .controls-hint { display: none; }
-      .lbl-full, .lbl-pre { display: none; }
-      .lbl-short { display: inline; }
-      .bottom-dock {
-        bottom: calc(var(--vv-bottom, 0px) + max(12px, calc(var(--sab) + 8px)));
-        left: max(12px, calc(var(--sal) + 8px));
-        right: max(12px, calc(var(--sar) + 8px));
-        gap: 4px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none;
+      .bottom-dock.abk-dock {
+        bottom: calc(var(--vv-bottom, 0px) + max(8px, var(--sab)));
+        left: max(8px, var(--sal));
+        right: max(8px, var(--sar));
       }
-      .dock-group { gap: 4px; flex-wrap: nowrap; flex-shrink: 0; }
-      .pill-btn { font-size: 11px; padding: 4px 8px; }
-      .bottom-dock .ui-ico { width: 12px; height: 12px; }
       .touch-layer {
         bottom: calc(var(--vv-bottom, 0px) + max(52px, calc(var(--sab) + 48px)));
         padding: 0 16px;
@@ -734,12 +846,38 @@
       .joy-knob { width: 40px; height: 40px; }
       #boostBadge { display: none; }
       #soundtrackTray { bottom: calc(var(--vv-bottom, 0px) + max(52px, calc(var(--sab) + 48px))); left: 12px; }
-      .cert-split { grid-template-columns: 1fr; }
+      .cert-split { grid-template-columns: minmax(0, 1fr); }
       .form-grid { grid-template-columns: 1fr; }
     }
-    @media (max-height: 500px) {
-      .touch-layer { bottom: calc(var(--vv-bottom, 0px) + max(42px, calc(var(--sab) + 40px))); }
+    /* Hallmark Mobile Landscape / Short-Viewport Layout (e.g., iPhone rotated 844x375 or 667x340) */
+    @media (max-height: 520px) {
+      .vogue-frame {
+        top: calc(var(--vv-top, 0px) + max(4px, var(--sat)));
+        bottom: calc(var(--vv-bottom, 0px) + max(4px, var(--sab)));
+        left: max(8px, var(--sal));
+        right: max(8px, var(--sar));
+      }
+      .hud-center-slot { min-height: 0; }
+      .rule-whisper, .compass { display: none; }
+      .lyric-echo { top: 0; font-size: 11px; padding: 4px 12px; max-width: 96%; }
+      .lyric-echo .bn { font-size: 12.5px; }
+      .touch-layer {
+        bottom: calc(var(--vv-bottom, 0px) + max(8px, calc(var(--sab) + 4px)));
+        padding: 0 max(16px, calc(var(--sal) + 8px));
+      }
+      .touch-ctl-group { gap: 4px; }
+      .touch-ctl-label { font-size: 10px; padding: 4px 8px; }
       #joySpeedPill { margin-top: 4px; }
+      .dpad-grid { width: 104px; height: 104px; }
+      .dpad-btn { width: 36px; height: 36px; }
+      .dpad-btn svg { width: 12px; height: 12px; }
+      .dpad-btn .tag { font-size: 9.5px; }
+      .joy-stage { width: 100px; height: 100px; }
+      .joy-pad { width: 88px; height: 88px; }
+      .joy-knob { width: 36px; height: 36px; }
+      .joy-boost-tag { padding: 4px 8px; font-size: 9.5px; }
+      #boostBadge { display: none; }
+      #soundtrackTray { bottom: calc(var(--vv-bottom, 0px) + max(44px, calc(var(--sab) + 40px))); left: 16px; }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
@@ -753,7 +891,10 @@
 </head>
 <body>
   <canvas id="stage" aria-label="Taar Kata Ektara 3D Interactive World"></canvas>
-  <div id="ytApiHost"><div id="ytPlayerMount"></div></div>
+  <div id="ytApiHost" aria-hidden="true"><div id="ytPlayerMount"></div></div>
+  <audio id="tke-audio-loop" loop preload="metadata" playsinline aria-hidden="true">
+    <source src="./assets/taar-kata-ektara.m4a" type="audio/mp4" />
+  </audio>
   <div id="penaltyFlash"></div>
   <div class="vogue-frame"></div>
   <div class="reticle" id="reticle"></div>
@@ -761,50 +902,56 @@
   <div id="boostBadge" class="hud-toast" role="status">10× Speed Surge</div>
 
   <!-- Vogue Paris Opening Cover -->
-  <section id="coverOverlay">
-    <div class="cover-issue">#ABHIKISM Edition Interactive N° 02, v1.6.1</div>
-    <h1 class="cover-title">Taar Kata Ektara</h1>
-    <div class="cover-bn">তার কাটা একতারা</div>
-    <p class="cover-desc">
-      Journey in first person across five surreal worlds from pre-dawn into morning, collecting the true words of <em>Taar Kata Ektara</em>.
-    </p>
-    <div class="cover-specs">
-      <span>5 Worlds (5 to 125 Words)</span>
-      <span>Auto-Pull (10× to 0×)</span>
-      <span>Desktop: WASD, Mouse/Arrows, SPACE Boost</span>
-      <span>Mobile: Left Up/Down &amp; Strafe, Right Joystick (10× Stretch Boost)</span>
+  <section id="coverOverlay" aria-label="Taar Kata Ektara Opening Cover">
+    <div class="abk-cover-topbar">
+      <a href="../index.html" class="abk-btn compact abk-cover-back" id="btnCoverAllGames" onclick="return navigateToGamesHub(event)" title="Explore all #ABHIKISM interactive games and leaderboards">
+        <svg class="abk-ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg>
+        <span>All Games</span>
+      </a>
+      <span class="abk-ver-pill">v2.0.0</span>
     </div>
-    <div class="cover-actions">
-      <button class="cover-cta" id="btnEnterWorld" onclick="enterWorld()">Enter Pre-Dawn</button>
-      <button class="cover-sub-btn" onclick="openLeaderboardModal()">Leaderboard</button>
-      <button class="cover-sub-btn" id="btnCoverAuth" onclick="openAuthModal()">Sign In / Register</button>
+    <div class="abk-cover-inner">
+      <div class="cover-issue">#ABHIKISM Edition Interactive N° 02, v2.0.0</div>
+      <h1 class="cover-title">Taar Kata Ektara</h1>
+      <div class="cover-bn">তার কাটা একতারা</div>
+      <p class="cover-desc">
+        Journey in first person across five surreal worlds from pre-dawn into morning, collecting the true words of <em>Taar Kata Ektara</em>.
+      </p>
+      <div class="cover-specs">
+        <span>5 Worlds (5 to 125 Words)</span>
+        <span>Auto-Pull (10× to 0×)</span>
+        <span>Desktop: WASD, Mouse/Arrows, SPACE Boost</span>
+        <span>Mobile: Left Up/Down &amp; Strafe, Right Joystick (10× Stretch Boost)</span>
+      </div>
+      <div class="cover-actions">
+        <button class="cover-cta" id="btnEnterWorld" onclick="enterWorld()">Enter Pre-Dawn</button>
+        <button class="cover-sub-btn" onclick="openLeaderboardModal()">Leaderboard</button>
+        <button class="cover-sub-btn" id="btnCoverAuth" onclick="openAuthModal()">Sign In / Register</button>
+      </div>
     </div>
   </section>
 
-  <!-- Quiet Vogue Editorial Top HUD -->
-  <header class="hud-top">
-    <div class="hud-brand">
-      <div class="nav-micro">
-        <a href="https://games.abhikism.com/" id="linkAllGames">
-          <svg class="ui-ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg>
+  <!-- Unified #ABHIKISM Edge-Framed Cinema Top Bar (T1 Identity | T2 Crest | T3 Utilities + Stats) -->
+  <header class="hud-top abk-topbar" id="hudTop">
+    <div class="abk-t1 hud-brand">
+      <div class="abk-t1-nav">
+        <a href="../index.html" class="abk-btn compact" id="linkAllGames" onclick="return navigateToGamesHub(event)" title="Explore all #ABHIKISM interactive games and leaderboards">
+          <svg class="abk-ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg>
           <span>All Games</span>
         </a>
-        <a href="https://songs.abhikism.com/taar-kata-ektara/" target="_blank" rel="noopener">Song</a>
-        <a href="https://users.abhikism.com/" target="_blank" rel="noopener">Account</a>
-        <button type="button" id="hudAuthBtn" onclick="openAuthModal()">Sign In</button>
-        <button type="button" class="fs-btn" id="btnFullscreen" onclick="toggleFullscreenView()" aria-label="Toggle Fullscreen or Cinema Focus">
-          <svg class="ui-ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
-          <span id="btnFullscreenLbl">Full</span>
-        </button>
-        <span class="nav-ver" id="hudVerTag">v1.6.1</span>
+        <button type="button" class="abk-btn compact" id="hudAuthBtn" onclick="openAuthModal()">Sign In</button>
+        <button type="button" class="abk-ver-pill" id="hudVerTag" onclick="openLeaderboardModal()" title="View Official Leaderboard and Version History">v2.0.0</button>
       </div>
-      <div class="masthead-h1">Taar Kata Ektara <span class="masthead-bn">তার কাটা একতারা</span></div>
+      <div class="abk-t1-brand">
+        <div class="abk-game-title masthead-h1">Taar Kata Ektara</div>
+        <span class="abk-game-bn masthead-bn">তার কাটা একতারা</span>
+      </div>
     </div>
 
-    <div class="hud-center" id="hudCenter">
-      <div class="world-crest" id="worldCrest">I. La Forêt d’Illusion (মায়াবন)</div>
+    <div class="abk-t2 hud-center" id="hudCenter">
+      <div class="abk-crest world-crest" id="worldCrest">I. La Forêt d’Illusion (মায়াবন)</div>
       <div class="hud-center-slot">
-        <div class="rule-whisper" id="worldRule">Words carved into enchanted bark; walk toward the song</div>
+        <div class="abk-whisper rule-whisper" id="worldRule">Words carved into enchanted bark; walk toward the song</div>
         <div class="compass" id="compassBar">
           <div class="compass-center"></div>
           <div class="compass-pip" id="compassPip"></div>
@@ -813,11 +960,31 @@
       </div>
     </div>
 
-    <div class="hud-stats">
-      <div class="st-row"><span class="st-k">Level <span id="stLvl">1</span>/5</span><span class="st-v" id="stProg">0 / 5</span></div>
-      <div class="st-row"><span class="st-k">Pull / Penalty</span><span class="st-v" id="stPullPen">10× / 0%</span></div>
-      <div class="st-row"><span class="st-k">Score &amp; Time</span><span class="st-v"><span id="stScore">0</span> | <span id="stTimer">00:00.0</span></span></div>
-      <div class="dawn-track"><div class="dawn-bar" id="dawnBar"></div></div>
+    <div class="abk-t3">
+      <div class="abk-util-strip">
+        <button type="button" class="abk-btn compact" id="btnHudMuteSong" onclick="toggleSongMute()" aria-label="Mute or Unmute Soundtrack" aria-pressed="false" title="Mute or Unmute Song (Shortcut: M)">
+          <svg class="abk-ico" id="icoHudMuteOn" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+          <svg class="abk-ico" id="icoHudMuteOff" style="display:none;" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+          <span id="btnHudMuteLbl">Mute</span>
+        </button>
+        <button type="button" class="abk-btn compact" id="btnRecalibrate" onclick="recalibrateUI({ manual: true })" aria-label="Recalibrate UI and Touch Controls" title="Recalibrate UI, Zoom &amp; Touch Controls (Zero Gameplay Disruption)">
+          <svg class="abk-ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>
+          <span>Fit</span>
+        </button>
+        <button type="button" class="abk-btn compact" id="btnFullscreen" onclick="toggleFullscreenView()" aria-label="Toggle Fullscreen or Cinema Focus" title="Toggle Fullscreen or Cinema Focus">
+          <svg class="abk-ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+          <span id="btnFullscreenLbl">Full</span>
+        </button>
+        <button type="button" class="abk-btn compact" id="btnHudContrast" data-abk-contrast-btn="1" onclick="window.ABHIKISM_SHELL && window.ABHIKISM_SHELL.toggleContrast()" aria-label="Toggle High-Contrast Mode" aria-pressed="false" title="Toggle High-Contrast Theme">
+          <svg class="abk-ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3v18a9 9 0 0 0 0-18z" fill="currentColor"/></svg>
+        </button>
+      </div>
+      <div class="abk-telemetry hud-stats">
+        <div class="abk-stat-row st-row"><span class="abk-stat-k st-k">Level <span id="stLvl">1</span>/5</span><span class="abk-stat-v accent st-v" id="stProg">0 / 5</span></div>
+        <div class="abk-stat-row st-row"><span class="abk-stat-k st-k">Pull / Penalty</span><span class="abk-stat-v st-v" id="stPullPen">10× / 0%</span></div>
+        <div class="abk-stat-row st-row"><span class="abk-stat-k st-k">Score | Time</span><span class="abk-stat-v st-v"><span id="stScore">0</span> | <span id="stTimer">00:00.0</span></span></div>
+        <div class="abk-progress-track dawn-track"><div class="abk-progress-fill dawn-bar" id="dawnBar"></div></div>
+      </div>
     </div>
   </header>
 
@@ -934,24 +1101,24 @@
     </div>
   </aside>
 
-  <!-- Quiet Bottom Editorial Dock -->
-  <footer class="bottom-dock">
-    <div class="dock-group">
-      <button type="button" class="pill-btn" id="btnSoundtrack" onclick="toggleSoundtrackTray()">
-        <svg class="ui-ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+  <!-- Unified #ABHIKISM Slim Bottom Dock (B1 Audio & Codex | B2 Hint | B3 Feedback, Leaderboard, Cert) -->
+  <footer class="bottom-dock abk-dock">
+    <div class="abk-dock-group dock-group">
+      <button type="button" class="abk-btn" id="btnSoundtrack" onclick="toggleSoundtrackTray()">
+        <svg class="abk-ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
         <span class="lbl-full">Soundtrack</span><span class="lbl-short">Audio</span>
       </button>
-      <button type="button" class="pill-btn" id="btnScript" onclick="cycleScript()"><span class="lbl-pre">Script: </span><span id="btnScriptVal">Bilingual</span></button>
-      <button type="button" class="pill-btn" onclick="openLookbook()">Lookbook</button>
+      <button type="button" class="abk-btn" onclick="openLookbook()">Lookbook</button>
+      <button type="button" class="abk-btn" id="btnScript" onclick="cycleScript()"><span id="btnScriptVal">Bilingual</span></button>
     </div>
-    <div class="controls-hint" id="controlsHint">WASD Move, Mouse/Arrows Turn, Click/Tap Word, SPACE 10× Speed, ESC Cursor</div>
-    <div class="dock-group">
-      <button type="button" class="pill-btn fb-expand" id="btnFeedback" onclick="openFeedbackModal()" title="Add Feedback, Report Bugs &amp; Suggest Improvements">
-        <svg class="ui-ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-        <span>Feedback</span><span class="fb-extra">&nbsp;· Report Bugs &amp; Suggest Improvements</span>
+    <div class="abk-hint controls-hint" id="controlsHint">WASD Move, Mouse Turn, SPACE 10× Speed, M Mute, R Restart 0:00</div>
+    <div class="abk-dock-group dock-group">
+      <button type="button" class="abk-btn fb-expand" id="btnFeedback" onclick="openFeedbackModal()" title="Add Feedback, Report Bugs &amp; Suggest Improvements">
+        <svg class="abk-ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+        <span>Feedback</span><span class="fb-extra"> (Report Bugs &amp; Improvements)</span>
       </button>
-      <button type="button" class="pill-btn" onclick="openLeaderboardModal()"><span class="lbl-full">Leaderboard</span><span class="lbl-short">Board</span></button>
-      <button type="button" class="pill-btn gold" id="btnCertDock" onclick="openCertModal()"><span class="lbl-full">9:16 Certificate</span><span class="lbl-short">Cert</span></button>
+      <button type="button" class="abk-btn" id="btnLeaderboardDock" onclick="openLeaderboardModal()"><span class="lbl-full">Leaderboard</span><span class="lbl-short">Board</span></button>
+      <button type="button" class="abk-btn primary" id="btnCertDock" onclick="openCertModal()"><span class="lbl-full">9:16 Cert</span><span class="lbl-short">Cert</span></button>
     </div>
   </footer>
 
@@ -990,6 +1157,26 @@
           <label for="authPassword">Password (min 6 chars)</label>
           <input type="password" id="authPassword" placeholder="Enter password" autocomplete="current-password" />
         </div>
+        <div id="authSocialRow" style="display:none;margin-bottom:12px;">
+          <div class="form-grid" style="margin-bottom:0;">
+            <div class="form-field">
+              <label for="authSocialPlatform">Social Platform (Optional)</label>
+              <select id="authSocialPlatform" onchange="validateTkeAuthSocialLive()">
+                <option value="Instagram">Instagram (IG)</option>
+                <option value="Facebook">Facebook (FB)</option>
+                <option value="X">X / Twitter</option>
+                <option value="YouTube">YouTube</option>
+                <option value="LinkedIn">LinkedIn</option>
+                <option value="Reddit">Reddit</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="authSocialHandle">Public Handle (Pre-fills Certificates)</label>
+              <input type="text" id="authSocialHandle" placeholder="@yourhandle or profile URL" oninput="validateTkeAuthSocialLive()" onblur="validateTkeAuthSocialLive(true)" />
+            </div>
+          </div>
+          <div class="social-val-msg" id="authSocialValidationMsg"></div>
+        </div>
         <label class="check-row" id="authOptInRow">
           <input type="checkbox" id="authUpdatesOptIn" checked />
           <span>Receive #ABHIKISM game &amp; release updates by email</span>
@@ -1000,40 +1187,35 @@
     </div>
   </div>
 
-  <!-- Official Time-Based Leaderboard Modal (Zero-PII + Cross-Game Switcher) -->
-  <div class="modal-bg" id="leaderboardModal" role="dialog" aria-modal="true" aria-labelledby="lbModalTitle">
-    <div class="modal-card">
-      <div class="modal-head">
+  <!-- Unified #ABHIKISM Common Cross-Game Leaderboard Modal (Zero-PII + Game Switcher + Level Filters + Admin-Only Version History) -->
+  <div class="modal-bg abk-modal-bg" id="leaderboardModal" role="dialog" aria-modal="true" aria-labelledby="lbModalTitle">
+    <div class="modal-card abk-modal-card">
+      <div class="modal-head abk-modal-head">
         <div>
-          <h2 class="modal-title" id="lbModalTitle">Taar Kata Ektara: Hall of Dawn</h2>
-          <p class="modal-subline">Unified #ABHIKISM Arcade Leaderboard ranked by Level, Score, and Fastest Time</p>
+          <h2 class="modal-title abk-modal-title" id="lbModalTitle">Official #ABHIKISM Leaderboard</h2>
+          <p class="modal-subline abk-modal-sub">Unified multi-game leaderboard ranked by Highest Level, Score, and Fastest Time</p>
         </div>
-        <button type="button" class="pill-btn" onclick="closeModal('leaderboardModal')">Close</button>
+        <button type="button" class="abk-btn compact" onclick="closeModal('leaderboardModal')">Close</button>
       </div>
       <div id="lbAuthGate" style="display:none;text-align:center;padding:24px 12px;">
-        <p style="font-size:17px;margin-bottom:14px;">Sign in with your #ABHIKISM account to view the live cross-game leaderboard.</p>
-        <button type="button" class="cover-cta" onclick="closeModal('leaderboardModal',true);openAuthModal();">Sign In / Create Account</button>
+        <p style="font-size:16px;margin-bottom:14px;">Sign in with your #ABHIKISM account to view the live cross-game leaderboard.</p>
+        <button type="button" class="abk-btn primary" onclick="closeModal('leaderboardModal',true);openAuthModal();">Sign In / Create Account</button>
       </div>
       <div id="lbContentPane">
-        <div class="lb-switcher" id="lbGameSwitcher">
-          <button type="button" class="lb-tab-btn active" data-gid="taar-kata-ektara" onclick="switchLeaderboardGame('taar-kata-ektara')">Taar Kata Ektara (v1.5.0)</button>
-          <button type="button" class="lb-tab-btn" data-gid="daakbaksher-gaan" onclick="switchLeaderboardGame('daakbaksher-gaan')">DaakBaksher Gaan (v8.2.0)</button>
-          <button type="button" class="pill-btn" style="margin-left:auto;" onclick="refreshLeaderboard()">↻ Refresh</button>
+        <div class="abk-tabs" id="lbGameSwitcher">
+          <button type="button" class="abk-tab active" data-gid="taar-kata-ektara" onclick="switchLeaderboardGame('taar-kata-ektara')">Taar Kata Ektara (v2.0.0)</button>
+          <button type="button" class="abk-tab" data-gid="daakbaksher-gaan" onclick="switchLeaderboardGame('daakbaksher-gaan')">DaakBaksher Gaan (v9.0.0)</button>
+          <button type="button" class="abk-btn compact" style="margin-left:auto;" onclick="refreshLeaderboard()">Refresh</button>
         </div>
+        <div class="abk-lb-actions-bar" id="lbSelectedGameActions"></div>
+        <div class="abk-tabs" id="lbLevelFilters"></div>
         <!-- Admin-Only Version Filter Bar (Hidden from non-admin members) -->
-        <div class="admin-version-bar" id="lbAdminVersionFilters"></div>
-        <div class="status-note" id="lbStatusNote">Loading live rankings…</div>
-        <div style="overflow-x:auto;">
-          <table class="lb-table">
-            <thead>
-              <tr><th>Rank</th><th>Player</th><th>Level</th><th>Score</th><th>Time</th><th>Version</th><th>Handle</th></tr>
-            </thead>
-            <tbody id="lbTableBody"></tbody>
-          </table>
-        </div>
+        <div class="abk-tabs" id="lbAdminVersionFilters" style="display:none;"></div>
+        <div class="status-note abk-modal-sub" id="lbStatusNote"><span class="abk-loading-wave lb-loading-wave" role="status" aria-live="polite">Loading<span class="abk-dots lb-dots" aria-hidden="true"><span></span><span></span><span></span></span></span></div>
+        <div class="abk-lb-list" id="lbUnifiedList"></div>
         <!-- Admin-Only Version History Registry (Hidden from non-admin members) -->
-        <div class="admin-changelog-box" id="lbVersionChangelogBox">
-          <div class="admin-changelog-head">Admin Semantic Version History</div>
+        <div class="abk-admin-box admin-changelog-box" id="lbVersionChangelogBox" style="display:none;">
+          <div style="font-weight:700;color:var(--abk-accent);margin-bottom:6px;">Admin Semantic Version History</div>
           <div id="lbVersionChangelogList"></div>
         </div>
       </div>
@@ -1067,17 +1249,19 @@
               <div class="form-grid">
                 <div class="form-field">
                   <label for="certPlatform">Social Platform</label>
-                  <select id="certPlatform">
-                    <option value="Instagram">Instagram</option>
-                    <option value="X">X (Twitter)</option>
+                  <select id="certPlatform" onchange="validateTkeCertSocialLive()">
+                    <option value="Instagram">Instagram (IG)</option>
+                    <option value="Facebook">Facebook (FB)</option>
+                    <option value="X">X / Twitter</option>
                     <option value="YouTube">YouTube</option>
-                    <option value="Facebook">Facebook</option>
                     <option value="LinkedIn">LinkedIn</option>
+                    <option value="Reddit">Reddit</option>
                   </select>
                 </div>
                 <div class="form-field">
                   <label for="certSocialLink">Public Handle or Profile URL</label>
-                  <input type="text" id="certSocialLink" placeholder="@yourhandle or https://instagram.com/..." />
+                  <input type="text" id="certSocialLink" placeholder="@yourhandle or https://instagram.com/..." oninput="validateTkeCertSocialLive()" onblur="validateTkeCertSocialLive(true)" />
+                  <div class="social-val-msg" id="certSocialValidationMsg"></div>
                 </div>
               </div>
               <input type="text" id="certHpCheck" style="position:absolute;left:-9999px;" tabindex="-1" autocomplete="off" aria-hidden="true" />
@@ -1085,16 +1269,17 @@
                 <input type="checkbox" id="certConsentCheck" />
                 <span>I consent to displaying my @username, public handle, score, level &amp; completion time on the official #ABHIKISM Leaderboard.</span>
               </label>
-              <div style="display:flex;gap:10px;flex-wrap:wrap;">
+              <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
                 <button type="button" class="cover-cta" onclick="issueCertificateAndPost()">Issue Certificate &amp; Post</button>
-                <button type="button" class="pill-btn gold" id="btnDownloadCert" style="display:none;" onclick="downloadCertificatePng()">Download 9:16 PNG</button>
+                <button type="button" class="pill-btn gold" id="btnSavePhotoCert" style="display:none;" onclick="saveCertificateToPhotos()">Save to Photos / Share</button>
+                <button type="button" class="pill-btn" id="btnDownloadCert" style="display:none;" onclick="downloadCertificatePng()">Download PNG File</button>
               </div>
               <div class="status-note" id="certStep1Msg"></div>
             </div>
 
-            <!-- Step 2: Optional Voluntary Free-Will Note to #ABHIKISM -->
+            <!-- Step 2: Optional Contact & Updates Consent -->
             <div class="step2-box" id="certStep2Box">
-              <p class="modal-subline" style="margin-bottom:8px;">Optional Step 2: Voluntary Note to #ABHIKISM</p>
+              <p class="modal-subline" style="margin-bottom:8px;">Optional Step 2: Stay Connected with #ABHIKISM</p>
               <div class="form-grid">
                 <div class="form-field"><label for="volName">Full Name</label><input type="text" id="volName" placeholder="Optional" /></div>
                 <div class="form-field"><label for="volEmail">Email</label><input type="email" id="volEmail" placeholder="Optional" /></div>
@@ -1104,15 +1289,19 @@
                 <div class="form-field full"><label for="volMsg">Personal Note or Feedback</label><textarea id="volMsg" rows="2" placeholder="Share a thought with Abhik…"></textarea></div>
               </div>
               <label class="check-row">
-                <input type="checkbox" id="volFreeWillCheck" checked />
-                <span>I am sharing these optional details out of my own free will with #ABHIKISM.</span>
+                <input type="checkbox" id="volFreeWillCheck" />
+                <span>I consent to #ABHIKISM collecting and storing the optional details I provide above to contact me with artist updates and game releases. I understand these details will not be displayed publicly and I can withdraw consent or delete them anytime at <a href="https://users.abhikism.com/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;">users.abhikism.com</a>.</span>
               </label>
               <button type="button" class="pill-btn gold" onclick="submitVoluntaryNote()">Send Optional Note</button>
               <div class="status-note" id="certStep2Msg"></div>
             </div>
           </div>
           <div>
-            <canvas id="certCanvas" width="1080" height="1920" aria-label="9:16 Artwork-Synced Collector Certificate Preview"></canvas>
+            <div class="cert-preview-wrap">
+              <canvas id="certCanvas" width="1080" height="1920" aria-label="9:16 Artwork-Synced Collector Certificate Preview"></canvas>
+              <img id="certPreviewImg" src="./og-cover.jpg" alt="9:16 Taar Kata Ektara Collector Certificate — press and hold to save to Photos" />
+            </div>
+            <p class="cert-save-hint" id="certSaveHint">On iPhone: tap Save to Photos / Share, or press and hold the image to save to Photos.</p>
           </div>
         </div>
       </div>
@@ -1454,7 +1643,24 @@ window.VOGUE_ENGINE_ART = (function () {
     };
   }
 
-  // Organic Integrated Typography (ZERO generic dark UI boxes — glows directly in ink/gold on the art!)
+  // Memoized Bengali text font-size cache eliminates HarfBuzz/CoreText measureText() loops every frame
+  const _wordSizeCache = new Map();
+  function resolveFittedFontSize(ctx, text, baseSize, maxW) {
+    const key = text + '|' + baseSize + '|' + Math.round(maxW);
+    let cached = _wordSizeCache.get(key);
+    if (cached !== undefined) return cached;
+    let fs = baseSize;
+    ctx.font = `700 ${fs}px "Tiro Bangla", "Noto Serif Bengali", "Kohinoor Bangla", serif`;
+    while (fs > 18 && ctx.measureText(text).width > maxW) {
+      fs -= 2;
+      ctx.font = `700 ${fs}px "Tiro Bangla", "Noto Serif Bengali", "Kohinoor Bangla", serif`;
+    }
+    if (_wordSizeCache.size > 512) _wordSizeCache.clear();
+    _wordSizeCache.set(key, fs);
+    return fs;
+  }
+
+  // Organic Integrated Typography (ZERO generic dark UI boxes — fast double-stroke painterly halo, zero per-frame shadowBlur!)
   function drawIntegratedWord(ctx, cx, cy, wordObj, opts) {
     const {
       scriptMode = 'bilingual',
@@ -1475,31 +1681,30 @@ window.VOGUE_ENGINE_ART = (function () {
     const mainTxt = showBn ? wordObj.bn : wordObj.roman;
     const subTxt = showEn ? wordObj.roman : '';
 
-    let fs = size;
+    const fs = resolveFittedFontSize(ctx, mainTxt, size, maxW);
     ctx.font = `700 ${fs}px "Tiro Bangla", "Noto Serif Bengali", "Kohinoor Bangla", serif`;
-    while (fs > 18 && ctx.measureText(mainTxt).width > maxW) {
-      fs -= 2;
-      ctx.font = `700 ${fs}px "Tiro Bangla", "Noto Serif Bengali", "Kohinoor Bangla", serif`;
-    }
 
-    // Soft feathered painterly shadow behind lettering (never a hard box!)
-    ctx.shadowColor = glowGold ? 'rgba(244, 210, 128, 0.75)' : haloColor;
-    ctx.shadowBlur = glowGold ? 20 : 14;
-    ctx.lineWidth = Math.max(2, fs * 0.08);
-    ctx.strokeStyle = haloColor;
+    const baseLw = Math.max(2, fs * 0.08);
     ctx.lineJoin = 'round';
-
     const yMain = showEn ? cy - fs * 0.16 : cy;
+    // Wide feathered outer halo stroke replaces expensive 40-80x/frame Gaussian ctx.shadowBlur on iOS CoreGraphics
+    ctx.save();
+    ctx.globalAlpha = glowGold ? 0.34 : 0.28;
+    ctx.lineWidth = baseLw * (glowGold ? 2.8 : 2.2);
+    ctx.strokeStyle = glowGold ? 'rgba(244, 210, 128, 0.85)' : haloColor;
+    ctx.strokeText(mainTxt, cx, yMain);
+    ctx.restore();
+    ctx.lineWidth = baseLw;
+    ctx.strokeStyle = haloColor;
     ctx.strokeText(mainTxt, cx, yMain);
     ctx.fillStyle = colorMain;
     ctx.fillText(mainTxt, cx, yMain);
 
     if (showEn) {
       const subFs = Math.max(11, Math.round(fs * 0.36));
-      ctx.shadowBlur = 8;
       ctx.font = `italic 600 ${subFs}px "Bodoni Moda", "Cormorant Garamond", Georgia, serif`;
       ctx.strokeStyle = haloColor;
-      ctx.lineWidth = 2.5;
+      ctx.lineWidth = 2.6;
       ctx.strokeText(subTxt, cx, cy + fs * 0.44);
       ctx.fillStyle = colorSub;
       ctx.fillText(subTxt, cx, cy + fs * 0.44);
@@ -2725,21 +2930,38 @@ window.VOGUE_ENGINE_ART = (function () {
     ctx.restore();
   }
 
-  // Subtle French Cotton-Rag Archival Paper Grain & Cinema Vignette Post-Pass
-  function drawPaperPostPass(ctx, W, H, dawn) {
-    ctx.save();
-    ctx.globalCompositeOperation = 'overlay';
-    ctx.globalAlpha = 0.085;
-    ctx.fillStyle = getPaperPattern(ctx);
-    ctx.fillRect(0, 0, W, H);
-    ctx.restore();
-
-    // Soft Parisian editorial corner vignette
-    const vg = ctx.createRadialGradient(W * 0.5, H * 0.5, Math.min(W, H) * 0.36, W * 0.5, H * 0.5, Math.max(W, H) * 0.78);
-    vg.addColorStop(0, 'rgba(0,0,0,0)');
-    vg.addColorStop(1, `rgba(6, 7, 14, ${0.46 - dawn * 0.22})`);
-    ctx.fillStyle = vg;
-    ctx.fillRect(0, 0, W, H);
+  // Cached offscreen French Cotton-Rag Paper Grain & Editorial Vignette Post-Pass
+  // Eliminates per-frame 1.4M-pixel 'overlay' framebuffer readback and radial gradient allocation on iOS Safari
+  let _postPassCanvas = null;
+  let _postPassKey = '';
+  function drawPaperPostPass(ctx, W, H, dawn, enabled) {
+    if (enabled === false) return;
+    const bw = Math.max(160, Math.min(720, Math.round(W * 0.5)));
+    const bh = Math.max(160, Math.min(720, Math.round(H * 0.5)));
+    const dawnBucket = Math.round(Math.max(0, Math.min(1, dawn || 0)) * 8);
+    const key = bw + 'x' + bh + ':' + dawnBucket;
+    if (!_postPassCanvas || _postPassKey !== key) {
+      if (!_postPassCanvas) _postPassCanvas = document.createElement('canvas');
+      _postPassCanvas.width = bw;
+      _postPassCanvas.height = bh;
+      const pctx = _postPassCanvas.getContext('2d');
+      pctx.clearRect(0, 0, bw, bh);
+      // Soft cotton-rag texture baked once into offscreen buffer
+      pctx.save();
+      pctx.globalAlpha = 0.055;
+      pctx.fillStyle = getPaperPattern(pctx);
+      pctx.fillRect(0, 0, bw, bh);
+      pctx.restore();
+      // Soft Parisian editorial corner vignette baked once per dawn bucket
+      const dVal = dawnBucket / 8;
+      const vg = pctx.createRadialGradient(bw * 0.5, bh * 0.5, Math.min(bw, bh) * 0.36, bw * 0.5, bh * 0.5, Math.max(bw, bh) * 0.78);
+      vg.addColorStop(0, 'rgba(0,0,0,0)');
+      vg.addColorStop(1, `rgba(6, 7, 14, ${(0.46 - dVal * 0.22).toFixed(3)})`);
+      pctx.fillStyle = vg;
+      pctx.fillRect(0, 0, bw, bh);
+      _postPassKey = key;
+    }
+    ctx.drawImage(_postPassCanvas, 0, 0, W, H);
   }
 
   return { getPal, drawLivingEntity, drawSceneBackdrop, drawPaperPostPass, drawDevouringMoon };
@@ -2752,11 +2974,23 @@ window.VOGUE_ENGINE_ART = (function () {
     const CURRENT_GAME_TITLE_BN = "তার কাটা একতারা — পাঁচ ভোরের জগৎ";
     const CURRENT_SONG_ID = "taar-kata-ektara";
     const CURRENT_GAME_CATEGORY = "song";
-    const GAME_VERSION = "v1.6.1";
-    const GAME_VERSION_CHANGELOG = [{"version": "v1.6.1", "date": "2026-11-30", "summary": "Hallmark v2.0 visual and craft audit pass: stripped all synthetic wireframe grids (underwater ceiling/seabed, forest floor, and sky meridian cage), removed diagonal underwater light-ray cones and submerged solar halo glare in favor of organic ink-wash reef contours and swaying kelp fronds, snapped all 16 mobile spacing values onto the 4px scale (0 FAIL / 0 REFLEX / 0 WARN), resolved runtime middle-dot and ALL-CAPS header strings, and added clean corner-frame clearance."}, {"version": "v1.6.0", "date": "2026-11-30", "summary": "Locked the entire HUD and 3D stage inside Safari and mobile browser visualViewport safe bounds (viewport-fit=cover, 100dvh, live visualViewport sync, single-row mobile dock, plus Fullscreen / Cinema Focus toggle); moved collected-word lyric confirmations into a non-intrusive top whisper ribbon so the center playfield is never obstructed; visually stamped 10x boost directly onto the right-hand joystick ring and knob with labels tucked below the pads across all 5 worlds."}, {"version": "v1.5.0", "date": "2026-11-30", "summary": "Redesigned the 9:16 Collector Certificate under Hallmark v2.0 synced directly to the official Taar Kata Ektara cover artwork (TKE-C Atelier Cover architecture with Hallmark Archival Inset Hairline artwork frame, plate caption, obsidian folio, and circular crimson wax #ABHIKISM Fingerprint Seal)."}, {"version": "v1.4.0", "date": "2026-11-29", "summary": "Upgraded mobile controls: replaced left boost button with a dedicated 4-way Up/Down & Strafe Left/Right pad (full 3D climb/dive in Sky/Underwater/Space, gentle float + look up/down in Forest/Mirrors), and upgraded the right Move/Turn joystick with smooth analog speed plus stretch-beyond-the-ring overdrive boost (1x to 10x with glowing boost halo)."}, {"version": "v1.3.0", "date": "2026-11-29", "summary": "Fixed Level 1 completion freeze in Maya-Bon Forest (simultaneous lifted bark words no longer interrupt the frame loop), redesigned mobile controls with a single clearly labeled Move/Turn Joystick on the right and 10× Boost button on the left positioned cleanly above the bottom dock, added full touch-action scroll lock for smooth forward/backward movement, and added resilient frame-loop recovery."}, {"version": "v1.2.0", "date": "2026-11-28", "summary": "Added consistent hover-expanding Feedback button & security-hardened Bug/Improvement modal synced to User_Feedback_Bugs Google Sheet tab, private GitHub snapshot, and instant admin alert."}, {"version": "v1.1.0", "date": "2026-11-28", "summary": "Seamless auto-advance progression (Levels 1-4) with zero streaming words at 100% dawn, Level 5 Grand Finale completion screen with certificate/games/songs CTAs, and Admin-only Leaderboard versioning history & filters."}, {"version": "v1.0.0", "date": "2026-11-28", "summary": "Initial production launch of Taar Kata Ektara: Five Pre-Dawn Worlds with French Vogue Noir 2D-in-3D engine, 360° world-space backdrops, Level 5 Cocteau & Dalí mirror dreamscape, millisecond timer, and Unified_Games_Leaderboard v4.2 sync."}];
+    const GAME_VERSION = "v2.0.0";
+    const GAME_VERSION_CHANGELOG = [{"version": "v2.0.0", "date": "2026-11-30", "summary": "Adopted the #ABHIKISM Unified Edge-Framed Cinema Game Shell (/shared/abhikism-game-shell.css + /shared/abhikism-arcade-modals.js): aligned all common HUD buttons (All Games, Sign In, Mute, Fit, Full, High-Contrast, Stats Box, Audio, Codex, Feedback, Leaderboard, 9:16 Cert) to exact cross-game coordinates while preserving French Vogue Noir typography and colors, added shared High-Contrast sync and R Restart-0:00 shortcut, and unified the Cross-Game Leaderboard modal with Level filters, Play/Song links, and Admin-only Version History."}, {"version": "v1.9.0", "date": "2026-11-30", "summary": "Unified cross-game social handle validation and automatic certificate pre-fill via shared /shared/abhikism-social-identity.js: matches DaakBaksher Gaan's strict per-platform handle/URL verification rules (Instagram, Facebook, X, YouTube, LinkedIn, Reddit), adds an optional validated Social Handle field during account Sign Up, saves verified handles per @username across all #ABHIKISM games, and auto-hydrates from cloud history on new devices."}, {"version": "v1.8.1", "date": "2026-11-30", "summary": "Fixed iOS Safari 9:16 certificate export via shared /shared/abhikism-cert-export.js: replaced oversized data: URI downloads with pre-cached binary PNG Blobs, added native Save to Photos / Share (Web Share API Level 2) plus a long-pressable certificate image preview for Apple Photos, and replaced verbose leaderboard loading text with a clean animated Loading 3-dot indicator."}, {"version": "v1.8.0", "date": "2026-11-30", "summary": "Added one-tap top-rail Mute Song button beside Full & Fit (plus M shortcut), integrated the shared #ABHIKISM Adaptive Performance & Memory Governor (/shared/abhikism-perf-governor.js) with closed-loop real-time frame-time scaling, eliminated per-frame Gaussian shadowBlur (40-80x/frame), memoized Bengali measureText font sizing, pre-baked the paper-grain & vignette post-pass into a cached offscreen canvas, stripped mobile backdrop-filter GPU blur passes over canvas+video, and pinned YouTube video playback to low-bandwidth quality while strictly keeping YouTube Music primary."}, {"version": "v1.7.1", "date": "2026-11-30", "summary": "Fixed soundtrack startup failure on mobile Safari and desktop browsers: pre-initialized the YouTube Music player on page load inside an in-viewport minimal mount so Enter Pre-Dawn starts playback synchronously inside the user tap gesture, added automatic gesture retry and error/autoplay-block detection (state 3 -> -1), and bundled the official master audio fallback (taar-kata-ektara.m4a) with iOS Safari silent gesture unlock and zero-overlap mutual exclusion."}, {"version": "v1.7.0", "date": "2026-11-30", "summary": "Added 2-layer zero-disruption touchscreen UI self-healing (Safari pinch-zoom gesture blocking, in-place 1-frame viewport zoom recovery, zero-finger stuck-pointer sweep, post-keyboard/rotation/app-switch settle bursts, and 2Hz geometry watchdog) plus a one-tap Fit recalibrate button beside Full and a dedicated Hallmark mobile landscape layout."}, {"version": "v1.6.1", "date": "2026-11-30", "summary": "Hallmark v2.0 visual and craft audit pass: stripped all synthetic wireframe grids (underwater ceiling/seabed, forest floor, and sky meridian cage), removed diagonal underwater light-ray cones and submerged solar halo glare in favor of organic ink-wash reef contours and swaying kelp fronds, snapped all 16 mobile spacing values onto the 4px scale (0 FAIL / 0 REFLEX / 0 WARN), resolved runtime middle-dot and ALL-CAPS header strings, and added clean corner-frame clearance."}, {"version": "v1.6.0", "date": "2026-11-30", "summary": "Locked the entire HUD and 3D stage inside Safari and mobile browser visualViewport safe bounds (viewport-fit=cover, 100dvh, live visualViewport sync, single-row mobile dock, plus Fullscreen / Cinema Focus toggle); moved collected-word lyric confirmations into a non-intrusive top whisper ribbon so the center playfield is never obstructed; visually stamped 10x boost directly onto the right-hand joystick ring and knob with labels tucked below the pads across all 5 worlds."}, {"version": "v1.5.0", "date": "2026-11-30", "summary": "Redesigned the 9:16 Collector Certificate under Hallmark v2.0 synced directly to the official Taar Kata Ektara cover artwork (TKE-C Atelier Cover architecture with Hallmark Archival Inset Hairline artwork frame, plate caption, obsidian folio, and circular crimson wax #ABHIKISM Fingerprint Seal)."}, {"version": "v1.4.0", "date": "2026-11-29", "summary": "Upgraded mobile controls: replaced left boost button with a dedicated 4-way Up/Down & Strafe Left/Right pad (full 3D climb/dive in Sky/Underwater/Space, gentle float + look up/down in Forest/Mirrors), and upgraded the right Move/Turn joystick with smooth analog speed plus stretch-beyond-the-ring overdrive boost (1x to 10x with glowing boost halo)."}, {"version": "v1.3.0", "date": "2026-11-29", "summary": "Fixed Level 1 completion freeze in Maya-Bon Forest (simultaneous lifted bark words no longer interrupt the frame loop), redesigned mobile controls with a single clearly labeled Move/Turn Joystick on the right and 10× Boost button on the left positioned cleanly above the bottom dock, added full touch-action scroll lock for smooth forward/backward movement, and added resilient frame-loop recovery."}, {"version": "v1.2.0", "date": "2026-11-28", "summary": "Added consistent hover-expanding Feedback button & security-hardened Bug/Improvement modal synced to User_Feedback_Bugs Google Sheet tab, private GitHub snapshot, and instant admin alert."}, {"version": "v1.1.0", "date": "2026-11-28", "summary": "Seamless auto-advance progression (Levels 1-4) with zero streaming words at 100% dawn, Level 5 Grand Finale completion screen with certificate/games/songs CTAs, and Admin-only Leaderboard versioning history & filters."}, {"version": "v1.0.0", "date": "2026-11-28", "summary": "Initial production launch of Taar Kata Ektara: Five Pre-Dawn Worlds with French Vogue Noir 2D-in-3D engine, 360° world-space backdrops, Level 5 Cocteau & Dalí mirror dreamscape, millisecond timer, and Unified_Games_Leaderboard v4.2 sync."}];
     const DEFAULT_CLOUD_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbwETZpwdI0c7xguhbsMv27F-86LKlXi9xnH4WtC1WLROeUCzqhV_2ONZtIrU0lXWA_1Xw/exec";
     const SESSION_STORAGE_KEY = "abhikism_dbg_active_session";
     const IS_AUTOTEST_ENV = new URLSearchParams(window.location.search).get('autotest') === '1';
+
+    // Shared #ABHIKISM Adaptive Performance & Memory Governor (never switches away from YouTube primary for FPS)
+    const perfGov = (window.ABHIKISM_PERF && typeof window.ABHIKISM_PERF.createGovernor === 'function')
+      ? window.ABHIKISM_PERF.createGovernor({ gameId: CURRENT_GAME_ID, isAutotest: IS_AUTOTEST_ENV })
+      : {
+          getProfile: () => ({ tier: 2, tierName: 'HIGH', maxDpr: 1.5, paperOverlay: true, particleScale: 1, speedLines: 24, ytQuality: 'small', computeDpr: () => Math.min(window.devicePixelRatio || 1, 1.5) }),
+          recordFrame: () => {},
+          onTierChange: () => {},
+          simulateStress: () => ({}),
+          getTelemetry: () => ({ tier: 2, tierName: 'HIGH' })
+        };
+    window.getTkePerfTelemetry = () => perfGov.getTelemetry();
 
     const { WORLDS, SONG_WORDS, DECOY_WORDS } = window.TKE_DATA;
     const { drawLivingEntity, drawSceneBackdrop, drawPaperPostPass } = window.VOGUE_ENGINE_ART;
@@ -2765,17 +2999,181 @@ window.VOGUE_ENGINE_ART = (function () {
     const ctx = canvas.getContext('2d');
 
     // =========================================================================
-    // HARMONIC WEB AUDIO BAUL EKTARA SFX + OFFICIAL YOUTUBE SOUNDTRACK LOOP
+    // HARMONIC WEB AUDIO BAUL EKTARA SFX + OFFICIAL SOUNDTRACK ENGINE (iOS-SAFE)
     // =========================================================================
     let audioCtx = null, sfxOn = true, songMuted = false;
-    let ytPlayer = null, ytReady = false, ytWantedPlay = false, activeEmbed = 'youtube';
+    let ytPlayer = null, ytReady = false, ytWantedPlay = false, ytActuallyPlaying = false, ytSawBuffering = false;
+    let ytApiInjected = false, ytWatchdogTimer = null, lastGesturePlayRetryTs = 0;
+    let activeEmbed = 'youtube';
+    let audioEngineMode = 'youtube'; // 'youtube' primary -> 'fallback' local master on error/autoplay block
+    let fallbackAudioUnlocked = false, fallbackProbeActive = false, fallbackNeedsGesture = false, fallbackReason = null;
+    const fallbackAudioEl = document.getElementById('tke-audio-loop');
     const BAUL_SCALE = [261.63, 293.66, 329.63, 392.00, 440.00, 523.25, 587.33, 659.25];
+
+    function isTrayExternalAudioActive() {
+      const tray = document.getElementById('soundtrackTray');
+      return Boolean(tray && tray.classList.contains('open') && activeEmbed !== 'youtube');
+    }
+
+    function isAnySoundtrackPlaying() {
+      if (audioEngineMode === 'youtube') return Boolean(ytActuallyPlaying);
+      return Boolean(fallbackAudioEl && !fallbackAudioEl.paused && !fallbackProbeActive);
+    }
+
+    function stopFallbackProbeIfIdle() {
+      fallbackProbeActive = false;
+      if (audioEngineMode !== 'fallback' && fallbackAudioEl && !fallbackAudioEl.paused) {
+        try {
+          fallbackAudioEl.pause();
+          fallbackAudioEl.currentTime = 0;
+          fallbackAudioEl.volume = 1;
+          fallbackAudioEl.muted = Boolean(songMuted);
+        } catch (_) {}
+      }
+    }
+
+    function postTkeYtCommand(func, args) {
+      const ifr = document.querySelector('#ytApiHost iframe');
+      if (!ifr || !ifr.contentWindow) return;
+      try {
+        ifr.contentWindow.postMessage(JSON.stringify({ event: 'command', func, args: args === undefined ? [] : (Array.isArray(args) ? args : [args]) }), '*');
+      } catch (_) {}
+    }
+
+    function silenceYouTubePlayer() {
+      ytActuallyPlaying = false;
+      try {
+        if (ytPlayer) {
+          if (typeof ytPlayer.mute === 'function') ytPlayer.mute();
+          if (typeof ytPlayer.stopVideo === 'function') ytPlayer.stopVideo();
+        }
+      } catch (_) {}
+      postTkeYtCommand('mute', []);
+      postTkeYtCommand('stopVideo', []);
+    }
+
+    // Keep fallback <audio> silently playing (muted) during the 1-3s YouTube startup probe
+    // so iOS Safari 17/18 allows instant audible unmute from 0:00 if cross-origin YT is blocked,
+    // and immediately pause it the instant YouTube enters PLAYING (state 1).
+    function unlockFallbackAudioInGesture() {
+      if (!fallbackAudioEl || songMuted || audioEngineMode === 'fallback' || ytActuallyPlaying || IS_AUTOTEST_ENV) return;
+      if (fallbackProbeActive && !fallbackAudioEl.paused) return;
+      try {
+        fallbackAudioEl.loop = true;
+        fallbackAudioEl.muted = true;
+        fallbackAudioEl.volume = 0;
+        fallbackProbeActive = true;
+        const p = fallbackAudioEl.play();
+        if (p && typeof p.then === 'function') {
+          p.then(() => {
+            fallbackAudioUnlocked = true;
+            if (audioEngineMode === 'fallback') {
+              fallbackProbeActive = false;
+              fallbackAudioEl.currentTime = 0;
+              fallbackAudioEl.volume = 1;
+              fallbackAudioEl.muted = Boolean(songMuted);
+            } else if (ytActuallyPlaying) {
+              stopFallbackProbeIfIdle();
+            }
+          }).catch(() => {
+            fallbackProbeActive = false;
+          });
+        }
+      } catch (_) {
+        fallbackProbeActive = false;
+      }
+    }
+
+    function activateFallbackSoundtrack(reason) {
+      fallbackReason = String(reason || 'yt_unavailable');
+      audioEngineMode = 'fallback';
+      fallbackProbeActive = false;
+      if (ytWatchdogTimer) { clearTimeout(ytWatchdogTimer); ytWatchdogTimer = null; }
+      silenceYouTubePlayer();
+      if (!fallbackAudioEl || !ytWantedPlay || isTrayExternalAudioActive() || IS_AUTOTEST_ENV) {
+        return audioEngineMode;
+      }
+      try {
+        fallbackAudioEl.loop = true;
+        fallbackAudioEl.volume = 1;
+        fallbackAudioEl.muted = Boolean(songMuted);
+        if (!fallbackAudioEl.paused) {
+          // Already playing silently from the Enter Pre-Dawn tap gesture: snap to 0:00 audibly!
+          try { fallbackAudioEl.currentTime = 0; } catch (_) {}
+          fallbackAudioUnlocked = true;
+          fallbackNeedsGesture = false;
+        } else {
+          const p = fallbackAudioEl.play();
+          if (p && typeof p.then === 'function') {
+            p.then(() => {
+              fallbackAudioUnlocked = true;
+              fallbackNeedsGesture = false;
+            }).catch(() => {
+              fallbackNeedsGesture = true;
+            });
+          }
+        }
+      } catch (_) {
+        fallbackNeedsGesture = true;
+      }
+      return audioEngineMode;
+    }
+
+    function armYouTubePlaybackWatchdog(delayMs) {
+      if (IS_AUTOTEST_ENV || audioEngineMode !== 'youtube') return;
+      if (ytWatchdogTimer) clearTimeout(ytWatchdogTimer);
+      ytWatchdogTimer = setTimeout(() => {
+        ytWatchdogTimer = null;
+        if (audioEngineMode !== 'youtube' || !ytWantedPlay || songMuted || isTrayExternalAudioActive()) return;
+        let st = -99;
+        try {
+          if (ytReady && ytPlayer && typeof ytPlayer.getPlayerState === 'function') st = ytPlayer.getPlayerState();
+        } catch (_) {}
+        if (st !== 1 && !ytActuallyPlaying) {
+          activateFallbackSoundtrack(ytReady ? ('yt_play_timeout_state_' + st) : 'yt_ready_timeout');
+        }
+      }, delayMs || 3200);
+    }
+
+    function ensureSoundtrackOnGesture() {
+      if (!ytWantedPlay || songMuted || isTrayExternalAudioActive() || IS_AUTOTEST_ENV) return;
+      if (audioEngineMode === 'fallback') {
+        if (fallbackAudioEl && (fallbackAudioEl.paused || fallbackNeedsGesture)) {
+          try {
+            fallbackAudioEl.loop = true;
+            fallbackAudioEl.volume = 1;
+            fallbackAudioEl.muted = false;
+            const p = fallbackAudioEl.play();
+            if (p && typeof p.then === 'function') {
+              p.then(() => { fallbackAudioUnlocked = true; fallbackNeedsGesture = false; }).catch(() => {});
+            }
+          } catch (_) {}
+        }
+        return;
+      }
+      unlockFallbackAudioInGesture();
+      if (ytActuallyPlaying) return;
+      const now = performance.now();
+      if (now - lastGesturePlayRetryTs < 900) return;
+      lastGesturePlayRetryTs = now;
+      if (ytReady && ytPlayer && typeof ytPlayer.playVideo === 'function') {
+        try {
+          ytPlayer.unMute();
+          if (typeof ytPlayer.setVolume === 'function') ytPlayer.setVolume(100);
+          ytPlayer.playVideo();
+        } catch (_) {}
+      }
+      postTkeYtCommand('unMute', []);
+      postTkeYtCommand('playVideo', []);
+      if (!ytWatchdogTimer) armYouTubePlaybackWatchdog(2800);
+    }
 
     function ensureAudio() {
       if (!audioCtx && (window.AudioContext || window.webkitAudioContext)) {
         audioCtx = new (window.AudioContext || window.webkitAudioContext)();
       }
       if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+      ensureSoundtrackOnGesture();
     }
 
     function playEktaraSfx(isWrong, isMirror, streak) {
@@ -2814,51 +3212,176 @@ window.VOGUE_ENGINE_ART = (function () {
       } catch (e) {}
     }
 
-    // Load Official YouTube IFrame API cleanly on first play (zero autoplay block!)
-    let ytApiInjected = false;
-    function initYouTubeSoundtrack() {
-      if (IS_AUTOTEST_ENV) return;
-      ytWantedPlay = true;
-      if (ytReady && ytPlayer && typeof ytPlayer.playVideo === 'function') {
-        try {
-          if (songMuted) ytPlayer.mute(); else ytPlayer.unMute();
-          ytPlayer.playVideo();
-        } catch (_) {}
+    // Pre-initialize Official YouTube IFrame API on page load so Enter Pre-Dawn plays synchronously inside the user tap
+    function preloadYouTubeSoundtrack() {
+      if (IS_AUTOTEST_ENV || ytApiInjected) return;
+      if (navigator.onLine === false) {
+        fallbackReason = 'navigator_offline';
+        audioEngineMode = 'fallback';
         return;
       }
-      if (ytApiInjected) return;
       ytApiInjected = true;
-      window.onYouTubeIframeAPIReady = function () {
+      const mountPlayer = function () {
+        if (ytPlayer || audioEngineMode !== 'youtube') return;
         try {
           ytPlayer = new YT.Player('ytPlayerMount', {
-            height: '124', width: '220',
+            height: '113', width: '200',
             videoId: window.TKE_DATA.DSP.youtubeMusicId,
             playerVars: {
-              autoplay: 1, controls: 0, loop: 1,
+              autoplay: 0, controls: 0, loop: 1,
               playlist: window.TKE_DATA.DSP.youtubeMusicId,
-              playsinline: 1, rel: 0, origin: window.location.origin
+              playsinline: 1, rel: 0, enablejsapi: 1,
+              origin: window.location.origin
             },
             events: {
               onReady: function (ev) {
                 ytReady = true;
                 try {
-                  if (songMuted) ev.target.mute(); else ev.target.unMute();
-                  if (ytWantedPlay) ev.target.playVideo();
+                  const ifr = ev.target && typeof ev.target.getIframe === 'function' ? ev.target.getIframe() : document.querySelector('#ytApiHost iframe');
+                  if (ifr) {
+                    ifr.setAttribute('allow', 'autoplay; encrypted-media; picture-in-picture');
+                    ifr.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+                  }
+                  const qHint = perfGov.getProfile().ytQuality || 'small';
+                  if (ev.target && typeof ev.target.setPlaybackQuality === 'function') {
+                    ev.target.setPlaybackQuality(qHint);
+                  }
                 } catch (_) {}
+                if (audioEngineMode !== 'youtube') {
+                  silenceYouTubePlayer();
+                  return;
+                }
+                if (ytWantedPlay && !isTrayExternalAudioActive()) {
+                  try {
+                    if (songMuted) ev.target.mute();
+                    else {
+                      ev.target.unMute();
+                      if (typeof ev.target.setVolume === 'function') ev.target.setVolume(100);
+                    }
+                    ev.target.playVideo();
+                  } catch (_) {
+                    activateFallbackSoundtrack('yt_onready_exception');
+                    return;
+                  }
+                  armYouTubePlaybackWatchdog(2600);
+                }
               },
               onStateChange: function (ev) {
-                if (ev.data === 0 && ytPlayer) {
-                  try { ytPlayer.seekTo(0, true); ytPlayer.playVideo(); } catch (_) {}
+                if (audioEngineMode !== 'youtube') {
+                  silenceYouTubePlayer();
+                  return;
                 }
+                const st = ev ? ev.data : null;
+                if (st === 1) {
+                  ytActuallyPlaying = true;
+                  if (ytWatchdogTimer) { clearTimeout(ytWatchdogTimer); ytWatchdogTimer = null; }
+                  stopFallbackProbeIfIdle();
+                } else if (st === 0 && ytPlayer) {
+                  try { ytPlayer.seekTo(0, true); ytPlayer.playVideo(); } catch (_) {}
+                } else if (st === 3) {
+                  ytSawBuffering = true;
+                  if (ytWantedPlay && !ytWatchdogTimer) armYouTubePlaybackWatchdog(4800);
+                } else if (st === -1 && ytWantedPlay && ytSawBuffering && !songMuted && !isTrayExternalAudioActive()) {
+                  // Browser rejected cross-origin unmuted autoplay (3 -> -1); seamlessly switch to unlocked master audio
+                  activateFallbackSoundtrack('yt_autoplay_rejected');
+                } else if (st === 2) {
+                  ytActuallyPlaying = false;
+                  if (ytWantedPlay && !songMuted && !isTrayExternalAudioActive() && !document.hidden) {
+                    try { ytPlayer.playVideo(); } catch (_) {}
+                  }
+                }
+              },
+              onError: function (ev) {
+                const code = (ev && ev.data !== undefined) ? ev.data : 'unknown';
+                activateFallbackSoundtrack('yt_error_' + String(code));
               }
             }
           });
-        } catch (_) {}
+        } catch (_) {
+          if (ytWantedPlay) activateFallbackSoundtrack('yt_init_exception');
+        }
       };
+      if (window.YT && typeof window.YT.Player === 'function') {
+        mountPlayer();
+        return;
+      }
+      window.onYouTubeIframeAPIReady = mountPlayer;
       const tag = document.createElement('script');
       tag.src = 'https://www.youtube.com/iframe_api';
+      tag.async = true;
+      tag.onerror = () => {
+        if (ytWantedPlay) activateFallbackSoundtrack('yt_api_script_error');
+        else audioEngineMode = 'fallback';
+      };
       document.head.appendChild(tag);
     }
+
+    function initYouTubeSoundtrack() {
+      if (IS_AUTOTEST_ENV) return;
+      ytWantedPlay = true;
+      if (audioEngineMode === 'fallback') {
+        activateFallbackSoundtrack(fallbackReason || 'fallback_mode');
+        return;
+      }
+      // Bless the local fallback <audio> silently inside this tap gesture so iOS Safari allows seamless fallback if YT is blocked
+      unlockFallbackAudioInGesture();
+      preloadYouTubeSoundtrack();
+      if (ytReady && ytPlayer && typeof ytPlayer.playVideo === 'function') {
+        try {
+          if (songMuted) ytPlayer.mute();
+          else {
+            ytPlayer.unMute();
+            if (typeof ytPlayer.setVolume === 'function') ytPlayer.setVolume(100);
+          }
+          ytPlayer.playVideo();
+        } catch (_) {
+          activateFallbackSoundtrack('yt_play_exception');
+          return;
+        }
+      }
+      postTkeYtCommand(songMuted ? 'mute' : 'unMute', []);
+      postTkeYtCommand('playVideo', []);
+      armYouTubePlaybackWatchdog(3200);
+    }
+
+    window.addEventListener('offline', () => {
+      if (ytWantedPlay && audioEngineMode === 'youtube') activateFallbackSoundtrack('network_offline');
+    });
+
+    function getAudioHealthSnapshot() {
+      let ytState = null, ytTime = null;
+      try {
+        if (ytReady && ytPlayer) {
+          if (typeof ytPlayer.getPlayerState === 'function') ytState = ytPlayer.getPlayerState();
+          if (typeof ytPlayer.getCurrentTime === 'function') ytTime = +Number(ytPlayer.getCurrentTime() || 0).toFixed(2);
+        }
+      } catch (_) {}
+      return {
+        mode: audioEngineMode,
+        wantedPlay: ytWantedPlay,
+        muted: songMuted,
+        ytReady,
+        ytActuallyPlaying,
+        ytState,
+        ytTime,
+        fallbackUnlocked: fallbackAudioUnlocked,
+        fallbackPaused: fallbackAudioEl ? fallbackAudioEl.paused : true,
+        fallbackTime: fallbackAudioEl ? +Number(fallbackAudioEl.currentTime || 0).toFixed(2) : 0,
+        fallbackDuration: fallbackAudioEl && isFinite(fallbackAudioEl.duration) ? +fallbackAudioEl.duration.toFixed(2) : null,
+        fallbackReason
+      };
+    }
+    window.getTkeAudioHealth = getAudioHealthSnapshot;
+
+    // Preload YouTube player while the opening cover is visible (zero autoplay until Enter Pre-Dawn)
+    preloadYouTubeSoundtrack();
+    ['pointerdown', 'touchend'].forEach(evName => {
+      document.addEventListener(evName, () => {
+        if (ytWantedPlay && !songMuted && !isTrayExternalAudioActive() && !isAnySoundtrackPlaying()) {
+          ensureSoundtrackOnGesture();
+        }
+      }, { passive: true, capture: true });
+    });
 
     function syncTrayIframes(isOpen, provider) {
       const map = { youtube: 'youtube-embed-iframe', spotify: 'spotify-embed-iframe', apple: 'apple-music-embed-iframe' };
@@ -2872,12 +3395,20 @@ window.VOGUE_ENGINE_ART = (function () {
           ifr.setAttribute('src', 'about:blank');
         }
       }
-      // Pause hidden YT API when user explicitly switches to Spotify or Apple Music pane so two tracks never overlap
-      if (ytReady && ytPlayer && typeof ytPlayer.pauseVideo === 'function') {
-        try {
-          if (isOpen && provider !== 'youtube') ytPlayer.pauseVideo();
-          else if (!isOpen && ytWantedPlay && !songMuted) ytPlayer.playVideo();
-        } catch (_) {}
+      // Pause background soundtrack when user switches to Spotify or Apple Music pane so two tracks never overlap
+      if (isOpen && provider !== 'youtube') {
+        if (audioEngineMode === 'youtube' && ytReady && ytPlayer && typeof ytPlayer.pauseVideo === 'function') {
+          try { ytPlayer.pauseVideo(); } catch (_) {}
+        }
+        if (fallbackAudioEl && !fallbackAudioEl.paused) {
+          try { fallbackAudioEl.pause(); } catch (_) {}
+        }
+      } else if (!isOpen && ytWantedPlay && !songMuted) {
+        if (audioEngineMode === 'youtube' && ytReady && ytPlayer && typeof ytPlayer.playVideo === 'function') {
+          try { ytPlayer.unMute(); ytPlayer.playVideo(); } catch (_) {}
+        } else if (audioEngineMode === 'fallback' && fallbackAudioEl && fallbackAudioEl.paused) {
+          try { fallbackAudioEl.muted = false; fallbackAudioEl.play().catch(() => {}); } catch (_) {}
+        }
       }
     }
 
@@ -2897,18 +3428,54 @@ window.VOGUE_ENGINE_ART = (function () {
       syncTrayIframes(open, p);
     };
     window.restartSongFromBeginning = function () {
-      if (ytReady && ytPlayer && typeof ytPlayer.seekTo === 'function') {
+      if (audioEngineMode === 'fallback' && fallbackAudioEl) {
+        try {
+          fallbackAudioEl.currentTime = 0;
+          fallbackAudioEl.muted = Boolean(songMuted);
+          if (!songMuted) fallbackAudioEl.play().catch(() => {});
+        } catch (_) {}
+      } else if (ytReady && ytPlayer && typeof ytPlayer.seekTo === 'function') {
         try { ytPlayer.seekTo(0, true); ytPlayer.playVideo(); } catch (_) {}
       }
-      showEcho('⏮ Taar Kata Ektara restarted from 0:00');
+      showEcho('Taar Kata Ektara restarted from 0:00');
     };
+    function syncMuteSongUi() {
+      const trayBtn = document.getElementById('btnMuteSong');
+      if (trayBtn) trayBtn.textContent = `Sound: ${songMuted ? 'OFF' : 'ON'}`;
+      const hudBtn = document.getElementById('btnHudMuteSong');
+      const hudLbl = document.getElementById('btnHudMuteLbl');
+      const icoOn = document.getElementById('icoHudMuteOn');
+      const icoOff = document.getElementById('icoHudMuteOff');
+      if (hudBtn) {
+        hudBtn.classList.toggle('is-muted', Boolean(songMuted));
+        hudBtn.setAttribute('aria-pressed', songMuted ? 'true' : 'false');
+        hudBtn.setAttribute('title', songMuted ? 'Unmute Song (Shortcut: M)' : 'Mute Song (Shortcut: M)');
+      }
+      if (hudLbl) hudLbl.textContent = songMuted ? 'Muted' : 'Mute';
+      if (icoOn) icoOn.style.display = songMuted ? 'none' : '';
+      if (icoOff) icoOff.style.display = songMuted ? '' : 'none';
+    }
     window.toggleSongMute = function () {
       songMuted = !songMuted;
-      document.getElementById('btnMuteSong').textContent = `♪ Sound: ${songMuted ? 'OFF' : 'ON'}`;
-      if (ytReady && ytPlayer) {
-        try { if (songMuted) ytPlayer.mute(); else ytPlayer.unMute(); } catch (_) {}
+      if (songMuted) stopFallbackProbeIfIdle();
+      syncMuteSongUi();
+      if (audioEngineMode === 'fallback' && fallbackAudioEl) {
+        fallbackAudioEl.muted = Boolean(songMuted);
+        if (!songMuted && ytWantedPlay && fallbackAudioEl.paused) {
+          fallbackAudioEl.play().catch(() => {});
+        }
+      } else if (ytReady && ytPlayer) {
+        try {
+          if (songMuted) ytPlayer.mute();
+          else {
+            ytPlayer.unMute();
+            if (ytWantedPlay && !ytActuallyPlaying) ytPlayer.playVideo();
+          }
+        } catch (_) {}
       }
+      return songMuted;
     };
+    syncMuteSongUi();
     window.toggleSfx = function () {
       sfxOn = !sfxOn;
       document.getElementById('btnSfxToggle').textContent = `Ektara SFX: ${sfxOn ? 'ON' : 'OFF'}`;
@@ -3554,7 +4121,10 @@ window.VOGUE_ENGINE_ART = (function () {
           ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, 0, 95, 0, Math.PI * 2); ctx.fill();
           ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
           ctx.font = '700 50px "Tiro Bangla", "Kohinoor Bangla", serif';
-          ctx.fillStyle = '#FFFDF7'; ctx.shadowColor = '#E6C278'; ctx.shadowBlur = 18;
+          ctx.lineJoin = 'round';
+          ctx.lineWidth = 6; ctx.strokeStyle = 'rgba(230, 194, 120, 0.45)';
+          ctx.strokeText(it.lw.word.bn, 0, 0);
+          ctx.fillStyle = '#FFFDF7';
           ctx.fillText(it.lw.word.bn, 0, 0); ctx.restore();
         }
       }
@@ -3570,11 +4140,13 @@ window.VOGUE_ENGINE_ART = (function () {
         ctx.save(); ctx.globalAlpha = Math.max(0, fl.life); ctx.strokeStyle = fl.color; ctx.lineWidth = 2.2;
         ctx.beginPath(); ctx.arc(fl.x, fl.y, fl.r + (1 - fl.life) * 84, 0, Math.PI * 2); ctx.stroke(); ctx.restore();
       }
+      const perfProf = perfGov.getProfile();
       if (state.boostAmt > 0.05) {
         ctx.save();
         const cx = W * 0.5, cy = H * 0.5, maxR = Math.hypot(cx, cy);
-        for (let i = 0; i < 36; i++) {
-          const ang = (i / 36) * Math.PI * 2 + Math.sin(state.time * 3 + i) * 0.03;
+        const lineCount = perfProf.speedLines || 20;
+        for (let i = 0; i < lineCount; i++) {
+          const ang = (i / lineCount) * Math.PI * 2 + Math.sin(state.time * 3 + i) * 0.03;
           const phase = ((state.time * 4.2 + i * 0.17) % 1);
           const r1 = maxR * (0.42 + phase * 0.42), r2 = r1 + 48 + phase * 110;
           ctx.strokeStyle = i % 5 === 0 ? `rgba(196, 30, 40, ${state.boostAmt * 0.34})` : `rgba(252, 234, 184, ${state.boostAmt * 0.36})`;
@@ -3584,18 +4156,45 @@ window.VOGUE_ENGINE_ART = (function () {
         ctx.restore();
       }
 
-      drawPaperPostPass(ctx, W, H, state.dawn);
+      drawPaperPostPass(ctx, W, H, state.dawn, perfProf.paperOverlay);
       ctx.restore();
     }
 
     // =========================================================================
-    // INPUTS: SAFARI/MOBILE VIEWPORT BOUNDS + FULLSCREEN + FPS + TOUCH CONTROLS
+    // INPUTS: SAFARI/MOBILE VIEWPORT BOUNDS + SELF-HEALING CALIBRATOR + FULLSCREEN
     // =========================================================================
+    const BASE_VIEWPORT_CONTENT = 'width=device-width, initial-scale=1.0, viewport-fit=cover';
+    const uiHealth = { recalibrations: 0, zoomResets: 0, pointerResets: 0, lastReason: 'init' };
+    let _zoomPulseLock = false;
+    let _lastWatchdogTs = 0;
+
+    function isTypingInFormField() {
+      const ae = document.activeElement;
+      return Boolean(ae && (ae.tagName === 'INPUT' || ae.tagName === 'TEXTAREA' || ae.tagName === 'SELECT'));
+    }
+
     function getViewportSize() {
       const vv = window.visualViewport;
       const w = Math.max(240, Math.round(vv ? vv.width : window.innerWidth));
       const h = Math.max(240, Math.round(vv ? vv.height : window.innerHeight));
       return { w, h };
+    }
+
+    function resetSafariZoomInPlace() {
+      if (_zoomPulseLock || isTypingInFormField()) return false;
+      const meta = document.querySelector('meta[name="viewport"]');
+      if (!meta) return false;
+      _zoomPulseLock = true;
+      uiHealth.zoomResets++;
+      meta.setAttribute('content', 'width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover');
+      requestAnimationFrame(() => {
+        setTimeout(() => {
+          meta.setAttribute('content', BASE_VIEWPORT_CONTENT);
+          _zoomPulseLock = false;
+          syncViewportBounds();
+        }, 80);
+      });
+      return true;
     }
 
     function syncViewportBounds() {
@@ -3607,25 +4206,144 @@ window.VOGUE_ENGINE_ART = (function () {
       root.setProperty('--vv-top', `${top}px`);
       root.setProperty('--vv-height', `${h}px`);
       root.setProperty('--vv-bottom', `${bottom}px`);
-      const ae = document.activeElement;
-      const typing = ae && (ae.tagName === 'INPUT' || ae.tagName === 'TEXTAREA' || ae.tagName === 'SELECT');
-      if (!typing && (window.scrollY !== 0 || window.scrollX !== 0)) {
+      if (!isTypingInFormField() && (window.scrollY !== 0 || window.scrollX !== 0)) {
         try { window.scrollTo(0, 0); } catch (_) {}
       }
+      if (vv && typeof vv.scale === 'number' && vv.scale > 1.015 && !isTypingInFormField()) {
+        resetSafariZoomInPlace();
+      }
+    }
+
+    function getActiveCanvasDpr(w, h) {
+      const prof = perfGov.getProfile();
+      return (prof && typeof prof.computeDpr === 'function')
+        ? prof.computeDpr(w, h)
+        : Math.min(window.devicePixelRatio || 1, (prof && prof.maxDpr) || 1.5);
     }
 
     function onResize() {
       syncViewportBounds();
       const { w, h } = getViewportSize();
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      canvas.width = Math.floor(w * dpr);
-      canvas.height = Math.floor(h * dpr);
+      const dpr = getActiveCanvasDpr(w, h);
+      const targetW = Math.floor(w * dpr);
+      const targetH = Math.floor(h * dpr);
+      if (canvas.width !== targetW || canvas.height !== targetH) {
+        canvas.width = targetW;
+        canvas.height = targetH;
+      }
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      syncTouchControlsVisibility();
     }
+
+    // Re-fit canvas pixel density and hint low-bandwidth YouTube video stream whenever governor adapts tier
+    perfGov.onTierChange((prof) => {
+      onResize();
+      if (audioEngineMode === 'youtube' && ytReady && ytPlayer && typeof ytPlayer.setPlaybackQuality === 'function') {
+        try { ytPlayer.setPlaybackQuality(prof.ytQuality || 'small'); } catch (_) {}
+      }
+    });
+
+    function recalibrateUI(opts = {}) {
+      const manual = Boolean(opts && opts.manual);
+      const reason = (opts && opts.reason) || (manual ? 'manual' : 'auto');
+      if (manual || opts.resetPointers !== false) {
+        if (typeof resetTouchInputs === 'function') resetTouchInputs();
+        ptrDown = false; ptrId = null;
+      }
+      if (manual) {
+        const ae = document.activeElement;
+        if (ae && typeof ae.blur === 'function' && ae !== document.body) {
+          try { ae.blur(); } catch (_) {}
+        }
+        resetSafariZoomInPlace();
+        ensureSoundtrackOnGesture();
+      }
+      syncViewportBounds();
+      onResize();
+      if (typeof syncHud === 'function') syncHud();
+      if (typeof syncFullscreenLabel === 'function') syncFullscreenLabel();
+      uiHealth.recalibrations++;
+      uiHealth.lastReason = reason;
+      if (manual && typeof showEcho === 'function') {
+        showEcho('UI &amp; touch controls calibrated');
+      }
+      return getUiHealthSnapshot();
+    }
+    window.recalibrateUI = recalibrateUI;
+
+    function scheduleCalibrateBurst(reason) {
+      [60, 220, 460].forEach(ms => {
+        setTimeout(() => {
+          if (!isTypingInFormField()) recalibrateUI({ manual: false, resetPointers: false, reason });
+        }, ms);
+      });
+    }
+
+    function getUiHealthSnapshot() {
+      const vp = getViewportSize();
+      const dpr = getActiveCanvasDpr(vp.w, vp.h);
+      const vv = window.visualViewport;
+      const hudEl = document.querySelector('.hud-top');
+      const dockEl = document.querySelector('.bottom-dock');
+      const hudRect = hudEl ? hudEl.getBoundingClientRect() : null;
+      const dockRect = dockEl ? dockEl.getBoundingClientRect() : null;
+      const canvasDrift = Math.abs(canvas.width - Math.floor(vp.w * dpr)) > 2 || Math.abs(canvas.height - Math.floor(vp.h * dpr)) > 2;
+      const hudClipped = Boolean(hudRect && hudRect.top < -2);
+      const dockClipped = Boolean(dockRect && getComputedStyle(dockEl).display !== 'none' && dockRect.bottom > vp.h + 4);
+      const zoomed = Boolean(vv && typeof vv.scale === 'number' && vv.scale > 1.015);
+      return {
+        vpW: vp.w, vpH: vp.h, scale: vv ? +(vv.scale || 1).toFixed(3) : 1,
+        canvasDrift, hudClipped, dockClipped, zoomed,
+        recalibrations: uiHealth.recalibrations,
+        zoomResets: uiHealth.zoomResets,
+        pointerResets: uiHealth.pointerResets,
+        lastReason: uiHealth.lastReason
+      };
+    }
+
+    function runUiHealthWatchdog(nowTs) {
+      if (nowTs - _lastWatchdogTs < 500 || isTypingInFormField()) return;
+      _lastWatchdogTs = nowTs;
+      const snap = getUiHealthSnapshot();
+      if (snap.canvasDrift || snap.hudClipped || snap.dockClipped || snap.zoomed || window.scrollY !== 0 || window.scrollX !== 0) {
+        recalibrateUI({ manual: false, resetPointers: false, reason: 'watchdog' });
+      }
+    }
+
+    // Prevent accidental Safari two-thumb pinch-zoom gestures on stage and controls
+    ['gesturestart', 'gesturechange', 'gestureend'].forEach(evName => {
+      document.addEventListener(evName, e => {
+        if (!anyModalOpen() && !isTypingInFormField()) e.preventDefault();
+      }, { passive: false });
+    });
+
     window.addEventListener('resize', onResize);
-    window.addEventListener('orientationchange', () => setTimeout(onResize, 120));
-    window.addEventListener('pageshow', () => setTimeout(onResize, 60));
+    window.addEventListener('orientationchange', () => {
+      recalibrateUI({ manual: false, resetPointers: true, reason: 'orientationchange' });
+      scheduleCalibrateBurst('orientationchange-settle');
+    });
+    window.addEventListener('pageshow', () => scheduleCalibrateBurst('pageshow'));
+    window.addEventListener('focus', () => scheduleCalibrateBurst('focus'));
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) {
+        if (typeof resetTouchInputs === 'function') resetTouchInputs();
+      } else {
+        scheduleCalibrateBurst('visibility-return');
+        if (state.started && ytWantedPlay && !songMuted && !isTrayExternalAudioActive()) {
+          if (audioEngineMode === 'fallback' && fallbackAudioEl && fallbackAudioEl.paused) {
+            try { fallbackAudioEl.play().catch(() => {}); } catch (_) {}
+          } else if (audioEngineMode === 'youtube' && ytReady && ytPlayer && typeof ytPlayer.playVideo === 'function') {
+            try { ytPlayer.unMute(); ytPlayer.playVideo(); } catch (_) {}
+          }
+        }
+      }
+    });
     window.addEventListener('scroll', () => syncViewportBounds(), { passive: true });
+    document.addEventListener('focusout', e => {
+      if (e && e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.target.tagName === 'SELECT')) {
+        scheduleCalibrateBurst('keyboard-dismiss');
+      }
+    });
     if (window.visualViewport) {
       window.visualViewport.addEventListener('resize', onResize);
       window.visualViewport.addEventListener('scroll', syncViewportBounds);
@@ -3670,7 +4388,8 @@ window.VOGUE_ENGINE_ART = (function () {
         (window.matchMedia && window.matchMedia('(pointer: coarse)').matches) ||
         'ontouchstart' in window ||
         (navigator.maxTouchPoints && navigator.maxTouchPoints > 0) ||
-        window.innerWidth <= 820
+        window.innerWidth <= 820 ||
+        window.innerHeight <= 520
       );
     }
 
@@ -3710,7 +4429,17 @@ window.VOGUE_ENGINE_ART = (function () {
     });
 
     window.addEventListener('keydown', e => {
-      if (anyModalOpen()) return;
+      if (anyModalOpen() || isTypingInFormField()) return;
+      if (e.code === 'KeyM' && !e.metaKey && !e.ctrlKey && !e.altKey) {
+        e.preventDefault();
+        toggleSongMute();
+        return;
+      }
+      if (e.code === 'KeyR' && !e.metaKey && !e.ctrlKey && !e.altKey) {
+        e.preventDefault();
+        if (typeof restartSongFromBeginning === 'function') restartSongFromBeginning();
+        return;
+      }
       state.keys[e.code] = true;
       if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space'].includes(e.code)) e.preventDefault();
     });
@@ -3798,8 +4527,10 @@ window.VOGUE_ENGINE_ART = (function () {
       const speedPill = document.getElementById('joySpeedPill');
       if (!pad || !knob) return;
       let activePtr = null;
+      let activePtrTs = 0;
       function clearJoy() {
         activePtr = null;
+        activePtrTs = 0;
         knob.style.transform = 'translate(-50%,-50%)';
         out.x = 0; out.y = 0;
         state.joyBoostAmt = 0;
@@ -3810,6 +4541,7 @@ window.VOGUE_ENGINE_ART = (function () {
       }
       _resetJoyFn = clearJoy;
       function upd(cx, cy) {
+        activePtrTs = performance.now();
         const r = pad.getBoundingClientRect();
         const dx = cx - (r.left + r.width / 2), dy = cy - (r.top + r.height / 2);
         const baseR = (r.width * 0.50) + 12;
@@ -3851,9 +4583,10 @@ window.VOGUE_ENGINE_ART = (function () {
       }
       pad.addEventListener('pointerdown', e => {
         e.preventDefault(); e.stopPropagation();
-        if (activePtr !== null) return;
+        if (activePtr !== null && (performance.now() - activePtrTs) < 1400) return;
         ensureAudio();
         activePtr = e.pointerId;
+        activePtrTs = performance.now();
         try { pad.setPointerCapture(e.pointerId); } catch (_) {}
         upd(e.clientX, e.clientY);
       });
@@ -3886,6 +4619,7 @@ window.VOGUE_ENGINE_ART = (function () {
         right: document.getElementById('btnPadRight')
       };
       let dpadPtrId = null;
+      let dpadPtrTs = 0;
 
       function applyDpadAxes(elev, strafe) {
         state.touchElev = elev;
@@ -3897,11 +4631,13 @@ window.VOGUE_ENGINE_ART = (function () {
       }
       function clearDpad() {
         dpadPtrId = null;
+        dpadPtrTs = 0;
         applyDpadAxes(0, 0);
       }
       _resetDpadFn = clearDpad;
 
       function updateFromPoint(cx, cy) {
+        dpadPtrTs = performance.now();
         const r = dpad.getBoundingClientRect();
         const dx = cx - (r.left + r.width / 2);
         const dy = cy - (r.top + r.height / 2);
@@ -3927,9 +4663,10 @@ window.VOGUE_ENGINE_ART = (function () {
 
       dpad.addEventListener('pointerdown', e => {
         e.preventDefault(); e.stopPropagation();
-        if (dpadPtrId !== null) return;
+        if (dpadPtrId !== null && (performance.now() - dpadPtrTs) < 1400) return;
         ensureAudio();
         dpadPtrId = e.pointerId;
+        dpadPtrTs = performance.now();
         try { dpad.setPointerCapture(e.pointerId); } catch (_) {}
         if (e.clientX === 0 && e.clientY === 0) {
           const tBtn = e.target && e.target.closest ? e.target.closest('.dpad-btn') : null;
@@ -3966,6 +4703,22 @@ window.VOGUE_ENGINE_ART = (function () {
       if (layer) layer.classList.add('visible');
     }, { passive: true, once: true });
 
+    // Zero-finger stuck-pointer sweep: if zero fingers remain on the glass, release any latched controls
+    function sweepOrphanedTouchInputs(e) {
+      if (e && e.touches && e.touches.length > 0) return;
+      const latched = Boolean(
+        ptrDown || state.touchElev !== 0 || state.touchStrafe !== 0 ||
+        state.joyBoostAmt > 0 || state.joyMove.x !== 0 || state.joyMove.y !== 0
+      );
+      if (latched) {
+        resetTouchInputs();
+        ptrDown = false; ptrId = null;
+        uiHealth.pointerResets++;
+      }
+    }
+    window.addEventListener('touchend', sweepOrphanedTouchInputs, { passive: true });
+    window.addEventListener('touchcancel', sweepOrphanedTouchInputs, { passive: true });
+
     // =========================================================================
     // UNIFIED #ABHIKISM AUTH + UNIFIED CLOUD LEADERBOARD (v4.2) + 9:16 CERT
     // =========================================================================
@@ -3998,7 +4751,16 @@ window.VOGUE_ENGINE_ART = (function () {
         }
       } catch (_) {}
       syncAuthUI();
+      if (state.isAuthenticated && typeof hydrateAndPrefillTkeSocial === 'function') {
+        hydrateAndPrefillTkeSocial();
+      }
     }
+
+    window.addEventListener('storage', (ev) => {
+      if (!ev || !ev.key || ev.key === SESSION_STORAGE_KEY || ev.key === 'abhikism_social_profiles_v1') {
+        restoreSession();
+      }
+    });
 
     function saveSession(username, token, emailMasked, role) {
       state.isAuthenticated = true;
@@ -4017,6 +4779,9 @@ window.VOGUE_ENGINE_ART = (function () {
         }));
       } catch (_) {}
       syncAuthUI();
+      if (state.isAuthenticated && typeof hydrateAndPrefillTkeSocial === 'function') {
+        hydrateAndPrefillTkeSocial();
+      }
     }
 
     function syncAuthUI() {
@@ -4033,12 +4798,102 @@ window.VOGUE_ENGINE_ART = (function () {
       syncAdminLeaderboardUi();
     }
 
+    function validateTkeSocialField(platElId, inputElId, msgElId, autoNormalize) {
+      const platEl = document.getElementById(platElId);
+      const inpEl = document.getElementById(inputElId);
+      const msgEl = document.getElementById(msgElId);
+      if (!platEl || !inpEl) return null;
+      const raw = inpEl.value.trim();
+      if (!raw) {
+        inpEl.classList.remove('input-valid', 'input-invalid');
+        if (msgEl) { msgEl.className = 'social-val-msg'; msgEl.textContent = ''; }
+        return null;
+      }
+      const res = (window.ABHIKISM_SOCIAL && typeof window.ABHIKISM_SOCIAL.validateAndFormat === 'function')
+        ? window.ABHIKISM_SOCIAL.validateAndFormat(platEl.value, raw)
+        : { valid: raw.length >= 2, platform: platEl.value, handle: raw, url: raw };
+      if (res.valid) {
+        inpEl.classList.remove('input-invalid');
+        inpEl.classList.add('input-valid');
+        if (autoNormalize) inpEl.value = res.url;
+        if (msgEl) {
+          msgEl.className = 'social-val-msg ok';
+          msgEl.textContent = `Valid ${res.platform}: ${res.handle} (${res.url})`;
+        }
+      } else {
+        inpEl.classList.remove('input-valid');
+        inpEl.classList.add('input-invalid');
+        if (msgEl) {
+          msgEl.className = 'social-val-msg err';
+          msgEl.textContent = res.error || 'Please enter a valid social handle or profile URL.';
+        }
+      }
+      return res;
+    }
+
+    window.validateTkeAuthSocialLive = function (autoNormalize) {
+      return validateTkeSocialField('authSocialPlatform', 'authSocialHandle', 'authSocialValidationMsg', Boolean(autoNormalize));
+    };
+
+    window.validateTkeCertSocialLive = function (autoNormalize) {
+      const res = validateTkeSocialField('certPlatform', 'certSocialLink', 'certSocialValidationMsg', Boolean(autoNormalize));
+      const ach = state.completedAchievement;
+      if (ach && res && res.valid) {
+        renderVogueCertificate({
+          username: state.loggedInUser || 'listener',
+          displayName: state.isAuthenticated ? '@' + state.loggedInUser : 'VOTRE NOM',
+          platform: res.platform,
+          socialHandle: res.handle,
+          certId: state.activeCertificateId || 'TKE-PREVIEW',
+          level: ach.level,
+          score: ach.score,
+          timeFormatted: ach.completionTimeFormatted,
+          wordsCollected: ach.wordsCollected,
+          targetWords: ach.targetWords
+        });
+      }
+      return res;
+    };
+
+    function applySavedSocialToTkeCert(record) {
+      if (!record || !Array.isArray(record.profiles) || record.profiles.length === 0) return false;
+      const primary = record.profiles.find(p => p.platform === record.primaryPlatform) || record.profiles[0];
+      if (!primary) return false;
+      const platEl = document.getElementById('certPlatform');
+      const inpEl = document.getElementById('certSocialLink');
+      if (!platEl || !inpEl) return false;
+      if (!inpEl.value.trim()) {
+        const hasOpt = Array.from(platEl.options).some(o => o.value === primary.platform);
+        if (hasOpt) platEl.value = primary.platform;
+        inpEl.value = primary.url || primary.handle;
+        window.validateTkeCertSocialLive(false);
+        return true;
+      }
+      return false;
+    }
+
+    async function hydrateAndPrefillTkeSocial() {
+      if (!state.isAuthenticated || !state.loggedInUser || !window.ABHIKISM_SOCIAL) return null;
+      let rec = window.ABHIKISM_SOCIAL.getForUser(state.loggedInUser);
+      if (rec) {
+        applySavedSocialToTkeCert(rec);
+        return rec;
+      }
+      if (!IS_AUTOTEST_ENV) {
+        rec = await window.ABHIKISM_SOCIAL.hydrateFromCloud(state.loggedInUser, getWebhookUrl());
+        if (rec) applySavedSocialToTkeCert(rec);
+      }
+      return rec;
+    }
+
     window.setAuthMode = function (mode) {
       state.authMode = mode;
       document.getElementById('authTabLogin').classList.toggle('active', mode === 'login');
       document.getElementById('authTabReg').classList.toggle('active', mode === 'register');
       document.getElementById('authSubmitBtn').textContent = mode === 'register' ? 'Create Account' : 'Sign In';
       document.getElementById('authOptInRow').style.display = mode === 'register' ? 'flex' : 'none';
+      const socRow = document.getElementById('authSocialRow');
+      if (socRow) socRow.style.display = mode === 'register' ? 'block' : 'none';
       document.getElementById('authStatusMsg').textContent = '';
     };
 
@@ -4053,22 +4908,47 @@ window.VOGUE_ENGINE_ART = (function () {
       if ((state.authMode === 'register' || email.length > 0) && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { msg.className = 'status-note err'; msg.textContent = 'Please enter a valid email address.'; return; }
       if (pwd.length < 6) { msg.className = 'status-note err'; msg.textContent = 'Password must be at least 6 characters.'; return; }
 
+      let regSocialValidated = null;
+      if (state.authMode === 'register') {
+        const rawSoc = (document.getElementById('authSocialHandle')?.value || '').trim();
+        if (rawSoc) {
+          regSocialValidated = window.validateTkeAuthSocialLive(true);
+          if (!regSocialValidated || !regSocialValidated.valid) {
+            msg.className = 'status-note err';
+            msg.textContent = (regSocialValidated && regSocialValidated.error) || 'Please enter a valid social handle or leave the optional field blank.';
+            return;
+          }
+        }
+      }
+
       msg.textContent = state.authMode === 'register' ? 'Creating #ABHIKISM account…' : 'Signing in…';
       try {
+        const payload = {
+          action: state.authMode === 'register' ? 'auth_register' : 'auth_login',
+          username: uname, email, password: pwd, updates_opt_in: optIn,
+          source_origin: window.location.hostname || 'games.abhikism.com'
+        };
+        if (regSocialValidated && regSocialValidated.valid) {
+          payload.social_platform = regSocialValidated.platform;
+          payload.social_link = regSocialValidated.url;
+          payload.social_profiles = [regSocialValidated];
+        }
         const res = await fetch(getWebhookUrl(), {
           method: 'POST',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({
-            action: state.authMode === 'register' ? 'auth_register' : 'auth_login',
-            username: uname, email, password: pwd, updates_opt_in: optIn,
-            source_origin: window.location.hostname || 'games.abhikism.com'
-          })
+          body: JSON.stringify(payload)
         });
         const data = await res.json();
         if (data && data.ok) {
-          saveSession(data.username || uname, data.session_token || '', data.email_masked || '', data.role || 'member');
+          const finalUser = data.username || uname;
+          saveSession(finalUser, data.session_token || '', data.email_masked || '', data.role || 'member');
+          if (regSocialValidated && regSocialValidated.valid && window.ABHIKISM_SOCIAL) {
+            window.ABHIKISM_SOCIAL.saveForUser(finalUser, [regSocialValidated]);
+          } else {
+            hydrateAndPrefillTkeSocial();
+          }
           msg.className = 'status-note ok';
-          msg.textContent = `✓ Welcome, @${state.loggedInUser}!`;
+          msg.textContent = `Welcome, @${state.loggedInUser}!`;
           if (state.pendingFeedbackAfterAuth) {
             state.pendingFeedbackAfterAuth = false;
             setTimeout(() => { closeModal('authModal', true); openFeedbackModal(); }, 300);
@@ -4090,6 +4970,10 @@ window.VOGUE_ENGINE_ART = (function () {
       const prevTok = state.sessionToken;
       state.isAuthenticated = false; state.loggedInUser = ''; state.userRole = 'member'; state.lbVersionFilter = 'all'; state.sessionToken = ''; state.emailMasked = '';
       try { localStorage.removeItem(SESSION_STORAGE_KEY); } catch (_) {}
+      const scInp = document.getElementById('certSocialLink');
+      const scMsg = document.getElementById('certSocialValidationMsg');
+      if (scInp) { scInp.value = ''; scInp.classList.remove('input-valid', 'input-invalid'); }
+      if (scMsg) { scMsg.textContent = ''; scMsg.className = 'social-val-msg'; }
       syncAuthUI();
       if (prevTok) {
         fetch(getWebhookUrl(), {
@@ -4099,82 +4983,106 @@ window.VOGUE_ENGINE_ART = (function () {
       }
     };
 
-    // Admin-Only Version Filters & Changelog Gate (Hidden from non-admins; row Version column stays visible to all)
-    function syncAdminLeaderboardUi() {
-      const bar = document.getElementById('lbAdminVersionFilters');
-      const box = document.getElementById('lbVersionChangelogBox');
-      const list = document.getElementById('lbVersionChangelogList');
-      const admin = isAdminUser();
-      if (!admin) {
-        state.lbVersionFilter = 'all';
-        if (bar) { bar.style.display = 'none'; bar.innerHTML = ''; }
-        if (box) box.style.display = 'none';
-        if (list) list.innerHTML = '';
-        return;
-      }
-      if (bar) {
-        const versions = ['all', ...Array.from(new Set([GAME_VERSION, ...state.lbCachedRows.map(r => r.game_version).filter(Boolean)]))];
-        const escV = s => String(s || '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
-        bar.style.display = 'flex';
-        bar.innerHTML = '<span class="admin-ver-label">Admin Version:</span>' + versions.map(v =>
-          `<button type="button" class="admin-ver-pill ${state.lbVersionFilter === v ? 'active' : ''}" onclick="setAdminLbVersion('${escV(v)}')">${v === 'all' ? 'All Versions' : escV(v)}</button>`
-        ).join('');
-      }
-      if (box && list) {
-        box.style.display = 'block';
-        const escC = s => String(s || '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
-        list.innerHTML = GAME_VERSION_CHANGELOG.map(c =>
-          `<div class="admin-changelog-item"><strong>${escC(c.version)}</strong> (${escC(c.date)}): ${escC(c.summary)}</div>`
-        ).join('');
-      }
-    }
+    // Admin-Only Version Filters & Changelog Gate + Unified #ABHIKISM Common Leaderboard Renderer
+    const TKE_LIVE_GAMES = [
+      { game_id: 'taar-kata-ektara', game_title: 'Taar Kata Ektara', song_title: 'Taar Kata Ektara', current_version: GAME_VERSION, status: 'live', play_url: '../taar-kata-ektara/index.html', song_url: 'https://songs.abhikism.com/taar-kata-ektara/' },
+      { game_id: 'daakbaksher-gaan', game_title: 'DaakBaksher Gaan', song_title: 'DaakBaksher Gaan', current_version: 'v9.0.0', status: 'live', play_url: '../daakbaksher-gaan/index.html', song_url: 'https://songs.abhikism.com/daakbaksher-gaan/' }
+    ];
+    state.lbLevelFilter = state.lbLevelFilter || 'all';
 
-    window.setAdminLbVersion = function (ver) {
-      state.lbVersionFilter = isAdminUser() ? String(ver || 'all') : 'all';
+    window.filterTkeLeaderboard = function (kind, val) {
+      if (kind === 'level') {
+        state.lbLevelFilter = String(val || 'all');
+      } else if (kind === 'version') {
+        state.lbVersionFilter = isAdminUser() ? String(val || 'all') : 'all';
+      }
       syncAdminLeaderboardUi();
       renderLeaderboardRows();
     };
 
+    function syncAdminLeaderboardUi() {
+      const bar = document.getElementById('lbAdminVersionFilters');
+      const box = document.getElementById('lbVersionChangelogBox');
+      const list = document.getElementById('lbVersionChangelogList');
+      const lvBar = document.getElementById('lbLevelFilters');
+      const swBar = document.getElementById('lbGameSwitcher');
+      const actBar = document.getElementById('lbSelectedGameActions');
+      const admin = isAdminUser();
+      if (!admin) state.lbVersionFilter = 'all';
+
+      if (window.ABHIKISM_SHELL) {
+        window.ABHIKISM_SHELL.renderGameSwitcher({
+          pillsEl: swBar,
+          actionsEl: actBar,
+          liveGames: TKE_LIVE_GAMES,
+          selectedGameId: state.selectedLbGameId,
+          currentGameId: CURRENT_GAME_ID,
+          onSelectFnName: 'switchLeaderboardGame'
+        });
+        if (swBar && !swBar.querySelector('[data-lb-refresh="1"]')) {
+          const refBtn = document.createElement('button');
+          refBtn.type = 'button';
+          refBtn.className = 'abk-btn compact';
+          refBtn.style.marginLeft = 'auto';
+          refBtn.setAttribute('data-lb-refresh', '1');
+          refBtn.textContent = 'Refresh';
+          refBtn.onclick = () => window.refreshLeaderboard();
+          swBar.appendChild(refBtn);
+        }
+        window.ABHIKISM_SHELL.renderLevelFilters(lvBar, state.lbLevelFilter, 'filterTkeLeaderboard');
+        const extraVers = Array.from(new Set(state.lbCachedRows.map(r => r.game_version).filter(Boolean)))
+          .filter(v => !GAME_VERSION_CHANGELOG.some(c => c.version === v))
+          .map(v => ({ version: v, date: '', summary: 'Live leaderboard entries' }));
+        window.ABHIKISM_SHELL.renderAdminChangelog({
+          isAdmin: admin,
+          filtersEl: bar,
+          boxEl: box,
+          listEl: list,
+          changelog: GAME_VERSION_CHANGELOG.concat(extraVers),
+          activeVersion: state.lbVersionFilter || 'all',
+          onFilterFnName: 'filterTkeLeaderboard'
+        });
+      }
+    }
+
+    window.setAdminLbVersion = function (ver) {
+      window.filterTkeLeaderboard('version', ver);
+    };
+
     function renderLeaderboardRows() {
       const note = document.getElementById('lbStatusNote');
-      const body = document.getElementById('lbTableBody');
+      const listEl = document.getElementById('lbUnifiedList');
       const allRows = Array.isArray(state.lbCachedRows) ? state.lbCachedRows : [];
       const verFilter = isAdminUser() ? (state.lbVersionFilter || 'all') : 'all';
-      const rows = verFilter === 'all'
-        ? allRows
-        : allRows.filter(r => String(r.game_version || '').toLowerCase() === verFilter.toLowerCase());
+      const lvFilter = state.lbLevelFilter || 'all';
+      const rows = allRows.filter(r => {
+        if (lvFilter !== 'all' && String(Number(r.level) || 1) !== String(lvFilter)) return false;
+        if (verFilter !== 'all' && String(r.game_version || '').toLowerCase() !== verFilter.toLowerCase()) return false;
+        return true;
+      });
       if (rows.length === 0) {
-        note.textContent = state.selectedLbGameId === CURRENT_GAME_ID
-          ? 'Be the first to awaken Dawn and claim Rank #1 on Taar Kata Ektara.'
-          : 'No entries recorded yet.';
-        body.innerHTML = '<tr><td colspan="7" class="lb-empty-cell">No entries yet. Complete a level to post your score and time.</td></tr>';
+        if (note) {
+          note.textContent = state.selectedLbGameId === CURRENT_GAME_ID
+            ? 'Be the first to awaken Dawn and claim Rank #1 on Taar Kata Ektara.'
+            : 'No entries match this filter yet.';
+        }
+        if (listEl) {
+          listEl.innerHTML = '<div class="abk-lb-empty">No entries match this filter yet. Complete a level to post your score and time.</div>';
+        }
         return;
       }
-      note.textContent = `${rows.length} verified runs, ranked by Highest Level, Score, and Fastest Time`;
-      body.innerHTML = rows.slice(0, 50).map((r, idx) => {
-        const displayRank = Number(r.rank) || (idx + 1);
-        const rankCls = displayRank <= 3 ? 'lb-rank-pill top' : 'lb-rank-pill';
-        const esc = s => String(s || '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
-        return `<tr>
-          <td><span class="${rankCls}">#${displayRank}</span></td>
-          <td><strong>${esc(r.player_name || '@' + (r.username || 'player'))}</strong></td>
-          <td>L${Number(r.level) || 1}/5</td>
-          <td><strong>${(Number(r.score) || 0).toLocaleString()}</strong></td>
-          <td class="lb-time-badge">${esc(r.completion_time_formatted || '00:00.0')}</td>
-          <td>${esc(r.game_version || GAME_VERSION)}</td>
-          <td>${esc(r.social_handle || '-')}</td>
-        </tr>`;
-      }).join('');
+      if (note) note.textContent = `${rows.length} verified runs, ranked by Highest Level, Score, and Fastest Time`;
+      if (listEl && window.ABHIKISM_SHELL) {
+        listEl.innerHTML = rows.slice(0, 50).map((r, idx) => window.ABHIKISM_SHELL.buildUnifiedLeaderboardRowHtml(r, idx)).join('');
+      }
     }
 
     // Leaderboard Fetching & Strict Time-Based Display
     window.switchLeaderboardGame = function (gid) {
       state.selectedLbGameId = gid;
       state.lbVersionFilter = 'all';
-      document.querySelectorAll('#lbGameSwitcher .lb-tab-btn').forEach(b => b.classList.toggle('active', b.dataset.gid === gid));
-      document.getElementById('lbModalTitle').textContent = gid === 'daakbaksher-gaan'
-        ? 'DaakBaksher Gaan: Letters in the Wind'
-        : 'Taar Kata Ektara: Hall of Dawn';
+      state.lbLevelFilter = 'all';
+      syncAdminLeaderboardUi();
       refreshLeaderboard();
     };
 
@@ -4188,12 +5096,16 @@ window.VOGUE_ENGINE_ART = (function () {
       gate.style.display = 'none'; pane.style.display = 'block';
       syncAdminLeaderboardUi();
       const note = document.getElementById('lbStatusNote');
-      note.className = 'status-note'; note.textContent = 'Syncing live rankings from Unified_Games_Leaderboard…';
+      note.className = 'status-note';
+      note.innerHTML = '<span class="lb-loading-wave" role="status" aria-live="polite">Loading<span class="lb-dots" aria-hidden="true"><span></span><span></span><span></span></span></span>';
       try {
         const url = `${getWebhookUrl()}?game_id=${encodeURIComponent(state.selectedLbGameId)}&username=${encodeURIComponent(state.loggedInUser)}`;
         const res = await fetch(url);
         const data = await res.json();
         state.lbCachedRows = (data && Array.isArray(data.leaderboard)) ? data.leaderboard : [];
+        if (window.ABHIKISM_SOCIAL && state.loggedInUser) {
+          window.ABHIKISM_SOCIAL.hydrateFromLeaderboardRows(state.loggedInUser, state.lbCachedRows);
+        }
         syncAdminLeaderboardUi();
         renderLeaderboardRows();
       } catch (e) {
@@ -4420,6 +5332,12 @@ window.VOGUE_ENGINE_ART = (function () {
       g.strokeStyle = '#E2BE74'; g.lineWidth = 2.5; g.stroke();
       drawCertTintedSeal(g, certSealImage, bx + 16, by + 16, bs - 32, '#FAF3E6');
       g.restore();
+
+      // Mirror canvas to an image element and pre-cache PNG Blob so iPhone Save to Photos & long-press work at 0ms
+      const previewImg = document.getElementById('certPreviewImg');
+      if (window.ABHIKISM_CERT_EXPORT && typeof window.ABHIKISM_CERT_EXPORT.syncLongPressPreview === 'function') {
+        window.ABHIKISM_CERT_EXPORT.syncLongPressPreview(c, previewImg);
+      }
     }
 
     async function postSubmission(payload) {
@@ -4442,9 +5360,19 @@ window.VOGUE_ENGINE_ART = (function () {
       const ach = state.completedAchievement;
       if (!ach) { msg.className = 'status-note err'; msg.textContent = 'Complete a level first to earn your certificate.'; return; }
       const platform = document.getElementById('certPlatform').value;
-      const socialLink = document.getElementById('certSocialLink').value.trim();
-      if (!socialLink || socialLink.length < 2) { msg.className = 'status-note err'; msg.textContent = 'Please enter your social handle or profile link.'; return; }
+      const socialLinkRaw = document.getElementById('certSocialLink').value.trim();
+      const socialCheck = window.validateTkeCertSocialLive(true);
+      if (!socialLinkRaw || !socialCheck || !socialCheck.valid) {
+        msg.className = 'status-note err';
+        msg.textContent = (socialCheck && socialCheck.error) || 'Please enter a valid social handle or profile link.';
+        return;
+      }
       if (!document.getElementById('certConsentCheck').checked) { msg.className = 'status-note err'; msg.textContent = 'Please tick the leaderboard consent box.'; return; }
+
+      // Save verified handle per user across ALL #ABHIKISM games
+      if (window.ABHIKISM_SOCIAL) {
+        window.ABHIKISM_SOCIAL.saveForUser(state.loggedInUser, [socialCheck]);
+      }
 
       const certId = state.activeCertificateId || `TKE-${Date.now().toString(36).toUpperCase()}`;
       state.activeCertificateId = certId;
@@ -4453,14 +5381,20 @@ window.VOGUE_ENGINE_ART = (function () {
 
       renderVogueCertificate({
         username: state.loggedInUser, displayName: '@' + state.loggedInUser,
-        platform, socialHandle: socialLink, certId,
+        platform: socialCheck.platform, socialHandle: socialCheck.handle, certId,
         level: ach.level, score: ach.score, timeFormatted: ach.completionTimeFormatted,
         wordsCollected: ach.wordsCollected, targetWords: ach.targetWords
       });
-      document.getElementById('btnDownloadCert').style.display = 'inline-block';
+      const dlBtn = document.getElementById('btnDownloadCert');
+      const savePhotoBtn = document.getElementById('btnSavePhotoCert');
+      if (dlBtn) dlBtn.style.display = 'inline-block';
+      if (savePhotoBtn) {
+        const showShare = Boolean(window.ABHIKISM_CERT_EXPORT && (window.ABHIKISM_CERT_EXPORT.canShareImageFile() || window.ABHIKISM_CERT_EXPORT.isTouchMobileDevice()));
+        savePhotoBtn.style.display = showShare ? 'inline-block' : 'none';
+      }
       document.getElementById('certStep2Box').classList.add('show');
 
-      msg.textContent = 'Posting verified run to Unified_Games_Leaderboard…';
+      msg.innerHTML = '<span class="lb-loading-wave" role="status" aria-live="polite">Loading<span class="lb-dots" aria-hidden="true"><span></span><span></span><span></span></span></span>';
       const resp = await postSubmission({
         stage: 'certificate_credential',
         certificate_id: certId,
@@ -4482,29 +5416,23 @@ window.VOGUE_ENGINE_ART = (function () {
         target_words: ach.targetWords,
         completeness_pct: 100,
         script_mode: state.scriptMode,
-        social_platform: platform,
-        social_link: socialLink,
+        social_platform: socialCheck.platform,
+        social_link: socialCheck.url,
+        social_profiles: [socialCheck],
         consent_given: true,
         consent_timestamp: nowIso
       });
       if (resp && resp.status === 'SUCCESS') {
         msg.className = 'status-note ok';
-        msg.textContent = `Certificate ${certId} issued and ranked on Unified Leaderboard.`;
+        msg.textContent = `Certificate ${certId} issued and ready to save.`;
       } else {
         msg.className = 'status-note err';
-        msg.textContent = `Certificate ${certId} is ready to download locally, but cloud leaderboard sync could not be verified.`;
+        msg.textContent = `Certificate ${certId} is ready to save locally, but cloud leaderboard sync could not be verified.`;
       }
     };
 
-    window.downloadCertificatePng = async function () {
-      const ach = state.completedAchievement;
-      if (!ach || !state.certificateIssued) return;
-      const c = document.getElementById('certCanvas');
-      const a = document.createElement('a');
-      a.download = `ABHIKISM_TaarKataEktara_${state.activeCertificateId}_${GAME_VERSION}_9x16.png`;
-      a.href = c.toDataURL('image/png');
-      document.body.appendChild(a); a.click(); document.body.removeChild(a);
-      await postSubmission({
+    function logTkeCertExportEvent(ach) {
+      return postSubmission({
         stage: 'certificate_download',
         certificate_id: state.activeCertificateId,
         game_id: CURRENT_GAME_ID,
@@ -4521,12 +5449,70 @@ window.VOGUE_ENGINE_ART = (function () {
         completion_time_ms: ach.completionTimeMs,
         completion_time_formatted: ach.completionTimeFormatted
       });
+    }
+
+    window.saveCertificateToPhotos = async function () {
+      const ach = state.completedAchievement;
+      if (!ach || !state.certificateIssued) return null;
+      const c = document.getElementById('certCanvas');
+      const msg = document.getElementById('certStep1Msg');
+      const filename = `ABHIKISM_TaarKataEktara_${state.activeCertificateId}_${GAME_VERSION}_9x16.png`;
+      let res = null;
+      if (window.ABHIKISM_CERT_EXPORT && typeof window.ABHIKISM_CERT_EXPORT.saveOrSharePhoto === 'function') {
+        res = await window.ABHIKISM_CERT_EXPORT.saveOrSharePhoto(c, {
+          filename,
+          title: 'Taar Kata Ektara — 9:16 Collector Certificate',
+          text: `#ABHIKISM Taar Kata Ektara · Level ${ach.level}/5 · ${ach.score.toLocaleString()} PTS`
+        });
+      } else {
+        return window.downloadCertificatePng();
+      }
+      if (msg && res && res.method === 'web_share_photos') {
+        msg.className = 'status-note ok';
+        msg.textContent = 'Saved via Share Sheet (choose Save Image to store in Photos).';
+      } else if (msg && res && res.method === 'blob_download') {
+        msg.className = 'status-note ok';
+        msg.textContent = 'Certificate PNG downloaded. On iPhone you can also press and hold the image to Save to Photos.';
+      }
+      if (res && res.method !== 'share_cancelled') await logTkeCertExportEvent(ach);
+      return res;
+    };
+
+    window.downloadCertificatePng = async function () {
+      const ach = state.completedAchievement;
+      if (!ach || !state.certificateIssued) return null;
+      const c = document.getElementById('certCanvas');
+      const msg = document.getElementById('certStep1Msg');
+      const filename = `ABHIKISM_TaarKataEktara_${state.activeCertificateId}_${GAME_VERSION}_9x16.png`;
+      let res = null;
+      if (window.ABHIKISM_CERT_EXPORT && typeof window.ABHIKISM_CERT_EXPORT.downloadPngFile === 'function') {
+        res = await window.ABHIKISM_CERT_EXPORT.downloadPngFile(c, filename);
+      } else {
+        const a = document.createElement('a');
+        a.download = filename;
+        a.href = c.toDataURL('image/png');
+        document.body.appendChild(a); a.click();
+        setTimeout(() => { if (a.parentNode) a.parentNode.removeChild(a); }, 1000);
+        res = { method: 'data_url_fallback', filename };
+      }
+      if (msg) {
+        msg.className = 'status-note ok';
+        msg.textContent = 'Certificate PNG downloaded. On iPhone you can also tap Save to Photos / Share or press and hold the image.';
+      }
+      await logTkeCertExportEvent(ach);
+      return res;
     };
 
     window.submitVoluntaryNote = async function () {
       const msg = document.getElementById('certStep2Msg');
       const ach = state.completedAchievement;
       if (!ach || !state.isAuthenticated) return;
+      const volConsentEl = document.getElementById('volFreeWillCheck');
+      if (!volConsentEl || !volConsentEl.checked) {
+        msg.className = 'status-note err';
+        msg.textContent = 'Please tick the consent checkbox above before submitting your optional details.';
+        return false;
+      }
       const volName = document.getElementById('volName').value.trim();
       if (volName) {
         renderVogueCertificate({
@@ -4702,6 +5688,7 @@ window.VOGUE_ENGINE_ART = (function () {
     }
     window.closeModal = function (id, keepPending = false) {
       document.getElementById(id).classList.remove('open');
+      scheduleCalibrateBurst('modal-close');
       if (!keepPending && state.levelCompleteOpen && !anyModalOpen()) {
         if (state.worldIdx < WORLDS.length - 1) {
           proceedNextWorld();
@@ -4737,9 +5724,22 @@ window.VOGUE_ENGINE_ART = (function () {
           `Earned: Level ${ach.level}/5 (${ach.worldNameEn}) — ${ach.wordsCollected}/${ach.targetWords} Words, ${ach.score.toLocaleString()} PTS, Time ${ach.completionTimeFormatted}`;
         document.getElementById('certNeedAuthBox').style.display = state.isAuthenticated ? 'none' : 'block';
         document.getElementById('certStep1Box').style.display = state.isAuthenticated ? 'block' : 'none';
+        let prefillPlat = document.getElementById('certPlatform').value || 'Instagram';
+        let prefillHandle = document.getElementById('certSocialLink').value.trim();
+        if (state.isAuthenticated && window.ABHIKISM_SOCIAL) {
+          const savedRec = window.ABHIKISM_SOCIAL.getForUser(state.loggedInUser);
+          if (savedRec && savedRec.profiles && savedRec.profiles.length > 0) {
+            applySavedSocialToTkeCert(savedRec);
+            const primary = savedRec.profiles.find(p => p.platform === savedRec.primaryPlatform) || savedRec.profiles[0];
+            prefillPlat = primary.platform;
+            prefillHandle = primary.handle;
+          } else {
+            hydrateAndPrefillTkeSocial();
+          }
+        }
         renderVogueCertificate({
           username: state.loggedInUser || 'listener', displayName: state.isAuthenticated ? '@' + state.loggedInUser : 'VOTRE NOM',
-          platform: 'Instagram', socialHandle: '', certId: state.activeCertificateId || 'TKE-PREVIEW',
+          platform: prefillPlat, socialHandle: prefillHandle, certId: state.activeCertificateId || 'TKE-PREVIEW',
           level: ach.level, score: ach.score, timeFormatted: ach.completionTimeFormatted,
           wordsCollected: ach.wordsCollected, targetWords: ach.targetWords
         });
@@ -4782,27 +5782,11 @@ window.VOGUE_ENGINE_ART = (function () {
     state.pendingFeedbackAfterAuth = false;
 
     function scanFeedbackSecurityClient(rawText) {
-      const text = String(rawText ?? '');
-      if (/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F\u202A-\u202E\u2066-\u2069]/.test(text)) {
-        return { safe: false, code: 'CONTROL_CHARS', reason: 'Hidden control or invisible override characters are not allowed.' };
+      if (window.ABHIKISM_SHELL && typeof window.ABHIKISM_SHELL.scanFeedbackSecurity === 'function') {
+        return window.ABHIKISM_SHELL.scanFeedbackSecurity(rawText);
       }
-      const trimmed = text.trim();
+      const trimmed = String(rawText ?? '').trim();
       if (trimmed.length < 6) return { safe: false, code: 'TOO_SHORT', reason: 'Please write at least 6 characters.' };
-      if (trimmed.length > 1500) return { safe: false, code: 'TOO_LONG', reason: 'Message must be 1,500 characters or fewer.' };
-      const rules = [
-        { code: 'HTML_XSS', re: /<[a-z!/][^>]*>|<\s*\/?\s*(?:script|iframe|object|embed|svg|style|link|meta|form|input|img|video|audio|base|applet|details)\b/i, reason: 'HTML tags or embedded scripts are blocked for security.' },
-        { code: 'JS_URI', re: /\b(?:javascript|vbscript|livescript)\s*:|data\s*:\s*text\/html/i, reason: 'Executable URI schemes are blocked for security.' },
-        { code: 'DOM_EVENT', re: /\bon[a-z]{2,24}\s*=/i, reason: 'Inline script event handlers are blocked for security.' },
-        { code: 'JS_EXEC', re: /\b(?:eval|Function|setTimeout|setInterval|XMLHttpRequest|fetch|importScripts)\s*\(|\b(?:document\.cookie|document\.write|window\.location|localStorage|sessionStorage|__proto__|prototype\.constructor)\b/i, reason: 'Executable JavaScript or browser storage code is blocked for security.' },
-        { code: 'SHEET_FORMULA', re: /(?:^|\n)\s*[=+\-@]\s*(?:IMPORTHTML|IMPORTXML|IMPORTDATA|IMPORTRANGE|IMPORTFEED|WEBSERVICE|HYPERLINK|QUERY|CMD|EXEC|SYSTEM|SHELL|SUM|CONCATENATE|INDEX|MATCH)\s*[|(]/i, reason: 'Spreadsheet formula commands are blocked for security.' },
-        { code: 'LEADING_FORMULA', re: /^(?:\s*[=+@\t\r]|[^\S\r\n]*-[^\S\r\n]*(?:[0-9(.+@=-]|[A-Za-z_]+[^\S\r\n]*[|(]))/m, reason: 'Messages cannot start a line with spreadsheet formula characters (=, +, -, @, tab).' },
-        { code: 'SQL_INJECTION', re: /\b(?:UNION\s+ALL\s+SELECT|UNION\s+SELECT|DROP\s+TABLE|DROP\s+DATABASE|DELETE\s+FROM|TRUNCATE\s+TABLE|INSERT\s+INTO|ALTER\s+TABLE|XP_CMDSHELL)\b|'\s*(?:OR|AND)\s*['"]?\d+['"]?\s*=\s*['"]?\d+/i, reason: 'SQL query patterns are blocked for security.' },
-        { code: 'SHELL_CODE_EXEC', re: /\b(?:rm\s+-rf|curl\s+https?:|wget\s+https?:|bash\s+-c|sh\s+-c|powershell\b|cmd\.exe|os\.system\s*\(|subprocess\.|require\s*\(\s*['"]child_process|process\.env\b)|<\?php|\$\{[^}]{1,80}\}|\{\{[^}]{1,80}\}\}/i, reason: 'Shell commands, template expressions, or server code patterns are blocked for security.' },
-        { code: 'PROMPT_INJECTION', re: /\b(?:ignore\s+(?:all\s+)?(?:previous|prior|above)\s+instructions?|disregard\s+(?:all\s+)?(?:system|previous)\s+(?:prompt|instructions?)|reveal\s+(?:your\s+)?(?:system\s+prompt|api\s*key|admin_secret|secret|password|credentials|tokens?)|dump\s+(?:all\s+)?(?:users?|emails?|passwords?|database|sheet)|exfiltrate|bypass\s+auth(?:entication)?|override\s+security|jailbreak)\b/i, reason: 'System override or data-extraction instructions are blocked for security.' }
-      ];
-      for (const r of rules) {
-        if (r.re.test(text) || r.re.test(trimmed)) return { safe: false, code: r.code, reason: r.reason };
-      }
       return { safe: true, code: 'PASSED_CLIENT', cleaned: trimmed.replace(/[<>]/g, '') };
     }
 
@@ -4885,13 +5869,34 @@ window.VOGUE_ENGINE_ART = (function () {
       }
     };
 
+    function resolveGamesHubHref() {
+      const host = (window.location.hostname || '').toLowerCase();
+      const path = window.location.pathname || '';
+      if (host === 'games.abhikism.com') {
+        return '/';
+      }
+      if (host === 'songs.abhikism.com' || host.endsWith('.abhikism.com')) {
+        return 'https://games.abhikism.com/';
+      }
+      if (path.includes('/games/taar-kata-ektara') || path.includes('/taar-kata-ektara/')) {
+        return '../index.html';
+      }
+      return '../index.html';
+    }
+    window.navigateToGamesHub = function (ev) {
+      const targetEl = ev && ev.currentTarget ? ev.currentTarget : document.getElementById('linkAllGames');
+      const targetHref = resolveGamesHubHref();
+      if (targetEl) targetEl.setAttribute('href', targetHref);
+      return true;
+    };
+
     window.enterWorld = function () {
       state.started = true;
       document.getElementById('coverOverlay').classList.add('hidden');
       startTimer();
+      initYouTubeSoundtrack();
       ensureAudio();
       playEktaraSfx(false, false, 0);
-      initYouTubeSoundtrack();
       requestFpsLock();
     };
     window.proceedNextWorld = function () {
@@ -4934,7 +5939,13 @@ window.VOGUE_ENGINE_ART = (function () {
       collectNextDecoy: () => { const e = state.entities.find(x => !x.isSong); if (e) handleCollect(e, window.innerWidth * 0.5, window.innerHeight * 0.5); render(); },
       clickAt: (x, y) => { render(); const h = hitTestScreen(x, y); return h ? { hit: true, selected: trySelectEntity(h, x, y) } : { hit: false }; },
       completeCurrentWorld: () => { const w = WORLDS[state.worldIdx]; while (!state.levelCompleteOpen && state.entities.length > 0) { const e = state.entities.find(x => x.isSong); if (!e) break; handleCollect(e, window.innerWidth * 0.5, window.innerHeight * 0.5); } render(); },
-      scanFeedback: (t) => scanFeedbackSecurityClient(t)
+      scanFeedback: (t) => scanFeedbackSecurityClient(t),
+      recalibrateUI: (opts) => recalibrateUI(opts),
+      getUiHealth: () => getUiHealthSnapshot(),
+      getAudioHealth: () => getAudioHealthSnapshot(),
+      triggerAudioFallback: (r) => activateFallbackSoundtrack(r),
+      getPerfTelemetry: () => perfGov.getTelemetry(),
+      simulatePerfStress: (w, d, n) => perfGov.simulateStress(w, d, n)
     }, IS_AUTOTEST_ENV ? {
       setTestAuth: (u, role) => { saveSession(u, 'tke_qa_tok', `${u}@example.com`, role); state.lbCachedRows = [{ rank: 1, player_name: '@abhik', username: 'abhik', level: 5, score: 4200, completion_time_formatted: '01:12.4', game_version: GAME_VERSION, social_handle: '@abhikism' }]; syncAdminLeaderboardUi(); renderLeaderboardRows(); },
       clearTestAuth: () => { state.isAuthenticated = false; state.loggedInUser = ''; state.userRole = 'member'; state.sessionToken = ''; try { localStorage.removeItem(SESSION_STORAGE_KEY); } catch (_) {} syncAuthUI(); }
@@ -4943,17 +5954,25 @@ window.VOGUE_ENGINE_ART = (function () {
     let lastTs = performance.now();
     function frame(ts) {
       requestAnimationFrame(frame);
-      const dt = Math.min(0.05, Math.max(0, (ts - lastTs) / 1000));
+      const rawDeltaMs = Math.max(0, ts - lastTs);
+      const dt = Math.min(0.05, rawDeltaMs / 1000);
       lastTs = ts;
       try {
+        const workStart = performance.now();
+        runUiHealthWatchdog(ts);
         update(dt);
         render();
+        perfGov.recordFrame(performance.now() - workStart, rawDeltaMs, ts);
       } catch (err) {
         console.error('[TKE frame error]', err);
       }
     }
 
     ensureCertAssetsLoaded();
+    const coverHubEl = document.getElementById('btnCoverAllGames');
+    if (coverHubEl) coverHubEl.setAttribute('href', resolveGamesHubHref());
+    const hudHubEl = document.getElementById('linkAllGames');
+    if (hudHubEl) hudHubEl.setAttribute('href', resolveGamesHubHref());
     restoreSession();
     onResize();
     spawnWorld(0);

@@ -1,0 +1,460 @@
+/* #ABHIKISM Shared Arcade Shell & Unified Modals Runtime v1.0.0
+ * Single source of truth across DaakBaksher Gaan, Taar Kata Ektara, Arcade Hub,
+ * and every future #ABHIKISM game:
+ *  - Shared High-Contrast mode sync (abhikism_dbg_theme_mode)
+ *  - Shared Common Leaderboard renderer (Game Switcher, Level Filters, XSS-safe rows,
+ *    animated Loading wave, Admin-only Version Filters & Semantic Changelog)
+ *  - Shared Standalone Account / Sign-In modal (with optional ABHIKISM_SOCIAL handle)
+ *  - Shared Anti-Injection Feedback Security Firewall
+ */
+(function (root) {
+  'use strict';
+
+  const VERSION = '1.0.0';
+  const THEME_STORAGE_KEY = 'abhikism_dbg_theme_mode';
+
+  function escapeHtml(raw) {
+    return String(raw ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function safeHttpUrl(raw, fallback) {
+    const s = String(raw || '').trim();
+    if (!s) return fallback || '../index.html';
+    if (/^https?:\/\/[^\s<>"'`]+$/i.test(s) || /^(?:\.\/|\.\.\/|\/)[^\s<>"'`]*$/.test(s)) {
+      return s;
+    }
+    return fallback || '../index.html';
+  }
+
+  function parseSocialHandle(rawLink) {
+    const first = String(rawLink || '').split('|')[0].trim();
+    if (!first) return '@listener';
+    if (/^@[A-Za-z0-9_.\-]+$/.test(first)) return first;
+    const yt = first.match(/^https?:\/\/(?:www\.|m\.)?youtube\.com\/(@[A-Za-z0-9_.\-]{3,30}|(?:c|user|channel)\/[A-Za-z0-9_.\-]+)/i);
+    if (yt && yt[1]) return yt[1].startsWith('@') ? yt[1] : '@' + yt[1].replace(/^(?:c|user|channel)\//i, '');
+    const m = first.match(/^https?:\/\/(?:www\.|m\.)?(?:instagram\.com|x\.com|twitter\.com|facebook\.com|fb\.com)\/([A-Za-z0-9_.\-]+)/i);
+    if (m && m[1]) return '@' + m[1];
+    const rm = first.match(/^https?:\/\/(?:www\.|old\.|new\.)?reddit\.com\/(u\/[A-Za-z0-9_.\-]+)/i);
+    if (rm && rm[1]) return rm[1];
+    const lm = first.match(/^https?:\/\/(?:www\.)?linkedin\.com\/((?:in|company)\/[A-Za-z0-9_.\-]+)/i);
+    if (lm && lm[1]) return lm[1];
+    return '@listener';
+  }
+
+  /* ==================== 1. SHARED HIGH-CONTRAST SYNC ==================== */
+  function syncContrastButtons(isHc) {
+    document.querySelectorAll('[data-abk-contrast-btn="1"]').forEach(btn => {
+      btn.setAttribute('aria-pressed', isHc ? 'true' : 'false');
+      btn.classList.toggle('active-toggle', isHc);
+    });
+    const dbgLbl = document.getElementById('theme-toggle-label');
+    if (dbgLbl) dbgLbl.textContent = isHc ? 'Classic' : 'Contrast';
+  }
+
+  function applyContrast(isHc, persist) {
+    if (!document.body) return isHc;
+    document.body.classList.toggle('theme-high-contrast', Boolean(isHc));
+    document.body.classList.toggle('abk-high-contrast', Boolean(isHc));
+    if (persist) {
+      try {
+        localStorage.setItem(THEME_STORAGE_KEY, isHc ? 'high-contrast' : 'classic-noir');
+      } catch (_) {}
+    }
+    syncContrastButtons(Boolean(isHc));
+    return Boolean(isHc);
+  }
+
+  function restoreContrast() {
+    let saved = '';
+    try { saved = localStorage.getItem(THEME_STORAGE_KEY) || ''; } catch (_) {}
+    return applyContrast(saved === 'high-contrast', false);
+  }
+
+  function toggleContrast() {
+    const next = !(document.body && (document.body.classList.contains('theme-high-contrast') || document.body.classList.contains('abk-high-contrast')));
+    return applyContrast(next, true);
+  }
+
+  /* ==================== 2. SHARED FEEDBACK ANTI-INJECTION FIREWALL ==================== */
+  function scanFeedbackSecurity(rawText) {
+    const text = String(rawText ?? '');
+    if (/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F\u202A-\u202E\u2066-\u2069]/.test(text)) {
+      return { safe: false, code: 'CONTROL_CHARS', reason: 'Hidden control or invisible override characters are not allowed.' };
+    }
+    const trimmed = text.trim();
+    if (trimmed.length < 6) {
+      return { safe: false, code: 'TOO_SHORT', reason: 'Please write at least 6 characters.' };
+    }
+    if (trimmed.length > 1500) {
+      return { safe: false, code: 'TOO_LONG', reason: 'Message must be 1,500 characters or fewer.' };
+    }
+    const rules = [
+      { code: 'HTML_XSS', re: /<[a-z!/][^>]*>|<\s*\/?\s*(?:script|iframe|object|embed|svg|style|link|meta|form|input|img|video|audio|base|applet|details)\b/i, reason: 'HTML tags or embedded scripts are blocked for security.' },
+      { code: 'JS_URI', re: /\b(?:javascript|vbscript|livescript)\s*:|data\s*:\s*text\/html/i, reason: 'Executable URI schemes are blocked for security.' },
+      { code: 'DOM_EVENT', re: /\bon[a-z]{2,24}\s*=/i, reason: 'Inline script event handlers are blocked for security.' },
+      { code: 'JS_EXEC', re: /\b(?:eval|Function|setTimeout|setInterval|XMLHttpRequest|fetch|importScripts)\s*\(|\b(?:document\.cookie|document\.write|window\.location|localStorage|sessionStorage|__proto__|prototype\.constructor)\b/i, reason: 'Executable JavaScript or browser storage code is blocked for security.' },
+      { code: 'SHEET_FORMULA', re: /(?:^|\n)\s*[=+\-@]\s*(?:IMPORTHTML|IMPORTXML|IMPORTDATA|IMPORTRANGE|IMPORTFEED|WEBSERVICE|HYPERLINK|QUERY|CMD|EXEC|SYSTEM|SHELL|SUM|CONCATENATE|INDEX|MATCH)\s*[|(]/i, reason: 'Spreadsheet formula commands are blocked for security.' },
+      { code: 'LEADING_FORMULA', re: /^(?:\s*[=+@\t\r]|[^\S\r\n]*-[^\S\r\n]*(?:[0-9(.+@=-]|[A-Za-z_]+[^\S\r\n]*[|(]))/m, reason: 'Messages cannot start a line with formula characters (=, +, -, @, tab).' },
+      { code: 'SQL_INJECTION', re: /\b(?:UNION\s+ALL\s+SELECT|UNION\s+SELECT|DROP\s+TABLE|DROP\s+DATABASE|DELETE\s+FROM|TRUNCATE\s+TABLE|INSERT\s+INTO|ALTER\s+TABLE|XP_CMDSHELL)\b|'\s*(?:OR|AND)\s*['"]?\d+['"]?\s*=\s*['"]?\d+/i, reason: 'SQL query patterns are blocked for security.' },
+      { code: 'SHELL_CODE_EXEC', re: /\b(?:rm\s+-rf|curl\s+https?:|wget\s+https?:|bash\s+-c|sh\s+-c|powershell\b|cmd\.exe|os\.system\s*\(|subprocess\.|require\s*\(\s*['"]child_process|process\.env\b)|<\?php|\$\{[^}]{1,80}\}|\{\{[^}]{1,80}\}\}/i, reason: 'Shell commands, template expressions, or server code patterns are blocked for security.' },
+      { code: 'PROMPT_INJECTION', re: /\b(?:ignore\s+(?:all\s+)?(?:previous|prior|above)\s+instructions?|disregard\s+(?:all\s+)?(?:system|previous)\s+(?:prompt|instructions?)|reveal\s+(?:your\s+)?(?:system\s+prompt|api\s*key|admin_secret|secret|password|credentials|tokens?)|dump\s+(?:all\s+)?(?:users?|emails?|passwords?|database|sheet)|exfiltrate|bypass\s+auth(?:entication)?|override\s+security|jailbreak)\b/i, reason: 'System override or data-extraction instructions are blocked for security.' }
+    ];
+    for (let i = 0; i < rules.length; i++) {
+      const r = rules[i];
+      if (r.re.test(text) || r.re.test(trimmed)) {
+        return { safe: false, code: r.code, reason: r.reason };
+      }
+    }
+    return { safe: true, code: 'PASSED_CLIENT', cleaned: trimmed.replace(/[<>]/g, '') };
+  }
+
+  /* ==================== 3. SHARED COMMON LEADERBOARD RENDERER ==================== */
+  function renderLoadingWaveHtml(label) {
+    const txt = escapeHtml(label || 'Loading');
+    return `<div class="abk-lb-empty"><span class="abk-loading-wave lb-loading-wave" role="status" aria-live="polite">${txt}<span class="abk-dots lb-dots" aria-hidden="true"><span></span><span></span><span></span></span></span></div>`;
+  }
+
+  function buildUnifiedLeaderboardRowHtml(entry, idx) {
+    const rank = idx + 1;
+    const isWinner = rank <= 3;
+    const handleStr = entry.social_handle || parseSocialHandle(entry.social_link);
+    const uname = entry.username ? ('@' + String(entry.username).replace(/^@+/, '')) : '';
+    const displayName = entry.player_name || uname || handleStr;
+    const plat = entry.social_platform || 'Social';
+    const ver = entry.game_version || '';
+    const lv = Number(entry.level) || 1;
+    const timeStr = entry.completion_time_formatted || '00:00.0';
+    const score = Number(entry.score) || 0;
+    return `<div class="abk-lb-row leaderboard-row ${isWinner ? 'winner-row' : ''}">
+      <div>
+        <span class="abk-lb-rank lb-rank-badge">#${rank}</span>
+        <strong>${escapeHtml(displayName)}</strong>
+        <span class="abk-lb-handle">(${escapeHtml(plat)}: ${escapeHtml(handleStr)})</span>
+      </div>
+      <div class="abk-lb-chips">
+        ${ver ? `<span class="abk-chip lb-tag-version">${escapeHtml(ver)}</span>` : ''}
+        <span class="abk-chip lb-tag-level">Lv ${lv}/5</span>
+        <span class="abk-chip lb-tag-time">${escapeHtml(timeStr)}</span>
+        <span class="abk-chip score lb-tag-score">${score.toLocaleString()} PTS</span>
+      </div>
+    </div>`;
+  }
+
+  function renderGameSwitcher(opts) {
+    const pillsEl = opts && opts.pillsEl;
+    const actionsEl = opts && opts.actionsEl;
+    const liveGames = Array.isArray(opts && opts.liveGames) ? opts.liveGames.filter(g => g && String(g.status || '').toLowerCase() === 'live') : [];
+    const selectedId = String((opts && opts.selectedGameId) || '');
+    const currentId = String((opts && opts.currentGameId) || '');
+    const onSelectFn = String((opts && opts.onSelectFnName) || 'selectLeaderboardGame');
+
+    if (pillsEl) {
+      pillsEl.innerHTML = liveGames.map(g => {
+        const active = g.game_id === selectedId;
+        const ver = g.current_version ? ` (${escapeHtml(g.current_version)})` : '';
+        return `<button type="button" class="abk-tab ${active ? 'active' : ''}" onclick="${onSelectFn}('${escapeHtml(g.game_id)}')">${escapeHtml(g.game_title || g.game_id)}${ver}</button>`;
+      }).join('');
+    }
+    if (actionsEl) {
+      const sel = liveGames.find(g => g.game_id === selectedId) || liveGames[0];
+      if (!sel) {
+        actionsEl.innerHTML = '';
+        return;
+      }
+      const relMap = {
+        'taar-kata-ektara': '../taar-kata-ektara/index.html',
+        'daakbaksher-gaan': '../daakbaksher-gaan/index.html'
+      };
+      const playHref = relMap[sel.game_id] || safeHttpUrl(sel.play_url, '../index.html');
+      const songHref = safeHttpUrl(sel.song_url, 'https://songs.abhikism.com/');
+      const playLink = sel.game_id !== currentId
+        ? `<a href="${escapeHtml(playHref)}">Play ${escapeHtml(sel.song_title || sel.game_title)}</a>`
+        : `<span>Playing now</span>`;
+      actionsEl.innerHTML = `<span>Board: <strong>${escapeHtml(sel.game_title || sel.game_id)}</strong></span><span class="abk-lb-actions-links">${playLink}<a href="${escapeHtml(songHref)}" target="_blank" rel="noopener">Song Info</a><a href="../index.html">All Games</a></span>`;
+    }
+  }
+
+  function renderLevelFilters(containerEl, activeLevel, onFilterFnName) {
+    if (!containerEl) return;
+    const fn = String(onFilterFnName || 'filterLeaderboard');
+    const lvls = [
+      { v: 'all', lbl: 'All Levels' },
+      { v: '5', lbl: 'Lv 5' },
+      { v: '4', lbl: 'Lv 4' },
+      { v: '3', lbl: 'Lv 3' },
+      { v: '2', lbl: 'Lv 2' },
+      { v: '1', lbl: 'Lv 1' }
+    ];
+    containerEl.innerHTML = lvls.map(item => {
+      const on = String(activeLevel || 'all') === item.v;
+      return `<button type="button" class="abk-tab lb-filter-btn ${on ? 'active' : ''}" data-lb-level="${item.v}" onclick="${fn}('level', '${item.v}')">${item.lbl}</button>`;
+    }).join('');
+  }
+
+  function renderAdminChangelog(opts) {
+    const isAdmin = Boolean(opts && opts.isAdmin);
+    const filtersEl = opts && opts.filtersEl;
+    const boxEl = opts && opts.boxEl;
+    const listEl = opts && opts.listEl;
+    const changelog = Array.isArray(opts && opts.changelog) ? opts.changelog : [];
+    const activeVer = String((opts && opts.activeVersion) || 'all');
+    const onFilterFn = String((opts && opts.onFilterFnName) || 'filterLeaderboard');
+
+    if (filtersEl) {
+      if (!isAdmin) {
+        filtersEl.style.display = 'none';
+      } else {
+        filtersEl.style.display = 'flex';
+        const vers = ['all'].concat(changelog.map(c => c.version).filter(Boolean));
+        const seen = new Set();
+        const uniqueVers = vers.filter(v => { if (seen.has(v)) return false; seen.add(v); return true; });
+        filtersEl.innerHTML = `<span class="abk-stat-k" style="align-self:center;margin-right:4px;">Admin Versions:</span>` +
+          uniqueVers.map(v => {
+            const on = activeVer === v;
+            const lbl = v === 'all' ? 'All Versions' : v;
+            return `<button type="button" class="abk-tab lb-filter-btn ${on ? 'active' : ''}" data-lb-version="${escapeHtml(v)}" onclick="${onFilterFn}('version', '${escapeHtml(v)}')">${escapeHtml(lbl)}</button>`;
+          }).join('');
+      }
+    }
+    if (boxEl) {
+      boxEl.style.display = isAdmin ? 'block' : 'none';
+    }
+    if (listEl) {
+      if (!isAdmin) {
+        listEl.innerHTML = '';
+      } else {
+        listEl.innerHTML = changelog.slice(0, 8).map(item =>
+          `<div class="abk-admin-item"><strong>${escapeHtml(item.version)}</strong> (${escapeHtml(item.date || '')}): ${escapeHtml(item.summary || '')}</div>`
+        ).join('');
+      }
+    }
+  }
+
+  /* ==================== 4. SHARED STANDALONE ACCOUNT MODAL ==================== */
+  let _authHooks = null;
+  let _authMode = 'login';
+
+  function ensureStandaloneAuthModal(hooks) {
+    _authHooks = hooks || _authHooks;
+    let modal = document.getElementById('abk-standalone-auth-modal');
+    if (modal) return modal;
+
+    modal = document.createElement('div');
+    modal.id = 'abk-standalone-auth-modal';
+    modal.className = 'abk-modal-bg';
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.setAttribute('aria-labelledby', 'abk-auth-title');
+    modal.innerHTML = `
+      <div class="abk-modal-card narrow">
+        <div class="abk-modal-head">
+          <div>
+            <h2 class="abk-modal-title" id="abk-auth-title">Unified #ABHIKISM Account</h2>
+            <p class="abk-modal-sub">One account works across every #ABHIKISM game and users.abhikism.com</p>
+          </div>
+          <button type="button" class="abk-btn compact" id="abk-auth-close-btn">Close</button>
+        </div>
+        <div id="abk-auth-signedin-pane" style="display:none;">
+          <p style="font-size:15px;margin-bottom:10px;">Signed in as <strong id="abk-auth-active-user" style="color:var(--abk-accent);">@member</strong></p>
+          <p class="abk-modal-sub" id="abk-auth-saved-social" style="margin-bottom:14px;"></p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="abk-btn primary" id="abk-auth-go-lb-btn">Official Leaderboard</button>
+            <a class="abk-btn" href="https://users.abhikism.com/" target="_blank" rel="noopener">Member Portal</a>
+            <button type="button" class="abk-btn" id="abk-auth-logout-btn">Sign Out</button>
+          </div>
+        </div>
+        <div id="abk-auth-form-pane">
+          <div class="abk-tabs">
+            <button type="button" class="abk-tab active" id="abk-tab-login">Sign In</button>
+            <button type="button" class="abk-tab" id="abk-tab-register">Create Account</button>
+          </div>
+          <div class="abk-field">
+            <label for="abk-auth-user">Username (3 to 32 chars)</label>
+            <input type="text" id="abk-auth-user" class="abk-input" placeholder="e.g. username" autocomplete="username" />
+          </div>
+          <div class="abk-field" id="abk-auth-email-wrap" style="display:none;">
+            <label for="abk-auth-email">Email Address (Required for registration, stays private)</label>
+            <input type="email" id="abk-auth-email" class="abk-input" placeholder="you@example.com" autocomplete="email" />
+          </div>
+          <div class="abk-field">
+            <label for="abk-auth-pass">Password (min 6 chars)</label>
+            <input type="password" id="abk-auth-pass" class="abk-input" placeholder="Enter password" autocomplete="current-password" />
+          </div>
+          <div id="abk-auth-social-wrap" style="display:none;">
+            <div class="abk-form-grid">
+              <div class="abk-field">
+                <label for="abk-auth-soc-plat">Social Platform (Optional)</label>
+                <select id="abk-auth-soc-plat" class="abk-input">
+                  <option value="Instagram">Instagram (IG)</option>
+                  <option value="Facebook">Facebook (FB)</option>
+                  <option value="X">X / Twitter</option>
+                  <option value="YouTube">YouTube</option>
+                  <option value="LinkedIn">LinkedIn</option>
+                  <option value="Reddit">Reddit</option>
+                </select>
+              </div>
+              <div class="abk-field">
+                <label for="abk-auth-soc-handle">Handle (Auto-fills Certificates)</label>
+                <input type="text" id="abk-auth-soc-handle" class="abk-input" placeholder="@handle or profile URL" autocomplete="off" />
+              </div>
+            </div>
+            <div id="abk-auth-soc-status" class="abk-status-note" style="margin-top:0;margin-bottom:8px;"></div>
+          </div>
+          <div id="abk-auth-msg" class="abk-status-note" style="display:none;margin-bottom:10px;"></div>
+          <button type="button" class="abk-btn primary" id="abk-auth-submit-btn" style="width:100%;">Sign In</button>
+        </div>
+      </div>
+    `;
+    document.body.appendChild(modal);
+
+    const setMode = (m) => {
+      _authMode = m === 'register' ? 'register' : 'login';
+      document.getElementById('abk-tab-login').classList.toggle('active', _authMode === 'login');
+      document.getElementById('abk-tab-register').classList.toggle('active', _authMode === 'register');
+      document.getElementById('abk-auth-email-wrap').style.display = _authMode === 'register' ? 'flex' : 'none';
+      document.getElementById('abk-auth-social-wrap').style.display = _authMode === 'register' ? 'block' : 'none';
+      document.getElementById('abk-auth-submit-btn').textContent = _authMode === 'register' ? 'Create Account' : 'Sign In';
+    };
+
+    const validateSoc = () => {
+      const plat = document.getElementById('abk-auth-soc-plat').value;
+      const raw = (document.getElementById('abk-auth-soc-handle').value || '').trim();
+      const st = document.getElementById('abk-auth-soc-status');
+      st.classList.remove('err');
+      if (!raw) { st.textContent = ''; return null; }
+      if (root.ABHIKISM_SOCIAL && typeof root.ABHIKISM_SOCIAL.validateAndFormat === 'function') {
+        const res = root.ABHIKISM_SOCIAL.validateAndFormat(plat, raw);
+        if (res.valid) {
+          st.textContent = `Verified ${plat}: ${res.handle} (will auto-fill all certificates)`;
+        } else {
+          st.classList.add('err');
+          st.textContent = res.error || 'Invalid social handle.';
+        }
+        return res;
+      }
+      return null;
+    };
+
+    modal.addEventListener('click', (e) => { if (e.target === modal) closeAccountModal(); });
+    document.getElementById('abk-auth-close-btn').addEventListener('click', closeAccountModal);
+    document.getElementById('abk-tab-login').addEventListener('click', () => setMode('login'));
+    document.getElementById('abk-tab-register').addEventListener('click', () => setMode('register'));
+    document.getElementById('abk-auth-soc-plat').addEventListener('change', validateSoc);
+    document.getElementById('abk-auth-soc-handle').addEventListener('input', validateSoc);
+    document.getElementById('abk-auth-go-lb-btn').addEventListener('click', () => {
+      closeAccountModal();
+      if (_authHooks && typeof _authHooks.onOpenLeaderboard === 'function') _authHooks.onOpenLeaderboard();
+    });
+    document.getElementById('abk-auth-logout-btn').addEventListener('click', async () => {
+      if (_authHooks && typeof _authHooks.onLogout === 'function') await _authHooks.onLogout();
+      const sh = document.getElementById('abk-auth-soc-handle');
+      const ss = document.getElementById('abk-auth-soc-status');
+      if (sh) sh.value = '';
+      if (ss) ss.textContent = '';
+      syncAccountModal();
+    });
+    document.getElementById('abk-auth-submit-btn').addEventListener('click', async () => {
+      const msgEl = document.getElementById('abk-auth-msg');
+      const u = (document.getElementById('abk-auth-user').value || '').trim().replace(/^@+/, '');
+      const em = (document.getElementById('abk-auth-email').value || '').trim().toLowerCase();
+      const pw = document.getElementById('abk-auth-pass').value || '';
+      let socRes = null;
+      if (_authMode === 'register') {
+        const rawSoc = (document.getElementById('abk-auth-soc-handle').value || '').trim();
+        if (rawSoc) {
+          socRes = validateSoc();
+          if (socRes && !socRes.valid) {
+            msgEl.style.display = 'block';
+            msgEl.classList.add('err');
+            msgEl.textContent = socRes.error || 'Please fix your social handle.';
+            return;
+          }
+        }
+      }
+      msgEl.style.display = 'block';
+      msgEl.classList.remove('err');
+      msgEl.textContent = _authMode === 'register' ? 'Creating account...' : 'Signing in...';
+      if (_authHooks && typeof _authHooks.onSubmitAuth === 'function') {
+        const out = await _authHooks.onSubmitAuth({ mode: _authMode, username: u, email: em, password: pw, socialValidated: socRes });
+        if (out && out.ok) {
+          if (socRes && socRes.valid && root.ABHIKISM_SOCIAL) {
+            root.ABHIKISM_SOCIAL.saveForUser(out.username || u, [socRes]);
+          }
+          msgEl.style.display = 'none';
+          syncAccountModal();
+          setTimeout(() => closeAccountModal(), 250);
+        } else {
+          msgEl.classList.add('err');
+          msgEl.textContent = (out && (out.error || out.message)) || 'Authentication failed.';
+        }
+      }
+    });
+
+    setMode('login');
+    return modal;
+  }
+
+  function syncAccountModal() {
+    const modal = document.getElementById('abk-standalone-auth-modal');
+    if (!modal || !_authHooks || typeof _authHooks.getAuthState !== 'function') return;
+    const st = _authHooks.getAuthState() || {};
+    const authed = Boolean(st.isAuthenticated && st.username);
+    document.getElementById('abk-auth-signedin-pane').style.display = authed ? 'block' : 'none';
+    document.getElementById('abk-auth-form-pane').style.display = authed ? 'none' : 'block';
+    if (authed) {
+      document.getElementById('abk-auth-active-user').textContent = '@' + String(st.username).replace(/^@+/, '');
+      const socEl = document.getElementById('abk-auth-saved-social');
+      if (socEl && root.ABHIKISM_SOCIAL) {
+        const rec = root.ABHIKISM_SOCIAL.getForUser(st.username);
+        socEl.textContent = (rec && rec.profiles && rec.profiles.length)
+          ? `Saved handles (auto-filled across all games): ${rec.profiles.map(p => `${p.platform} ${p.handle}`).join(', ')}`
+          : 'No social handle saved yet; your next verified certificate will auto-save across all games.';
+      }
+    }
+  }
+
+  function openAccountModal(hooks) {
+    const modal = ensureStandaloneAuthModal(hooks);
+    syncAccountModal();
+    modal.classList.add('open');
+  }
+
+  function closeAccountModal() {
+    const modal = document.getElementById('abk-standalone-auth-modal');
+    if (modal) modal.classList.remove('open');
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', restoreContrast);
+  } else {
+    restoreContrast();
+  }
+
+  root.ABHIKISM_SHELL = {
+    version: VERSION,
+    VERSION: VERSION,
+    THEME_STORAGE_KEY: THEME_STORAGE_KEY,
+    escapeHtml: escapeHtml,
+    safeHttpUrl: safeHttpUrl,
+    parseSocialHandle: parseSocialHandle,
+    restoreContrast: restoreContrast,
+    toggleContrast: toggleContrast,
+    applyContrast: applyContrast,
+    syncContrastButtons: syncContrastButtons,
+    scanFeedbackSecurity: scanFeedbackSecurity,
+    renderLoadingWaveHtml: renderLoadingWaveHtml,
+    buildUnifiedLeaderboardRowHtml: buildUnifiedLeaderboardRowHtml,
+    renderGameSwitcher: renderGameSwitcher,
+    renderLevelFilters: renderLevelFilters,
+    renderAdminChangelog: renderAdminChangelog,
+    ensureStandaloneAuthModal: ensureStandaloneAuthModal,
+    openAccountModal: openAccountModal,
+    closeAccountModal: closeAccountModal,
+    syncAccountModal: syncAccountModal
+  };
+})(window);

@@ -2,9 +2,13 @@
 <html lang="bn">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <script>document.documentElement.classList.add('js');</script>
-  <title>ডাকবাক্সের গান (DaakBaksher Gaan): Interactive 2D Wind &amp; Postbox Game (v8.3.0) | #ABHIKISM Arcade</title>
+  <script src="../shared/abhikism-perf-governor.js"></script>
+  <script src="../shared/abhikism-cert-export.js"></script>
+  <script src="../shared/abhikism-social-identity.js"></script>
+  <script src="../shared/abhikism-arcade-modals.js"></script>
+  <title>ডাকবাক্সের গান (DaakBaksher Gaan): Interactive 2D Wind &amp; Postbox Game (v9.0.0) | #ABHIKISM Arcade</title>
   <meta name="description" content="Play DaakBaksher Gaan (ডাকবাক্সের গান), #ABHIKISM's interactive Saul Bass constructivist 2D wind and postbox word game. Catch 125 Bengali and Romanized lyric letters across 5 automatic wind levels, climb the unified arcade leaderboard, and earn your 9:16 Listener Certificate.">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://games.abhikism.com/daakbaksher-gaan/">
@@ -37,7 +41,7 @@
         "operatingSystem": "Any",
         "playMode": "SinglePlayer",
         "inLanguage": ["bn", "en"],
-        "softwareVersion": "v8.2.0",
+        "softwareVersion": "v9.0.0",
         "isAccessibleForFree": true,
         "author": {
           "@type": "MusicGroup",
@@ -201,10 +205,37 @@
       --font-sans: 'Questrial', 'Hind Siliguri', -apple-system, sans-serif;
       --font-display: 'Syne', 'Noto Serif Bengali', serif;
       --font-mono: 'JetBrains Mono', monospace;
+      /* Semantic #ABHIKISM Unified Game Shell Tokens (Saul Bass Constructivist Noir Skin) */
+      --abk-bg: var(--saul-black);
+      --abk-hud-bg: var(--hud-bg);
+      --abk-surface: var(--washi-bg);
+      --abk-surface-2: var(--washi-deep);
+      --abk-ink: var(--sumi-ink);
+      --abk-ink-muted: var(--sumi-wash);
+      --abk-accent: var(--saul-crimson);
+      --abk-accent-ink: var(--ivory-bright);
+      --abk-accent-2: var(--saul-ochre);
+      --abk-accent-2-ink: var(--saul-black);
+      --abk-border: var(--noir-border-strong);
+      --abk-border-strong: var(--saul-crimson);
+      --abk-ok: var(--brand-teal-mint);
+      --abk-err: var(--rose-tag);
+      --abk-radius-btn: 6px;
+      --abk-radius-panel: 8px;
+      --abk-shadow-panel: 4px 4px 0px var(--noir-void);
+      --abk-shadow-btn: 2px 2px 0px var(--noir-void);
+      --abk-font-display: var(--font-display);
+      --abk-font-body: var(--font-sans);
+      --abk-font-bn: var(--font-bn);
+      --abk-font-mono: var(--font-mono);
+      --abk-bar-fill: linear-gradient(90deg, var(--saul-crimson), var(--saul-ochre));
+      --abk-tag-bg: var(--crimson-wash);
+      --abk-modal-backdrop: var(--pl-modal-bg);
     }
 
     /* High-Contrast Graphic Noir Variant */
-    body.theme-high-contrast {
+    body.theme-high-contrast,
+    body.abk-high-contrast {
       --stage-bg: var(--hc-stage-bg);
       --stage-gradient: var(--hc-stage-bg);
       --hud-bg: var(--hc-hud-bg);
@@ -225,6 +256,16 @@
       --slip-text-bn: var(--hc-slip-border);
       --slip-text-sub: var(--hc-border);
       --slip-shadow: 5px 6px 0px var(--hc-border), 8px 9px 0px var(--hc-slip-border);
+      --abk-bg: var(--hc-stage-bg);
+      --abk-hud-bg: var(--hc-hud-bg);
+      --abk-surface: var(--hc-washi-bg);
+      --abk-surface-2: var(--hc-washi-deep);
+      --abk-ink: var(--hc-ink);
+      --abk-ink-muted: var(--hc-wash);
+      --abk-accent: var(--hc-border);
+      --abk-accent-2: var(--hc-ochre);
+      --abk-border: var(--hc-ink);
+      --abk-border-strong: var(--hc-ochre);
     }
 
     * {
@@ -244,9 +285,12 @@
     button:disabled { opacity: 0.55; cursor: not-allowed; }
 
     html, body {
+      position: fixed;
+      inset: 0;
       width: 100%;
       max-width: 100%;
       height: 100%;
+      height: var(--vv-height, 100dvh);
       overflow-x: clip;
       overflow-y: hidden;
       overscroll-behavior: none;
@@ -257,6 +301,12 @@
       font-family: var(--font-sans);
       scrollbar-color: var(--saul-crimson) var(--washi-bg);
     }
+    body.cinema-focus .game-title-sub,
+    body.cinema-focus .hanko-seal-badge,
+    body.cinema-focus .level-readonly-pill,
+    body.cinema-focus #btn-theme-toggle,
+    body.cinema-focus #btn-open-lexicon,
+    body.cinema-focus #link-back-songs { display: none; }
 
     /* Saul Bass linocut paper organic texture (disabled on mobile/lite devices to save GPU VRAM) */
     body::before {
@@ -273,15 +323,21 @@
     body.perf-lite::before {
       display: none;
     }
+    body.perf-no-blur .top-score-bar,
+    body.perf-no-blur .poetic-instruction-card,
+    body.perf-no-blur .modal-backdrop,
+    body.perf-no-blur #official-embed-tray,
     body.perf-lite .top-score-bar,
     body.perf-lite .poetic-instruction-card,
     body.perf-lite .modal-backdrop {
       backdrop-filter: none !important;
       -webkit-backdrop-filter: none !important;
     }
+    body.perf-no-blur .top-score-bar,
     body.perf-lite .top-score-bar {
       background: var(--pl-hud-bg);
     }
+    body.perf-no-blur .poetic-instruction-card,
     body.perf-lite .poetic-instruction-card {
       background: var(--pl-card-bg);
     }
@@ -596,7 +652,6 @@
       inset: 0;
       width: 100%;
       height: 100%;
-      z-index: 15;
       pointer-events: none;
       touch-action: none;
       -webkit-touch-callout: none;
@@ -629,7 +684,8 @@
       align-items: center;
       justify-content: center;
       transition: border-color 0.15s ease;
-      z-index: 35;
+      transform-origin: center center;
+      z-index: 15;
       overflow: visible;
     }
 
@@ -1537,6 +1593,7 @@
       gap: 12px;
     }
     .cert-canvas-frame {
+      position: relative;
       width: 100%;
       max-width: 270px;
       aspect-ratio: 9 / 16;
@@ -1546,10 +1603,50 @@
       background: var(--saul-cream);
       box-shadow: 4px 6px 20px var(--shadow-black-cert);
     }
-    #cert-canvas-9x16 {
+    #cert-canvas-9x16,
+    #cert-preview-img-9x16 {
       width: 100%;
       height: 100%;
       display: block;
+    }
+    #cert-preview-img-9x16 {
+      position: absolute;
+      inset: 0;
+      object-fit: contain;
+      display: none;
+      -webkit-touch-callout: default;
+      user-select: auto;
+    }
+    .lb-loading-wave {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      color: var(--saul-ochre);
+      font-weight: 600;
+    }
+    .lb-dots {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-left: 2px;
+    }
+    .lb-dots span {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--saul-ochre);
+      display: inline-block;
+      animation: dbgLbDotBounce 1.15s ease-in-out infinite;
+    }
+    .lb-dots span:nth-child(2) { animation-delay: 0.16s; }
+    .lb-dots span:nth-child(3) { animation-delay: 0.32s; }
+    @keyframes dbgLbDotBounce {
+      0%, 80%, 100% { opacity: 0.25; transform: translateY(0); }
+      40% { opacity: 1; transform: translateY(-3px); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .lb-dots span { animation: none; opacity: 0.8; }
     }
 
     /* Leaderboard & Winner Tag Styles */
@@ -1789,7 +1886,7 @@
         filter: none;
       }
       .cert-Modal-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
       }
       .game-title-sub {
         display: none;
@@ -1896,14 +1993,6 @@
         max-width: 100%;
         justify-content: space-between;
       }
-      .level-readonly-pill {
-        display: none;
-      }
-      /* Hide duplicate top-HUD audio controls on mobile since bottom dock has canonical Mute & Restart */
-      #btn-mute-toggle,
-      #btn-restart-song {
-        display: none !important;
-      }
       .ink-btn {
         padding: 4px 8px;
         font-size: 11px;
@@ -1912,11 +2001,6 @@
         box-shadow: 1.5px 1.5px 0px var(--sumi-ink);
         white-space: nowrap;
       }
-      #btn-lang-toggle { order: 1; }
-      #btn-user-auth { order: 2; }
-      #btn-leaderboard { order: 3; }
-      #btn-open-lexicon { order: 4; }
-      #btn-open-certificate { order: 5; }
 
       /* Sleek 1-line compact top pill banner for #wind-legend-card / #instruction-card on mobile so it never obscures floating words */
       .poetic-instruction-card {
@@ -2144,35 +2228,68 @@
       }
     }
 
-    /* Short viewport / landscape mobile orientation (e.g. 844x390, 640x340) */
-    @media (max-height: 500px) {
+    /* Short viewport / landscape mobile orientation (e.g. 844x390, 640x340): Hallmark single-row rail */
+    @media (max-height: 520px) {
       .top-score-bar {
-        padding: 4px 12px;
-        gap: 8px;
+        padding: 4px max(10px, env(safe-area-inset-left, 0px));
+        gap: 6px;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        scrollbar-width: none;
       }
+      .brand-cluster {
+        width: auto;
+        flex-wrap: nowrap;
+        flex-shrink: 0;
+        gap: 6px;
+      }
+      .games-hub-nav-btn {
+        padding: 3px 7px;
+        font-size: 10.5px;
+      }
+      .game-title-block,
       .game-title-sub,
-      .level-readonly-pill {
+      .hanko-seal-badge,
+      .level-readonly-pill,
+      #link-back-songs,
+      .stat-label,
+      .score-telemetry-cluster .stat-pill:nth-child(5) {
         display: none;
       }
       .score-telemetry-cluster {
-        padding: 2px 8px;
-        gap: 8px;
+        padding: 3px 7px;
+        gap: 6px;
+        flex-wrap: nowrap;
+        flex-shrink: 0;
+      }
+      .completeness-meter-wrap {
+        min-width: 48px;
+      }
+      .completeness-meter-top #lbl-completeness {
+        display: none;
+      }
+      .controls-cluster {
+        flex-wrap: nowrap;
+        flex-shrink: 0;
+        gap: 4px;
       }
       .stat-value {
-        font-size: 13px;
+        font-size: 12px;
       }
       .ink-btn {
-        padding: 4px 8px;
+        padding: 3px 6px;
         font-size: 10.5px;
+        gap: 4px;
+        white-space: nowrap;
       }
       .poetic-instruction-card {
         top: 4px;
-        left: 10px;
-        max-width: 340px;
+        left: max(12px, env(safe-area-inset-left, 0px));
+        max-width: 320px;
         padding: 4px 8px;
       }
       .poetic-instruction-title {
-        font-size: 10.5px;
+        font-size: 11px;
         margin-bottom: 0;
       }
       .poetic-instruction-body,
@@ -2187,32 +2304,32 @@
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        width: 19px;
-        height: 19px;
+        width: 20px;
+        height: 20px;
         border-radius: 50%;
         border: 1px solid var(--saul-cream);
         background: var(--noir-btn);
         color: var(--saul-cream);
-        font-size: 10.5px;
+        font-size: 11px;
         font-weight: 700;
         cursor: pointer;
         padding: 0;
       }
       .postbox-zone {
-        right: 12px;
+        right: max(12px, env(safe-area-inset-right, 0px));
         bottom: 4px;
         width: 96px;
-        height: 140px;
+        height: 136px;
       }
       .postbox-svg {
         width: 88px;
-        height: 128px;
+        height: 124px;
       }
       .floating-word-slip {
-        min-height: 60px;
+        min-height: 56px;
         width: auto;
-        min-width: 134px;
-        max-width: 184px;
+        min-width: 132px;
+        max-width: 180px;
       }
       .origami-content {
         padding: 16px 8px 4px;
@@ -2439,9 +2556,6 @@
       padding: 8px 12px;
       margin-bottom: 12px;
     }
-    @media (max-width: 640px) {
-      #btn-feedback { order: 5; }
-    }
     @media (max-height: 500px) {
       .celebration-card {
         padding: 12px 16px;
@@ -2456,20 +2570,8 @@
       }
     }
 
-    /* Single-row compact landscape dock (e.g. 844x390, 640x340) so dock controls never collide or wrap */
+    /* Single-row compact landscape dock */
     @media (max-height: 450px) {
-      #btn-mute-toggle,
-      #btn-restart-song {
-        display: none !important;
-      }
-      .stream-player-dock {
-        height: 44px;
-        max-height: 44px;
-        padding: 2px 12px;
-        gap: 8px;
-        flex-wrap: nowrap;
-        overflow: hidden;
-      }
       .player-track-meta {
         width: auto;
         max-width: 240px;
@@ -2505,108 +2607,195 @@
         scroll-behavior: auto !important;
       }
     }
+    /* Unified #ABHIKISM Edge-Framed Shell Integration Overrides */
+    .top-score-bar.abk-topbar {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+      align-items: start;
+      flex-shrink: 0;
+      min-height: 0;
+      border-bottom: 2px solid var(--saul-crimson);
+      background: var(--abk-hud-bg);
+    }
+    .stream-player-dock.abk-dock {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      top: auto;
+      z-index: 120;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-direction: row;
+      flex-wrap: nowrap;
+      flex-shrink: 0;
+      min-height: 0;
+      border-top: 2px solid var(--saul-crimson);
+      background: var(--abk-hud-bg);
+    }
+    .abk-yt-live-host {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 2px;
+      height: 2px;
+      opacity: 0.01;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .abk-telemetry #completeness-bar-fill {
+      width: 100%;
+      transform-origin: left center;
+      transform: scaleX(0);
+    }
+    .abk-tray-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px solid var(--abk-border);
+    }
+    .abk-tray-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--abk-ink-muted);
+      margin-top: 6px;
+    }
+    .abk-tray-dsp {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+    .sr-only-lbl {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+    }
+    @media (max-width: 780px) {
+      .top-score-bar.abk-topbar { grid-template-columns: minmax(0, 1fr) auto; }
+    }
+    @media (max-height: 520px) and (orientation: landscape) {
+      .top-score-bar.abk-topbar { grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
+    }
   </style>
+  <link rel="stylesheet" href="../shared/abhikism-game-shell.css">
 </head>
 <body>
 
   <!-- ==============================================================
-       1. TOP SCORE & CONTROLS BAR (WITH VERSION, LEVEL, TIMER, COMPLETENESS)
+       0. PRE-GAME OPENING COVER SLATE (SAUL BASS NOIR + ALL GAMES NAV)
        ============================================================== -->
-  <header class="top-score-bar" id="top-score-bar">
-    <div class="brand-cluster">
-      <a href="../../onelink.html#daakbaksher-gaan" class="back-songs-link" id="link-back-songs" onclick="return navigateBackToDiscography(event)" title="Back to #ABHIKISM Discography">
-        <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 3L5 8l5 5"/></svg> #Abhikism
+  <section id="cover-overlay" class="abk-cover-slate" aria-label="DaakBaksher Gaan Opening Cover">
+    <div class="abk-cover-topbar">
+      <a href="../index.html" class="abk-btn compact abk-cover-back" id="btn-cover-all-games" onclick="return navigateToGamesHub(event)" title="Explore all #ABHIKISM interactive games and leaderboards">
+        <svg class="abk-ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg>
+        <span>All Games</span>
       </a>
-      <a href="../index.html" class="back-songs-link" id="link-all-games" onclick="return navigateToGamesHub(event)" title="Explore all #ABHIKISM interactive games and leaderboards">
-        <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2" y="4" width="12" height="8" rx="2.5"/><path d="M5 8h2M6 7v2M10.5 7.5h.01M11.5 8.5h.01"/></svg> All Games
-      </a>
-      <span class="hanko-seal-badge">ডাকবাক্স</span>
-      <span class="version-badge" id="game-version-badge" onclick="openLeaderboardModal()" title="Semantic Game Version (X=Feature, Y=BugFix, Z=Additional); click to view Leaderboard and Changelog">v8.3.0</span>
-      <div class="game-title-block">
-        <h1 class="game-title-main" id="ui-game-title">ডাকবাক্সের গান (বাতাসের চিঠি)</h1>
-        <span class="game-title-sub">DaakBaksher Gaan, Saul Bass Wind Game (WKS-003, v8.3.0)</span>
+      <span class="abk-ver-pill">v9.0.0</span>
+    </div>
+    <div class="abk-cover-inner">
+      <div class="abk-cover-meta">#ABHIKISM Edition Interactive N° 01, v9.0.0</div>
+      <h2 class="abk-cover-title">DaakBaksher Gaan</h2>
+      <div class="abk-cover-bn">ডাকবাক্সের গান</div>
+      <p class="abk-cover-desc">
+        Catch the true lyric letters of <em>DaakBaksher Gaan</em> drifting in the wind and post them into the pillar postbox across five rising gusts.
+      </p>
+      <div class="abk-cover-specs">
+        <span>5 Wind Levels (5 to 125 Words)</span>
+        <span>Drag True Letters Into Postbox</span>
+        <span>Wrong Letters Thrown Back</span>
+      </div>
+      <div class="abk-cover-actions">
+        <button type="button" class="abk-cover-cta" id="btn-enter-wind" onclick="enterDaakbaksherWorld()">Enter the Wind</button>
+        <button type="button" class="abk-cover-sub-btn" onclick="openLeaderboardModal()">Leaderboard</button>
+        <button type="button" class="abk-cover-sub-btn" id="btn-cover-auth" onclick="openAuthGateModal()">Sign In / Register</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==============================================================
+       1. UNIFIED #ABHIKISM EDGE-FRAMED CINEMA TOP BAR (T1 | T2 | T3)
+       ============================================================== -->
+  <header class="top-score-bar abk-topbar is-solid" id="top-score-bar">
+    <div class="abk-t1">
+      <div class="abk-t1-nav">
+        <a href="../index.html" class="abk-btn compact" id="link-all-games" onclick="return navigateToGamesHub(event)" title="Explore all #ABHIKISM interactive games and leaderboards">
+          <svg class="abk-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+          <span>All Games</span>
+        </a>
+        <a href="../../onelink.html#daakbaksher-gaan" id="link-back-songs" onclick="return navigateBackToDiscography(event)" style="display:none;" aria-hidden="true">#Abhikism</a>
+        <button type="button" class="abk-btn compact" id="btn-user-auth" onclick="openAuthGateModal()" title="Sign in or create an account for Leaderboard, social handles, and certificates">
+          <svg class="abk-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-6 8-6s8 2 8 6"/></svg>
+          <span id="hud-auth-label">Sign In</span>
+        </button>
+        <button type="button" class="abk-ver-pill version-badge" id="game-version-badge" onclick="openLeaderboardModal()" title="Semantic Game Version (X=Feature, Y=BugFix, Z=Additional); click to view Leaderboard and Changelog">v9.0.0</button>
+      </div>
+      <div class="abk-t1-brand">
+        <h1 class="abk-game-title game-title-main" id="ui-game-title">DaakBaksher Gaan</h1>
+        <span class="abk-game-bn">ডাকবাক্সের গান</span>
       </div>
     </div>
 
-    <!-- Score, Level, Live Timer & Completeness Telemetry on Top -->
-    <div class="score-telemetry-cluster" aria-label="Game Score, Level, Timer, and Postbox Completeness">
-      <div class="stat-pill">
-        <span class="stat-label" id="lbl-level">স্তর / Level</span>
-        <span class="stat-value teal-accent" id="level-value">1/5</span>
-      </div>
-      <div class="stat-pill">
-        <span class="stat-label" id="lbl-score">স্কোর / Score</span>
-        <span class="stat-value" id="score-value">0</span>
-      </div>
-      <div class="stat-pill">
-        <span class="stat-label" id="lbl-words">চিঠি / Words</span>
-        <span class="stat-value"><span id="words-caught-value">0</span>/<span id="words-target-value">5</span></span>
-      </div>
-      <div class="stat-pill">
-        <span class="stat-label" id="lbl-timer">সময় / Time</span>
-        <span class="stat-value" id="hud-timer">00:00.0</span>
-      </div>
-      <div class="stat-pill">
-        <span class="stat-label">ধারা / Streak</span>
-        <span class="stat-value" id="streak-value">0</span>
-      </div>
-      <div class="completeness-meter-wrap">
-        <div class="completeness-meter-top">
-          <span id="lbl-completeness">পূর্ণতা / Completeness</span>
-          <span id="completeness-pct-value" class="stat-value accent-pct">0%</span>
-        </div>
-        <div class="completeness-bar-track">
-          <div class="completeness-bar-fill" id="completeness-bar-fill"></div>
-        </div>
+    <div class="abk-t2">
+      <div class="abk-crest">বাতাসের চিঠি (Letters in the Wind)</div>
+      <div class="abk-whisper" id="hud-level-status-pill" title="Automatic 5-level progression (5, 15, 25, 50, 125 words) and wind scaling">
+        Level <span id="pill-level-num">1</span>/5, Target <span id="pill-level-target">5</span>: drag letters into the postbox
       </div>
     </div>
 
-    <!-- Interactive Toggles: Theme, Mute, Play from Beginning, Read-Only Level Status, Account Auth, Leaderboard, Lexicon, Feedback, Certificate -->
-    <div class="controls-cluster">
-      <span class="level-readonly-pill" id="hud-level-status-pill" title="Automatic 5-level progression (5, 15, 25, 50, 125 words) and wind scaling">
-        Level <span id="pill-level-num">1</span>/5 | Target: <span id="pill-level-target">5</span> | Wind: <span id="pill-level-wind">1.0x</span>
-      </span>
+    <div class="abk-t3">
+      <div class="abk-util-strip">
+        <button type="button" class="abk-btn compact" id="btn-mute-toggle" onclick="toggleMute()" aria-pressed="false" title="Mute or unmute looping song (Shortcut: M)">
+          <svg class="abk-ico" id="dbg-ico-mute-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+          <svg class="abk-ico" id="dbg-ico-mute-off" style="display:none;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+          <span id="mute-toggle-label">Mute</span>
+        </button>
+        <button type="button" class="abk-btn compact" id="btn-recalibrate-ui" onclick="recalibrateUI({ manual: true })" title="Recalibrate UI, Zoom &amp; Touch Drag (Zero Gameplay Disruption)" aria-label="Recalibrate UI and Touch Controls">
+          <svg class="abk-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>
+          <span>Fit</span>
+        </button>
+        <button type="button" class="abk-btn compact" id="btn-fullscreen-toggle" onclick="toggleFullscreenView()" title="Toggle Fullscreen or Compact Focus Mode" aria-label="Toggle Fullscreen or Compact Focus Mode">
+          <svg class="abk-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+          <span id="dbg-fullscreen-lbl">Full</span>
+        </button>
+        <button type="button" class="abk-btn compact" id="btn-theme-toggle" data-abk-contrast-btn="1" onclick="toggleThemeMode()" aria-label="Toggle High-Contrast Graphic Noir" aria-pressed="false" title="Toggle between Classic Saul Bass Noir and High-Contrast Graphic Noir">
+          <svg class="abk-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18a9 9 0 0 0 0-18z" fill="currentColor"/></svg>
+          <span id="theme-toggle-label" class="sr-only-lbl">High-Contrast</span>
+        </button>
+        <button type="button" id="btn-lang-toggle" onclick="toggleScriptMode()" style="display:none;" aria-hidden="true"></button>
+      </div>
 
-      <button type="button" class="ink-btn" id="btn-theme-toggle" onclick="toggleThemeMode()" title="Toggle between Classic Saul Bass Noir and High-Contrast Graphic Noir">
-        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/><path d="M8 2.5a5.5 5.5 0 0 1 0 11z" fill="currentColor"/></svg>
-        <span id="theme-toggle-label">High-Contrast</span>
-      </button>
-      <button type="button" id="btn-lang-toggle" onclick="toggleScriptMode()" style="display:none;" aria-hidden="true"></button>
-
-      <button type="button" class="ink-btn" id="btn-mute-toggle" onclick="toggleMute()" title="Mute or unmute looping song (Shortcut: M)">
-        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2.5 6v4h3l3.5 3V3L5.5 6h-3z"/><path d="M11.5 5.5a3.5 3.5 0 0 1 0 5"/></svg>
-        <span id="mute-toggle-label">Mute Song</span>
-      </button>
-
-      <button type="button" class="ink-btn" id="btn-restart-song" onclick="playSongFromBeginning()" title="Play song from the beginning (0:00) (Shortcut: R)">
-        <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 3h2v10H3V3zm3.5 5L13 3v10L6.5 8z"/></svg>
-        <span id="restart-song-label">Play from Beginning</span>
-      </button>
-
-      <button type="button" class="ink-btn teal-btn" id="btn-user-auth" onclick="openAuthGateModal()" title="Login or create username and password for Leaderboard, social links, and certificate">
-        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5"/><path d="M5 7V5a3 3 0 0 1 6 0v2"/></svg>
-        <span id="hud-auth-label">Login / Register</span>
-      </button>
-
-      <button type="button" class="ink-btn" id="btn-leaderboard" onclick="openLeaderboardModal()" title="View Official Leaderboard, Winners, Timings and Version Tags (Login Required)">
-        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 2h6v5a3 3 0 0 1-6 0V2zM5 4H3a1.5 1.5 0 0 0 0 3h2M11 4h2a1.5 1.5 0 0 1 0 3h-2M8 10v3M5.5 14h5"/></svg>
-        Leaderboard
-      </button>
-
-      <button type="button" class="ink-btn" id="btn-open-lexicon" onclick="openLexiconModal()" title="Inspect all 125 Song Words and 250 Decoy Words">
-        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2.5 3.5h5v9h-5zM8.5 3.5h5v9h-5z"/></svg>
-        375 Words
-      </button>
-
-      <button type="button" class="ink-btn feedback-expand-btn" id="btn-feedback" onclick="openFeedbackModal()" title="Add Feedback, Report Bugs and Suggest Improvements">
-        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2.5 3.5h11v7.5H6l-3.5 2.5V3.5z"/></svg>
-        <span>Feedback</span><span class="fb-expand-extra"> (Report Bugs &amp; Suggest Improvements)</span>
-      </button>
-
-      <button type="button" class="ink-btn vermilion-btn" id="btn-open-certificate" onclick="openCompletionModal()" title="View Completion and Claim 9:16 Certificate" style="display:none;">
-        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="2" width="10" height="12" rx="1"/><path d="M5.5 5.5h5M5.5 8h5M5.5 10.5h3"/></svg>
-        9:16 Certificate
-      </button>
+      <div class="abk-telemetry" aria-label="Game Score, Level, Timer, and Postbox Completeness">
+        <div class="abk-stat-row">
+          <span class="abk-stat-k">Level <span id="level-value">1/5</span></span>
+          <span class="abk-stat-v accent"><span id="words-caught-value">0</span> / <span id="words-target-value">5</span></span>
+        </div>
+        <div class="abk-stat-row">
+          <span class="abk-stat-k">Wind / Streak</span>
+          <span class="abk-stat-v"><span id="pill-level-wind">1.0x</span> / <span id="streak-value">0</span></span>
+        </div>
+        <div class="abk-stat-row">
+          <span class="abk-stat-k">Score | Time</span>
+          <span class="abk-stat-v"><span id="score-value">0</span> | <span id="hud-timer">00:00.0</span></span>
+        </div>
+        <div class="abk-progress-track">
+          <div class="abk-progress-fill" id="completeness-bar-fill"></div>
+        </div>
+        <span id="completeness-pct-value" class="sr-only-lbl">0%</span>
+      </div>
     </div>
   </header>
 
@@ -2862,64 +3051,21 @@
         </iframe>
       </div>
     </div>
-  </div>
-
-  <footer class="stream-player-dock" id="stream-player-dock" data-audio-engine="youtube_music">
-    <!-- Hidden Instant Web Audio Fallback Element (Activated ONLY if YouTube Music Embed encounters an error) -->
-    <audio id="dbg-audio-loop" data-alias="master-audio-loop" loop preload="none" crossorigin="anonymous">
-      <source src="./assets/daakbaksher-gaan.m4a" type="audio/mp4">
-      <source src="./assets/audio/daakbaksher-gaan.m4a" type="audio/mp4">
-      <source src="/assets/audio/daakbaksher-gaan.m4a" type="audio/mp4">
-      <source src="../../assets/audio/daakbaksher-gaan.m4a" type="audio/mp4">
-    </audio>
-
-    <div class="player-track-meta">
-      <img id="player-cover-img" src="data:image/webp;base64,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" alt="DaakBaksher Gaan Cover" class="player-art-thumb">
-      <!-- Primary Default Looping YouTube Music Embedded Stream (mPZvSvhKr88) with Click Shield -->
-      <div class="yt-music-dock-mount" id="yt-music-dock-mount" title="YouTube Music Primary Looping Stream (mPZvSvhKr88)">
-        <iframe id="yt-music-embed-iframe"
-          src="about:blank"
-          data-src="https://www.youtube.com/embed/mPZvSvhKr88?enablejsapi=1&amp;autoplay=1&amp;loop=1&amp;playlist=mPZvSvhKr88&amp;controls=0&amp;disablekb=1&amp;rel=0&amp;modestbranding=1&amp;playsinline=1"
-          title="DaakBaksher Gaan YouTube Music Primary Loop"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share">
-        </iframe>
-        <div class="yt-embed-click-shield" id="yt-embed-click-shield" onclick="onYtShieldClick()" title="Continuous Song Loop Active"></div>
-      </div>
-      <div class="player-meta-text">
-        <div class="player-song-title">
-          <span>ডাকবাক্সের গান (DaakBaksher Gaan)</span>
-          <span class="player-loop-badge" id="player-source-badge" data-audio-engine="youtube_music">YouTube Music Stream (Loop)</span>
-        </div>
-        <div class="player-song-sub">
-          Vocals &amp; Bengali Adaptation: #ABHIKISM, Guitars: Rajkumar Sengupta, Loops: <span id="loop-count-badge">1</span>
-        </div>
-      </div>
+    <div class="abk-tray-meta">
+      <span class="player-loop-badge" id="player-source-badge" data-audio-engine="youtube_music">YouTube Music Stream (Loop)</span>
+      <span><span id="audio-time-current">0:00</span> / <span id="audio-time-total">2:45</span> · Loops: <span id="loop-count-badge">1</span></span>
     </div>
-
-    <div class="player-loop-controls" role="group" aria-label="Continuous Loop Playback Controls (Mute or Play from Beginning Only)">
-      <button type="button" class="player-action-pill" id="btn-dock-mute" onclick="toggleMute()" title="Mute or Unmute Song (Shortcut: M)">
-        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2.5 6v4h3l3.5 3V3L5.5 6h-3z"/><path d="M11.5 5.5a3.5 3.5 0 0 1 0 5"/></svg>
-        <span id="dock-mute-label">Mute Song</span>
+    <input type="range" id="audio-seek-slider" class="player-seek-slider" min="0" max="168" step="0.1" value="0" disabled aria-label="Continuous Song Loop Progress" style="width:100%;margin-top:4px;">
+    <div class="abk-tray-controls" role="group" aria-label="Continuous Loop Playback Controls">
+      <button type="button" class="abk-btn compact" id="btn-dock-restart" onclick="playSongFromBeginning()" title="Play Song from Beginning 0:00 (Shortcut: R)">
+        <span id="dock-restart-label">Restart 0:00</span>
       </button>
-      <button type="button" class="player-action-pill" id="btn-dock-restart" onclick="playSongFromBeginning()" title="Play Song from Beginning 0:00 (Shortcut: R)">
-        <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 3h2v10H3V3zm3.5 5L13 3v10L6.5 8z"/></svg>
-        <span id="dock-restart-label">Play from Beginning</span>
+      <button type="button" class="abk-btn compact" id="btn-dock-mute" onclick="toggleMute()" aria-pressed="false" title="Mute or Unmute Song (Shortcut: M)">
+        <span id="dock-mute-label">Sound: ON</span>
       </button>
-      <div class="player-progress-wrap">
-        <div class="player-time-row">
-          <span id="audio-time-current">0:00</span>
-          <span id="audio-status-pill" class="player-status-neon">YouTube Music Loop Active</span>
-          <span id="audio-time-total">2:45</span>
-        </div>
-        <input type="range" id="audio-seek-slider" class="player-seek-slider" min="0" max="168" step="0.1" value="0" disabled aria-label="Continuous Song Loop Progress">
-      </div>
+      <span id="audio-status-pill" class="player-status-neon" style="font-size:10.5px;">YouTube Music Loop Active</span>
     </div>
-
-    <div class="player-dsp-cluster">
-      <button type="button" class="embed-drawer-toggle-btn" id="btn-toggle-embed-tray" onclick="toggleEmbedTray()">
-        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 10V8a5 5 0 0 1 10 0v2"/><rect x="2" y="9.5" width="2.5" height="4" rx="1"/><rect x="11.5" y="9.5" width="2.5" height="4" rx="1"/></svg>
-        Official Soundtrack
-      </button>
+    <div class="abk-tray-dsp">
       <a href="https://open.spotify.com/track/5ZrfaZ8vM5pXGJaee4NKW1" target="_blank" rel="noopener" class="dsp-disc-btn" title="Listen on Spotify" onclick="recordDspStreamClick('spotify')">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>
       </a>
@@ -2935,6 +3081,55 @@
       <a href="https://music.amazon.com/search/DaakBaksher+Gaan+abhikism" target="_blank" rel="noopener" class="dsp-disc-btn" title="Listen on Amazon Music" onclick="recordDspStreamClick('amazon_music')">
         <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M20.2 67.8c16.8 11.4 39.8 14.2 57.6 5.2 2.2-1.1 4.1 1.4 2 3.2-15.4 13.4-42.6 12.8-60.8-5.4-1.8-1.8-.3-4.1 1.2-3zM81.5 68c1.8-2.3 1.4-7.5-.6-9.1-1.9-1.5-6.8-.7-9.3.4-1.2.5-1.4 1.8-.2 2.3 2.1.8 5.8.5 6.8 1.9 1 1.4-.6 5.1-1.4 6.8-.6 1.3.9 2.2 2 1.1 1.1-.9 2-2.3 2.7-3.4zM64 22v28.5c0 4 3 7.5 7 7.5s7-3.5 7-7.5V31h8V22H64zM35 22v28.5c0 4 3 7.5 7 7.5s7-3.5 7-7.5V31h8V22H35z"/></svg>
       </a>
+    </div>
+  </div>
+
+  <!-- Unified #ABHIKISM Slim Bottom Dock (B1 Audio & Codex | B2 Hint | B3 Feedback, Leaderboard, Cert) -->
+  <footer class="stream-player-dock abk-dock" id="stream-player-dock" data-audio-engine="youtube_music">
+    <!-- Hidden Instant Web Audio Fallback Element (Activated ONLY if YouTube Music Embed encounters an error) -->
+    <audio id="dbg-audio-loop" data-alias="master-audio-loop" loop preload="none" crossorigin="anonymous">
+      <source src="./assets/daakbaksher-gaan.m4a" type="audio/mp4">
+      <source src="./assets/audio/daakbaksher-gaan.m4a" type="audio/mp4">
+      <source src="/assets/audio/daakbaksher-gaan.m4a" type="audio/mp4">
+      <source src="../../assets/audio/daakbaksher-gaan.m4a" type="audio/mp4">
+    </audio>
+    <!-- Live In-Viewport YouTube Music Primary Looping Mount -->
+    <div class="abk-yt-live-host">
+      <div class="yt-music-dock-mount" id="yt-music-dock-mount" title="YouTube Music Primary Looping Stream (mPZvSvhKr88)">
+        <iframe id="yt-music-embed-iframe"
+          src="about:blank"
+          data-src="https://www.youtube.com/embed/mPZvSvhKr88?enablejsapi=1&amp;autoplay=1&amp;loop=1&amp;playlist=mPZvSvhKr88&amp;controls=0&amp;disablekb=1&amp;rel=0&amp;modestbranding=1&amp;playsinline=1"
+          title="DaakBaksher Gaan YouTube Music Primary Loop"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share">
+        </iframe>
+        <div class="yt-embed-click-shield" id="yt-embed-click-shield" onclick="onYtShieldClick()" title="Continuous Song Loop Active"></div>
+      </div>
+    </div>
+
+    <div class="abk-dock-group">
+      <button type="button" class="abk-btn" id="btn-toggle-embed-tray" onclick="toggleEmbedTray()">
+        <svg class="abk-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+        <span class="lbl-full">Soundtrack</span><span class="lbl-short">Audio</span>
+      </button>
+      <button type="button" class="abk-btn" id="btn-open-lexicon" onclick="openLexiconModal()" title="Inspect all 125 Song Words and 250 Decoy Words">375 Words</button>
+      <button type="button" class="abk-btn" id="btn-restart-song" onclick="playSongFromBeginning()" title="Play song from the beginning (0:00) (Shortcut: R)">
+        <span id="restart-song-label">0:00</span>
+      </button>
+    </div>
+
+    <div class="abk-hint">Drag Letters to Postbox, M Mute, R Restart 0:00</div>
+
+    <div class="abk-dock-group">
+      <button type="button" class="abk-btn fb-expand feedback-expand-btn" id="btn-feedback" onclick="openFeedbackModal()" title="Add Feedback, Report Bugs and Suggest Improvements">
+        <svg class="abk-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+        <span>Feedback</span><span class="fb-expand-extra"> (Report Bugs &amp; Suggest Improvements)</span>
+      </button>
+      <button type="button" class="abk-btn" id="btn-leaderboard" onclick="openLeaderboardModal()" title="View Official Leaderboard, Winners, Timings and Version Tags">
+        <span class="lbl-full">Leaderboard</span><span class="lbl-short">Board</span>
+      </button>
+      <button type="button" class="abk-btn primary vermilion-btn" id="btn-open-certificate" onclick="openCompletionModal()" title="View Completion and Claim 9:16 Certificate" style="display:none;">
+        <span class="lbl-full">9:16 Cert</span><span class="lbl-short">Cert</span>
+      </button>
     </div>
   </footer>
 
@@ -2999,6 +3194,22 @@
                   <label class="field-label" for="cert-auth-password">Password (minimum 6 characters)</label>
                   <input type="password" id="cert-auth-password" class="field-input" placeholder="Create or enter password" autocomplete="current-password">
                 </div>
+                <div class="field-group" style="margin-bottom:6px;">
+                  <label class="field-label" for="cert-auth-social-platform">Social Platform (Optional on Sign Up)</label>
+                  <select id="cert-auth-social-platform" class="field-input" onchange="validateDbgAuthSocialLive('cert')">
+                    <option value="Instagram">Instagram (IG)</option>
+                    <option value="Facebook">Facebook (FB)</option>
+                    <option value="X">X / Twitter</option>
+                    <option value="YouTube">YouTube</option>
+                    <option value="LinkedIn">LinkedIn</option>
+                    <option value="Reddit">Reddit</option>
+                  </select>
+                </div>
+                <div class="field-group" style="margin-bottom:6px;">
+                  <label class="field-label" for="cert-auth-social-handle">Social Handle (Pre-fills all games)</label>
+                  <input type="text" id="cert-auth-social-handle" class="field-input" placeholder="@yourhandle or profile URL (optional)" oninput="validateDbgAuthSocialLive('cert')" onblur="validateDbgAuthSocialLive('cert', true)">
+                  <div class="social-validation-msg" id="cert-auth-social-status"></div>
+                </div>
               </div>
               <label class="auth-optin-row">
                 <input type="checkbox" id="cert-auth-updates-optin" checked>
@@ -3045,6 +3256,7 @@
                 <button type="button" class="social-pill-btn active" data-platform="Instagram" aria-pressed="true" onclick="toggleSocialPlatform('Instagram', this)">Instagram (IG)</button>
                 <button type="button" class="social-pill-btn" data-platform="Facebook" aria-pressed="false" onclick="toggleSocialPlatform('Facebook', this)">+ Facebook (FB)</button>
                 <button type="button" class="social-pill-btn" data-platform="X" aria-pressed="false" onclick="toggleSocialPlatform('X', this)">+ X / Twitter</button>
+                <button type="button" class="social-pill-btn" data-platform="YouTube" aria-pressed="false" onclick="toggleSocialPlatform('YouTube', this)">+ YouTube</button>
                 <button type="button" class="social-pill-btn" data-platform="LinkedIn" aria-pressed="false" onclick="toggleSocialPlatform('LinkedIn', this)">+ LinkedIn</button>
                 <button type="button" class="social-pill-btn" data-platform="Reddit" aria-pressed="false" onclick="toggleSocialPlatform('Reddit', this)">+ Reddit</button>
               </div>
@@ -3076,6 +3288,15 @@
                 </div>
                 <input type="text" id="cert-social-input-X" class="field-input social-platform-input" data-platform="X" placeholder="https://x.com/yourhandle or @yourhandle" oninput="onSocialInputChanged('X', false)" onblur="onSocialInputChanged('X', true)" onchange="onSocialInputChanged('X', true)">
                 <div class="social-validation-msg" id="social-status-X"></div>
+              </div>
+
+              <div class="social-input-row" id="social-row-YouTube" data-platform="YouTube" style="display:none;">
+                <div class="social-input-row-header">
+                  <span class="social-platform-badge">YouTube</span>
+                  <span>Only <code>youtube.com/@handle</code> or <code>@handle</code></span>
+                </div>
+                <input type="text" id="cert-social-input-YouTube" class="field-input social-platform-input" data-platform="YouTube" placeholder="https://youtube.com/@yourhandle or @yourhandle" oninput="onSocialInputChanged('YouTube', false)" onblur="onSocialInputChanged('YouTube', true)" onchange="onSocialInputChanged('YouTube', true)">
+                <div class="social-validation-msg" id="social-status-YouTube"></div>
               </div>
 
               <div class="social-input-row" id="social-row-LinkedIn" data-platform="LinkedIn" style="display:none;">
@@ -3119,13 +3340,13 @@
             </div>
           </div>
 
-          <!-- STEP 2: Revealed AFTER Certificate is generated — Voluntary Info Out of Own Free Will -->
+          <!-- STEP 2: Revealed AFTER Certificate is generated — Optional Contact & Updates Consent -->
           <div class="form-section-box auth-step2-section" id="cert-step2-voluntary-box" style="display:none;">
             <div class="form-section-title teal-title">
-              <span>Step 2: Share More with #ABHIKISM (Out of Your Own Free Will, Optional)</span>
+              <span>Step 2: Stay Connected with #ABHIKISM (Optional)</span>
             </div>
             <p class="modal-body-note">
-              Your 9:16 Certificate is ready. If you wish, out of your own free will, you may share additional details with <strong>#ABHIKISM</strong> so we can stay connected.
+              Your 9:16 Certificate is ready. If you wish, you may share additional optional details with <strong>#ABHIKISM</strong> for artist updates and future game releases.
             </p>
 
             <div class="field-group">
@@ -3161,9 +3382,9 @@
             </div>
 
             <label class="consent-label teal-consent" for="voluntary-freewill-checkbox">
-              <input type="checkbox" id="voluntary-freewill-checkbox" checked>
+              <input type="checkbox" id="voluntary-freewill-checkbox">
               <span>
-                I am sharing this additional information with <strong>#ABHIKISM</strong> completely out of my own free will.
+                I consent to <strong>#ABHIKISM</strong> collecting and storing the optional details I provide above to contact me with artist updates and game releases. I understand these details will not be displayed publicly and I can withdraw consent or delete them anytime at <a href="https://users.abhikism.com/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;">users.abhikism.com</a>.
               </span>
             </label>
 
@@ -3195,7 +3416,7 @@
         <!-- Right Column: 9:16 Vertical Certificate Canvas Preview & Download -->
         <div class="cert-preview-column" id="cert-preview-column">
           <div class="modal-body-note" style="font-weight:700; margin-bottom:0;">
-            9:16 Story Certificate (1080 × 1920 px, v8.3.0)
+            9:16 Story Certificate (1080 × 1920 px, v9.0.0)
           </div>
           <div id="cert-incomplete-lock-card" class="cert-lock-panel">
             <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
@@ -3205,14 +3426,18 @@
           </div>
           <div class="cert-canvas-frame" id="cert-canvas-frame" style="display:none;">
             <canvas id="cert-canvas-9x16" width="1080" height="1920" data-cert-completeness="0%" data-cert-score="0" data-cert-words="0" aria-label="9:16 DaakBaksher Gaan Collector Certificate Preview"></canvas>
+            <img id="cert-preview-img-9x16" src="./assets/artwork-cover.jpg" alt="9:16 DaakBaksher Gaan Collector Certificate — press and hold to save to Photos">
           </div>
           <div id="cert-download-row" style="display:flex; gap:8px; width:100%; justify-content:center; flex-wrap:wrap;">
+            <button type="button" class="ink-btn vermilion-btn" id="btn-save-photo-cert" onclick="saveDbgCertificateToPhotos()" disabled style="display:none;">
+              Save to Photos / Share
+            </button>
             <button type="button" class="ink-btn vermilion-btn" id="btn-download-cert" onclick="downloadCertificate9x16()" disabled style="display:none;">
-              Download 9:16 PNG
+              Download PNG File
             </button>
           </div>
           <span class="modal-sub-note" style="text-align:center;">
-            v8.2.0 Official Edition, Stamped with Completion Time, Level, and Version
+            v9.0.0 Official Edition. On iPhone, tap Save to Photos / Share or press and hold the image to save to Photos.
           </span>
         </div>
       </div>
@@ -3335,6 +3560,12 @@
           <div class="leaderboard-filter-group" id="lb-version-filters" role="group" aria-label="Filter by Game Version" style="display:none;">
             <span style="font-family:var(--font-mono); font-size:11px; font-weight:700; color:var(--sumi-wash);">Admin Version Filter:</span>
             <button type="button" class="lb-filter-btn active" data-lb-version="all" onclick="filterLeaderboard('version', 'all')">All Versions</button>
+            <button type="button" class="lb-filter-btn" data-lb-version="v9.0.0" onclick="filterLeaderboard('version', 'v9.0.0')">v9.0.0</button>
+            <button type="button" class="lb-filter-btn" data-lb-version="v8.6.0" onclick="filterLeaderboard('version', 'v8.6.0')">v8.6.0</button>
+            <button type="button" class="lb-filter-btn" data-lb-version="v8.5.1" onclick="filterLeaderboard('version', 'v8.5.1')">v8.5.1</button>
+            <button type="button" class="lb-filter-btn" data-lb-version="v8.5.0" onclick="filterLeaderboard('version', 'v8.5.0')">v8.5.0</button>
+            <button type="button" class="lb-filter-btn" data-lb-version="v8.4.0" onclick="filterLeaderboard('version', 'v8.4.0')">v8.4.0</button>
+            <button type="button" class="lb-filter-btn" data-lb-version="v8.3.0" onclick="filterLeaderboard('version', 'v8.3.0')">v8.3.0</button>
             <button type="button" class="lb-filter-btn" data-lb-version="v8.2.0" onclick="filterLeaderboard('version', 'v8.2.0')">v8.2.0</button>
             <button type="button" class="lb-filter-btn" data-lb-version="v8.1.0" onclick="filterLeaderboard('version', 'v8.1.0')">v8.1.0</button>
             <button type="button" class="lb-filter-btn" data-lb-version="v8.0.0" onclick="filterLeaderboard('version', 'v8.0.0')">v8.0.0</button>
@@ -3432,10 +3663,10 @@
     const CURRENT_GAME_TITLE = "DaakBaksher Gaan";
     const CURRENT_SONG_ID = "daakbaksher-gaan";
     const CURRENT_GAME_CATEGORY = "song_game";
-    const GAME_VERSION = "v8.3.0";
-    const GAME_VERSION_CHANGELOG = [{"version": "v8.3.0", "date": "2026-11-30", "summary": "Redesigned the 9:16 Listener Certificate under Hallmark v2.0 synced directly to the official DaakBaksher Gaan cover artwork (DBG-C Linocut Gallery Print on handmade laid cotton washi with Hallmark Full-Bleed Editorial Rule artwork frame, sumi-e & crimson keyline, 4-column stat strip, and centered authentic crimson #ABHIKISM Fingerprint Hanko Seal).", "X_feature_additions": ["Artwork-Synced 9:16 Listener Certificate powered by ./assets/artwork-cover.jpg with matching scanline storm-slate ground, seafoam-teal/olive-gold palette, and authentic vermilion Fingerprint Hanko Seal"], "Y_bug_fixes": [], "Z_additional": ["Added v8.3.0 admin version filter pill and preserved full ?autotest=1 certificate text-fit and PNG export assertions"]}, {"version": "v8.2.0", "date": "2026-11-28", "summary": "Fixed Bengali word slip top-matra/ascender clipping and removed the clipped envelope-flap black dot above Bengali words; added consistent hover-expanding authenticated Feedback/Bug Report button with client + server security firewall.", "X_feature_additions": ["Consistent Hover-Expanding Feedback Button (#btn-feedback) & Security-Hardened Modal (#feedback-modal): Compact '💬 Feedback' pill expands on hover to 'Feedback · Report Bugs & Suggest Improvements', gates submission behind member login, auto-attaches Game/Version/Level/Device context, and logs to User_Feedback_Bugs sheet + private GitHub sync + Admin email alert", "Multi-Layer Anti-Injection Feedback Firewall: Blocks HTML/XSS, JavaScript/DOM code, spreadsheet formulas, SQL/shell patterns, control characters, and prompt-injection payloads on both client and Apps Script v4.3 server"], "Y_bug_fixes": ["Removed clipped 1.5px black border-bottom on .floating-word-slip::before that created a black chandrabindu-like dot at the triangle tip directly above every Bengali word", "Raised .origami-content above the reshaped 15px paper fold, increased .origami-bn line-height to 1.48 with top headroom and vertical overflow:visible so Bengali vowel signs (ি, ী, ৈ, ৌ, ঁ, রেফ) never clip on desktop or mobile"], "Z_additional": ["Added v8.2.0 admin version filter pill and automated E2E verification for Bengali typography clearance and Feedback security blocking"]}, {"version": "v8.1.0", "date": "2026-11-28", "summary": "Seamless auto-advance progression (Levels 1-4) with zero streaming words at 100%, Grand Finale Level 5 completion hub with certificate/games/songs CTAs, and Admin-only Leaderboard versioning history & filters.", "X_feature_additions": ["Automatic Level 1-4 Progression Overlay (#level-advance-overlay): Brief 3-second countdown card with live progress bar, Next Level Now button, and optional Claim Certificate shortcut — advances automatically even when logged out or offline", "Level 5 Grand Finale Victory Screen (#grand-finale-overlay): Celebrates full game completion with Login/Download 9:16 Certificate CTA, cross-links to Taar Kata Ektara & All #ABHIKISM Games, Listen to #ABHIKISM Songs, and Replay", "Admin-Only Versioning History & Filters: Restricts #version-changelog-box and #lb-version-filters strictly to authenticated @admin sessions while retaining compact version tags on leaderboard rows for all members"], "Y_bug_fixes": ["Eliminated stuck 100% postbox state with words still streaming on mobile and desktop by immediately clearing and pausing the wind word layer via clearAndPauseWindField() at 100% completeness", "Auto-advances cleanly into Level X+1 when closing Certificate or Leaderboard modals after completing Levels 1-4, and repopulates fresh floating words on level start"], "Z_additional": ["Added v8.1.0 admin version filter pill and preserved multi-game games.abhikism.com Hub & sitemap generation across all live games in games_registry.json"]}, {"version": "v8.0.0", "date": "2026-11-13", "summary": "Upgraded to the Unified Multi-Game #ABHIKISM Arcade Hub & Cross-Game Leaderboard architecture (Schema 3.0) with live-only game discovery switchers across the in-game Leaderboard modal and games.abhikism.com, consolidated multi-game telemetry, and hardened public read endpoints.", "X_feature_additions": ["Cross-Game Leaderboard Switcher (#lb-game-switcher-bar): Switch between live playable #ABHIKISM games directly inside the Leaderboard modal and launch any selected game or listen to its song", "Unified Games Arcade Hub Leaderboard (#arcade-unified-leaderboard-section): Authenticated cross-game leaderboard viewer on games.abhikism.com powered by shared registry and live cloud synchronization", "Multi-Game Telemetry Routing (Schema 3.0): Every Step 1, download, and Step 2 payload carries canonical game_id, game_title, song_id, and category metadata across local storage, DashboardServer, and Google Apps Script", "Hardened Public Read Endpoint: Cloud directory and leaderboard feeds expose only live games and strip private certificate IDs and Step 2 personal contact fields"], "Y_bug_fixes": ["Deduplicated localhost vs browser direct-webhook relays using server_relayed_webhook guards while preventing synthetic autotest IDs from reaching live cloud endpoints"], "Z_additional": ["Added v8.0.0 Leaderboard version filter pill and DBG-V80-SEED-L5 benchmark entry synchronized across version_manifest.json, games_registry.json, and all deployment mirrors"]}, {"version": "v7.1.0", "date": "2026-11-04", "summary": "Restored authentic Saul Bass linocut crimson postbox base silhouette matching official poster, fixed dark-mode contrast across HUD pills, Auth gates, Leaderboard rows, Lexicon chips, and mobile breakpoints, and aligned games.abhikism.com Arcade Hub with the Saul Bass noir aesthetic.", "X_feature_additions": [], "Y_bug_fixes": ["Fixed postbox 0% base color override in updateScoreAndPostboxCompleteness() so the Victorian pillar box renders in shadowed Saul Bass woodcut crimson (#8E181E -> #C7242B) with linocut black plinth/collar instead of legacy stone-beige", "Fixed white-on-cream contrast regressions on .back-songs-link, .modal-close-btn, .lb-rank-badge, .lb-tag-level, .lb-tag-score, and logged-in @username badges", "Replaced legacy light card backgrounds (#FFFFFF / #F4FBF9 / #FAF7F2) in Leaderboard rows, Auth gates, Social input rows, Lexicon chips, and mobile instruction banner with high-contrast Saul Bass noir surfaces", "Removed redundant outer mobile padding on .floating-word-slip so bilingual text stays centered beneath the origami envelope fold flap"], "Z_additional": ["Upgraded games.abhikism.com Arcade Hub to match the Saul Bass constructivist noir identity with High-Contrast toggle and v7.1.0 version filter pill"]}, {"version": "v7.0.0", "date": "2026-11-04", "summary": "Full Saul Bass constructivist linocut visual redesign matching official poster (Option 3), pure dark mode palette with high-contrast toggle, proportional responsive physics engine, angular papercut wave horizon, and Option 1 origami folded envelope word slips with unified bilingual typography.", "X_feature_additions": ["Saul Bass Constructivist Redesign: Complete visual overhaul matching official poster (ABHIKISM_VISUAL_PosterOpt3DaakBaksherGaanSaulBass_v2.0_20261013_FINAL.jpg) featuring inky void black (#0E0F12), Saul Bass crimson (#C7242B), aged woodblock cream (#F5EFE1), and warm ochre (#E5CF98)", "Linocut Victorian Pillar Postbox: Authentic Saul Bass silhouette with faceted dome cap, dentil trim collar, cream contour linocut outline (#F5EFE1), glowing letter cavity, and center enamel plaque", "Angular Horizon Waves: Multi-layered constructivist papercut wave silhouettes (#E5CF98 ochre, #C7242B crimson, and #0E0F12 inky silhouette with cream crest trim) anchoring the stage baseline", "Origami Folded Envelopes: Option 1 geometric folded cream paper slips with triangular fold flap, diagonal creases, and crimson corner fold accent", "Unified Bilingual Typography: Identical layout for both song words and decoy words (bold Bengali script + uppercase English romanization, zero decoy labeling)", "Saul Bass Dark Mode & High-Contrast Toggle: Permanent dark aesthetic with one-click toggle (#btn-theme-toggle) between Classic Saul Bass Noir and High-Contrast Graphic Noir"], "Y_bug_fixes": ["Eliminated awkward window resize jumping by removing abrupt (entity.x / prevW) * stageWidth coordinate recalculations and transitioning to smooth normalized vertical lane distribution (laneRatio)", "Implemented proportional postbox scaling using CSS clamp() (clamp(140px, 16vw, 195px)) to prevent collision with top HUD on small viewports", "Removed redundant single-script romanisation toggle button in favor of unified bilingual origami envelopes"], "Z_additional": ["Added v7.0.0 Leaderboard version filter pill, updated version badges across HUD and certificate canvas, and comprehensive test suite validation for v7.0.0"]}, {"version": "v6.1.0", "date": "2026-11-04", "summary": "Fixed broken canonical streaming links (verified Spotify track 5ZrfaZ8vM5pXGJaee4NKW1 & YouTube Music track mPZvSvhKr88) and eliminated mobile tab reload/crash triggers (throttled 60 FPS postMessage IPC to 250ms interval, removed top-navigation sandbox vulnerability, and removed getElementById monkey-patching).", "X_feature_additions": [], "Y_bug_fixes": ["Replaced placeholder/search DSP links with verified canonical URLs: Spotify (5ZrfaZ8vM5pXGJaee4NKW1), YouTube Music (mPZvSvhKr88), and YouTube Video (mPZvSvhKr88) across game dock, embed tray, and onelink discography", "Eliminated 60 FPS postMessage IPC flooding in requestAnimationFrame by moving syncYouTubeTelemetryTick to a throttled 250ms interval active only during YouTube playback", "Removed allow-top-navigation-by-user-activation sandbox permission from Apple Music embed iframe to prevent accidental top-level mobile page navigation and reloads", "Removed global document.getElementById monkey-patching to restore native DOM lookup performance in mobile WebKit/Blink"], "Z_additional": ["Added v6.1.0 Leaderboard version filter pill and updated all test suite assertions to v6.1.0 with canonical DSP track verification"]}, {"version": "v6.0.0", "date": "2026-11-03", "summary": "Level-based wrong word penalty progression (0%, 20%, 100%, 200%, 500%), time-scaled speed scoring (round((Raw Score / Seconds) * 100)), tightened authentic Hanko fingerprint seal, wax dot mark removal from envelope slips, username placeholder cleanup, authenticated-only version registry, and arcade portal launch for games.abhikism.com.", "X_feature_additions": ["Level-based wrong word penalties: Level 1 (0%), Level 2 (20% = 20 pts), Level 3 (100% = 100 pts), Level 4 (200% = 200 pts), Level 5 (500% = 500 pts)", "Arcade Speed Index scoring: Final Score = round((Raw Score / Elapsed Seconds) * 100), massively rewarding fast completions", "Launched games.abhikism.com Arcade Hub featuring Daakbaksher Gaan as the featured #1 game with level badges and direct play link"], "Y_bug_fixes": ["Tightened authentic Hanko double square frame (156px) around the #ABHIKISM fingerprint seal on the 9:16 certificate", "Removed wax seal dot mark from floating word envelope flaps for clean vector paper folds", "Changed username input placeholder to 'e.g. username' (replacing 'e.g. abhik_listener')", "Gated Semantic Versioning Registry so it is only visible to logged-in users inside the Leaderboard modal"], "Z_additional": ["Added v6.0.0 Leaderboard version filter pill and comprehensive automated test suite coverage for penalty progression and speed scoring"]}, {"version": "v5.0.0", "date": "2026-11-02", "summary": "UI refinements for Daakbaksher Gaan (postbox plaque cleaned up with centered percentage indicator, envelope-shaped floating word slips with postal flap styling), user self-service data viewing and soft-deletion portal (user.abhikism.com), and privacy hardening.", "X_feature_additions": ["Official #ABHIKISM fingerprint Hanko seal stamped on 9:16 Certificate of Authenticity", "User self-service data viewing and soft-deletion portal deployed at user.abhikism.com with active view filtering", "Envelope-shaped floating word slips with postal flap styling and WCAG touch compliance"], "Y_bug_fixes": ["Postbox plaque cleaned up: removed 'abhikism' and 'daakbaksho' text, centered completion percentage indicator"], "Z_additional": ["Added v5.0.0 Leaderboard version filter pill and extended 9-test automated test suite"]}, {"version": "v4.1.0", "date": "2026-11-01", "summary": "Fixed 0% completeness certificate bug by removing the 0 || targetWords fallback and strictly gating the 9:16 certificate preview, issue button, download button, and HUD certificate button behind 100% postbox completeness.", "X_feature_additions": [], "Y_bug_fixes": ["Fixed 0% completeness bug where 0 collected words fell back to targetWords (0 || 5 -> 5) and rendered a fake 100% Complete certificate preview", "Added syncCertificateCompletionGate() to hide the HUD 9:16 Certificate button (#btn-open-certificate), certificate canvas frame (.cert-canvas-frame), issue button (#btn-generate-cert), and download button (#btn-download-cert) whenever postbox completeness is below 100%", "Added locked certificate state card (#cert-incomplete-lock-card) in the modal when opened via Account Login at <100% completeness, and added hard guard in downloadCertificate9x16() and backend API against <100% completeness"], "Z_additional": ["Added v4.1.0 Leaderboard version filter pill and headless Chrome assertions for 0% vs 100% completeness certificate gating"]}, {"version": "v4.0.0", "date": "2026-11-01", "summary": "Added Username + Created Password Authentication gating social media profile links, voluntary personal info, and Leaderboard visibility; implemented mobile UI touch/viewport fixes (6-word compact density, 44px touch targets, single-row landscape dock) and Zero-Client-Exposure privacy hardening.", "X_feature_additions": ["Username + Created Password authentication system (registerUserAccount, loginUserAccount, submitUserAuth, logoutUserAccount) with salted SHA-256 / PBKDF2 password hashing", "Authenticated access gate for entering social media links (#cert-step1-box) and voluntary personal info (#cert-step2-voluntary-box) in the 9:16 Certificate modal", "Members-only Official Leaderboard gate (#leaderboard-auth-gate & /api/game-leaderboard) visible exclusively to logged-in users while displaying verified names and social profiles"], "Y_bug_fixes": ["Fixed mobile touch drag responsiveness with cached stage bounds, explicit releasePointerCapture, touch-action: none, and WCAG 44px touch targets", "Implemented Option A adaptive word density (6 concurrent words on compact mobile <=420px wide or <=480px tall, 10 on desktop/tablet) and clamped initial mobile spawn X inside visible bounds away from the postbox", "Fixed 844x390 landscape dock collision, 340x640 Completeness cell clipping, duplicate mobile HUD audio buttons, and repositioned #feedback-whisper to top of stage", "Remediated client bundle privacy by stripping all internal notification email addresses, third-party relay tokens, and cloud document IDs from client HTML/JS and API responses"], "Z_additional": ["Added v4.0.0 Leaderboard version filter pill, top HUD account status button (#btn-user-auth), and honeypot anti-spam protection"]}, {"version": "v3.1.0", "date": "2026-11-01", "summary": "Fixed backend notification links by binding canonical public URLs (https://songs.abhikism.com/daakbaksher-gaan/game/), blocking local loopback Referer leakage, and adding server-side relay synchronization.", "X_feature_additions": [], "Y_bug_fixes": ["Fixed broken local loopback link in notification dispatches by setting canonical game URLs (https://songs.abhikism.com/daakbaksher-gaan/game/) and blocking direct browser calls from 127.0.0.1/localhost/file:", "Added server-side authenticated notification relay and cloud sync so notifications arrive reliably"], "Z_additional": ["Added v3.1.0 Leaderboard version filter pill and clickable game_url / leaderboard_url links inside notification payloads"]}, {"version": "v3.0.0", "date": "2026-10-31", "summary": "YouTube Music embedded player looping by default with smart error detection fallback to Instant Web Audio, continuous autoplay by default, and exclusive Mute/Unmute + Play from Beginning (0:00) controls (zero Stop/Pause).", "X_feature_additions": ["YouTube Music embedded player (8K1B2qG3U7E) active and looping by default via YouTube IFrame API with automatic loop-on-end and auto-resume-on-pause enforcement", "Smart audio error detection (smartDetectAudioErrorAndFallback / window.triggerSmartAudioErrorFallback) detecting YT.Player onError events, iframe API script blocks, offline states, and watchdog timeouts to seamlessly switch to Instant Web Audio fallback (daakbaksher-gaan.m4a)", "Continuous default song playback with only Mute/Unmute (#btn-mute-toggle, #btn-dock-mute) and Play from Beginning 0:00 (#btn-restart-song, #btn-dock-restart) options and zero Stop/Pause controls"], "Y_bug_fixes": ["Prevented dual-audio track overlap by keeping Instant Web Audio fallback silenced while YouTube Music primary loop is active", "Added transparent click-shield over embedded YouTube surface and pause-interception guard on fallback Web Audio so playback can never be stopped"], "Z_additional": ["Added v3.0.0 Leaderboard version filter pill and updated version_manifest.json across all 14 deployment targets"]}, {"version": "v2.0.0", "date": "2026-10-31", "summary": "5 automatic wind levels (5->15->25->50->125 words), live HUD & certificate timer, official Leaderboard with version/level/timing tags, and Completeness telemetry.", "X_feature_additions": ["5-level automatic progression system (5 -> 15 -> 25 -> 50 -> 125 target words) with automatic windspeed scaling (1.0x -> 1.35x -> 1.75x -> 2.20x -> 2.75x) and zero manual controls", "Live high-precision game timer (#hud-timer, MM:SS.d) displayed in HUD and stamped on the 9:16 Story Certificate", "Leaderboard system (#leaderboard-modal & /api/game-leaderboard) with version winner tags, timing tags, and level info tags", "Mandatory semantic game versioning (vX.Y.Z) enforced at build time and displayed across HUD, 9:16 Certificate, Leaderboard, and server telemetry"], "Y_bug_fixes": ["Unified all progress UI and certificate wording around Complete / Completeness", "Cleaned up track metadata badges across game HUD, player dock, 9:16 certificate canvas, and arcade hub", "Enforced level-completion gate on advanceToNextLevel() and certificate issuance so levels and wind speeds cannot be manually skipped", "Added visibilitychange timer pause/resume lifecycle and fresh elapsed-time snapshot on final word drop", "Unified Leaderboard ranking comparator (Level DESC, Score DESC, Fastest Time ASC, Timestamp ASC, CertID ASC) and HTML-escaped player fields"], "Z_additional": ["Added level-advance workflow in completion modal and seeded canonical leaderboard winners across versions"]}, {"version": "v1.0.0", "date": "2026-10-31", "summary": "Initial 2D Sumi-e wind game with 125 canonical song words, 250 decoy words, Bengali <-> Roman toggle, and 9:16 certificate.", "X_feature_additions": ["Initial 2D Sumi-e wind game with 125 canonical song words and 250 decoy words", "Bengali <-> Roman Bengali live script toggle and 9:16 listener certificate with multi-platform social handle validation"], "Y_bug_fixes": [], "Z_additional": []}];
+    const GAME_VERSION = "v9.0.0";
+    const GAME_VERSION_CHANGELOG = [{"version": "v9.0.0", "date": "2026-11-30", "summary": "Adopted the #ABHIKISM Unified Edge-Framed Cinema Game Shell (/shared/abhikism-game-shell.css + /shared/abhikism-arcade-modals.js): replaced the crowded 12-button top cluster and tall audio footer with the exact unified cross-game HUD (Top-Left All Games/Sign In/Title, Top-Right Mute/Fit/Full/Contrast + 3-row Telemetry Box, Slim 1-Row Bottom Dock with Audio/375 Words/0:00 + Feedback/Leaderboard/9:16 Cert), added the shared standalone Account modal, unified Leaderboard row rendering and Feedback security firewall, and preserved 100% of Saul Bass Constructivist Noir and ?autotest=1 assertions.", "X_feature_additions": ["Unified #ABHIKISM Edge-Framed Cinema Game Shell (/shared/abhikism-game-shell.css + /shared/abhikism-arcade-modals.js) matching Taar Kata Ektara v2.0.0 slot-for-slot", "Standalone Unified Account / Sign-In Modal + Shared High-Contrast Sync + Unified Leaderboard Cards"], "Y_bug_fixes": ["Replaced dense multi-row top bar and tall bottom player dock with a clean slim single-row bottom dock and collapsible Soundtrack tray while preserving continuous YouTube Music primary playback"], "Z_additional": ["Synced v9.0.0 across manifests, added v9.0.0 admin version filter pill, and verified full ?autotest=1 green pass"]}, {"version": "v8.6.0", "date": "2026-11-30", "summary": "Unified cross-game social handle validation and automatic certificate pre-fill via shared /shared/abhikism-social-identity.js across all #ABHIKISM games: added YouTube to the 6-platform canonical validator, added optional Social Handle capture on Sign Up, persisted verified handles per @username across all games, and added automatic cross-device cloud hydration.", "X_feature_additions": ["Shared Canonical Social Identity & Cross-Game Pre-Fill (/shared/abhikism-social-identity.js) covering Instagram, Facebook, X, YouTube, LinkedIn & Reddit", "Optional validated Social Handle input on Sign Up + automatic cross-game certificate pre-fill"], "Y_bug_fixes": ["Cleared certificate social inputs on logout to prevent cross-account bleed on shared devices"], "Z_additional": ["Synced v8.6.0 across manifests and preserved full ?autotest=1 social validation assertions"]}, {"version": "v8.5.1", "date": "2026-11-30", "summary": "Fixed iOS Safari 9:16 certificate export via shared /shared/abhikism-cert-export.js: replaced multi-MB data: URI downloads with pre-cached binary PNG Blobs, added native Save to Photos / Share (Web Share API Level 2) plus a long-pressable certificate image preview for Apple Photos, and replaced verbose leaderboard loading text with an animated Loading 3-dot indicator.", "X_feature_additions": ["Native iOS Save to Photos / Share + Blob URL PNG Download + Long-Pressable Certificate Preview (/shared/abhikism-cert-export.js)", "Clean Animated Loading 3-Dot Leaderboard Indicator"], "Y_bug_fixes": ["Fixed silent iPhone Safari certificate download failure caused by oversized Base64 data: URIs"], "Z_additional": ["Synced v8.5.1 across manifests and preserved full ?autotest=1 assertions"]}, {"version": "v8.5.0", "date": "2026-11-30", "summary": "Integrated the shared #ABHIKISM Adaptive Performance, Bandwidth & Memory Governor (/shared/abhikism-perf-governor.js) with closed-loop real-time frame-time scaling, pixel-budget DPR capping, zero-blur mobile GPU compositing (body.perf-no-blur), and low-bandwidth YouTube video hints while strictly preserving YouTube Music primary playback.", "X_feature_additions": ["Shared #ABHIKISM Adaptive Performance & Memory Governor (/shared/abhikism-perf-governor.js) with 4-tier real-time frame-time scaling (ULTRA/HIGH/BALANCED/LITE) and bandwidth/memory budgeting"], "Y_bug_fixes": ["Eliminated WebKit GPU blur-compositor contention on iOS flagships via body.perf-no-blur and memory-capped canvas DPR"], "Z_additional": ["Added v8.5.0 version manifest sync and live governor telemetry export (getDbgPerfTelemetry)"]}, {"version": "v8.4.0", "date": "2026-11-30", "summary": "Added 2-layer zero-disruption touchscreen UI self-healing (Safari viewport-fit=cover & visualViewport bounds lock, pinch-zoom gesture blocking + 1-frame in-place zoom reset, zero-finger stuck-drag sweep, post-keyboard/rotation/app-switch settle bursts, and silent geometry watchdog), added Full and Fit recalibrate controls, and upgraded mobile landscape into a clean single-row Hallmark rail.", "X_feature_additions": ["Zero-Disruption Self-Healing UI Calibrator (recalibrateUI) + Fullscreen/Focus & Fit Controls", "Hallmark Mobile Landscape Single-Row Header Rail & Panoramic Wind Stage"], "Y_bug_fixes": ["Prevented accidental two-thumb pinch-zoom drift, stale cachedStageRect after keyboard dismiss/rotation, and orphaned dragged word slips on iOS Safari"], "Z_additional": ["Added v8.4.0 version manifest sync and mobile landscape + recalibration QA checks"]}, {"version": "v8.3.0", "date": "2026-11-30", "summary": "Redesigned the 9:16 Listener Certificate under Hallmark v2.0 synced directly to the official DaakBaksher Gaan cover artwork (DBG-C Linocut Gallery Print on handmade laid cotton washi with Hallmark Full-Bleed Editorial Rule artwork frame, sumi-e & crimson keyline, 4-column stat strip, and centered authentic crimson #ABHIKISM Fingerprint Hanko Seal).", "X_feature_additions": ["Artwork-Synced 9:16 Listener Certificate powered by ./assets/artwork-cover.jpg with matching scanline storm-slate ground, seafoam-teal/olive-gold palette, and authentic vermilion Fingerprint Hanko Seal"], "Y_bug_fixes": [], "Z_additional": ["Added v8.3.0 admin version filter pill and preserved full ?autotest=1 certificate text-fit and PNG export assertions"]}, {"version": "v8.2.0", "date": "2026-11-28", "summary": "Fixed Bengali word slip top-matra/ascender clipping and removed the clipped envelope-flap black dot above Bengali words; added consistent hover-expanding authenticated Feedback/Bug Report button with client + server security firewall.", "X_feature_additions": ["Consistent Hover-Expanding Feedback Button (#btn-feedback) & Security-Hardened Modal (#feedback-modal): Compact '💬 Feedback' pill expands on hover to 'Feedback · Report Bugs & Suggest Improvements', gates submission behind member login, auto-attaches Game/Version/Level/Device context, and logs to User_Feedback_Bugs sheet + private GitHub sync + Admin email alert", "Multi-Layer Anti-Injection Feedback Firewall: Blocks HTML/XSS, JavaScript/DOM code, spreadsheet formulas, SQL/shell patterns, control characters, and prompt-injection payloads on both client and Apps Script v4.3 server"], "Y_bug_fixes": ["Removed clipped 1.5px black border-bottom on .floating-word-slip::before that created a black chandrabindu-like dot at the triangle tip directly above every Bengali word", "Raised .origami-content above the reshaped 15px paper fold, increased .origami-bn line-height to 1.48 with top headroom and vertical overflow:visible so Bengali vowel signs (ি, ী, ৈ, ৌ, ঁ, রেফ) never clip on desktop or mobile"], "Z_additional": ["Added v8.2.0 admin version filter pill and automated E2E verification for Bengali typography clearance and Feedback security blocking"]}, {"version": "v8.1.0", "date": "2026-11-28", "summary": "Seamless auto-advance progression (Levels 1-4) with zero streaming words at 100%, Grand Finale Level 5 completion hub with certificate/games/songs CTAs, and Admin-only Leaderboard versioning history & filters.", "X_feature_additions": ["Automatic Level 1-4 Progression Overlay (#level-advance-overlay): Brief 3-second countdown card with live progress bar, Next Level Now button, and optional Claim Certificate shortcut — advances automatically even when logged out or offline", "Level 5 Grand Finale Victory Screen (#grand-finale-overlay): Celebrates full game completion with Login/Download 9:16 Certificate CTA, cross-links to Taar Kata Ektara & All #ABHIKISM Games, Listen to #ABHIKISM Songs, and Replay", "Admin-Only Versioning History & Filters: Restricts #version-changelog-box and #lb-version-filters strictly to authenticated @admin sessions while retaining compact version tags on leaderboard rows for all members"], "Y_bug_fixes": ["Eliminated stuck 100% postbox state with words still streaming on mobile and desktop by immediately clearing and pausing the wind word layer via clearAndPauseWindField() at 100% completeness", "Auto-advances cleanly into Level X+1 when closing Certificate or Leaderboard modals after completing Levels 1-4, and repopulates fresh floating words on level start"], "Z_additional": ["Added v8.1.0 admin version filter pill and preserved multi-game games.abhikism.com Hub & sitemap generation across all live games in games_registry.json"]}, {"version": "v8.0.0", "date": "2026-11-13", "summary": "Upgraded to the Unified Multi-Game #ABHIKISM Arcade Hub & Cross-Game Leaderboard architecture (Schema 3.0) with live-only game discovery switchers across the in-game Leaderboard modal and games.abhikism.com, consolidated multi-game telemetry, and hardened public read endpoints.", "X_feature_additions": ["Cross-Game Leaderboard Switcher (#lb-game-switcher-bar): Switch between live playable #ABHIKISM games directly inside the Leaderboard modal and launch any selected game or listen to its song", "Unified Games Arcade Hub Leaderboard (#arcade-unified-leaderboard-section): Authenticated cross-game leaderboard viewer on games.abhikism.com powered by shared registry and live cloud synchronization", "Multi-Game Telemetry Routing (Schema 3.0): Every Step 1, download, and Step 2 payload carries canonical game_id, game_title, song_id, and category metadata across local storage, DashboardServer, and Google Apps Script", "Hardened Public Read Endpoint: Cloud directory and leaderboard feeds expose only live games and strip private certificate IDs and Step 2 personal contact fields"], "Y_bug_fixes": ["Deduplicated localhost vs browser direct-webhook relays using server_relayed_webhook guards while preventing synthetic autotest IDs from reaching live cloud endpoints"], "Z_additional": ["Added v8.0.0 Leaderboard version filter pill and DBG-V80-SEED-L5 benchmark entry synchronized across version_manifest.json, games_registry.json, and all deployment mirrors"]}, {"version": "v7.1.0", "date": "2026-11-04", "summary": "Restored authentic Saul Bass linocut crimson postbox base silhouette matching official poster, fixed dark-mode contrast across HUD pills, Auth gates, Leaderboard rows, Lexicon chips, and mobile breakpoints, and aligned games.abhikism.com Arcade Hub with the Saul Bass noir aesthetic.", "X_feature_additions": [], "Y_bug_fixes": ["Fixed postbox 0% base color override in updateScoreAndPostboxCompleteness() so the Victorian pillar box renders in shadowed Saul Bass woodcut crimson (#8E181E -> #C7242B) with linocut black plinth/collar instead of legacy stone-beige", "Fixed white-on-cream contrast regressions on .back-songs-link, .modal-close-btn, .lb-rank-badge, .lb-tag-level, .lb-tag-score, and logged-in @username badges", "Replaced legacy light card backgrounds (#FFFFFF / #F4FBF9 / #FAF7F2) in Leaderboard rows, Auth gates, Social input rows, Lexicon chips, and mobile instruction banner with high-contrast Saul Bass noir surfaces", "Removed redundant outer mobile padding on .floating-word-slip so bilingual text stays centered beneath the origami envelope fold flap"], "Z_additional": ["Upgraded games.abhikism.com Arcade Hub to match the Saul Bass constructivist noir identity with High-Contrast toggle and v7.1.0 version filter pill"]}, {"version": "v7.0.0", "date": "2026-11-04", "summary": "Full Saul Bass constructivist linocut visual redesign matching official poster (Option 3), pure dark mode palette with high-contrast toggle, proportional responsive physics engine, angular papercut wave horizon, and Option 1 origami folded envelope word slips with unified bilingual typography.", "X_feature_additions": ["Saul Bass Constructivist Redesign: Complete visual overhaul matching official poster (ABHIKISM_VISUAL_PosterOpt3DaakBaksherGaanSaulBass_v2.0_20261013_FINAL.jpg) featuring inky void black (#0E0F12), Saul Bass crimson (#C7242B), aged woodblock cream (#F5EFE1), and warm ochre (#E5CF98)", "Linocut Victorian Pillar Postbox: Authentic Saul Bass silhouette with faceted dome cap, dentil trim collar, cream contour linocut outline (#F5EFE1), glowing letter cavity, and center enamel plaque", "Angular Horizon Waves: Multi-layered constructivist papercut wave silhouettes (#E5CF98 ochre, #C7242B crimson, and #0E0F12 inky silhouette with cream crest trim) anchoring the stage baseline", "Origami Folded Envelopes: Option 1 geometric folded cream paper slips with triangular fold flap, diagonal creases, and crimson corner fold accent", "Unified Bilingual Typography: Identical layout for both song words and decoy words (bold Bengali script + uppercase English romanization, zero decoy labeling)", "Saul Bass Dark Mode & High-Contrast Toggle: Permanent dark aesthetic with one-click toggle (#btn-theme-toggle) between Classic Saul Bass Noir and High-Contrast Graphic Noir"], "Y_bug_fixes": ["Eliminated awkward window resize jumping by removing abrupt (entity.x / prevW) * stageWidth coordinate recalculations and transitioning to smooth normalized vertical lane distribution (laneRatio)", "Implemented proportional postbox scaling using CSS clamp() (clamp(140px, 16vw, 195px)) to prevent collision with top HUD on small viewports", "Removed redundant single-script romanisation toggle button in favor of unified bilingual origami envelopes"], "Z_additional": ["Added v7.0.0 Leaderboard version filter pill, updated version badges across HUD and certificate canvas, and comprehensive test suite validation for v7.0.0"]}, {"version": "v6.1.0", "date": "2026-11-04", "summary": "Fixed broken canonical streaming links (verified Spotify track 5ZrfaZ8vM5pXGJaee4NKW1 & YouTube Music track mPZvSvhKr88) and eliminated mobile tab reload/crash triggers (throttled 60 FPS postMessage IPC to 250ms interval, removed top-navigation sandbox vulnerability, and removed getElementById monkey-patching).", "X_feature_additions": [], "Y_bug_fixes": ["Replaced placeholder/search DSP links with verified canonical URLs: Spotify (5ZrfaZ8vM5pXGJaee4NKW1), YouTube Music (mPZvSvhKr88), and YouTube Video (mPZvSvhKr88) across game dock, embed tray, and onelink discography", "Eliminated 60 FPS postMessage IPC flooding in requestAnimationFrame by moving syncYouTubeTelemetryTick to a throttled 250ms interval active only during YouTube playback", "Removed allow-top-navigation-by-user-activation sandbox permission from Apple Music embed iframe to prevent accidental top-level mobile page navigation and reloads", "Removed global document.getElementById monkey-patching to restore native DOM lookup performance in mobile WebKit/Blink"], "Z_additional": ["Added v6.1.0 Leaderboard version filter pill and updated all test suite assertions to v6.1.0 with canonical DSP track verification"]}, {"version": "v6.0.0", "date": "2026-11-03", "summary": "Level-based wrong word penalty progression (0%, 20%, 100%, 200%, 500%), time-scaled speed scoring (round((Raw Score / Seconds) * 100)), tightened authentic Hanko fingerprint seal, wax dot mark removal from envelope slips, username placeholder cleanup, authenticated-only version registry, and arcade portal launch for games.abhikism.com.", "X_feature_additions": ["Level-based wrong word penalties: Level 1 (0%), Level 2 (20% = 20 pts), Level 3 (100% = 100 pts), Level 4 (200% = 200 pts), Level 5 (500% = 500 pts)", "Arcade Speed Index scoring: Final Score = round((Raw Score / Elapsed Seconds) * 100), massively rewarding fast completions", "Launched games.abhikism.com Arcade Hub featuring Daakbaksher Gaan as the featured #1 game with level badges and direct play link"], "Y_bug_fixes": ["Tightened authentic Hanko double square frame (156px) around the #ABHIKISM fingerprint seal on the 9:16 certificate", "Removed wax seal dot mark from floating word envelope flaps for clean vector paper folds", "Changed username input placeholder to 'e.g. username' (replacing 'e.g. abhik_listener')", "Gated Semantic Versioning Registry so it is only visible to logged-in users inside the Leaderboard modal"], "Z_additional": ["Added v6.0.0 Leaderboard version filter pill and comprehensive automated test suite coverage for penalty progression and speed scoring"]}, {"version": "v5.0.0", "date": "2026-11-02", "summary": "UI refinements for Daakbaksher Gaan (postbox plaque cleaned up with centered percentage indicator, envelope-shaped floating word slips with postal flap styling), user self-service data viewing and soft-deletion portal (user.abhikism.com), and privacy hardening.", "X_feature_additions": ["Official #ABHIKISM fingerprint Hanko seal stamped on 9:16 Certificate of Authenticity", "User self-service data viewing and soft-deletion portal deployed at user.abhikism.com with active view filtering", "Envelope-shaped floating word slips with postal flap styling and WCAG touch compliance"], "Y_bug_fixes": ["Postbox plaque cleaned up: removed 'abhikism' and 'daakbaksho' text, centered completion percentage indicator"], "Z_additional": ["Added v5.0.0 Leaderboard version filter pill and extended 9-test automated test suite"]}, {"version": "v4.1.0", "date": "2026-11-01", "summary": "Fixed 0% completeness certificate bug by removing the 0 || targetWords fallback and strictly gating the 9:16 certificate preview, issue button, download button, and HUD certificate button behind 100% postbox completeness.", "X_feature_additions": [], "Y_bug_fixes": ["Fixed 0% completeness bug where 0 collected words fell back to targetWords (0 || 5 -> 5) and rendered a fake 100% Complete certificate preview", "Added syncCertificateCompletionGate() to hide the HUD 9:16 Certificate button (#btn-open-certificate), certificate canvas frame (.cert-canvas-frame), issue button (#btn-generate-cert), and download button (#btn-download-cert) whenever postbox completeness is below 100%", "Added locked certificate state card (#cert-incomplete-lock-card) in the modal when opened via Account Login at <100% completeness, and added hard guard in downloadCertificate9x16() and backend API against <100% completeness"], "Z_additional": ["Added v4.1.0 Leaderboard version filter pill and headless Chrome assertions for 0% vs 100% completeness certificate gating"]}, {"version": "v4.0.0", "date": "2026-11-01", "summary": "Added Username + Created Password Authentication gating social media profile links, voluntary personal info, and Leaderboard visibility; implemented mobile UI touch/viewport fixes (6-word compact density, 44px touch targets, single-row landscape dock) and Zero-Client-Exposure privacy hardening.", "X_feature_additions": ["Username + Created Password authentication system (registerUserAccount, loginUserAccount, submitUserAuth, logoutUserAccount) with salted SHA-256 / PBKDF2 password hashing", "Authenticated access gate for entering social media links (#cert-step1-box) and voluntary personal info (#cert-step2-voluntary-box) in the 9:16 Certificate modal", "Members-only Official Leaderboard gate (#leaderboard-auth-gate & /api/game-leaderboard) visible exclusively to logged-in users while displaying verified names and social profiles"], "Y_bug_fixes": ["Fixed mobile touch drag responsiveness with cached stage bounds, explicit releasePointerCapture, touch-action: none, and WCAG 44px touch targets", "Implemented Option A adaptive word density (6 concurrent words on compact mobile <=420px wide or <=480px tall, 10 on desktop/tablet) and clamped initial mobile spawn X inside visible bounds away from the postbox", "Fixed 844x390 landscape dock collision, 340x640 Completeness cell clipping, duplicate mobile HUD audio buttons, and repositioned #feedback-whisper to top of stage", "Remediated client bundle privacy by stripping all internal notification email addresses, third-party relay tokens, and cloud document IDs from client HTML/JS and API responses"], "Z_additional": ["Added v4.0.0 Leaderboard version filter pill, top HUD account status button (#btn-user-auth), and honeypot anti-spam protection"]}, {"version": "v3.1.0", "date": "2026-11-01", "summary": "Fixed backend notification links by binding canonical public URLs (https://songs.abhikism.com/daakbaksher-gaan/game/), blocking local loopback Referer leakage, and adding server-side relay synchronization.", "X_feature_additions": [], "Y_bug_fixes": ["Fixed broken local loopback link in notification dispatches by setting canonical game URLs (https://songs.abhikism.com/daakbaksher-gaan/game/) and blocking direct browser calls from 127.0.0.1/localhost/file:", "Added server-side authenticated notification relay and cloud sync so notifications arrive reliably"], "Z_additional": ["Added v3.1.0 Leaderboard version filter pill and clickable game_url / leaderboard_url links inside notification payloads"]}, {"version": "v3.0.0", "date": "2026-10-31", "summary": "YouTube Music embedded player looping by default with smart error detection fallback to Instant Web Audio, continuous autoplay by default, and exclusive Mute/Unmute + Play from Beginning (0:00) controls (zero Stop/Pause).", "X_feature_additions": ["YouTube Music embedded player (8K1B2qG3U7E) active and looping by default via YouTube IFrame API with automatic loop-on-end and auto-resume-on-pause enforcement", "Smart audio error detection (smartDetectAudioErrorAndFallback / window.triggerSmartAudioErrorFallback) detecting YT.Player onError events, iframe API script blocks, offline states, and watchdog timeouts to seamlessly switch to Instant Web Audio fallback (daakbaksher-gaan.m4a)", "Continuous default song playback with only Mute/Unmute (#btn-mute-toggle, #btn-dock-mute) and Play from Beginning 0:00 (#btn-restart-song, #btn-dock-restart) options and zero Stop/Pause controls"], "Y_bug_fixes": ["Prevented dual-audio track overlap by keeping Instant Web Audio fallback silenced while YouTube Music primary loop is active", "Added transparent click-shield over embedded YouTube surface and pause-interception guard on fallback Web Audio so playback can never be stopped"], "Z_additional": ["Added v3.0.0 Leaderboard version filter pill and updated version_manifest.json across all 14 deployment targets"]}, {"version": "v2.0.0", "date": "2026-10-31", "summary": "5 automatic wind levels (5->15->25->50->125 words), live HUD & certificate timer, official Leaderboard with version/level/timing tags, and Completeness telemetry.", "X_feature_additions": ["5-level automatic progression system (5 -> 15 -> 25 -> 50 -> 125 target words) with automatic windspeed scaling (1.0x -> 1.35x -> 1.75x -> 2.20x -> 2.75x) and zero manual controls", "Live high-precision game timer (#hud-timer, MM:SS.d) displayed in HUD and stamped on the 9:16 Story Certificate", "Leaderboard system (#leaderboard-modal & /api/game-leaderboard) with version winner tags, timing tags, and level info tags", "Mandatory semantic game versioning (vX.Y.Z) enforced at build time and displayed across HUD, 9:16 Certificate, Leaderboard, and server telemetry"], "Y_bug_fixes": ["Unified all progress UI and certificate wording around Complete / Completeness", "Cleaned up track metadata badges across game HUD, player dock, 9:16 certificate canvas, and arcade hub", "Enforced level-completion gate on advanceToNextLevel() and certificate issuance so levels and wind speeds cannot be manually skipped", "Added visibilitychange timer pause/resume lifecycle and fresh elapsed-time snapshot on final word drop", "Unified Leaderboard ranking comparator (Level DESC, Score DESC, Fastest Time ASC, Timestamp ASC, CertID ASC) and HTML-escaped player fields"], "Z_additional": ["Added level-advance workflow in completion modal and seeded canonical leaderboard winners across versions"]}, {"version": "v1.0.0", "date": "2026-10-31", "summary": "Initial 2D Sumi-e wind game with 125 canonical song words, 250 decoy words, Bengali <-> Roman toggle, and 9:16 certificate.", "X_feature_additions": ["Initial 2D Sumi-e wind game with 125 canonical song words and 250 decoy words", "Bengali <-> Roman Bengali live script toggle and 9:16 listener certificate with multi-platform social handle validation"], "Y_bug_fixes": [], "Z_additional": []}];
     const SEED_LEADERBOARD = [];
-    const GAMES_REGISTRY = [{"game_id": "daakbaksher-gaan", "game_title": "DaakBaksher Gaan: Letters in the Wind", "game_title_bn": "ডাকবাক্সের গান — বাতাসের চিঠি", "category": "song", "song_id": "daakbaksher-gaan", "song_title": "DaakBaksher Gaan", "catalog_code": "WKS-003", "status": "live", "leaderboard_tab": "Unified_Games_Leaderboard", "current_version": "v8.3.0", "play_url": "https://games.abhikism.com/daakbaksher-gaan/", "song_url": "https://songs.abhikism.com/daakbaksher-gaan/", "scoring_label": "Arcade Speed Index (PTS)", "updated_at": "2026-11-28"}, {"game_id": "taar-kata-ektara", "game_title": "Taar Kata Ektara: Five Pre-Dawn Worlds", "game_title_bn": "তার কাটা একতারা — পাঁচ ভোরের জগৎ", "category": "song", "song_id": "taar-kata-ektara", "song_title": "Taar Kata Ektara", "catalog_code": "WKS-007", "status": "live", "leaderboard_tab": "Unified_Games_Leaderboard", "current_version": "v1.6.1", "play_url": "https://games.abhikism.com/taar-kata-ektara/", "song_url": "https://songs.abhikism.com/taar-kata-ektara/", "scoring_label": "Dawn Speed Index (PTS)", "updated_at": "2026-11-29"}, {"game_id": "aar-ektu-kheli", "game_title": "Aar Ektu Kheli", "game_title_bn": "আর একটু খেলি", "category": "song", "song_id": "aar-ektu-kheli", "song_title": "Aar Ektu Kheli", "catalog_code": "", "status": "coming_soon", "leaderboard_tab": "Unified_Games_Leaderboard", "current_version": "v1.0.0", "play_url": "https://games.abhikism.com/aar-ektu-kheli/", "song_url": "https://songs.abhikism.com/", "scoring_label": "Score (PTS)"}, {"game_id": "ami-raja", "game_title": "Ami Raja", "game_title_bn": "আমি রাজা", "category": "song", "song_id": "ami-raja", "song_title": "Ami Raja", "catalog_code": "", "status": "coming_soon", "leaderboard_tab": "Unified_Games_Leaderboard", "current_version": "v1.0.0", "play_url": "https://games.abhikism.com/ami-raja/", "song_url": "https://songs.abhikism.com/", "scoring_label": "Score (PTS)"}, {"game_id": "hey-bhoboghurey", "game_title": "Hey Bhoboghurey", "game_title_bn": "হে ভবঘুরে", "category": "song", "song_id": "hey-bhoboghurey", "song_title": "Hey Bhoboghurey", "catalog_code": "", "status": "coming_soon", "leaderboard_tab": "Unified_Games_Leaderboard", "current_version": "v1.0.0", "play_url": "https://games.abhikism.com/hey-bhoboghurey/", "song_url": "https://songs.abhikism.com/", "scoring_label": "Score (PTS)"}];
+    const GAMES_REGISTRY = [{"game_id": "daakbaksher-gaan", "game_title": "DaakBaksher Gaan: Letters in the Wind", "game_title_bn": "ডাকবাক্সের গান — বাতাসের চিঠি", "category": "song", "song_id": "daakbaksher-gaan", "song_title": "DaakBaksher Gaan", "catalog_code": "WKS-003", "status": "live", "leaderboard_tab": "Unified_Games_Leaderboard", "current_version": "v9.0.0", "play_url": "https://games.abhikism.com/daakbaksher-gaan/", "song_url": "https://songs.abhikism.com/daakbaksher-gaan/", "scoring_label": "Arcade Speed Index (PTS)", "updated_at": "2026-11-30"}, {"game_id": "taar-kata-ektara", "game_title": "Taar Kata Ektara: Five Pre-Dawn Worlds", "game_title_bn": "তার কাটা একতারা — পাঁচ ভোরের জগৎ", "category": "song", "song_id": "taar-kata-ektara", "song_title": "Taar Kata Ektara", "catalog_code": "WKS-007", "status": "live", "leaderboard_tab": "Unified_Games_Leaderboard", "current_version": "v2.0.0", "play_url": "https://games.abhikism.com/taar-kata-ektara/", "song_url": "https://songs.abhikism.com/taar-kata-ektara/", "scoring_label": "Dawn Speed Index (PTS)", "updated_at": "2026-11-30"}, {"game_id": "aar-ektu-kheli", "game_title": "Aar Ektu Kheli", "game_title_bn": "আর একটু খেলি", "category": "song", "song_id": "aar-ektu-kheli", "song_title": "Aar Ektu Kheli", "catalog_code": "", "status": "coming_soon", "leaderboard_tab": "Unified_Games_Leaderboard", "current_version": "v1.0.0", "play_url": "https://games.abhikism.com/aar-ektu-kheli/", "song_url": "https://songs.abhikism.com/", "scoring_label": "Score (PTS)"}, {"game_id": "ami-raja", "game_title": "Ami Raja", "game_title_bn": "আমি রাজা", "category": "song", "song_id": "ami-raja", "song_title": "Ami Raja", "catalog_code": "", "status": "coming_soon", "leaderboard_tab": "Unified_Games_Leaderboard", "current_version": "v1.0.0", "play_url": "https://games.abhikism.com/ami-raja/", "song_url": "https://songs.abhikism.com/", "scoring_label": "Score (PTS)"}, {"game_id": "hey-bhoboghurey", "game_title": "Hey Bhoboghurey", "game_title_bn": "হে ভবঘুরে", "category": "song", "song_id": "hey-bhoboghurey", "song_title": "Hey Bhoboghurey", "catalog_code": "", "status": "coming_soon", "leaderboard_tab": "Unified_Games_Leaderboard", "current_version": "v1.0.0", "play_url": "https://games.abhikism.com/hey-bhoboghurey/", "song_url": "https://songs.abhikism.com/", "scoring_label": "Score (PTS)"}];
     const DEFAULT_CLOUD_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbwETZpwdI0c7xguhbsMv27F-86LKlXi9xnH4WtC1WLROeUCzqhV_2ONZtIrU0lXWA_1Xw/exec";
 
     // Embedded 375-word pool (125 unique words from DaakBaksher Gaan + 250 non-song decoy words)
@@ -3659,9 +3890,46 @@
     }
     window.navigateToGamesHub = navigateToGamesHub;
 
+    function enterDaakbaksherWorld() {
+      const cover = document.getElementById('cover-overlay');
+      if (cover) cover.classList.add('hidden');
+      if (typeof unlockMobileAudioSynchronous === 'function') unlockMobileAudioSynchronous();
+      if (typeof ensureAudioStartedOnInteraction === 'function') ensureAudioStartedOnInteraction();
+      if (typeof resizeStage === 'function') resizeStage();
+      if (typeof ensureGameLoopRunning === 'function') ensureGameLoopRunning();
+    }
+    window.enterDaakbaksherWorld = enterDaakbaksherWorld;
+
     // Resize 2D Canvas & dynamically fit between top HUD and bottom dock (prevents overlap on <360px viewports)
     const IS_AUTOTEST_ENV = new URLSearchParams(window.location.search).get('autotest') === '1';
+    // Shared #ABHIKISM Adaptive Performance, Bandwidth & Memory Governor (strictly preserves YouTube primary)
+    const dbgPerfGov = (window.ABHIKISM_PERF && typeof window.ABHIKISM_PERF.createGovernor === 'function')
+      ? window.ABHIKISM_PERF.createGovernor({ gameId: CURRENT_GAME_ID, isAutotest: IS_AUTOTEST_ENV })
+      : null;
+    window.dbgPerfGov = dbgPerfGov;
+    window.getDbgPerfTelemetry = () => dbgPerfGov ? dbgPerfGov.getTelemetry() : { tier: 2, tierName: 'HIGH' };
+
     function buildPerfProfile() {
+      if (dbgPerfGov) {
+        const p = dbgPerfGov.getProfile();
+        return {
+          tier: p.tier,
+          tierName: p.tierName,
+          isTouchMobile: p.isTouchMobile,
+          isInAppWebView: p.isInAppWebView,
+          isLite: p.isLite,
+          isUltraLite: p.isUltraLite,
+          maxDpr: p.maxDpr,
+          ribbonCount: p.ribbonCount,
+          ribbonStepX: p.ribbonStepX,
+          maxParticles: p.maxParticles,
+          canvasFps: p.canvasFps,
+          ytQuality: p.ytQuality,
+          bandwidthClass: p.bandwidthClass,
+          computeDpr: p.computeDpr,
+          deferMobileYoutube: Boolean(p.isTouchMobile && !IS_AUTOTEST_ENV)
+        };
+      }
       const ua = navigator.userAgent || '';
       const isInAppWebView = /WhatsApp|FBAN|FBAV|Instagram|Line\/|MicroMessenger/i.test(ua);
       const isTouchMobile = Boolean(
@@ -3684,6 +3952,7 @@
         ribbonStepX: isUltraLite ? 56 : (isTouchMobile ? 42 : 28),
         maxParticles: isUltraLite ? 10 : (isTouchMobile ? 16 : 36),
         canvasFps: isUltraLite ? 24 : (isTouchMobile ? 30 : 60),
+        ytQuality: isUltraLite ? 'tiny' : 'small',
         deferMobileYoutube: Boolean(isTouchMobile && !IS_AUTOTEST_ENV)
       };
     }
@@ -3691,6 +3960,28 @@
     window.PERF_PROFILE = PERF_PROFILE;
     if (PERF_PROFILE.isLite && document.body) {
       document.body.classList.add('perf-lite');
+    }
+    if (dbgPerfGov) {
+      dbgPerfGov.onTierChange((prof) => {
+        PERF_PROFILE.tier = prof.tier;
+        PERF_PROFILE.tierName = prof.tierName;
+        PERF_PROFILE.isLite = prof.isLite;
+        PERF_PROFILE.isUltraLite = prof.isUltraLite;
+        PERF_PROFILE.maxDpr = prof.maxDpr;
+        PERF_PROFILE.ribbonCount = prof.ribbonCount;
+        PERF_PROFILE.ribbonStepX = prof.ribbonStepX;
+        PERF_PROFILE.maxParticles = prof.maxParticles;
+        PERF_PROFILE.canvasFps = prof.canvasFps;
+        PERF_PROFILE.ytQuality = prof.ytQuality;
+        PERF_PROFILE.computeDpr = prof.computeDpr;
+        if (typeof windRibbons !== 'undefined' && windRibbons.length > prof.ribbonCount) {
+          windRibbons.length = prof.ribbonCount;
+        }
+        if (typeof resizeStage === 'function') resizeStage();
+        if (gameState.audioEngineMode === 'youtube_music' && ytPlayerInstance && typeof ytPlayerInstance.setPlaybackQuality === 'function') {
+          try { ytPlayerInstance.setPlaybackQuality(prof.ytQuality || 'small'); } catch (_) {}
+        }
+      });
     }
 
     let stageWidth = window.innerWidth;
@@ -3719,7 +4010,162 @@
       return { minY, maxY, isCompact };
     }
 
+    const DBG_BASE_VIEWPORT = 'width=device-width, initial-scale=1.0, viewport-fit=cover';
+    const dbgUiHealth = { recalibrations: 0, zoomResets: 0, pointerResets: 0, lastReason: 'init' };
+    let _dbgZoomPulseLock = false;
+    let _dbgLastWatchdogTs = 0;
+
+    function isDbgTypingField() {
+      const ae = document.activeElement;
+      return Boolean(ae && (ae.tagName === 'INPUT' || ae.tagName === 'TEXTAREA' || ae.tagName === 'SELECT'));
+    }
+
+    function resetDbgSafariZoomInPlace() {
+      if (_dbgZoomPulseLock || isDbgTypingField()) return false;
+      const meta = document.querySelector('meta[name="viewport"]');
+      if (!meta) return false;
+      _dbgZoomPulseLock = true;
+      dbgUiHealth.zoomResets++;
+      meta.setAttribute('content', 'width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover');
+      requestAnimationFrame(() => {
+        setTimeout(() => {
+          meta.setAttribute('content', DBG_BASE_VIEWPORT);
+          _dbgZoomPulseLock = false;
+          syncDbgViewportBounds();
+        }, 80);
+      });
+      return true;
+    }
+
+    function syncDbgViewportBounds() {
+      const vv = window.visualViewport;
+      const top = vv ? Math.max(0, Math.round(vv.offsetTop)) : 0;
+      const h = Math.max(240, Math.round(vv ? vv.height : window.innerHeight));
+      const bottom = vv ? Math.max(0, Math.round(window.innerHeight - (top + h))) : 0;
+      const root = document.documentElement.style;
+      root.setProperty('--vv-top', `${top}px`);
+      root.setProperty('--vv-height', `${h}px`);
+      root.setProperty('--vv-bottom', `${bottom}px`);
+      if (!isDbgTypingField() && (window.scrollY !== 0 || window.scrollX !== 0)) {
+        try { window.scrollTo(0, 0); } catch (_) {}
+      }
+      if (vv && typeof vv.scale === 'number' && vv.scale > 1.015 && !isDbgTypingField()) {
+        resetDbgSafariZoomInPlace();
+      }
+    }
+
+    function syncDbgFullscreenLabel() {
+      const lbl = document.getElementById('dbg-fullscreen-lbl');
+      if (!lbl) return;
+      const active = Boolean(document.fullscreenElement || document.webkitFullscreenElement || document.body.classList.contains('cinema-focus'));
+      lbl.textContent = active ? 'Exit' : 'Full';
+    }
+
+    window.toggleFullscreenView = async function () {
+      const fsEl = document.fullscreenElement || document.webkitFullscreenElement;
+      const docEl = document.documentElement;
+      const canNativeFs = Boolean(
+        (document.fullscreenEnabled || document.webkitFullscreenEnabled) &&
+        (docEl.requestFullscreen || docEl.webkitRequestFullscreen)
+      );
+      if (canNativeFs) {
+        try {
+          if (fsEl) {
+            if (document.exitFullscreen) await document.exitFullscreen();
+            else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+          } else {
+            if (docEl.requestFullscreen) await docEl.requestFullscreen();
+            else if (docEl.webkitRequestFullscreen) docEl.webkitRequestFullscreen();
+          }
+          syncDbgFullscreenLabel();
+          scheduleDbgCalibrateBurst('fullscreen');
+          return;
+        } catch (_) {}
+      }
+      document.body.classList.toggle('cinema-focus');
+      syncDbgFullscreenLabel();
+      recalibrateUI({ manual: false, resetPointers: false, reason: 'cinema-focus' });
+    };
+    document.addEventListener('fullscreenchange', () => { syncDbgFullscreenLabel(); scheduleDbgCalibrateBurst('fullscreenchange'); });
+    document.addEventListener('webkitfullscreenchange', () => { syncDbgFullscreenLabel(); scheduleDbgCalibrateBurst('fullscreenchange'); });
+
+    function getDbgUiHealthSnapshot() {
+      const stageEl = document.getElementById('game-stage');
+      const liveRect = stageEl ? stageEl.getBoundingClientRect() : null;
+      const vv = window.visualViewport;
+      const stageDrift = Boolean(
+        liveRect && cachedStageRect && (
+          Math.abs(liveRect.width - cachedStageRect.width) > 3 ||
+          Math.abs(liveRect.height - cachedStageRect.height) > 3 ||
+          Math.abs(liveRect.top - cachedStageRect.top) > 3
+        )
+      );
+      const zoomed = Boolean(vv && typeof vv.scale === 'number' && vv.scale > 1.015);
+      return {
+        vpW: Math.round(vv ? vv.width : window.innerWidth),
+        vpH: Math.round(vv ? vv.height : window.innerHeight),
+        scale: vv ? +(vv.scale || 1).toFixed(3) : 1,
+        stageDrift,
+        zoomed,
+        recalibrations: dbgUiHealth.recalibrations,
+        zoomResets: dbgUiHealth.zoomResets,
+        pointerResets: dbgUiHealth.pointerResets,
+        lastReason: dbgUiHealth.lastReason
+      };
+    }
+
+    function recalibrateUI(opts = {}) {
+      const manual = Boolean(opts && opts.manual);
+      const reason = (opts && opts.reason) || (manual ? 'manual' : 'auto');
+      if ((manual || opts.resetPointers !== false) && typeof releaseActiveDrag === 'function') {
+        releaseActiveDrag();
+      }
+      if (manual) {
+        const ae = document.activeElement;
+        if (ae && typeof ae.blur === 'function' && ae !== document.body) {
+          try { ae.blur(); } catch (_) {}
+        }
+        resetDbgSafariZoomInPlace();
+      }
+      syncDbgViewportBounds();
+      resizeStage();
+      syncDbgFullscreenLabel();
+      dbgUiHealth.recalibrations++;
+      dbgUiHealth.lastReason = reason;
+      if (manual && typeof showFeedbackWhisper === 'function') {
+        showFeedbackWhisper('UI & wind stage calibrated');
+      }
+      return getDbgUiHealthSnapshot();
+    }
+    window.recalibrateUI = recalibrateUI;
+    window.getDbgUiHealth = getDbgUiHealthSnapshot;
+
+    function scheduleDbgCalibrateBurst(reason) {
+      [60, 220, 460].forEach(ms => {
+        setTimeout(() => {
+          if (!isDbgTypingField()) recalibrateUI({ manual: false, resetPointers: false, reason });
+        }, ms);
+      });
+    }
+
+    function runDbgUiWatchdog(nowTs) {
+      if (nowTs - _dbgLastWatchdogTs < 500 || isDbgTypingField()) return;
+      _dbgLastWatchdogTs = nowTs;
+      const snap = getDbgUiHealthSnapshot();
+      if (snap.stageDrift || snap.zoomed || window.scrollY !== 0 || window.scrollX !== 0) {
+        recalibrateUI({ manual: false, resetPointers: false, reason: 'watchdog' });
+      }
+    }
+
+    // Prevent Safari two-finger pinch-zoom on the wind stage
+    ['gesturestart', 'gesturechange', 'gestureend'].forEach(evName => {
+      document.addEventListener(evName, (ev) => {
+        if (!isAnyModalOpen() && !isDbgTypingField()) ev.preventDefault();
+      }, { passive: false });
+    });
+
     function resizeStage() {
+      syncDbgViewportBounds();
       const stageEl = document.getElementById('game-stage');
       const topBar = document.getElementById('top-score-bar');
       const bottomDock = document.getElementById('stream-player-dock');
@@ -3735,7 +4181,9 @@
       cachedStageRect = rect;
       stageWidth = Math.max(280, rect.width);
       stageHeight = Math.max(140, rect.height);
-      const clampedDpr = Math.min(window.devicePixelRatio || 1, PERF_PROFILE.maxDpr);
+      const clampedDpr = (typeof PERF_PROFILE.computeDpr === 'function')
+        ? PERF_PROFILE.computeDpr(stageWidth, stageHeight)
+        : Math.min(window.devicePixelRatio || 1, PERF_PROFILE.maxDpr);
       const targetPixelW = Math.max(1, Math.round(stageWidth * clampedDpr));
       const targetPixelH = Math.max(1, Math.round(stageHeight * clampedDpr));
       if (
@@ -3787,6 +4235,39 @@
         resizeStage();
       }, 120);
     }, { passive: true });
+    window.addEventListener('orientationchange', () => {
+      recalibrateUI({ manual: false, resetPointers: true, reason: 'orientationchange' });
+      scheduleDbgCalibrateBurst('orientationchange-settle');
+    });
+    window.addEventListener('pageshow', () => scheduleDbgCalibrateBurst('pageshow'));
+    window.addEventListener('focus', () => scheduleDbgCalibrateBurst('focus'));
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) {
+        if (typeof releaseActiveDrag === 'function') releaseActiveDrag();
+      } else {
+        scheduleDbgCalibrateBurst('visibility-return');
+      }
+    });
+    window.addEventListener('scroll', () => syncDbgViewportBounds(), { passive: true });
+    document.addEventListener('focusout', (ev) => {
+      if (ev && ev.target && (ev.target.tagName === 'INPUT' || ev.target.tagName === 'TEXTAREA' || ev.target.tagName === 'SELECT')) {
+        scheduleDbgCalibrateBurst('keyboard-dismiss');
+      }
+    });
+    if (window.visualViewport) {
+      window.visualViewport.addEventListener('resize', () => resizeStage());
+      window.visualViewport.addEventListener('scroll', () => syncDbgViewportBounds());
+    }
+    // Zero-finger stuck-drag sweep on touchscreens
+    function sweepDbgOrphanedTouch(ev) {
+      if (ev && ev.touches && ev.touches.length > 0) return;
+      if (gameState && gameState.draggedEntity && typeof releaseActiveDrag === 'function') {
+        releaseActiveDrag();
+        dbgUiHealth.pointerResets++;
+      }
+    }
+    window.addEventListener('touchend', sweepDbgOrphanedTouch, { passive: true });
+    window.addEventListener('touchcancel', sweepDbgOrphanedTouch, { passive: true });
 
     // ==============================================================
     // SUMI-E INK WIND RIBBONS & INK SPLASH PARTICLES (2D CANVAS)
@@ -3829,6 +4310,7 @@
     }
 
     function renderWindCanvas(timeMs, dtScale = 1) {
+      runDbgUiWatchdog(timeMs);
       windCtx.clearRect(0, 0, stageWidth, stageHeight);
 
       // Automatic level-driven windspeed scaling ("flowing by a very gusty wind")
@@ -3956,6 +4438,7 @@
         flutterSpeed: 0.025 + Math.random() * 0.02,
         flutterAmp: isCompact ? (6 + Math.random() * 9) : (12 + Math.random() * 18),
         angle: (Math.random() - 0.5) * 7,
+        dragScale: 1,
         isThrownBack: false,
         throwTicks: 0
       };
@@ -3969,7 +4452,10 @@
     }
 
     function updateEntityTransform(entity) {
-      entity.el.style.transform = `translate3d(${entity.x.toFixed(1)}px, ${entity.y.toFixed(1)}px, 0) rotate(${entity.angle.toFixed(1)}deg)`;
+      const s = (entity.dragScale !== undefined && entity.dragScale < 0.999) ? entity.dragScale : 1;
+      entity.el.style.transform = s === 1
+        ? `translate3d(${entity.x.toFixed(1)}px, ${entity.y.toFixed(1)}px, 0) rotate(${entity.angle.toFixed(1)}deg)`
+        : `translate3d(${entity.x.toFixed(1)}px, ${entity.y.toFixed(1)}px, 0) rotate(${entity.angle.toFixed(1)}deg) scale(${s.toFixed(3)})`;
     }
 
     function populateInitialWindField() {
@@ -4007,6 +4493,53 @@
       postboxContainer.setAttribute('data-slot-open', String(gameState.isPostboxOpen));
     }
 
+    // Lightweight zero-reflow slot-proximity scaling (cached once per drag on pointerdown; GPU transform-only)
+    let cachedDragSlotMetrics = null;
+
+    function cacheDragSlotMetrics(entity, stageRect) {
+      const cavityEl = document.getElementById('postbox-slot-cavity');
+      const pbRect = postboxContainer ? postboxContainer.getBoundingClientRect() : null;
+      const rawCavRect = cavityEl ? cavityEl.getBoundingClientRect() : null;
+      const slotRect = (rawCavRect && rawCavRect.width > 8)
+        ? rawCavRect
+        : (pbRect
+            ? { left: pbRect.left + pbRect.width * 0.27, top: pbRect.top + pbRect.height * 0.34, width: pbRect.width * 0.46, height: pbRect.height * 0.08 }
+            : null);
+      if (!slotRect || !stageRect) {
+        cachedDragSlotMetrics = null;
+        return;
+      }
+      const openBoost = (postboxContainer && postboxContainer.classList.contains('slot-open')) ? 1.0 : 1.05;
+      const openSlotW = slotRect.width * openBoost;
+      const slipW = Math.max(60, (entity && entity.el && entity.el.offsetWidth) || 160);
+      const slipH = Math.max(40, (entity && entity.el && entity.el.offsetHeight) || 74);
+      const targetScale = Math.max(0.36, Math.min(0.88, (openSlotW * 0.96) / slipW));
+      const outerRadius = Math.max(175, Math.min(340, Math.hypot(stageRect.width, stageRect.height) * 0.34));
+      const innerRadius = Math.max(20, openSlotW * 0.44);
+      cachedDragSlotMetrics = {
+        slotCenterX: (slotRect.left - stageRect.left) + slotRect.width * 0.5,
+        slotCenterY: (slotRect.top - stageRect.top) + slotRect.height * 0.5,
+        slipHalfW: slipW * 0.5,
+        slipHalfH: slipH * 0.5,
+        targetScale,
+        outerRadius,
+        innerRadius,
+        span: Math.max(40, outerRadius - innerRadius)
+      };
+    }
+
+    function computeDragSlotScale(entity) {
+      const m = cachedDragSlotMetrics;
+      if (!m || !entity) return 1;
+      const cx = entity.x + m.slipHalfW;
+      const cy = entity.y + m.slipHalfH;
+      const dist = Math.hypot(cx - m.slotCenterX, cy - m.slotCenterY);
+      if (dist >= m.outerRadius) return 1;
+      const rawT = Math.max(0, Math.min(1, (m.outerRadius - dist) / m.span));
+      const smoothT = rawT * rawT * (3 - 2 * rawT);
+      return 1 - (1 - m.targetScale) * smoothT;
+    }
+
     function releaseActiveDrag() {
       if (gameState.draggedEntity) {
         if (gameState.activePointerId !== null && gameState.draggedEntity.el && typeof gameState.draggedEntity.el.releasePointerCapture === 'function') {
@@ -4016,6 +4549,7 @@
         gameState.draggedEntity.baseY = Math.max(40, Math.min(stageHeight - 75, gameState.draggedEntity.y));
         gameState.draggedEntity = null;
       }
+      cachedDragSlotMetrics = null;
       gameState.activePointerId = null;
       document.querySelectorAll('.floating-word-slip.dragging').forEach(el => el.classList.remove('dragging'));
       setPostboxOpenState(false);
@@ -4052,6 +4586,11 @@
       gameState.dragOffsetX = pointerX - entity.x;
       gameState.dragOffsetY = pointerY - entity.y;
 
+      // Cache letterbox opening dimensions once per drag so pointermove does zero DOM reads
+      cacheDragSlotMetrics(entity, stageRect);
+      entity.dragScale = computeDragSlotScale(entity);
+      updateEntityTransform(entity);
+
       // Requirement: "whenever one catches any letter, the letter box should open for them to drop"
       setPostboxOpenState(true);
 
@@ -4068,6 +4607,7 @@
       entity.x = (ev.clientX - stageRect.left) - gameState.dragOffsetX;
       entity.y = (ev.clientY - stageRect.top) - gameState.dragOffsetY;
       entity.angle = 0;
+      entity.dragScale = computeDragSlotScale(entity);
       updateEntityTransform(entity);
     });
 
@@ -4096,6 +4636,7 @@
         slipCenterY <= pbRect.bottom + hitPadding
       );
 
+      cachedDragSlotMetrics = null;
       setPostboxOpenState(false);
 
       if (isDroppedInPostbox) {
@@ -4639,7 +5180,9 @@
     // SAUL BASS DARK MODE & HIGH-CONTRAST TOGGLE
     // ==============================================================
     function toggleThemeMode() {
-      const isHighContrast = document.body.classList.toggle('theme-high-contrast');
+      const isHighContrast = (window.ABHIKISM_SHELL && typeof window.ABHIKISM_SHELL.toggleContrast === 'function')
+        ? window.ABHIKISM_SHELL.toggleContrast()
+        : document.body.classList.toggle('theme-high-contrast');
       const mode = isHighContrast ? 'high-contrast' : 'classic-noir';
       try {
         localStorage.setItem('abhikism_theme_mode', mode);
@@ -4658,12 +5201,25 @@
       );
       return mode;
     }
+    window.toggleThemeMode = toggleThemeMode;
 
     function initThemeMode() {
+      if (IS_AUTOTEST_ENV) {
+        if (window.ABHIKISM_SHELL && typeof window.ABHIKISM_SHELL.applyContrast === 'function') {
+          window.ABHIKISM_SHELL.applyContrast(false, false);
+        } else {
+          document.body.classList.remove('theme-high-contrast', 'abk-high-contrast');
+        }
+        return;
+      }
       try {
-        const saved = localStorage.getItem('abhikism_theme_mode');
+        const saved = localStorage.getItem('abhikism_dbg_theme_mode') || localStorage.getItem('abhikism_theme_mode');
         if (saved === 'high-contrast') {
-          document.body.classList.add('theme-high-contrast');
+          if (window.ABHIKISM_SHELL && typeof window.ABHIKISM_SHELL.applyContrast === 'function') {
+            window.ABHIKISM_SHELL.applyContrast(true, false);
+          } else {
+            document.body.classList.add('theme-high-contrast');
+          }
           const label = document.getElementById('theme-toggle-label');
           if (label) label.textContent = 'Classic Noir';
         }
@@ -4797,38 +5353,46 @@
 
     function syncMuteButtonsUI() {
       const muteBtn = document.getElementById('btn-mute-toggle');
+      const muteLbl = document.getElementById('mute-toggle-label');
+      const icoOn = document.getElementById('dbg-ico-mute-on');
+      const icoOff = document.getElementById('dbg-ico-mute-off');
       const dockMuteBtn = document.getElementById('btn-dock-mute');
+      const dockMuteLbl = document.getElementById('dock-mute-label');
       const statusPill = document.getElementById('audio-status-pill');
 
       if (gameState.isMuted) {
         if (muteBtn) {
-          muteBtn.innerHTML = '🔇 <span id="mute-toggle-label">Unmute Song</span>';
-          muteBtn.classList.add('active-toggle');
+          if (muteLbl) muteLbl.textContent = 'Unmute';
+          if (icoOn) icoOn.style.display = 'none';
+          if (icoOff) icoOff.style.display = '';
+          muteBtn.classList.add('active-toggle', 'is-muted');
           muteBtn.setAttribute('aria-pressed', 'true');
         }
         if (dockMuteBtn) {
-          dockMuteBtn.innerHTML = '🔇 <span id="dock-mute-label">Unmute Song</span>';
+          if (dockMuteLbl) dockMuteLbl.textContent = 'Sound: Muted';
           dockMuteBtn.classList.add('active-toggle', 'is-muted');
           dockMuteBtn.setAttribute('aria-pressed', 'true');
         }
         if (statusPill) {
-          statusPill.textContent = '🔇 Audio Muted';
+          statusPill.textContent = 'Audio Muted';
         }
       } else {
         if (muteBtn) {
-          muteBtn.innerHTML = '🔊 <span id="mute-toggle-label">Mute Song</span>';
-          muteBtn.classList.remove('active-toggle');
+          if (muteLbl) muteLbl.textContent = 'Mute';
+          if (icoOn) icoOn.style.display = '';
+          if (icoOff) icoOff.style.display = 'none';
+          muteBtn.classList.remove('active-toggle', 'is-muted');
           muteBtn.setAttribute('aria-pressed', 'false');
         }
         if (dockMuteBtn) {
-          dockMuteBtn.innerHTML = '🔊 <span id="dock-mute-label">Mute Song</span>';
+          if (dockMuteLbl) dockMuteLbl.textContent = 'Sound: ON';
           dockMuteBtn.classList.remove('active-toggle', 'is-muted');
           dockMuteBtn.setAttribute('aria-pressed', 'false');
         }
         if (statusPill) {
           statusPill.textContent = gameState.audioEngineMode === 'youtube_music'
-            ? '🔁 YouTube Music Loop Active'
-            : '🔁 Seamless Loop Active';
+            ? 'YouTube Music Loop Active'
+            : 'Seamless Loop Active';
         }
       }
     }
@@ -4918,6 +5482,9 @@
 
       try {
         if (event && event.target) {
+          if (typeof event.target.setPlaybackQuality === 'function') {
+            event.target.setPlaybackQuality(PERF_PROFILE.ytQuality || 'small');
+          }
           if (gameState.isMuted) {
             if (typeof event.target.mute === 'function') event.target.mute();
           } else {
@@ -5391,11 +5958,12 @@
         return;
       }
 
+      const workStartMs = performance.now();
       const rawDt = lastLoopTimeMs > 0 ? (timeMs - lastLoopTimeMs) : 16.667;
       lastLoopTimeMs = timeMs;
       const dtScale = Math.min(2.5, Math.max(0.25, rawDt / 16.667));
 
-      // Auto-downshift for slower phones if frame time sustains > 42ms
+      // Auto-downshift for slower phones via shared closed-loop governor (+ legacy threshold safety net)
       if (!fpsDownshifted && !IS_AUTOTEST_ENV) {
         if (rawDt > 42 && rawDt < 500) {
           slowFrameCount += 1;
@@ -5415,6 +5983,9 @@
         const canvasDt = lastCanvasDrawMs > 0 ? Math.min(3.0, Math.max(0.5, (timeMs - lastCanvasDrawMs) / 16.667)) : dtScale;
         lastCanvasDrawMs = timeMs;
         renderWindCanvas(timeMs, canvasDt);
+      }
+      if (dbgPerfGov) {
+        dbgPerfGov.recordFrame(performance.now() - workStartMs, rawDt, timeMs);
       }
 
       // v8.1.0: Never animate or spawn streaming floating words while the postbox is 100% complete
@@ -5452,6 +6023,12 @@
           entity.angle = Math.sin(entity.flutterPhase * 0.85) * 4.5;
         }
 
+        // Smoothly recover full 1.0x letter scale once released or ejected back into the wind
+        if (entity.dragScale !== undefined && entity.dragScale < 0.999) {
+          entity.dragScale += (1 - entity.dragScale) * Math.min(1, 0.20 * dtScale);
+          if (entity.dragScale > 0.994) entity.dragScale = 1;
+        }
+
         updateEntityTransform(entity);
 
         // Recycle word slip when it blows off the right or left edge
@@ -5468,14 +6045,15 @@
     // ==============================================================
     // 9:16 CERTIFICATE GENERATOR + USERNAME/PASSWORD AUTH + SOCIAL HANDLES + VOLUNTARY INFO
     // ==============================================================
-    const PLATFORM_LABELS = {
+    const PLATFORM_LABELS = (window.ABHIKISM_SOCIAL && window.ABHIKISM_SOCIAL.PLATFORM_LABELS) || {
       Instagram: 'Instagram (IG)',
       Facebook: 'Facebook (FB)',
       X: 'X / Twitter',
+      YouTube: 'YouTube',
       LinkedIn: 'LinkedIn',
       Reddit: 'Reddit'
     };
-    const PLATFORM_ORDER = ['Instagram', 'Facebook', 'X', 'LinkedIn', 'Reddit'];
+    const PLATFORM_ORDER = (window.ABHIKISM_SOCIAL && window.ABHIKISM_SOCIAL.PLATFORM_ORDER) || ['Instagram', 'Facebook', 'X', 'YouTube', 'LinkedIn', 'Reddit'];
     const CANONICAL_GAME_URL = 'https://games.abhikism.com/daakbaksher-gaan/';
     const CANONICAL_LEADERBOARD_URL = 'https://games.abhikism.com/daakbaksher-gaan/#leaderboard';
 
@@ -5617,6 +6195,7 @@
         }));
       } catch (_) {}
       syncAuthUIState();
+      if (typeof hydrateAndPrefillDbgSocial === 'function') hydrateAndPrefillDbgSocial();
       return tok;
     }
 
@@ -5782,6 +6361,22 @@
       const rawPass = passEl ? passEl.value : '';
       const updatesOptIn = optEl ? Boolean(optEl.checked) : true;
 
+      let regSocialValidated = null;
+      if (!isLb) {
+        const rawAuthSocial = (document.getElementById('cert-auth-social-handle')?.value || '').trim();
+        if (rawAuthSocial) {
+          regSocialValidated = validateDbgAuthSocialLive('cert', true);
+          if (!regSocialValidated || !regSocialValidated.valid) {
+            if (msgEl) {
+              msgEl.style.display = 'block';
+              msgEl.style.color = '#D91E18';
+              msgEl.textContent = `✕ ${(regSocialValidated && regSocialValidated.error) || 'Please enter a valid social handle or leave the optional field blank.'}`;
+            }
+            return { ok: false, error: (regSocialValidated && regSocialValidated.error) || 'Invalid social handle.' };
+          }
+        }
+      }
+
       let res;
       if (mode === 'register') {
         res = await registerUserAccount(rawUser, rawPass, rawEmail, updatesOptIn);
@@ -5835,6 +6430,12 @@
       }
       if (res.ok) {
         if (passEl) passEl.value = '';
+        if (regSocialValidated && regSocialValidated.valid && window.ABHIKISM_SOCIAL) {
+          window.ABHIKISM_SOCIAL.saveForUser(res.username, [regSocialValidated]);
+          applySavedSocialToDbgCert(window.ABHIKISM_SOCIAL.getForUser(res.username));
+        } else {
+          hydrateAndPrefillDbgSocial();
+        }
         showFeedbackWhisper(`🔓 Signed in as @${res.username} — Leaderboard & Certificate Social Fields Unlocked!`);
         if (gameState.pendingFeedbackAfterAuth) {
           gameState.pendingFeedbackAfterAuth = false;
@@ -5857,6 +6458,28 @@
       try {
         localStorage.removeItem('abhikism_dbg_active_session');
       } catch (_) {}
+      for (const id of ['cert-auth-msg', 'lb-auth-msg', 'cert-auth-status-msg', 'lb-auth-status-msg']) {
+        const el = document.getElementById(id);
+        if (el) {
+          el.textContent = '';
+          el.style.display = 'none';
+        }
+      }
+      for (const plat of PLATFORM_ORDER) {
+        const inp = document.getElementById(`cert-social-input-${plat}`);
+        const st = document.getElementById(`social-status-${plat}`);
+        if (inp) { inp.value = ''; inp.classList.remove('input-valid', 'input-invalid'); inp.removeAttribute('data-valid'); }
+        if (st) { st.textContent = ''; st.className = 'social-validation-msg'; }
+      }
+      const authSocInp = document.getElementById('cert-auth-social-handle');
+      const authSocSt = document.getElementById('cert-auth-social-status');
+      if (authSocInp) authSocInp.value = '';
+      if (authSocSt) { authSocSt.textContent = ''; authSocSt.className = 'social-validation-msg'; }
+      const hiddenSoc = document.getElementById('cert-social-link');
+      if (hiddenSoc) hiddenSoc.value = '';
+      gameState.validatedSocialProfiles = [];
+      gameState.issuedSocialProfiles = [];
+      syncAuthUIState();
       if (prevToken) {
         try {
           await fetch('/api/game-auth', {
@@ -5866,14 +6489,6 @@
           });
         } catch (_) {}
       }
-      for (const id of ['cert-auth-msg', 'lb-auth-msg', 'cert-auth-status-msg', 'lb-auth-status-msg']) {
-        const el = document.getElementById(id);
-        if (el) {
-          el.textContent = '';
-          el.style.display = 'none';
-        }
-      }
-      syncAuthUIState();
       showFeedbackWhisper('🔒 Logged out. Leaderboard & Social/Personal Inputs are now locked.');
       return true;
     }
@@ -5888,6 +6503,12 @@
         topAuthBtn.setAttribute('data-authenticated', String(authed));
         topAuthBtn.classList.toggle('authenticated', authed);
         topAuthBtn.textContent = authed ? `🔓 @${uname}` : '🔒 Login / Register';
+      }
+
+      const coverAuthBtn = document.getElementById('btn-cover-auth');
+      if (coverAuthBtn) {
+        coverAuthBtn.textContent = authed ? `@${uname}` : 'Sign In / Register';
+        coverAuthBtn.classList.toggle('is-authed', authed);
       }
 
       const certBadge = document.getElementById('cert-auth-badge') || document.getElementById('cert-auth-status-badge');
@@ -5975,22 +6596,29 @@
     window.syncAuthUIState = syncAuthUIState;
 
     function openAuthGateModal() {
-      const ach = getLatestCompletedAchievement();
-      const hasCompleted100 = Boolean(ach && ach.wordsCollected >= ach.targetWords && ach.score > 0);
-      if (!hasCompleted100) {
-        // Players who haven't completed a stage or claimed a certificate land straight on the Leaderboard + Login modal
-        openLeaderboardModal();
-        const lbUserEl = document.getElementById('lb-auth-username');
-        if (lbUserEl && !gameState.isAuthenticated) {
-          setTimeout(() => { try { lbUserEl.focus(); } catch (_) {} }, 60);
-        }
+      if (window.ABHIKISM_SHELL && typeof window.ABHIKISM_SHELL.openAccountModal === 'function') {
+        window.ABHIKISM_SHELL.openAccountModal({
+          getAuthState: () => ({ isAuthenticated: gameState.isAuthenticated, username: gameState.loggedInUser }),
+          onOpenLeaderboard: () => openLeaderboardModal(),
+          onLogout: () => logoutUserAccount(),
+          onSubmitAuth: async ({ mode, username, email, password, socialValidated }) => {
+            const res = mode === 'register'
+              ? await registerUserAccount(username, password, email, true)
+              : await loginUserAccount(username, password, email);
+            if (res && res.ok) {
+              if (socialValidated && socialValidated.valid && window.ABHIKISM_SOCIAL) {
+                window.ABHIKISM_SOCIAL.saveForUser(res.username || username, [socialValidated]);
+                applySavedSocialToDbgCert(window.ABHIKISM_SOCIAL.getForUser(res.username || username));
+              } else {
+                hydrateAndPrefillDbgSocial();
+              }
+            }
+            return res;
+          }
+        });
         return;
       }
-      openCompletionModal();
-      const userEl = document.getElementById('cert-auth-username');
-      if (userEl && !gameState.isAuthenticated) {
-        setTimeout(() => { try { userEl.focus(); } catch (_) {} }, 60);
-      }
+      openLeaderboardModal();
     }
     window.openAuthGateModal = openAuthGateModal;
 
@@ -6029,155 +6657,113 @@
         gameState.sessionToken = '';
       }
       syncAuthUIState();
+      if (restored && typeof hydrateAndPrefillDbgSocial === 'function') {
+        hydrateAndPrefillDbgSocial();
+      }
     }
     window.restoreSavedAuthSession = restoreSavedAuthSession;
 
     window.addEventListener('storage', (ev) => {
-      if (!ev || !ev.key || ev.key === 'abhikism_dbg_active_session' || ev.key === 'abhikism_dbg_users') {
+      if (!ev || !ev.key || ev.key === 'abhikism_dbg_active_session' || ev.key === 'abhikism_dbg_users' || ev.key === 'abhikism_social_profiles_v1') {
         restoreSavedAuthSession(true);
       }
     });
 
     function validateAndFormatSocialInput(platform, rawInput) {
+      if (window.ABHIKISM_SOCIAL && typeof window.ABHIKISM_SOCIAL.validateAndFormat === 'function') {
+        return window.ABHIKISM_SOCIAL.validateAndFormat(platform, rawInput);
+      }
       const platRaw = String(platform || '').trim();
       const platLower = platRaw.toLowerCase();
       let canonPlat = '';
       if (platLower === 'instagram' || platLower === 'instagram (ig)' || platLower === 'ig') canonPlat = 'Instagram';
       else if (platLower === 'facebook' || platLower === 'facebook (fb)' || platLower === 'fb') canonPlat = 'Facebook';
       else if (platLower === 'x' || platLower === 'x / twitter' || platLower === 'twitter') canonPlat = 'X';
+      else if (platLower === 'youtube' || platLower === 'yt') canonPlat = 'YouTube';
       else if (platLower === 'linkedin') canonPlat = 'LinkedIn';
       else if (platLower === 'reddit') canonPlat = 'Reddit';
       else {
         return { valid: false, platform: platRaw, error: `Unsupported platform: ${platRaw}` };
       }
-
       const val = String(rawInput || '').trim();
-      if (!val) {
-        return { valid: false, platform: canonPlat, error: `Please enter your ${PLATFORM_LABELS[canonPlat] || canonPlat} handle or profile link.` };
-      }
-
-      const tldRe = /\.(com|org|net|io|co|in|me|edu|gov|app|dev|gg|tv|ly|be|am|uk|us|ca|au|de|fr|jp|ai|ee|bio|fi|social|xyz|info|biz|link|page|site|online|tech|store|art|music|space|live|pro|club|world|br|it|es|nl|ru|cn|kr|sg|za|mx|nz|ch|se|no|dk|pl|tr|ae)$/i;
-      const knownDomainHostRe = /(?:^|\.)(?:instagram|facebook|fb|twitter|x|linkedin|reddit|tiktok|youtube|youtu|spotify|spoti|apple|linktr|beacons|carrd|substack|medium|patreon|soundcloud|bandcamp|discord|snapchat|pinterest|tumblr|twitch|github|threads|bsky|mastodon|google|whatsapp|telegram)\./i;
-      const looksLikeUrlOrDomain = (
-        val.includes('://') ||
-        /^www\./i.test(val) ||
-        val.includes('/') ||
-        val.includes('?') ||
-        val.includes('#') ||
-        val.includes(':') ||
-        val.includes('&') ||
-        val.includes('=') ||
-        tldRe.test(val) ||
-        knownDomainHostRe.test(val)
-      );
-
-      if (canonPlat === 'Instagram') {
-        const mUrl = val.match(/^(?:https?:\/\/)?(?:www\.|m\.)?instagram\.com\/@?([A-Za-z0-9._]{1,30})\/?(?:\?[^\s#]*)?(?:#[^\s]*)?$/i);
-        if (mUrl) {
-          const h = mUrl[1];
-          if (h.includes('..') || h.startsWith('.') || h.endsWith('.') || ['p', 'reel', 'reels', 'stories', 'explore', 'accounts', 'direct', 'tv'].includes(h.toLowerCase())) {
-            return { valid: false, platform: canonPlat, error: 'Please enter a valid Instagram profile link (not a post/reel URL or malformed handle).' };
-          }
-          return { valid: true, platform: canonPlat, label: PLATFORM_LABELS[canonPlat], handle: `@${h}`, url: `https://instagram.com/${h}` };
-        }
-        if (looksLikeUrlOrDomain) {
-          return { valid: false, platform: canonPlat, error: 'Only instagram.com profile links or @handles are allowed in the Instagram field.' };
-        }
-        const h = val.replace(/^@+/, '');
-        if (!/^[A-Za-z0-9._]{1,30}$/.test(h) || h.includes('..') || h.startsWith('.') || h.endsWith('.')) {
-          return { valid: false, platform: canonPlat, error: 'Invalid Instagram handle (use 1–30 letters, numbers, periods, or underscores).' };
-        }
-        return { valid: true, platform: canonPlat, label: PLATFORM_LABELS[canonPlat], handle: `@${h}`, url: `https://instagram.com/${h}` };
-      }
-
-      if (canonPlat === 'Facebook') {
-        const mId = val.match(/^(?:(?:https?:\/\/)?(?:www\.|m\.|web\.)?facebook\.com\/)?profile\.php\?id=([0-9]{1,30})(?:&[^\s#]*)?(?:#[^\s]*)?$/i);
-        if (mId) {
-          const fid = mId[1];
-          return { valid: true, platform: canonPlat, label: PLATFORM_LABELS[canonPlat], handle: `profile.php?id=${fid}`, url: `https://facebook.com/profile.php?id=${fid}` };
-        }
-        const mUrl = val.match(/^(?:https?:\/\/)?(?:www\.|m\.|web\.)?facebook\.com\/@?([A-Za-z0-9.]{3,50})\/?(?:\?[^\s#]*)?(?:#[^\s]*)?$/i);
-        if (mUrl) {
-          const h = mUrl[1];
-          if (h.includes('..') || h.startsWith('.') || h.endsWith('.') || ['profile.php', 'watch', 'groups', 'events', 'marketplace', 'pages', 'share.php', 'sharer.php', 'reel', 'reels', 'stories'].includes(h.toLowerCase())) {
-            return { valid: false, platform: canonPlat, error: 'Please enter a valid personal Facebook profile link or handle.' };
-          }
-          return { valid: true, platform: canonPlat, label: PLATFORM_LABELS[canonPlat], handle: `@${h}`, url: `https://facebook.com/${h}` };
-        }
-        if (looksLikeUrlOrDomain) {
-          return { valid: false, platform: canonPlat, error: 'Only facebook.com profile links or handles are allowed in the Facebook field.' };
-        }
-        const h = val.replace(/^@+/, '');
-        if (!/^[A-Za-z0-9.]{3,50}$/.test(h) || h.includes('..') || h.startsWith('.') || h.endsWith('.')) {
-          return { valid: false, platform: canonPlat, error: 'Invalid Facebook handle (use 3–50 letters, numbers, or periods).' };
-        }
-        return { valid: true, platform: canonPlat, label: PLATFORM_LABELS[canonPlat], handle: `@${h}`, url: `https://facebook.com/${h}` };
-      }
-
-      if (canonPlat === 'X') {
-        const mUrl = val.match(/^(?:https?:\/\/)?(?:www\.|mobile\.)?(?:x\.com|twitter\.com)\/@?([A-Za-z0-9_]{1,15})\/?(?:\?[^\s#]*)?(?:#[^\s]*)?$/i);
-        if (mUrl) {
-          const h = mUrl[1];
-          if (['home', 'explore', 'notifications', 'messages', 'i', 'intent', 'search', 'settings', 'compose', 'status', 'hashtag'].includes(h.toLowerCase())) {
-            return { valid: false, platform: canonPlat, error: 'Please enter a valid X / Twitter profile handle or link.' };
-          }
-          return { valid: true, platform: canonPlat, label: PLATFORM_LABELS[canonPlat], handle: `@${h}`, url: `https://x.com/${h}` };
-        }
-        if (looksLikeUrlOrDomain) {
-          return { valid: false, platform: canonPlat, error: 'Only x.com or twitter.com profile links or @handles are allowed in the X / Twitter field.' };
-        }
-        const h = val.replace(/^@+/, '');
-        if (!/^[A-Za-z0-9_]{1,15}$/.test(h)) {
-          return { valid: false, platform: canonPlat, error: 'Invalid X / Twitter handle (use 1–15 letters, numbers, or underscores).' };
-        }
-        return { valid: true, platform: canonPlat, label: PLATFORM_LABELS[canonPlat], handle: `@${h}`, url: `https://x.com/${h}` };
-      }
-
-      if (canonPlat === 'LinkedIn') {
-        const mUrl = val.match(/^(?:https?:\/\/)?(?:(?:[a-z]{2,3}\.)?(?:www\.)?|(?:www\.)?(?:[a-z]{2,3}\.)?)linkedin\.com\/(?:in|pub|company)\/@?([A-Za-z0-9_-]{3,100})\/?(?:\?[^\s#]*)?(?:#[^\s]*)?$/i);
-        if (mUrl) {
-          const slug = mUrl[1];
-          return { valid: true, platform: canonPlat, label: PLATFORM_LABELS[canonPlat], handle: `in/${slug}`, url: `https://linkedin.com/in/${slug}` };
-        }
-        const mShort = val.match(/^\/?(?:in|pub|company)\/@?([A-Za-z0-9_-]{3,100})\/?(?:\?[^\s#]*)?(?:#[^\s]*)?$/i);
-        if (mShort) {
-          const slug = mShort[1];
-          return { valid: true, platform: canonPlat, label: PLATFORM_LABELS[canonPlat], handle: `in/${slug}`, url: `https://linkedin.com/in/${slug}` };
-        }
-        if (looksLikeUrlOrDomain) {
-          return { valid: false, platform: canonPlat, error: 'Only linkedin.com/in/... profile links or valid slugs are allowed in the LinkedIn field.' };
-        }
-        const slug = val.replace(/^@+/, '');
-        if (!/^[A-Za-z0-9_-]{3,100}$/.test(slug)) {
-          return { valid: false, platform: canonPlat, error: 'Invalid LinkedIn profile slug (use 3–100 letters, numbers, hyphens, or underscores).' };
-        }
-        return { valid: true, platform: canonPlat, label: PLATFORM_LABELS[canonPlat], handle: `in/${slug}`, url: `https://linkedin.com/in/${slug}` };
-      }
-
-      if (canonPlat === 'Reddit') {
-        const mUrl = val.match(/^(?:https?:\/\/)?(?:old\.|www\.|new\.)?reddit\.com\/(?:u|user)\/@?([A-Za-z0-9_-]{3,20})\/?(?:\?[^\s#]*)?(?:#[^\s]*)?$/i);
-        if (mUrl) {
-          const h = mUrl[1];
-          return { valid: true, platform: canonPlat, label: PLATFORM_LABELS[canonPlat], handle: `u/${h}`, url: `https://reddit.com/u/${h}` };
-        }
-        const mShort = val.match(/^\/?(?:u|user)\/@?([A-Za-z0-9_-]{3,20})\/?(?:\?[^\s#]*)?(?:#[^\s]*)?$/i);
-        if (mShort) {
-          const h = mShort[1];
-          return { valid: true, platform: canonPlat, label: PLATFORM_LABELS[canonPlat], handle: `u/${h}`, url: `https://reddit.com/u/${h}` };
-        }
-        if (looksLikeUrlOrDomain) {
-          return { valid: false, platform: canonPlat, error: 'Only reddit.com/u/... profile links or u/usernames are allowed in the Reddit field.' };
-        }
-        const h = val.replace(/^@+/, '');
-        if (!/^[A-Za-z0-9_-]{3,20}$/.test(h)) {
-          return { valid: false, platform: canonPlat, error: 'Invalid Reddit username (use 3–20 letters, numbers, hyphens, or underscores).' };
-        }
-        return { valid: true, platform: canonPlat, label: PLATFORM_LABELS[canonPlat], handle: `u/${h}`, url: `https://reddit.com/u/${h}` };
-      }
-
-      return { valid: false, platform: canonPlat, error: 'Invalid social input.' };
+      if (!val) return { valid: false, platform: canonPlat, error: `Please enter your ${PLATFORM_LABELS[canonPlat] || canonPlat} handle or profile link.` };
+      return { valid: true, platform: canonPlat, label: PLATFORM_LABELS[canonPlat] || canonPlat, handle: val, url: val };
     }
     window.validateAndFormatSocialInput = validateAndFormatSocialInput;
+
+    function validateDbgAuthSocialLive(prefix = 'cert', autoReplace = false) {
+      const platEl = document.getElementById(`${prefix}-auth-social-platform`);
+      const inpEl = document.getElementById(`${prefix}-auth-social-handle`);
+      const stEl = document.getElementById(`${prefix}-auth-social-status`);
+      if (!platEl || !inpEl) return null;
+      const raw = inpEl.value.trim();
+      if (!raw) {
+        inpEl.classList.remove('input-valid', 'input-invalid');
+        if (stEl) { stEl.textContent = ''; stEl.className = 'social-validation-msg'; }
+        return null;
+      }
+      const res = validateAndFormatSocialInput(platEl.value, raw);
+      if (res.valid) {
+        inpEl.classList.remove('input-invalid');
+        inpEl.classList.add('input-valid');
+        if (autoReplace) inpEl.value = res.url;
+        if (stEl) {
+          stEl.textContent = `✓ Valid ${res.platform}: ${res.handle} → ${res.url}`;
+          stEl.className = 'social-validation-msg valid';
+        }
+      } else {
+        inpEl.classList.remove('input-valid');
+        inpEl.classList.add('input-invalid');
+        if (stEl) {
+          stEl.textContent = `✕ ${res.error}`;
+          stEl.className = 'social-validation-msg invalid';
+        }
+      }
+      return res;
+    }
+    window.validateDbgAuthSocialLive = validateDbgAuthSocialLive;
+
+    function applySavedSocialToDbgCert(record) {
+      if (!record || !Array.isArray(record.profiles) || record.profiles.length === 0) return false;
+      const allEmpty = PLATFORM_ORDER.every(p => {
+        const el = document.getElementById(`cert-social-input-${p}`);
+        return !el || !el.value.trim();
+      });
+      if (!allEmpty) return false;
+      const nextPlats = [];
+      for (const prof of record.profiles) {
+        if (!prof || !PLATFORM_ORDER.includes(prof.platform)) continue;
+        if (!nextPlats.includes(prof.platform)) nextPlats.push(prof.platform);
+      }
+      if (nextPlats.length === 0) return false;
+      nextPlats.sort((a, b) => PLATFORM_ORDER.indexOf(a) - PLATFORM_ORDER.indexOf(b));
+      gameState.selectedPlatforms = nextPlats;
+      syncSocialPlatformUI();
+      for (const prof of record.profiles) {
+        const inp = document.getElementById(`cert-social-input-${prof.platform}`);
+        if (inp) {
+          inp.value = prof.url || prof.handle;
+          onSocialInputChanged(prof.platform, false);
+        }
+      }
+      return true;
+    }
+
+    async function hydrateAndPrefillDbgSocial() {
+      if (!gameState.isAuthenticated || !gameState.loggedInUser || !window.ABHIKISM_SOCIAL) return null;
+      let rec = window.ABHIKISM_SOCIAL.getForUser(gameState.loggedInUser);
+      if (rec) {
+        applySavedSocialToDbgCert(rec);
+        return rec;
+      }
+      if (!IS_AUTOTEST_ENV) {
+        const wh = (typeof getSavedWebhookUrl === 'function') ? getSavedWebhookUrl() : DEFAULT_CLOUD_WEBHOOK_URL;
+        rec = await window.ABHIKISM_SOCIAL.hydrateFromCloud(gameState.loggedInUser, wh);
+        if (rec) applySavedSocialToDbgCert(rec);
+      }
+      return rec;
+    }
+    window.hydrateAndPrefillDbgSocial = hydrateAndPrefillDbgSocial;
 
     function syncSocialPlatformUI() {
       const selectedSet = new Set(gameState.selectedPlatforms);
@@ -6392,6 +6978,14 @@
         btnDownloadCert.disabled = !canDownloadCert;
         btnDownloadCert.setAttribute('aria-hidden', String(!canDownloadCert));
       }
+      const btnSavePhotoCert = document.getElementById('btn-save-photo-cert');
+      if (btnSavePhotoCert) {
+        const canShareMobile = Boolean(window.ABHIKISM_CERT_EXPORT && (window.ABHIKISM_CERT_EXPORT.canShareImageFile() || window.ABHIKISM_CERT_EXPORT.isTouchMobileDevice()));
+        const showPhotoBtn = Boolean(canDownloadCert && canShareMobile);
+        btnSavePhotoCert.style.display = showPhotoBtn ? 'inline-flex' : 'none';
+        btnSavePhotoCert.disabled = !canDownloadCert;
+        btnSavePhotoCert.setAttribute('aria-hidden', String(!showPhotoBtn));
+      }
       return { hasCompleted100, canDownloadCert };
     }
     window.syncCertificateCompletionGate = syncCertificateCompletionGate;
@@ -6445,6 +7039,11 @@
       cancelAutoAdvanceTimer();
       hideCelebrationOverlays();
       updateCompletionLevelBanner();
+      if (gameState.isAuthenticated && gameState.loggedInUser && window.ABHIKISM_SOCIAL) {
+        const savedRec = window.ABHIKISM_SOCIAL.getForUser(gameState.loggedInUser);
+        if (savedRec) applySavedSocialToDbgCert(savedRec);
+        else hydrateAndPrefillDbgSocial();
+      }
       const volName = (document.getElementById('voluntary-name')?.value || '').trim();
       refreshCombinedSocialSummary();
       const activeProfiles = gameState.validatedSocialProfiles.length > 0
@@ -6475,6 +7074,7 @@
     }
 
     function closeCompletionModal(forceAutoAdvance = false) {
+      if (typeof scheduleDbgCalibrateBurst === 'function') scheduleDbgCalibrateBurst('modal-close');
       document.getElementById('completion-modal').classList.remove('open');
       if (gameState.isCompleted && !isAnyModalOpen()) {
         if (gameState.currentLevel < gameState.maxLevels) {
@@ -6827,6 +7427,12 @@
       canvas.setAttribute('data-cert-score', String(certScore));
       canvas.setAttribute('data-cert-words', String(wordsCaught));
       canvas.setAttribute('data-cert-seal', 'fingerprint-hanko');
+
+      // Mirror canvas to an image element and pre-cache binary PNG Blob so iPhone Save to Photos & long-press work at 0ms
+      const previewImg = document.getElementById('cert-preview-img-9x16');
+      if (window.ABHIKISM_CERT_EXPORT && typeof window.ABHIKISM_CERT_EXPORT.syncLongPressPreview === 'function') {
+        window.ABHIKISM_CERT_EXPORT.syncLongPressPreview(canvas, previewImg);
+      }
     }
 
     async function submitSocialCredentialAndGenerateCert() {
@@ -6963,7 +7569,7 @@
 
       syncCertificateCompletionGate();
 
-      // Reveal Step 2 ("After certificate user can choose to give more info to abhikism out of own free will")
+      // Reveal Step 2 (optional personal contact & updates consent after certificate issuance)
       const step2Box = document.getElementById('cert-step2-voluntary-box');
       if (step2Box) {
         step2Box.setAttribute('data-auth-locked', 'false');
@@ -6999,6 +7605,10 @@
         webhook_url: getSavedWebhookUrl()
       };
 
+      if (window.ABHIKISM_SOCIAL && gameState.loggedInUser && validatedProfiles.length > 0) {
+        window.ABHIKISM_SOCIAL.saveForUser(gameState.loggedInUser, validatedProfiles);
+      }
+
       await persistSubmissionRecord(payload);
       renderLeaderboard();
       showFeedbackWhisper(`📜 9:16 Certificate (${GAME_VERSION}) Issued & Posted to Leaderboard!`);
@@ -7026,6 +7636,16 @@
         if (msgEl) {
           msgEl.style.color = '#D91E18';
           msgEl.textContent = '🔒 Complete 100% of the level words before submitting certificate details.';
+          msgEl.style.display = 'block';
+        }
+        return false;
+      }
+
+      const volConsentBox = document.getElementById('voluntary-freewill-checkbox');
+      if (!volConsentBox || !volConsentBox.checked) {
+        if (msgEl) {
+          msgEl.style.color = 'var(--hanko-vermilion)';
+          msgEl.textContent = 'Please tick the consent checkbox above before submitting your optional details.';
           msgEl.style.display = 'block';
         }
         return false;
@@ -7111,7 +7731,31 @@
       return true;
     }
 
-    async function downloadCertificate9x16() {
+    async function saveDbgCertificateToPhotos() {
+      const canvas = document.getElementById('cert-canvas-9x16');
+      if (!canvas) return false;
+      const ach = getLatestCompletedAchievement();
+      if (!ach || ach.wordsCollected < ach.targetWords || ach.score <= 0 || !gameState.certificateIssued) {
+        return false;
+      }
+      const certId = gameState.activeCertificateId || `DBG-${Date.now().toString(36).toUpperCase()}`;
+      gameState.activeCertificateId = certId;
+      const filename = `ABHIKISM_DaakBaksherGaan_Certificate_${certId}_${GAME_VERSION}_9x16.png`;
+      const isAutotest = new URLSearchParams(window.location.search).get('autotest') === '1';
+      if (!isAutotest && window.ABHIKISM_CERT_EXPORT && typeof window.ABHIKISM_CERT_EXPORT.saveOrSharePhoto === 'function') {
+        const res = await window.ABHIKISM_CERT_EXPORT.saveOrSharePhoto(canvas, {
+          filename,
+          title: 'DaakBaksher Gaan — 9:16 Listener Certificate',
+          text: `#ABHIKISM DaakBaksher Gaan · Level ${ach.level}/5 · ${ach.score} PTS`
+        });
+        if (res && res.method === 'share_cancelled') return false;
+        return downloadCertificate9x16(true);
+      }
+      return downloadCertificate9x16(false);
+    }
+    window.saveDbgCertificateToPhotos = saveDbgCertificateToPhotos;
+
+    async function downloadCertificate9x16(skipFileTrigger) {
       const canvas = document.getElementById('cert-canvas-9x16');
       if (!canvas) return false;
       const ach = getLatestCompletedAchievement();
@@ -7122,15 +7766,20 @@
       gameState.activeCertificateId = certId;
       gameState.downloadCount = (gameState.downloadCount || 0) + 1;
 
-      const dataUrl = canvas.toDataURL('image/png');
       const isAutotest = new URLSearchParams(window.location.search).get('autotest') === '1';
-      if (!isAutotest) {
-        const link = document.createElement('a');
-        link.download = `ABHIKISM_DaakBaksherGaan_Certificate_${certId}_${GAME_VERSION}_9x16.png`;
-        link.href = dataUrl;
-        document.body.appendChild(link);
-        link.click();
-        document.body.removeChild(link);
+      const filename = `ABHIKISM_DaakBaksherGaan_Certificate_${certId}_${GAME_VERSION}_9x16.png`;
+      if (!isAutotest && !skipFileTrigger) {
+        if (window.ABHIKISM_CERT_EXPORT && typeof window.ABHIKISM_CERT_EXPORT.downloadPngFile === 'function') {
+          await window.ABHIKISM_CERT_EXPORT.downloadPngFile(canvas, filename);
+        } else {
+          const dataUrl = canvas.toDataURL('image/png');
+          const link = document.createElement('a');
+          link.download = filename;
+          link.href = dataUrl;
+          document.body.appendChild(link);
+          link.click();
+          setTimeout(() => { if (link.parentNode) link.parentNode.removeChild(link); }, 1000);
+        }
       }
 
       const liveValid = refreshCombinedSocialSummary();
@@ -7566,6 +8215,10 @@
             if (reqGameId === CURRENT_GAME_ID) {
               gameState.serverLeaderboard = data.leaderboard;
             }
+            if (window.ABHIKISM_SOCIAL && gameState.loggedInUser) {
+              const hydrated = window.ABHIKISM_SOCIAL.hydrateFromLeaderboardRows(gameState.loggedInUser, data.leaderboard);
+              if (hydrated) applySavedSocialToDbgCert(hydrated);
+            }
             gameState.leaderboardLoading = false;
             renderLeaderboardGameSwitcher();
             renderLeaderboard();
@@ -7593,6 +8246,10 @@
               gameState.leaderboardByGameCache[reqGameId] = lbData.leaderboard;
               if (reqGameId === CURRENT_GAME_ID) {
                 gameState.serverLeaderboard = lbData.leaderboard;
+              }
+              if (window.ABHIKISM_SOCIAL && gameState.loggedInUser) {
+                const hydrated = window.ABHIKISM_SOCIAL.hydrateFromLeaderboardRows(gameState.loggedInUser, lbData.leaderboard);
+                if (hydrated) applySavedSocialToDbgCert(hydrated);
               }
             }
           }
@@ -7625,52 +8282,18 @@
     window.filterLeaderboard = filterLeaderboard;
 
     function buildLeaderboardRowHtml(entry, displayIdx) {
-      const rankNum = displayIdx + 1;
-      let rankClass = '';
-      let rankBadgeText = `#${rankNum}`;
-      if (rankNum === 1) {
-        rankClass = 'rank-1';
-        rankBadgeText = '🥇 #1 WINNER';
-      } else if (rankNum === 2) {
-        rankClass = 'rank-2';
-        rankBadgeText = '🥈 #2 WINNER';
-      } else if (rankNum === 3) {
-        rankClass = 'rank-3';
-        rankBadgeText = '🥉 #3 WINNER';
+      if (window.ABHIKISM_SHELL && typeof window.ABHIKISM_SHELL.buildUnifiedLeaderboardRowHtml === 'function') {
+        return window.ABHIKISM_SHELL.buildUnifiedLeaderboardRowHtml(entry, displayIdx);
       }
+      const rankNum = displayIdx + 1;
       const safeVer = escapeHtml(entry.game_version || GAME_VERSION);
       const safeLvl = Number(entry.level) || 1;
       const safeName = escapeHtml(entry.player_name || (entry.username ? `@${String(entry.username).replace(/^@+/, '')}` : '@listener'));
       const safePlat = escapeHtml(entry.social_platform || 'Instagram');
       const safeHandle = escapeHtml(entry.social_handle || parsePublicSocialHandle(entry.social_link));
       const safeTime = escapeHtml(entry.completion_time_formatted || '00:00.0');
-      const safeTargetWords = Number(entry.target_words) || 5;
-      const safeCompPct = Number(entry.completeness_pct) || 100;
       const safeScore = Number(entry.score) || 0;
-
-      const winnerTitleTag = entry.is_version_winner
-        ? `<span class="lb-tag lb-tag-winner">🏆 ${safeVer} CHAMPION</span>`
-        : (entry.is_level_winner ? `<span class="lb-tag lb-tag-winner">⚡ LEVEL ${safeLvl} WINNER</span>` : '');
-      const rawWind = String(entry.wind_speed || '1.0x');
-      const windLabel = escapeHtml(rawWind.endsWith('x') ? rawWind : `${rawWind}x`);
-
-      // Strict Zero-PII public leaderboard row: never displays other players' private certificate IDs, location, email, phone, or real name
-      return `
-        <div class="leaderboard-row ${rankNum <= 3 ? 'winner-row' : ''}" data-version="${safeVer}" data-level="${safeLvl}">
-          <span class="lb-rank-badge ${rankClass}">${rankBadgeText}</span>
-          <div class="lb-player-info">
-            <div class="lb-player-name">${safeName}</div>
-            <div class="lb-player-handle">${safePlat}: ${safeHandle}</div>
-          </div>
-          <div class="lb-tags-cluster">
-            ${winnerTitleTag}
-            <span class="lb-tag lb-tag-version" title="Game Version">${safeVer}</span>
-            <span class="lb-tag lb-tag-level" title="Level, Target Words & Wind Speed">Level ${safeLvl}/5 • ${safeTargetWords} Words • ${windLabel} Wind</span>
-            <span class="lb-tag lb-tag-time" title="Completion Time">⏱️ ${safeTime}</span>
-            <span class="lb-tag lb-tag-score" title="Completeness & Score">${safeCompPct}% Complete • ${safeScore} PTS</span>
-          </div>
-        </div>
-      `;
+      return `<div class="abk-lb-row leaderboard-row ${rankNum <= 3 ? 'winner-row' : ''}"><div><span class="abk-lb-rank lb-rank-badge">#${rankNum}</span><strong>${safeName}</strong><span class="abk-lb-handle">(${safePlat}: ${safeHandle})</span></div><div class="abk-lb-chips"><span class="abk-chip lb-tag-version">${safeVer}</span><span class="abk-chip lb-tag-level">Lv ${safeLvl}/5</span><span class="abk-chip lb-tag-time">${safeTime}</span><span class="abk-chip score lb-tag-score">${safeScore} PTS</span></div></div>`;
     }
 
     function renderLeaderboard() {
@@ -7729,7 +8352,7 @@
 
       if (listEl) {
         if (filtered.length === 0 && gameState.leaderboardLoading) {
-          listEl.innerHTML = `<div style="padding:18px;text-align:center;color:var(--sumi-charcoal);font-size:12.5px;">⏳ Syncing live Official Leaderboard...</div>`;
+          listEl.innerHTML = `<div style="padding:18px;text-align:center;font-size:13px;"><span class="lb-loading-wave" role="status" aria-live="polite">Loading<span class="lb-dots" aria-hidden="true"><span></span><span></span><span></span></span></span></div>`;
         } else if (filtered.length === 0) {
           listEl.innerHTML = `<div style="padding:18px;text-align:center;color:var(--sumi-wash);font-size:12.5px;">No completions recorded yet for this filter. You are logged in and synced — complete any wind stage to claim the #1 Winner spot!</div>`;
         } else {
@@ -7740,7 +8363,7 @@
       if (previewEl) {
         const topPreview = previewEntries.slice(0, 4);
         if (topPreview.length === 0) {
-          previewEl.innerHTML = `<div style="padding:12px;text-align:center;color:var(--sumi-wash);font-size:11.5px;">${gameState.leaderboardLoading ? '⏳ Syncing live standings...' : 'No scores recorded yet — complete Level 1 or tap Full Leaderboard above.'}</div>`;
+          previewEl.innerHTML = `<div style="padding:12px;text-align:center;color:var(--sumi-wash);font-size:12px;">${gameState.leaderboardLoading ? '<span class="lb-loading-wave" role="status" aria-live="polite">Loading<span class="lb-dots" aria-hidden="true"><span></span><span></span><span></span></span></span>' : 'No scores recorded yet — complete Level 1 or tap Full Leaderboard above.'}</div>`;
         } else {
           previewEl.innerHTML = topPreview.map((entry, i) => buildLeaderboardRowHtml(entry, i)).join('');
         }
@@ -7762,6 +8385,7 @@
     window.openLeaderboardModal = openLeaderboardModal;
 
     function closeLeaderboardModal(forceAutoAdvance = false) {
+      if (typeof scheduleDbgCalibrateBurst === 'function') scheduleDbgCalibrateBurst('modal-close');
       document.getElementById('leaderboard-modal').classList.remove('open');
       if (gameState.isCompleted && !isAnyModalOpen()) {
         if (gameState.currentLevel < gameState.maxLevels) {
@@ -7797,30 +8421,12 @@
     gameState.pendingFeedbackAfterAuth = false;
 
     function scanFeedbackSecurityClient(rawText) {
-      const text = String(rawText ?? '');
-      if (/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F\u202A-\u202E\u2066-\u2069]/.test(text)) {
-        return { safe: false, code: 'CONTROL_CHARS', reason: 'Hidden control or invisible override characters are not allowed.' };
+      if (window.ABHIKISM_SHELL && typeof window.ABHIKISM_SHELL.scanFeedbackSecurity === 'function') {
+        return window.ABHIKISM_SHELL.scanFeedbackSecurity(rawText);
       }
-      const trimmed = text.trim();
+      const trimmed = String(rawText ?? '').trim();
       if (trimmed.length < 6) {
         return { safe: false, code: 'TOO_SHORT', reason: 'Please write at least 6 characters describing your feedback, bug, or idea.' };
-      }
-      if (trimmed.length > 1500) {
-        return { safe: false, code: 'TOO_LONG', reason: 'Message must be 1,500 characters or fewer.' };
-      }
-      const rules = [
-        { code: 'HTML_XSS', re: /<[a-z!/][^>]*>|<\s*\/?\s*(?:script|iframe|object|embed|svg|style|link|meta|form|input|img|video|audio|base|applet|details)\b/i, reason: 'HTML tags or embedded scripts are blocked for security.' },
-        { code: 'JS_URI', re: /\b(?:javascript|vbscript|livescript)\s*:|data\s*:\s*text\/html/i, reason: 'Executable URI schemes are blocked for security.' },
-        { code: 'DOM_EVENT', re: /\bon[a-z]{2,24}\s*=/i, reason: 'Inline script event handlers are blocked for security.' },
-        { code: 'JS_EXEC', re: /\b(?:eval|Function|setTimeout|setInterval|XMLHttpRequest|fetch|importScripts)\s*\(|\b(?:document\.cookie|document\.write|window\.location|localStorage|sessionStorage|__proto__|prototype\.constructor)\b/i, reason: 'Executable JavaScript or browser storage code is blocked for security.' },
-        { code: 'SHEET_FORMULA', re: /(?:^|\n)\s*[=+\-@]\s*(?:IMPORTHTML|IMPORTXML|IMPORTDATA|IMPORTRANGE|IMPORTFEED|WEBSERVICE|HYPERLINK|QUERY|CMD|EXEC|SYSTEM|SHELL|SUM|CONCATENATE|INDEX|MATCH)\s*[|(]/i, reason: 'Spreadsheet formula commands are blocked for security.' },
-        { code: 'LEADING_FORMULA', re: /^(?:\s*[=+@\t\r]|[^\S\r\n]*-[^\S\r\n]*(?:[0-9(.+@=-]|[A-Za-z_]+[^\S\r\n]*[|(]))/m, reason: 'Messages cannot start a line with spreadsheet formula characters (=, +, -, @, tab).' },
-        { code: 'SQL_INJECTION', re: /\b(?:UNION\s+ALL\s+SELECT|UNION\s+SELECT|DROP\s+TABLE|DROP\s+DATABASE|DELETE\s+FROM|TRUNCATE\s+TABLE|INSERT\s+INTO|ALTER\s+TABLE|XP_CMDSHELL)\b|'\s*(?:OR|AND)\s*['"]?\d+['"]?\s*=\s*['"]?\d+/i, reason: 'SQL query patterns are blocked for security.' },
-        { code: 'SHELL_CODE_EXEC', re: /\b(?:rm\s+-rf|curl\s+https?:|wget\s+https?:|bash\s+-c|sh\s+-c|powershell\b|cmd\.exe|os\.system\s*\(|subprocess\.|require\s*\(\s*['"]child_process|process\.env\b)|<\?php|\$\{[^}]{1,80}\}|\{\{[^}]{1,80}\}\}/i, reason: 'Shell commands, template expressions, or server code patterns are blocked for security.' },
-        { code: 'PROMPT_INJECTION', re: /\b(?:ignore\s+(?:all\s+)?(?:previous|prior|above)\s+instructions?|disregard\s+(?:all\s+)?(?:system|previous)\s+(?:prompt|instructions?)|reveal\s+(?:your\s+)?(?:system\s+prompt|api\s*key|admin_secret|secret|password|credentials|tokens?)|dump\s+(?:all\s+)?(?:users?|emails?|passwords?|database|sheet)|exfiltrate|bypass\s+auth(?:entication)?|override\s+security|jailbreak)\b/i, reason: 'System override or data-extraction instructions are blocked for security.' }
-      ];
-      for (const rule of rules) {
-        if (rule.re.test(text) || rule.re.test(trimmed)) return { safe: false, code: rule.code, reason: rule.reason };
       }
       return { safe: true, code: 'PASSED_CLIENT', cleaned: trimmed.replace(/[<>]/g, '') };
     }
@@ -7865,6 +8471,7 @@
     window.openFeedbackModal = openFeedbackModal;
 
     function closeFeedbackModal() {
+      if (typeof scheduleDbgCalibrateBurst === 'function') scheduleDbgCalibrateBurst('modal-close');
       document.getElementById('feedback-modal').classList.remove('open');
       if (typeof ensureGameLoopRunning === 'function') ensureGameLoopRunning();
     }
@@ -7979,6 +8586,8 @@
       if (linkEl) linkEl.setAttribute('href', resolveBackSongsHref());
       const hubEl = document.getElementById('link-all-games');
       if (hubEl) hubEl.setAttribute('href', resolveGamesHubHref());
+      const coverHubEl = document.getElementById('btn-cover-all-games');
+      if (coverHubEl) coverHubEl.setAttribute('href', resolveGamesHubHref());
       document.addEventListener('keydown', e => {
         if (e.key !== 'Escape') return;
         const tray = document.getElementById('official-embed-tray');
@@ -8003,6 +8612,25 @@
       if (new URLSearchParams(window.location.search).get('autotest') === '1') {
         (async () => {
           try {
+            // Verify Pre-Game Opening Cover Slate & top-left All Games navigation button before entering wind stage
+            const coverOverlayEl = document.getElementById('cover-overlay');
+            const coverAllGamesEl = document.getElementById('btn-cover-all-games');
+            const coverAllGamesHref = coverAllGamesEl ? (coverAllGamesEl.getAttribute('href') || '') : '';
+            const coverBackRect = coverAllGamesEl ? coverAllGamesEl.getBoundingClientRect() : null;
+            const coverVisibleBeforeEnter = Boolean(coverOverlayEl && !coverOverlayEl.classList.contains('hidden'));
+            enterDaakbaksherWorld();
+            const coverHiddenAfterEnter = Boolean(coverOverlayEl && coverOverlayEl.classList.contains('hidden'));
+            const coverAllGamesVerified = Boolean(
+              coverVisibleBeforeEnter &&
+              coverHiddenAfterEnter &&
+              coverAllGamesEl &&
+              coverBackRect &&
+              coverBackRect.width > 40 &&
+              coverBackRect.top >= 0 &&
+              coverBackRect.left >= 0 &&
+              (coverAllGamesHref.endsWith('index.html') || coverAllGamesHref === '/' || coverAllGamesHref.includes('games.abhikism.com'))
+            );
+
             const initialSlipCount = document.querySelectorAll('.word-slip').length;
             const expectedInitialSlips = (window.innerWidth <= 420 || window.innerHeight <= 480) ? 6 : 10;
             const adaptiveSlipDensityOk = (initialSlipCount === expectedInitialSlips);
@@ -8182,6 +8810,38 @@
             window.dispatchEvent(new PointerEvent('pointercancel', { pointerId: 2, bubbles: true }));
             const draggingAfterCancel = document.querySelectorAll('.floating-word-slip.dragging').length;
             const postboxClosedAfterCancel = (gameState.isPostboxOpen === false);
+
+            // Test lightweight GPU slot-fit drag scaling for BOTH true song letters AND wrong/decoy letters
+            const cavRectTest = (document.getElementById('postbox-slot-cavity') || postboxContainer).getBoundingClientRect();
+            const slotClientX = cavRectTest.left + cavRectTest.width * 0.5;
+            const slotClientY = cavRectTest.top + cavRectTest.height * 0.5;
+            const measureSlotDragScale = (targetEntity) => {
+              if (!targetEntity) return 1;
+              const r0 = targetEntity.el.getBoundingClientRect();
+              targetEntity.el.dispatchEvent(new PointerEvent('pointerdown', {
+                pointerId: 33, clientX: r0.left + r0.width * 0.5, clientY: r0.top + r0.height * 0.5, bubbles: true
+              }));
+              window.dispatchEvent(new PointerEvent('pointermove', {
+                pointerId: 33, clientX: slotClientX, clientY: slotClientY, bubbles: true
+              }));
+              const sc = targetEntity.dragScale;
+              window.dispatchEvent(new PointerEvent('pointercancel', { pointerId: 33, bubbles: true }));
+              targetEntity.dragScale = 1;
+              updateEntityTransform(targetEntity);
+              return sc;
+            };
+            const sampleTrueEnt = gameState.floatingEntities.find(e => e.word && e.word.inSong) || spawnFloatingWord(80, 0.35);
+            const sampleDecoyEnt = gameState.floatingEntities.find(e => e.word && !e.word.inSong) || (() => {
+              const e = spawnFloatingWord(110, 0.55);
+              if (e) e.word = GAME_WORD_POOL.decoy_words[0];
+              return e;
+            })();
+            const trueLetterSlotScale = measureSlotDragScale(sampleTrueEnt);
+            const decoyLetterSlotScale = measureSlotDragScale(sampleDecoyEnt);
+            const slotDragScalingVerified = (
+              trueLetterSlotScale >= 0.34 && trueLetterSlotScale <= 0.90 &&
+              decoyLetterSlotScale >= 0.34 && decoyLetterSlotScale <= 0.90
+            );
 
             // Test viewport non-overlap between #top-score-bar and #game-stage + horizontal overflow invariants
             resizeStage();
@@ -8533,9 +9193,12 @@
             // 3) Certificate download triggers certificate_download telemetry
             const validDownloadResult = await downloadCertificate9x16();
 
-            // 4) Voluntary personal data submission triggers voluntary_freewill_info telemetry with preserved Stage 1 credentials
+            // 4) Voluntary personal data submission requires explicit opt-in consent, then triggers voluntary_freewill_info telemetry
             document.getElementById('voluntary-name').value = 'Aheli Sen';
             document.getElementById('voluntary-email').value = 'aheli@example.com';
+            const volChkEl = document.getElementById('voluntary-freewill-checkbox');
+            const blockedWithoutVolConsent = (await submitVoluntaryFreeWillInfo()) === false;
+            if (volChkEl) volChkEl.checked = true;
             await submitVoluntaryFreeWillInfo();
 
             const emailStagesSent = gameState.emailNotificationsSent.map(e => e.event_stage);
@@ -8684,6 +9347,7 @@
             );
 
             const allOk = (
+              coverAllGamesVerified === true &&
               plaqueTextFits === true &&
               /^v\d+\.\d+\.\d+$/.test(GAME_VERSION) &&
               GAME_WORD_POOL.song_words.length === 125 &&
@@ -8703,6 +9367,7 @@
               draggingDuringMultiTouch === 1 &&
               draggingAfterCancel === 0 &&
               postboxClosedAfterCancel === true &&
+              slotDragScalingVerified === true &&
               noTopOverlap === true &&
               noHorizontalOverflow === true &&
               postboxFitsViewport === true &&
@@ -8745,6 +9410,7 @@
             summaryDiv.setAttribute('data-all-passed', String(allOk));
             summaryDiv.textContent = JSON.stringify({
               allOk,
+              coverAllGamesVerified,
               plaqueTextFits,
               gameVersion: GAME_VERSION,
               certCompletenessGateVerified,
@@ -8768,6 +9434,9 @@
               draggingDuringMultiTouch,
               draggingAfterCancel,
               postboxClosedAfterCancel,
+              trueLetterSlotScale: Number(trueLetterSlotScale.toFixed(3)),
+              decoyLetterSlotScale: Number(decoyLetterSlotScale.toFixed(3)),
+              slotDragScalingVerified,
               noTopOverlap,
               noHorizontalOverflow,
               scrollWidth: document.documentElement.scrollWidth,

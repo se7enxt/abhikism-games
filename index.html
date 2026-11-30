@@ -4,18 +4,18 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>#ABHIKISM Interactive Games Arcade &amp; Unified Leaderboard | games.abhikism.com</title>
-  <meta name="description" content="Official #ABHIKISM Interactive Song Games Arcade (games.abhikism.com). Play DaakBaksher Gaan (v8.3.0) and Taar Kata Ektara (v1.6.1), climb the unified multi-game leaderboard, and claim 9:16 Listener Certificates.">
+  <meta name="description" content="Official #ABHIKISM Interactive Song Games Arcade (games.abhikism.com). Play DaakBaksher Gaan (v9.0.0) and Taar Kata Ektara (v2.0.0), climb the unified multi-game leaderboard, and claim 9:16 Listener Certificates.">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://games.abhikism.com/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="#ABHIKISM Arcade">
   <meta property="og:title" content="#ABHIKISM Interactive Games Arcade &amp; Unified Leaderboard">
-  <meta property="og:description" content="Play #ABHIKISM’s interactive Bengali song games: Taar Kata Ektara (v1.6.1) and DaakBaksher Gaan (v8.3.0), and compete on the unified leaderboard.">
+  <meta property="og:description" content="Play #ABHIKISM’s interactive Bengali song games: Taar Kata Ektara (v2.0.0) and DaakBaksher Gaan (v9.0.0), and compete on the unified leaderboard.">
   <meta property="og:url" content="https://games.abhikism.com/">
   <meta property="og:image" content="https://songs.abhikism.com/assets/artworks/daakbaksher-gaan.webp">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="#ABHIKISM Interactive Games Arcade | games.abhikism.com">
-  <meta name="twitter:description" content="Play Taar Kata Ektara (v1.6.1) &amp; DaakBaksher Gaan (v8.3.0) on the unified #ABHIKISM multi-game leaderboard.">
+  <meta name="twitter:description" content="Play Taar Kata Ektara (v2.0.0) &amp; DaakBaksher Gaan (v9.0.0) on the unified #ABHIKISM multi-game leaderboard.">
   <meta name="twitter:image" content="https://songs.abhikism.com/assets/artworks/daakbaksher-gaan.webp">
   <script type="application/ld+json">
   {
@@ -56,7 +56,7 @@
                 "genre": ["Music Game", "First-Person 3D", "Arcade"],
                 "gamePlatform": "Web Browser",
                 "isAccessibleForFree": true,
-                "softwareVersion": "v1.6.1"
+                "softwareVersion": "v2.0.0"
               }
             },
             {
@@ -70,7 +70,7 @@
                 "genre": ["Music Game", "Word Game", "Arcade"],
                 "gamePlatform": "Web Browser",
                 "isAccessibleForFree": true,
-                "softwareVersion": "v8.3.0"
+                "softwareVersion": "v9.0.0"
               }
             }
           ]
@@ -525,6 +525,22 @@
       font-size: 12px;
     }
     .hub-input.email { min-width: 210px; }
+    .hub-auth-social-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-top: 8px;
+    }
+    .hub-input.social-handle { min-width: 240px; flex: 1 1 240px; }
+    .hub-social-status {
+      font-size: 11.5px;
+      margin-top: 6px;
+      color: var(--ink-muted);
+      min-height: 15px;
+    }
+    .hub-social-status.is-valid { color: var(--teal-bright); font-weight: 700; }
+    .hub-social-status.is-invalid { color: var(--status-err); font-weight: 700; }
     .hub-btn {
       display: inline-flex;
       align-items: center;
@@ -642,6 +658,24 @@
     .hub-lb-score { padding: 2px 8px; border-radius: 5px; background: var(--teal-primary); color: var(--ink-ivory); font-weight: 700; }
     .hub-lb-empty { padding: 16px; text-align: center; color: var(--ink-muted); font-size: 12.5px; }
     .hub-lb-empty.syncing { color: var(--ink-ochre); }
+    .lb-loading-wave {
+      display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+      color: var(--ink-ochre); font-weight: 600;
+    }
+    .lb-dots { display: inline-flex; align-items: center; gap: 4px; margin-left: 2px; }
+    .lb-dots span {
+      width: 5px; height: 5px; border-radius: 50%; background: var(--ink-ochre); display: inline-block;
+      animation: hubLbDotBounce 1.15s ease-in-out infinite;
+    }
+    .lb-dots span:nth-child(2) { animation-delay: 0.16s; }
+    .lb-dots span:nth-child(3) { animation-delay: 0.32s; }
+    @keyframes hubLbDotBounce {
+      0%, 80%, 100% { opacity: 0.25; transform: translateY(0); }
+      40% { opacity: 1; transform: translateY(-3px); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .lb-dots span { animation: none; opacity: 0.8; }
+    }
     .upcoming-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -807,11 +841,11 @@
       <svg class="ui-ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="18" height="12" rx="4"/><path d="M7 12h4M9 10v4M15.5 11.5h.01M17.5 13.5h.01"/></svg>
       <span>All Interactive Games</span>
     </a>
-    <a href="./taar-kata-ektara/index.html?v=1.6.0">
+    <a href="./taar-kata-ektara/index.html?v=2.0.0">
       <svg class="ui-ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg>
       <span>তার কাটা একতারা (Taar Kata Ektara)</span>
     </a>
-    <a href="./daakbaksher-gaan/index.html">
+    <a href="./daakbaksher-gaan/index.html?v=9.0.0">
       <svg class="ui-ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
       <span>ডাকবাক্সের গান (DaakBaksher Gaan)</span>
     </a>
@@ -823,7 +857,7 @@
       <div class="featured-hero-badge-strip">
         <span class="badge-flagship vogue-pill">New Release: Featured Game #2</span>
         <span class="badge-sub">Track WKS-007</span>
-        <span class="badge-sub">Build v1.6.1</span>
+        <span class="badge-sub">Build v2.0.0</span>
       </div>
 
       <h2 class="featured-title">তার কাটা একতারা: পাঁচ ভোরের জগৎ</h2>
@@ -865,9 +899,9 @@
       </div>
 
       <div class="cta-row">
-        <a href="./taar-kata-ektara/index.html?v=1.6.0" class="play-cta">
+        <a href="./taar-kata-ektara/index.html?v=2.0.0" class="play-cta">
           <svg class="ui-ico" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><polygon points="6,4 20,12 6,20"/></svg>
-          <span>Play Taar Kata Ektara (v1.6.1)</span>
+          <span>Play Taar Kata Ektara (v2.0.0)</span>
         </a>
         <a href="https://songs.abhikism.com/taar-kata-ektara/" class="secondary-cta" target="_blank" rel="noopener">
           <svg class="ui-ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
@@ -881,7 +915,7 @@
       <div class="featured-hero-badge-strip">
         <span class="badge-flagship">Featured Game #1</span>
         <span class="badge-sub">Track WKS-003</span>
-        <span class="badge-sub">Build v8.3.0</span>
+        <span class="badge-sub">Build v9.0.0</span>
       </div>
 
       <h2 class="featured-title">ডাকবাক্সের গান: বাতাসের চিঠি</h2>
@@ -923,9 +957,9 @@
       </div>
 
       <div class="cta-row">
-        <a href="./daakbaksher-gaan/index.html" class="play-cta">
+        <a href="./daakbaksher-gaan/index.html?v=9.0.0" class="play-cta">
           <svg class="ui-ico" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><polygon points="6,4 20,12 6,20"/></svg>
-          <span>Play DaakBaksher Gaan (v8.3.0)</span>
+          <span>Play DaakBaksher Gaan (v9.0.0)</span>
         </a>
         <a href="https://songs.abhikism.com/daakbaksher-gaan/" class="secondary-cta" target="_blank" rel="noopener">
           <svg class="ui-ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
@@ -960,6 +994,18 @@
           <button type="button" class="hub-btn teal" onclick="hubAuthAction('login')">Sign In</button>
           <button type="button" class="hub-btn crimson" onclick="hubAuthAction('register')">Register Account</button>
         </div>
+        <div class="hub-auth-social-row">
+          <select id="hub-auth-social-platform" class="hub-input" aria-label="Optional social media platform" onchange="validateHubAuthSocialLive()">
+            <option value="Instagram">Instagram (Optional)</option>
+            <option value="Facebook">Facebook</option>
+            <option value="X">X (Twitter)</option>
+            <option value="YouTube">YouTube</option>
+            <option value="LinkedIn">LinkedIn</option>
+            <option value="Reddit">Reddit</option>
+          </select>
+          <input type="text" id="hub-auth-social-handle" class="hub-input social-handle" placeholder="Optional @handle or profile URL (auto-fills certificates)" autocomplete="off" aria-label="Optional social media handle" oninput="validateHubAuthSocialLive()">
+        </div>
+        <div id="hub-auth-social-status" class="hub-social-status" aria-live="polite"></div>
         <label class="hub-optin-label">
           <input type="checkbox" id="hub-auth-updates-optin" checked>
           <span>Email me about new #ABHIKISM games</span>
@@ -1055,9 +1101,11 @@
       </div>
     </div>
   </div>
+  <script src="./shared/abhikism-social-identity.js"></script>
+  <script src="./shared/abhikism-arcade-modals.js"></script>
   <script>
     (function() {
-      const HUB_REGISTRY = [{"game_id": "taar-kata-ektara", "game_title": "Taar Kata Ektara: Five Pre-Dawn Worlds", "game_title_bn": "তার কাটা একতারা — পাঁচ ভোরের জগৎ", "category": "song", "song_id": "taar-kata-ektara", "song_title": "Taar Kata Ektara", "catalog_code": "WKS-007", "status": "live", "leaderboard_tab": "Unified_Games_Leaderboard", "current_version": "v1.6.1", "play_url": "https://games.abhikism.com/taar-kata-ektara/", "song_url": "https://songs.abhikism.com/taar-kata-ektara/", "scoring_label": "Dawn Speed Index (PTS)", "updated_at": "2026-11-30"}, {"game_id": "daakbaksher-gaan", "game_title": "DaakBaksher Gaan: Letters in the Wind", "game_title_bn": "ডাকবাক্সের গান — বাতাসের চিঠি", "category": "song", "song_id": "daakbaksher-gaan", "song_title": "DaakBaksher Gaan", "catalog_code": "WKS-003", "status": "live", "leaderboard_tab": "Unified_Games_Leaderboard", "current_version": "v8.3.0", "play_url": "https://games.abhikism.com/daakbaksher-gaan/", "song_url": "https://songs.abhikism.com/daakbaksher-gaan/", "scoring_label": "Arcade Speed Index (PTS)", "updated_at": "2026-11-30"}, {"game_id": "aar-ektu-kheli", "game_title": "Aar Ektu Kheli", "game_title_bn": "আর একটু খেলি", "category": "song", "song_id": "aar-ektu-kheli", "song_title": "Aar Ektu Kheli", "catalog_code": "", "status": "coming_soon", "leaderboard_tab": "Unified_Games_Leaderboard", "current_version": "v1.0.0", "play_url": "https://games.abhikism.com/aar-ektu-kheli/", "song_url": "https://songs.abhikism.com/", "scoring_label": "Score (PTS)"}, {"game_id": "ami-raja", "game_title": "Ami Raja", "game_title_bn": "আমি রাজা", "category": "song", "song_id": "ami-raja", "song_title": "Ami Raja", "catalog_code": "", "status": "coming_soon", "leaderboard_tab": "Unified_Games_Leaderboard", "current_version": "v1.0.0", "play_url": "https://games.abhikism.com/ami-raja/", "song_url": "https://songs.abhikism.com/", "scoring_label": "Score (PTS)"}, {"game_id": "hey-bhoboghurey", "game_title": "Hey Bhoboghurey", "game_title_bn": "হে ভবঘুরে", "category": "song", "song_id": "hey-bhoboghurey", "song_title": "Hey Bhoboghurey", "catalog_code": "", "status": "coming_soon", "leaderboard_tab": "Unified_Games_Leaderboard", "current_version": "v1.0.0", "play_url": "https://games.abhikism.com/hey-bhoboghurey/", "song_url": "https://songs.abhikism.com/", "scoring_label": "Score (PTS)"}];
+      const HUB_REGISTRY = [{"game_id": "taar-kata-ektara", "game_title": "Taar Kata Ektara: Five Pre-Dawn Worlds", "game_title_bn": "তার কাটা একতারা — পাঁচ ভোরের জগৎ", "category": "song", "song_id": "taar-kata-ektara", "song_title": "Taar Kata Ektara", "catalog_code": "WKS-007", "status": "live", "leaderboard_tab": "Unified_Games_Leaderboard", "current_version": "v2.0.0", "play_url": "https://games.abhikism.com/taar-kata-ektara/", "song_url": "https://songs.abhikism.com/taar-kata-ektara/", "scoring_label": "Dawn Speed Index (PTS)", "updated_at": "2026-11-30"}, {"game_id": "daakbaksher-gaan", "game_title": "DaakBaksher Gaan: Letters in the Wind", "game_title_bn": "ডাকবাক্সের গান — বাতাসের চিঠি", "category": "song", "song_id": "daakbaksher-gaan", "song_title": "DaakBaksher Gaan", "catalog_code": "WKS-003", "status": "live", "leaderboard_tab": "Unified_Games_Leaderboard", "current_version": "v9.0.0", "play_url": "https://games.abhikism.com/daakbaksher-gaan/", "song_url": "https://songs.abhikism.com/daakbaksher-gaan/", "scoring_label": "Arcade Speed Index (PTS)", "updated_at": "2026-11-30"}, {"game_id": "aar-ektu-kheli", "game_title": "Aar Ektu Kheli", "game_title_bn": "আর একটু খেলি", "category": "song", "song_id": "aar-ektu-kheli", "song_title": "Aar Ektu Kheli", "catalog_code": "", "status": "coming_soon", "leaderboard_tab": "Unified_Games_Leaderboard", "current_version": "v1.0.0", "play_url": "https://games.abhikism.com/aar-ektu-kheli/", "song_url": "https://songs.abhikism.com/", "scoring_label": "Score (PTS)"}, {"game_id": "ami-raja", "game_title": "Ami Raja", "game_title_bn": "আমি রাজা", "category": "song", "song_id": "ami-raja", "song_title": "Ami Raja", "catalog_code": "", "status": "coming_soon", "leaderboard_tab": "Unified_Games_Leaderboard", "current_version": "v1.0.0", "play_url": "https://games.abhikism.com/ami-raja/", "song_url": "https://songs.abhikism.com/", "scoring_label": "Score (PTS)"}, {"game_id": "hey-bhoboghurey", "game_title": "Hey Bhoboghurey", "game_title_bn": "হে ভবঘুরে", "category": "song", "song_id": "hey-bhoboghurey", "song_title": "Hey Bhoboghurey", "catalog_code": "", "status": "coming_soon", "leaderboard_tab": "Unified_Games_Leaderboard", "current_version": "v1.0.0", "play_url": "https://games.abhikism.com/hey-bhoboghurey/", "song_url": "https://songs.abhikism.com/", "scoring_label": "Score (PTS)"}];
       const HUB_SEED_LB = [];
       const HUB_DEFAULT_WEBHOOK = "https://script.google.com/macros/s/AKfycbwETZpwdI0c7xguhbsMv27F-86LKlXi9xnH4WtC1WLROeUCzqhV_2ONZtIrU0lXWA_1Xw/exec";
       const saved = localStorage.getItem('abhikism_dbg_theme_mode');
@@ -1102,6 +1150,8 @@
         const first = String(rawLink || '').split('|')[0].trim();
         if (!first) return '@listener';
         if (/^@[A-Za-z0-9_.\-]+$/.test(first)) return first;
+        const yt = first.match(/^https?:\/\/(?:www\.|m\.)?youtube\.com\/(@[A-Za-z0-9_.\-]{3,30}|(?:c|user|channel)\/[A-Za-z0-9_.\-]+)/i);
+        if (yt && yt[1]) return yt[1].startsWith('@') ? yt[1] : '@' + yt[1].replace(/^(?:c|user|channel)\//i, '');
         const m = first.match(/^https?:\/\/(?:www\.)?(?:instagram\.com|x\.com|twitter\.com|facebook\.com|fb\.com)\/([A-Za-z0-9_.\-]+)/i);
         if (m && m[1]) return '@' + m[1];
         const rm = first.match(/^https?:\/\/(?:www\.)?reddit\.com\/(u\/[A-Za-z0-9_.\-]+)/i);
@@ -1110,6 +1160,32 @@
         if (lm && lm[1]) return lm[1];
         return '@listener';
       }
+
+      window.validateHubAuthSocialLive = function() {
+        const platEl = document.getElementById('hub-auth-social-platform');
+        const inpEl = document.getElementById('hub-auth-social-handle');
+        const stEl = document.getElementById('hub-auth-social-status');
+        if (!platEl || !inpEl || !stEl) return null;
+        const raw = inpEl.value.trim();
+        const plat = platEl.value || 'Instagram';
+        stEl.classList.remove('is-valid', 'is-invalid');
+        if (!raw) {
+          stEl.textContent = '';
+          return null;
+        }
+        if (window.ABHIKISM_SOCIAL && typeof window.ABHIKISM_SOCIAL.validateAndFormat === 'function') {
+          const res = window.ABHIKISM_SOCIAL.validateAndFormat(plat, raw);
+          if (res.valid) {
+            stEl.classList.add('is-valid');
+            stEl.textContent = `✓ Verified ${plat}: ${res.handle} (will auto-fill certificates across all #ABHIKISM games)`;
+          } else {
+            stEl.classList.add('is-invalid');
+            stEl.textContent = `✗ ${res.error || 'Invalid social handle or profile link.'}`;
+          }
+          return res;
+        }
+        return null;
+      };
 
       function hubSha256HexSync(asciiStr) {
         const utf8 = unescape(encodeURIComponent(String(asciiStr ?? '')));
@@ -1162,6 +1238,10 @@
           }
         } catch (_) {}
         syncHubAuthUI();
+        if (hubState.user && window.ABHIKISM_SOCIAL) {
+          const wh = localStorage.getItem('abhikism_dbg_webhook_url') || HUB_DEFAULT_WEBHOOK || '';
+          window.ABHIKISM_SOCIAL.hydrateFromCloud(hubState.user, wh).catch(() => {});
+        }
       }
 
       function syncHubAuthUI() {
@@ -1198,6 +1278,17 @@
           if (msgEl) { msgEl.style.display = 'block'; msgEl.textContent = 'Please enter a valid email address or leave email blank when signing in.'; }
           return;
         }
+        const hubSocialPlat = document.getElementById('hub-auth-social-platform')?.value || 'Instagram';
+        const hubSocialRaw = (document.getElementById('hub-auth-social-handle')?.value || '').trim();
+        let hubSocialValidated = null;
+        if (hubSocialRaw && window.ABHIKISM_SOCIAL && typeof window.ABHIKISM_SOCIAL.validateAndFormat === 'function') {
+          hubSocialValidated = window.ABHIKISM_SOCIAL.validateAndFormat(hubSocialPlat, hubSocialRaw);
+          if (!hubSocialValidated.valid) {
+            window.validateHubAuthSocialLive();
+            if (msgEl) { msgEl.style.display = 'block'; msgEl.textContent = hubSocialValidated.error || 'Please enter a valid social handle or profile link.'; }
+            return;
+          }
+        }
         const userKey = u.toLowerCase();
         const tok = 'dbg_sess_' + hubSha256HexSync(`${userKey}:${Date.now()}:${Math.random()}`).slice(0, 32);
         let ok = false;
@@ -1206,7 +1297,11 @@
           const r = await fetch('/api/game-auth', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ action: mode, username: u, email: em, updates_opt_in: optIn, password: p, session_token: tok })
+            body: JSON.stringify({
+              action: mode, username: u, email: em, updates_opt_in: optIn, password: p, session_token: tok,
+              social_platform: hubSocialValidated && hubSocialValidated.valid ? hubSocialValidated.platform : '',
+              social_link: hubSocialValidated && hubSocialValidated.valid ? hubSocialValidated.url : ''
+            })
           });
           const d = await r.json().catch(() => null);
           if (d && typeof d === 'object') {
@@ -1264,6 +1359,13 @@
               authenticated_at: new Date().toISOString()
             }));
           } catch (_) {}
+          if (window.ABHIKISM_SOCIAL) {
+            if (hubSocialValidated && hubSocialValidated.valid) {
+              window.ABHIKISM_SOCIAL.saveForUser(hubState.user, [hubSocialValidated]);
+            }
+            const whHydrate = localStorage.getItem('abhikism_dbg_webhook_url') || HUB_DEFAULT_WEBHOOK || '';
+            window.ABHIKISM_SOCIAL.hydrateFromCloud(hubState.user, whHydrate).catch(() => {});
+          }
           if (msgEl) msgEl.style.display = 'none';
           syncHubAuthUI();
           if (hubState.pendingFeedbackAfterAuth) {
@@ -1280,6 +1382,10 @@
         hubState.user = null;
         hubState.token = '';
         try { localStorage.removeItem('abhikism_dbg_active_session'); } catch (_) {}
+        const hs = document.getElementById('hub-auth-social-handle');
+        const hst = document.getElementById('hub-auth-social-status');
+        if (hs) hs.value = '';
+        if (hst) { hst.textContent = ''; hst.classList.remove('is-valid', 'is-invalid'); }
         syncHubAuthUI();
       };
 
@@ -1310,9 +1416,9 @@
         }
         if (ctaEl && active) {
           const href = active.game_id === 'daakbaksher-gaan'
-            ? './daakbaksher-gaan/index.html'
+            ? './daakbaksher-gaan/index.html?v=9.0.0'
             : active.game_id === 'taar-kata-ektara'
-              ? './taar-kata-ektara/index.html?v=1.6.0'
+              ? './taar-kata-ektara/index.html?v=2.0.0'
               : safeHttpUrl(active.play_url || active.game_url, './index.html');
           const songHref = safeHttpUrl(active.song_url, 'https://songs.abhikism.com/');
           ctaEl.innerHTML = `<span>Active Board: <strong>${esc(active.game_title)}</strong></span><a href="${esc(href)}">Play Now</a><a href="${esc(songHref)}" target="_blank" rel="noopener">Song Info</a>`;
@@ -1330,7 +1436,7 @@
         const rows = fromServer.length > 0 ? fromServer : fromSeed;
         if (rows.length === 0) {
           box.innerHTML = hubState.loading
-            ? `<div class="hub-lb-empty syncing">Syncing live Official Leaderboard…</div>`
+            ? `<div class="hub-lb-empty syncing"><span class="lb-loading-wave" role="status" aria-live="polite">Loading<span class="lb-dots" aria-hidden="true"><span></span><span></span><span></span></span></span></div>`
             : `<div class="hub-lb-empty">No live scores posted yet: you are logged in and synced. Be the first champion on the board.</div>`;
           return;
         }
@@ -1369,6 +1475,9 @@
             if (Array.isArray(data.leaderboard)) {
               hubState.rowsByGame[gid] = data.leaderboard;
               gotSrv = true;
+              if (window.ABHIKISM_SOCIAL && hubState.user) {
+                window.ABHIKISM_SOCIAL.hydrateFromLeaderboardRows(hubState.user, data.leaderboard);
+              }
             }
           }
         } catch (_) {}
@@ -1389,6 +1498,9 @@
               const ld = await lRes.json().catch(() => null);
               if (ld && Array.isArray(ld.leaderboard)) {
                 hubState.rowsByGame[gid] = ld.leaderboard;
+                if (window.ABHIKISM_SOCIAL && hubState.user) {
+                  window.ABHIKISM_SOCIAL.hydrateFromLeaderboardRows(hubState.user, ld.leaderboard);
+                }
               }
             }
           } catch (_) {}
@@ -1400,25 +1512,11 @@
       hubState.fbCat = 'feedback';
       hubState.pendingFeedbackAfterAuth = false;
       function scanHubFeedbackSecurity(rawText) {
-        const text = String(rawText ?? '');
-        if (/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F\u202A-\u202E\u2066-\u2069]/.test(text)) {
-          return { safe: false, code: 'CONTROL_CHARS', reason: 'Hidden control or invisible override characters are not allowed.' };
+        if (window.ABHIKISM_SHELL && typeof window.ABHIKISM_SHELL.scanFeedbackSecurity === 'function') {
+          return window.ABHIKISM_SHELL.scanFeedbackSecurity(rawText);
         }
-        const trimmed = text.trim();
+        const trimmed = String(rawText ?? '').trim();
         if (trimmed.length < 6) return { safe: false, code: 'TOO_SHORT', reason: 'Please write at least 6 characters.' };
-        if (trimmed.length > 1500) return { safe: false, code: 'TOO_LONG', reason: 'Message must be 1,500 characters or fewer.' };
-        const rules = [
-          { code: 'HTML_XSS', re: /<[a-z!/][^>]*>|<\s*\/?\s*(?:script|iframe|object|embed|svg|style|link|meta|form|input|img|video|audio|base|applet|details)\b/i, reason: 'HTML tags or embedded scripts are blocked for security.' },
-          { code: 'JS_URI', re: /\b(?:javascript|vbscript|livescript)\s*:|data\s*:\s*text\/html/i, reason: 'Executable URI schemes are blocked for security.' },
-          { code: 'DOM_EVENT', re: /\bon[a-z]{2,24}\s*=/i, reason: 'Inline script event handlers are blocked for security.' },
-          { code: 'JS_EXEC', re: /\b(?:eval|Function|setTimeout|setInterval|XMLHttpRequest|fetch|importScripts)\s*\(|\b(?:document\.cookie|document\.write|window\.location|localStorage|sessionStorage|__proto__|prototype\.constructor)\b/i, reason: 'Executable JavaScript or browser storage code is blocked for security.' },
-          { code: 'SHEET_FORMULA', re: /(?:^|\n)\s*[=+\-@]\s*(?:IMPORTHTML|IMPORTXML|IMPORTDATA|IMPORTRANGE|IMPORTFEED|WEBSERVICE|HYPERLINK|QUERY|CMD|EXEC|SYSTEM|SHELL|SUM|CONCATENATE|INDEX|MATCH)\s*[|(]/i, reason: 'Spreadsheet formula commands are blocked for security.' },
-          { code: 'LEADING_FORMULA', re: /^(?:\s*[=+@\t\r]|[^\S\r\n]*-[^\S\r\n]*(?:[0-9(.+@=-]|[A-Za-z_]+[^\S\r\n]*[|(]))/m, reason: 'Messages cannot start a line with spreadsheet formula characters (=, +, -, @, tab).' },
-          { code: 'SQL_INJECTION', re: /\b(?:UNION\s+ALL\s+SELECT|UNION\s+SELECT|DROP\s+TABLE|DROP\s+DATABASE|DELETE\s+FROM|TRUNCATE\s+TABLE|INSERT\s+INTO|ALTER\s+TABLE|XP_CMDSHELL)\b|'\s*(?:OR|AND)\s*['"]?\d+['"]?\s*=\s*['"]?\d+/i, reason: 'SQL query patterns are blocked for security.' },
-          { code: 'SHELL_CODE_EXEC', re: /\b(?:rm\s+-rf|curl\s+https?:|wget\s+https?:|bash\s+-c|sh\s+-c|powershell\b|cmd\.exe|os\.system\s*\(|subprocess\.|require\s*\(\s*['"]child_process|process\.env\b)|<\?php|\$\{[^}]{1,80}\}|\{\{[^}]{1,80}\}\}/i, reason: 'Shell commands, template expressions, or server code patterns are blocked for security.' },
-          { code: 'PROMPT_INJECTION', re: /\b(?:ignore\s+(?:all\s+)?(?:previous|prior|above)\s+instructions?|disregard\s+(?:all\s+)?(?:system|previous)\s+(?:prompt|instructions?)|reveal\s+(?:your\s+)?(?:system\s+prompt|api\s*key|admin_secret|secret|password|credentials|tokens?)|dump\s+(?:all\s+)?(?:users?|emails?|passwords?|database|sheet)|exfiltrate|bypass\s+auth(?:entication)?|override\s+security|jailbreak)\b/i, reason: 'System override or data-extraction instructions are blocked for security.' }
-        ];
-        for (const r of rules) { if (r.re.test(text) || r.re.test(trimmed)) return { safe: false, code: r.code, reason: r.reason }; }
         return { safe: true, code: 'PASSED_CLIENT', cleaned: trimmed.replace(/[<>]/g, '') };
       }
       window.scanHubFeedbackSecurity = scanHubFeedbackSecurity;

@@ -1,18 +1,92 @@
 {
   "game_id": "WKS-003",
   "title": "DaakBaksher Gaan — 2D Sumi-e Wind Game",
-  "version": "v8.3.0",
+  "version": "v9.0.0",
   "semver": {
     "game": "daakbaksher-gaan",
     "song_id": "WKS-003",
-    "current_version": "v8.3.0",
+    "current_version": "v9.0.0",
     "semver": {
-      "X_feature": 8,
-      "Y_bugfix": 3,
+      "X_feature": 9,
+      "Y_bugfix": 0,
       "Z_additional": 0
     },
     "schema_rule": "vX.Y.Z — X: Feature Addition, Y: Bug Fix, Z: Additional",
     "changelog": [
+      {
+        "version": "v9.0.0",
+        "date": "2026-11-30",
+        "summary": "Adopted the #ABHIKISM Unified Edge-Framed Cinema Game Shell (/shared/abhikism-game-shell.css + /shared/abhikism-arcade-modals.js): replaced the dense 12-button top bar and tall bottom player dock with the unified cross-game HUD (Top-Left All Games/Sign In/Title, Top-Right Mute/Fit/Full/Contrast + 3-row Telemetry Box, Slim 1-Row Bottom Dock with Audio/375 Words/0:00 + Feedback/Leaderboard/9:16 Cert), added the shared standalone Account modal, unified Leaderboard row cards and Feedback security firewall, and preserved 100% of Saul Bass Constructivist Noir and ?autotest=1 assertions.",
+        "X_feature_additions": [
+          "Unified #ABHIKISM Edge-Framed Cinema Game Shell (/shared/abhikism-game-shell.css + /shared/abhikism-arcade-modals.js) matching Taar Kata Ektara v2.0.0 slot-for-slot",
+          "Standalone Unified Account / Sign-In Modal, Shared High-Contrast Sync, and Unified Cross-Game Leaderboard Cards"
+        ],
+        "Y_bug_fixes": [
+          "Eliminated dense multi-row top bar and tall bottom audio bar while preserving continuous YouTube Music primary playback and collapsible Soundtrack tray"
+        ],
+        "Z_additional": [
+          "Synced v9.0.0 across manifests, added v9.0.0 admin version filter pill, and verified full ?autotest=1 green pass"
+        ]
+      },
+      {
+        "version": "v8.6.0",
+        "date": "2026-11-30",
+        "summary": "Unified cross-game social handle validation and automatic certificate pre-fill via shared /shared/abhikism-social-identity.js across all #ABHIKISM games: added YouTube to the 6-platform canonical validator, added optional Social Handle capture on Sign Up, persisted verified handles per @username across all games, and added automatic cross-device cloud hydration.",
+        "X_feature_additions": [
+          "Shared Canonical Social Identity & Cross-Game Pre-Fill (/shared/abhikism-social-identity.js) covering Instagram, Facebook, X, YouTube, LinkedIn & Reddit",
+          "Optional validated Social Handle input on Sign Up + automatic cross-game certificate pre-fill across all #ABHIKISM games"
+        ],
+        "Y_bug_fixes": [
+          "Cleared certificate social inputs on logout to prevent cross-account bleed on shared devices"
+        ],
+        "Z_additional": [
+          "Synced v8.6.0 across manifests, added v8.3.0-v8.6.0 admin version filter pills, and preserved full ?autotest=1 assertions"
+        ]
+      },
+      {
+        "version": "v8.5.1",
+        "date": "2026-11-30",
+        "summary": "Fixed iOS Safari 9:16 certificate export via shared /shared/abhikism-cert-export.js: replaced multi-MB data: URI downloads with pre-cached binary PNG Blobs, added native Save to Photos / Share (Web Share API Level 2) plus a long-pressable certificate image preview for Apple Photos, and replaced verbose leaderboard loading text with an animated Loading 3-dot indicator.",
+        "X_feature_additions": [
+          "Native iOS Save to Photos / Share + Blob URL PNG Download + Long-Pressable Certificate Preview (/shared/abhikism-cert-export.js)",
+          "Clean Animated Loading 3-Dot Leaderboard Indicator"
+        ],
+        "Y_bug_fixes": [
+          "Fixed silent iPhone Safari certificate download failure caused by oversized Base64 data: URIs"
+        ],
+        "Z_additional": [
+          "Synced v8.5.1 across manifests and preserved full ?autotest=1 assertions"
+        ]
+      },
+      {
+        "version": "v8.5.0",
+        "date": "2026-11-30",
+        "summary": "Integrated the shared #ABHIKISM Adaptive Performance, Bandwidth & Memory Governor (/shared/abhikism-perf-governor.js) with closed-loop real-time frame-time scaling, pixel-budget DPR capping, zero-blur mobile GPU compositing (body.perf-no-blur), and low-bandwidth YouTube video hints while strictly preserving YouTube Music primary playback.",
+        "X_feature_additions": [
+          "Shared #ABHIKISM Adaptive Performance & Memory Governor (/shared/abhikism-perf-governor.js) with 4-tier real-time frame-time scaling (ULTRA/HIGH/BALANCED/LITE) and bandwidth/memory budgeting"
+        ],
+        "Y_bug_fixes": [
+          "Eliminated WebKit GPU blur-compositor contention on iOS flagships via body.perf-no-blur and memory-capped canvas DPR"
+        ],
+        "Z_additional": [
+          "Added v8.5.0 version manifest sync and live governor telemetry export (getDbgPerfTelemetry)"
+        ]
+      },
+      {
+        "version": "v8.4.0",
+        "date": "2026-11-30",
+        "summary": "Added 2-layer zero-disruption touchscreen UI self-healing (Safari viewport-fit=cover & visualViewport lock, pinch-zoom gesture block + 1-frame in-place zoom reset, zero-finger stuck-drag sweep, post-keyboard/rotation/app-switch settle bursts, and silent geometry watchdog), added Full and Fit recalibrate controls, and upgraded mobile landscape into a clean single-row Hallmark rail.",
+        "X_feature_additions": [
+          "Zero-Disruption Self-Healing UI Calibrator (recalibrateUI) + Fullscreen/Focus & Fit Controls",
+          "Hallmark Mobile Landscape Single-Row Header Rail & Panoramic Wind Stage"
+        ],
+        "Y_bug_fixes": [
+          "Prevented accidental two-thumb pinch-zoom drift, stale cachedStageRect after keyboard dismiss or phone rotation, and orphaned dragged word slips on iOS Safari"
+        ],
+        "Z_additional": [
+          "Verified zero Hallmark Floor violations and full portrait + landscape mobile Chrome QA"
+        ]
+      },
       {
         "version": "v8.3.0",
         "date": "2026-11-30",
@@ -522,5 +596,5 @@
       "Z_additional": []
     }
   ],
-  "current_version": "v8.3.0"
+  "current_version": "v8.5.1"
 }
