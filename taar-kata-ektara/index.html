@@ -909,7 +909,7 @@
       </div>
       <div id="lbContentPane">
         <div class="lb-switcher" id="lbGameSwitcher">
-          <button type="button" class="lb-tab-btn active" data-gid="taar-kata-ektara" onclick="switchLeaderboardGame('taar-kata-ektara')">Taar Kata Ektara (v1.4.0)</button>
+          <button type="button" class="lb-tab-btn active" data-gid="taar-kata-ektara" onclick="switchLeaderboardGame('taar-kata-ektara')">Taar Kata Ektara (v1.5.0)</button>
           <button type="button" class="lb-tab-btn" data-gid="daakbaksher-gaan" onclick="switchLeaderboardGame('daakbaksher-gaan')">DaakBaksher Gaan (v8.2.0)</button>
           <button type="button" class="pill-btn" style="margin-left:auto;" onclick="refreshLeaderboard()">↻ Refresh</button>
         </div>
@@ -1005,7 +1005,7 @@
             </div>
           </div>
           <div>
-            <canvas id="certCanvas" width="1080" height="1920" aria-label="9:16 Vogue Noir Collector Certificate Preview"></canvas>
+            <canvas id="certCanvas" width="1080" height="1920" aria-label="9:16 Artwork-Synced Collector Certificate Preview"></canvas>
           </div>
         </div>
       </div>
@@ -1041,7 +1041,7 @@
         <button type="button" class="cover-cta" id="btnFbSignIn" onclick="openAuthForFeedback()">Sign In / Create Account</button>
       </div>
       <div id="fbFormPane" style="display:none;">
-        <div class="fb-meta-strip" id="fbMetaStrip">User: @player | Taar Kata Ektara (v1.4.0) | Level 1/5</div>
+        <div class="fb-meta-strip" id="fbMetaStrip">User: @player | Taar Kata Ektara (v1.5.0) | Level 1/5</div>
         <div class="fb-cat-row" id="fbCatRow">
           <button type="button" class="fb-cat-pill active" data-fb-cat="feedback" onclick="selectFeedbackCategory('feedback')">Feedback</button>
           <button type="button" class="fb-cat-pill" data-fb-cat="bug" onclick="selectFeedbackCategory('bug')">Report Bug</button>
@@ -2692,8 +2692,8 @@ window.VOGUE_ENGINE_ART = (function () {
     const CURRENT_GAME_TITLE_BN = "তার কাটা একতারা — পাঁচ ভোরের জগৎ";
     const CURRENT_SONG_ID = "taar-kata-ektara";
     const CURRENT_GAME_CATEGORY = "song";
-    const GAME_VERSION = "v1.4.0";
-    const GAME_VERSION_CHANGELOG = [{"version": "v1.4.0", "date": "2026-11-29", "summary": "Upgraded mobile controls: replaced left boost button with a dedicated 4-way Up/Down & Strafe Left/Right pad (full 3D climb/dive in Sky/Underwater/Space, gentle float + look up/down in Forest/Mirrors), and upgraded the right Move/Turn joystick with smooth analog speed plus stretch-beyond-the-ring overdrive boost (1x to 10x with glowing boost halo)."}, {"version": "v1.3.0", "date": "2026-11-29", "summary": "Fixed Level 1 completion freeze in Maya-Bon Forest (simultaneous lifted bark words no longer interrupt the frame loop), redesigned mobile controls with a single clearly labeled Move/Turn Joystick on the right and 10× Boost button on the left positioned cleanly above the bottom dock, added full touch-action scroll lock for smooth forward/backward movement, and added resilient frame-loop recovery."}, {"version": "v1.2.0", "date": "2026-11-28", "summary": "Added consistent hover-expanding Feedback button & security-hardened Bug/Improvement modal synced to User_Feedback_Bugs Google Sheet tab, private GitHub snapshot, and instant admin alert."}, {"version": "v1.1.0", "date": "2026-11-28", "summary": "Seamless auto-advance progression (Levels 1-4) with zero streaming words at 100% dawn, Level 5 Grand Finale completion screen with certificate/games/songs CTAs, and Admin-only Leaderboard versioning history & filters."}, {"version": "v1.0.0", "date": "2026-11-28", "summary": "Initial production launch of Taar Kata Ektara: Five Pre-Dawn Worlds with French Vogue Noir 2D-in-3D engine, 360° world-space backdrops, Level 5 Cocteau & Dalí mirror dreamscape, millisecond timer, and Unified_Games_Leaderboard v4.2 sync."}];
+    const GAME_VERSION = "v1.5.0";
+    const GAME_VERSION_CHANGELOG = [{"version": "v1.5.0", "date": "2026-11-30", "summary": "Redesigned the 9:16 Collector Certificate under Hallmark v2.0 synced directly to the official Taar Kata Ektara cover artwork (TKE-C Atelier Cover architecture with Hallmark Archival Inset Hairline artwork frame, plate caption, obsidian folio, and circular crimson wax #ABHIKISM Fingerprint Seal)."}, {"version": "v1.4.0", "date": "2026-11-29", "summary": "Upgraded mobile controls: replaced left boost button with a dedicated 4-way Up/Down & Strafe Left/Right pad (full 3D climb/dive in Sky/Underwater/Space, gentle float + look up/down in Forest/Mirrors), and upgraded the right Move/Turn joystick with smooth analog speed plus stretch-beyond-the-ring overdrive boost (1x to 10x with glowing boost halo)."}, {"version": "v1.3.0", "date": "2026-11-29", "summary": "Fixed Level 1 completion freeze in Maya-Bon Forest (simultaneous lifted bark words no longer interrupt the frame loop), redesigned mobile controls with a single clearly labeled Move/Turn Joystick on the right and 10× Boost button on the left positioned cleanly above the bottom dock, added full touch-action scroll lock for smooth forward/backward movement, and added resilient frame-loop recovery."}, {"version": "v1.2.0", "date": "2026-11-28", "summary": "Added consistent hover-expanding Feedback button & security-hardened Bug/Improvement modal synced to User_Feedback_Bugs Google Sheet tab, private GitHub snapshot, and instant admin alert."}, {"version": "v1.1.0", "date": "2026-11-28", "summary": "Seamless auto-advance progression (Levels 1-4) with zero streaming words at 100% dawn, Level 5 Grand Finale completion screen with certificate/games/songs CTAs, and Admin-only Leaderboard versioning history & filters."}, {"version": "v1.0.0", "date": "2026-11-28", "summary": "Initial production launch of Taar Kata Ektara: Five Pre-Dawn Worlds with French Vogue Noir 2D-in-3D engine, 360° world-space backdrops, Level 5 Cocteau & Dalí mirror dreamscape, millisecond timer, and Unified_Games_Leaderboard v4.2 sync."}];
     const DEFAULT_CLOUD_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbwETZpwdI0c7xguhbsMv27F-86LKlXi9xnH4WtC1WLROeUCzqhV_2ONZtIrU0lXWA_1Xw/exec";
     const SESSION_STORAGE_KEY = "abhikism_dbg_active_session";
     const IS_AUTOTEST_ENV = new URLSearchParams(window.location.search).get('autotest') === '1';
@@ -4071,107 +4071,223 @@ window.VOGUE_ENGINE_ART = (function () {
     };
 
     // =========================================================================
-    // 9:16 VOGUE PARIS NOIR COLLECTOR CERTIFICATE GENERATOR (1080×1920)
+    // 9:16 OFFICIAL ARTWORK-SYNCED COLLECTOR CERTIFICATE GENERATOR (1080×1920)
+    // Synced to ./og-cover.jpg (Jet Black #040404 · Scarlet #E01424 · White #FAFAFA · Emerald #3DA673)
     // =========================================================================
+    const TKE_FINGERPRINT_SEAL_SRC = "data:image/png;base64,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";
+    const certCoverImage = new Image();
+    const certSealImage = new Image();
+    let certAssetsInit = false;
+    let lastCertMeta = null;
+
+    function ensureCertAssetsLoaded() {
+      if (certAssetsInit) return;
+      certAssetsInit = true;
+      const redrawIfOpen = () => {
+        const modal = document.getElementById('certModal');
+        if (lastCertMeta && modal && modal.classList.contains('open')) {
+          renderVogueCertificate(lastCertMeta);
+        }
+      };
+      certCoverImage.onload = redrawIfOpen;
+      certSealImage.onload = redrawIfOpen;
+      if (window.location.protocol !== 'file:') certCoverImage.src = './og-cover.jpg';
+      certSealImage.src = TKE_FINGERPRINT_SEAL_SRC;
+    }
+
+    function certMulberry32(seed) {
+      let a = seed >>> 0;
+      return function () {
+        a |= 0; a = (a + 0x6D2B79F5) | 0;
+        let t = Math.imul(a ^ (a >>> 15), 1 | a);
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+
+    function drawCertMatteGrain(g, W, H, amount, seed) {
+      const off = document.createElement('canvas');
+      off.width = 270; off.height = 480;
+      const og = off.getContext('2d');
+      const img = og.createImageData(off.width, off.height);
+      const rnd = certMulberry32(seed);
+      for (let i = 0; i < img.data.length; i += 4) {
+        const v = rnd() > 0.5 ? 245 : 15;
+        img.data[i] = v; img.data[i + 1] = v; img.data[i + 2] = v;
+        img.data[i + 3] = Math.round(rnd() * amount);
+      }
+      og.putImageData(img, 0, 0);
+      g.save();
+      g.drawImage(off, 0, 0, W, H);
+      g.restore();
+    }
+
+    function drawCertFitText(g, text, x, y, maxW, maxSize, weight, family, style) {
+      let size = maxSize;
+      const st = style ? style + ' ' : '';
+      while (size >= 16) {
+        g.font = `${st}${weight} ${size}px ${family}`;
+        if (g.measureText(text).width <= maxW) break;
+        size -= 2;
+      }
+      g.fillText(text, x, y, maxW);
+      return Math.min(maxW, g.measureText(text).width);
+    }
+
+    function drawCertTintedSeal(g, img, x, y, size, color) {
+      if (!img || !img.complete || !img.naturalWidth) return;
+      const off = document.createElement('canvas');
+      off.width = size; off.height = size;
+      const og = off.getContext('2d');
+      og.drawImage(img, 0, 0, size, size);
+      og.globalCompositeOperation = 'source-in';
+      og.fillStyle = color;
+      og.fillRect(0, 0, size, size);
+      g.save();
+      g.globalAlpha = 0.96;
+      g.drawImage(off, x, y, size, size);
+      g.restore();
+    }
+
     function renderVogueCertificate(meta) {
+      ensureCertAssetsLoaded();
+      lastCertMeta = meta;
       const c = document.getElementById('certCanvas');
+      if (!c) return;
       const g = c.getContext('2d');
       const W = 1080, H = 1920;
+      const sansFam = '-apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+      const monoFam = 'ui-monospace, SFMono-Regular, Menlo, monospace';
 
-      // Deep Parisian Nocturnal-to-Rose-Dawn Editorial Backdrop
+      // 1. Warm obsidian-sienna tinted rag ground (Hallmark: tinted neutral, zero glow halos)
       const bg = g.createLinearGradient(0, 0, 0, H);
-      bg.addColorStop(0, '#070812');
-      bg.addColorStop(0.42, '#221024');
-      bg.addColorStop(0.75, '#4A1B2E');
-      bg.addColorStop(1, '#0C0A14');
-      g.fillStyle = bg; g.fillRect(0, 0, W, H);
+      bg.addColorStop(0, '#120C0B');
+      bg.addColorStop(0.55, '#190D0D');
+      bg.addColorStop(1, '#100B0A');
+      g.fillStyle = bg;
+      g.fillRect(0, 0, W, H);
+      drawCertMatteGrain(g, W, H, 14, 901);
 
-      // Glowing Devouring Moon Crest behind Masthead
-      const mg = g.createRadialGradient(W * 0.5, 580, 30, W * 0.5, 580, 380);
-      mg.addColorStop(0, 'rgba(255, 246, 222, 0.88)');
-      mg.addColorStop(0.32, 'rgba(226, 190, 116, 0.34)');
-      mg.addColorStop(0.65, 'rgba(196, 30, 40, 0.22)');
-      mg.addColorStop(1, 'rgba(0,0,0,0)');
-      g.fillStyle = mg; g.beginPath(); g.arc(W * 0.5, 580, 380, 0, Math.PI * 2); g.fill();
-      g.beginPath(); g.arc(W * 0.5, 580, 118, 0, Math.PI * 2);
-      g.fillStyle = '#FFF7E4'; g.fill(); g.lineWidth = 4; g.strokeStyle = '#E2BE74'; g.stroke();
-      g.beginPath(); g.arc(W * 0.5, 580, 152, 0, Math.PI * 2);
-      g.strokeStyle = 'rgba(196, 30, 40, 0.65)'; g.lineWidth = 2.5; g.stroke();
+      // Single crisp antique-gold perimeter keyline
+      g.strokeStyle = 'rgba(226, 190, 116, 0.36)';
+      g.lineWidth = 1.5;
+      g.strokeRect(36, 36, W - 72, H - 72);
 
-      // Double Hairline Vogue Paris Outer Border
-      g.strokeStyle = '#E2BE74'; g.lineWidth = 3; g.strokeRect(42, 42, W - 84, H - 84);
-      g.strokeStyle = 'rgba(226, 190, 116, 0.42)'; g.lineWidth = 1.5; g.strokeRect(62, 62, W - 124, H - 124);
+      // 2. Top running folio (sentence case, untracked)
+      g.textAlign = 'left';
+      g.fillStyle = 'rgba(246, 224, 174, 0.80)';
+      g.font = `500 21px ${sansFam}`;
+      g.fillText('#abhikism, Issue 02', 84, 88);
+      g.textAlign = 'right';
+      g.font = `500 20px ${monoFam}`;
+      g.fillText(`WKS-007, ${GAME_VERSION}`, W - 84, 88);
+
+      // 3. Monumental TKE-C Atelier Cover Masthead
+      g.textAlign = 'center';
+      g.fillStyle = '#FAF3E6';
+      g.font = '700 116px "Bodoni Moda", Georgia, serif';
+      g.fillText('TAAR KATA', W / 2, 212);
+      g.fillText('EKTARA', W / 2, 322);
+
+      // 4. Hallmark Frame 1: Archival Inset Hairline + Gallery Plate Caption (imagery.md § 5)
+      const size = 760;
+      const ax = (W - size) / 2, ay = 360;
+      g.save();
+      g.beginPath(); g.rect(ax, ay, size, size); g.clip();
+      if (certCoverImage.complete && certCoverImage.naturalWidth > 0) {
+        g.drawImage(certCoverImage, ax, ay, size, size);
+      } else {
+        g.fillStyle = '#080808'; g.fillRect(ax, ay, size, size);
+        g.textAlign = 'center'; g.fillStyle = '#FAFAFA';
+        g.font = '700 64px "Tiro Bangla", Georgia, serif';
+        g.fillText('তার কাটা', ax + size * 0.5, ay + size * 0.46);
+        g.fillStyle = '#E01424';
+        g.fillText('একতারা', ax + size * 0.5, ay + size * 0.56);
+      }
+      // 1px inset outline inside artwork edge (Hallmark imagery.md § 5)
+      g.strokeStyle = 'rgba(250, 243, 230, 0.16)';
+      g.lineWidth = 2;
+      g.strokeRect(ax + 1, ay + 1, size - 2, size - 2);
+      g.restore();
+
+      // Quiet archival plate caption beneath artwork
+      g.textAlign = 'left';
+      g.fillStyle = 'rgba(226, 190, 116, 0.78)';
+      g.font = `500 19px ${sansFam}`;
+      g.fillText('Plate 02, Taar Kata Ektara (abhikism ft. sreemoyee)', ax, ay + size + 34);
+      g.textAlign = 'right';
+      g.fillStyle = 'rgba(250, 243, 230, 0.48)';
+      g.font = `500 18px ${monoFam}`;
+      g.fillText('1:1 cover', ax + size, ay + size + 34);
+
+      // 5. TKE-C Lower Collector Folio
+      g.strokeStyle = 'rgba(226, 190, 116, 0.55)';
+      g.lineWidth = 1.5;
+      g.beginPath(); g.moveTo(84, 1196); g.lineTo(W - 84, 1196); g.stroke();
 
       g.textAlign = 'center';
       g.fillStyle = '#E2BE74';
       g.font = 'italic 600 28px "Cormorant Garamond", Georgia, serif';
-      g.fillText('#ABHIKISM  ·  ÉDITION D’AUBE N° 02  ·  ' + GAME_VERSION.toUpperCase(), W / 2, 148);
+      g.fillText('Collector Certificate of Dawn', W / 2, 1252);
 
       g.fillStyle = '#FAF3E6';
-      g.font = '600 94px "Bodoni Moda", Georgia, serif';
-      g.fillText('TAAR KATA', W / 2, 276);
-      g.fillText('EKTARA', W / 2, 372);
-
-      g.fillStyle = '#E2BE74';
-      g.font = '700 48px "Tiro Bangla", serif';
-      g.fillText('তার কাটা একতারা', W / 2, 444);
-
-      // Ornate Arch of Orphée Certificate Cartouche
-      g.save();
-      g.beginPath();
-      g.moveTo(140, 1540); g.lineTo(140, 980);
-      g.bezierCurveTo(140, 810, 380, 760, 540, 748);
-      g.bezierCurveTo(700, 760, 940, 810, 940, 980);
-      g.lineTo(940, 1540); g.closePath();
-      g.fillStyle = 'rgba(9, 10, 18, 0.84)'; g.fill();
-      g.strokeStyle = '#E2BE74'; g.lineWidth = 3; g.stroke();
-      g.restore();
-
-      g.fillStyle = '#E2BE74';
-      g.font = 'italic 600 26px "Cormorant Garamond", Georgia, serif';
-      g.fillText('CERTIFICAT OFFICIEL DE L’AUBE', W / 2, 854);
-
-      g.fillStyle = '#FAF3E6';
-      g.font = '600 62px "Bodoni Moda", Georgia, serif';
-      g.fillText(meta.displayName || ('@' + meta.username), W / 2, 956);
+      const dispName = meta.displayName || ('@' + (meta.username || 'listener'));
+      drawCertFitText(g, dispName, W / 2, 1344, W - 168, 84, '700', '"Bodoni Moda", Georgia, serif', '');
 
       if (meta.socialHandle) {
-        g.fillStyle = '#E2BE74';
-        g.font = 'italic 600 32px "Cormorant Garamond", Georgia, serif';
-        g.fillText(`${meta.platform} · ${meta.socialHandle}`, W / 2, 1018);
+        g.fillStyle = 'rgba(246, 224, 174, 0.80)';
+        const socialLine = meta.platform ? `${meta.platform}: ${meta.socialHandle}` : String(meta.socialHandle);
+        drawCertFitText(g, socialLine, W / 2, 1396, W - 168, 24, '500', sansFam, '');
       }
 
-      g.strokeStyle = 'rgba(226, 190, 116, 0.45)'; g.lineWidth = 1.5;
-      g.beginPath(); g.moveTo(220, 1068); g.lineTo(860, 1068); g.stroke();
+      // 4-Column Hairline Telemetry Strip
+      const stripY = 1446;
+      const lvl = Math.max(1, Math.min(5, Number(meta.level || 1)));
+      g.strokeStyle = 'rgba(226, 190, 116, 0.30)';
+      g.lineWidth = 1;
+      g.beginPath(); g.moveTo(84, stripY); g.lineTo(W - 84, stripY); g.stroke();
+      g.beginPath(); g.moveTo(84, stripY + 130); g.lineTo(W - 84, stripY + 130); g.stroke();
 
-      // Achievement Telemetry Grid
-      const stats = [
-        ['WORLD AWAKENED', `LEVEL ${meta.level} / 5`],
-        ['DAWN SCORE', `${Number(meta.score || 0).toLocaleString()} PTS`],
-        ['COMPLETION TIME', meta.timeFormatted || '00:00.0'],
-        ['WORDS COLLECTED', `${meta.wordsCollected} / ${meta.targetWords}`]
+      const cols = [
+        ['World', `Level ${lvl}/5`],
+        ['Dawn score', Number(meta.score || 0).toLocaleString()],
+        ['Time', meta.timeFormatted || '00:00.0'],
+        ['True words', `${meta.wordsCollected || 0}/${meta.targetWords || 5}`]
       ];
-      stats.forEach(([k, v], i) => {
-        const col = i % 2, row = Math.floor(i / 2);
-        const sx = col === 0 ? 350 : 730, sy = 1152 + row * 138;
-        g.fillStyle = '#E2BE74'; g.font = '600 22px "Bodoni Moda", serif'; g.fillText(k, sx, sy);
-        g.fillStyle = '#FAF3E6'; g.font = '700 44px "Bodoni Moda", serif'; g.fillText(v, sx, sy + 52);
+      const cw = (W - 168) / 4;
+      cols.forEach(([k, v], i) => {
+        const cx = 84 + i * cw + cw / 2;
+        if (i > 0) {
+          g.beginPath(); g.moveTo(84 + i * cw, stripY + 18); g.lineTo(84 + i * cw, stripY + 112); g.stroke();
+        }
+        g.textAlign = 'center';
+        g.fillStyle = 'rgba(226, 190, 116, 0.78)';
+        g.font = `500 19px ${sansFam}`;
+        g.fillText(k, cx, stripY + 46);
+        g.fillStyle = '#FAF3E6';
+        drawCertFitText(g, v, cx, stripY + 100, cw - 16, 38, '700', '"Bodoni Moda", Georgia, serif', '');
       });
 
-      g.fillStyle = 'rgba(250, 243, 230, 0.80)';
-      g.font = 'italic 30px "Tiro Bangla", serif';
-      g.fillText('“দেখি চাঁদ লেগে যায় তারায়”', W / 2, 1468);
+      // 6. Bengali Lyric + Verification Colophon + Circular Crimson Wax Fingerprint Seal
+      g.textAlign = 'left';
+      g.fillStyle = '#F3DFB4';
+      g.font = '600 33px "Tiro Bangla", Georgia, serif';
+      g.fillText('“দেখি চাঁদ লেগে যায় তারায়”', 84, 1666);
 
-      // Crimson Wax Seal + Verification Footer
-      g.beginPath(); g.arc(W / 2, 1650, 56, 0, Math.PI * 2);
-      g.fillStyle = '#C41E28'; g.fill(); g.lineWidth = 3; g.strokeStyle = '#E2BE74'; g.stroke();
-      g.fillStyle = '#FAF3E6'; g.font = '700 20px "Bodoni Moda", serif';
-      g.fillText('WKS-007', W / 2, 1657);
+      const dateStr = new Date().toISOString().slice(0, 10);
+      g.fillStyle = 'rgba(250, 243, 230, 0.68)';
+      drawCertFitText(g, `Certificate ${meta.certId || 'TKE-DRAFT'}, ${dateStr}`, 84, 1732, 660, 20, '500', monoFam, '');
+      g.fillStyle = '#E2BE74';
+      g.font = `500 21px ${sansFam}`;
+      g.fillText('games.abhikism.com/taar-kata-ektara', 84, 1776);
 
-      g.fillStyle = '#E2BE74'; g.font = '600 22px "Cormorant Garamond", serif';
-      g.fillText(`CERT ID: ${meta.certId}  ·  ${new Date().toISOString().slice(0, 10)}`, W / 2, 1762);
-      g.fillStyle = '#FAF3E6'; g.font = '600 26px "Bodoni Moda", serif';
-      g.fillText('GAMES.ABHIKISM.COM/TAAR-KATA-EKTARA', W / 2, 1824);
+      const bx = W - 228, by = 1624, bs = 144;
+      g.save();
+      g.beginPath(); g.arc(bx + bs / 2, by + bs / 2, bs / 2, 0, Math.PI * 2);
+      g.fillStyle = '#B81420'; g.fill();
+      g.strokeStyle = '#E2BE74'; g.lineWidth = 2.5; g.stroke();
+      drawCertTintedSeal(g, certSealImage, bx + 16, by + 16, bs - 32, '#FAF3E6');
+      g.restore();
     }
 
     async function postSubmission(payload) {
@@ -4704,6 +4820,7 @@ window.VOGUE_ENGINE_ART = (function () {
       }
     }
 
+    ensureCertAssetsLoaded();
     restoreSession();
     onResize();
     spawnWorld(0);

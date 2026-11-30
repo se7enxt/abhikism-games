@@ -1,18 +1,33 @@
 {
   "game_id": "WKS-003",
   "title": "DaakBaksher Gaan — 2D Sumi-e Wind Game",
-  "version": "v8.2.0",
+  "version": "v8.3.0",
   "semver": {
     "game": "daakbaksher-gaan",
     "song_id": "WKS-003",
-    "current_version": "v8.2.0",
+    "current_version": "v8.3.0",
     "semver": {
       "X_feature": 8,
-      "Y_bugfix": 2,
+      "Y_bugfix": 3,
       "Z_additional": 0
     },
     "schema_rule": "vX.Y.Z — X: Feature Addition, Y: Bug Fix, Z: Additional",
     "changelog": [
+      {
+        "version": "v8.3.0",
+        "date": "2026-11-30",
+        "summary": "Upgraded the 9:16 Collector Certificate to the Hallmark DBG-C Frame 3 Full-Bleed Editorial Rule Linocut Gallery Print on handmade laid cotton washi, integrating the cropped widescreen official cover artwork with horizontal sumi-e rules, multi-line social handle support, and the centered crimson #ABHIKISM Fingerprint Hanko Seal.",
+        "X_feature_additions": [
+          "Hallmark DBG-C Frame 3 Collector Certificate (9:16 1080x1920): Handmade laid cotton washi stock (#EFE9DC) with subtle horizontal rib lines, sumi-e 10px + crimson 2px woodblock outer perimeter frame, and full-bleed edge-to-edge cropped widescreen official cover (./assets/artwork-cover.jpg) bounded strictly by top 1.5px and bottom 3.5px horizontal sumi-e rules",
+          "Archival Collector Typography & Multi-Line Handles: 4-column hairline stat strip (Level, Score, Speed Time, Accuracy), Bengali lyric quote, wrapped multi-platform handle support (up to 700px clearance), and centered crimson #ABHIKISM Fingerprint Hanko Seal"
+        ],
+        "Y_bug_fixes": [
+          "Normalized widescreen official cover cropping (drawDbgCoverCrop) with zero gray or black letterbox bars and same-origin canvas export safety"
+        ],
+        "Z_additional": [
+          "Verified zero Hallmark Floor violations via sloplint.mjs and full ?autotest=1 canvas dimension, width, and Bengali handle stress compliance"
+        ]
+      },
       {
         "version": "v8.2.0",
         "date": "2026-11-28",
@@ -506,5 +521,6 @@
       "Y_bug_fixes": [],
       "Z_additional": []
     }
-  ]
+  ],
+  "current_version": "v8.3.0"
 }
