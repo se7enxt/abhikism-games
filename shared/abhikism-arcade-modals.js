@@ -10,8 +10,15 @@
 (function (root) {
   'use strict';
 
-  const VERSION = '1.0.0';
+  const VERSION = '1.1.0';
   const THEME_STORAGE_KEY = 'abhikism_dbg_theme_mode';
+  const DEFAULT_GAME_LABELS = {
+    'taar-kata-ektara': 'Taar Kata Ektara',
+    'daakbaksher-gaan': 'DaakBaksher Gaan',
+    'aar-ektu-kheli': 'Aar Ektu Kheli',
+    'ami-raja': 'Ami Raja',
+    'hey-bhoboghurey': 'Hey Bhoboghurey'
+  };
 
   function escapeHtml(raw) {
     return String(raw ?? '')
@@ -145,6 +152,37 @@
     </div>`;
   }
 
+  function buildGlobalPointsRowHtml(entry, idx, gameTitleMap) {
+    const rank = idx + 1;
+    const isWinner = rank <= 3;
+    const uname = entry.username ? ('@' + String(entry.username).replace(/^@+/, '')) : (entry.player_name || '@player');
+    const total = Math.round(Number(entry.total_global_points != null ? entry.total_global_points : (entry.score || 0)) || 0);
+    const byGame = (entry.points_by_game && typeof entry.points_by_game === 'object') ? entry.points_by_game : {};
+    const labelMap = Object.assign({}, DEFAULT_GAME_LABELS, gameTitleMap || {});
+    const gameChips = Object.keys(byGame)
+      .filter(gid => Number(byGame[gid] || 0) > 0)
+      .sort((a, b) => Number(byGame[b] || 0) - Number(byGame[a] || 0))
+      .map(gid => {
+        const lbl = labelMap[gid] || gid;
+        const pts = Math.round(Number(byGame[gid] || 0));
+        return `<span class="abk-chip">${escapeHtml(lbl)}: ${pts.toLocaleString()}</span>`;
+      })
+      .join('');
+    const credits = Math.round(Number(entry.credits_balance || 0) || 0);
+    const creditsChip = credits > 0 ? `<span class="abk-chip">${credits.toLocaleString()} CR</span>` : '';
+    return `<div class="abk-lb-row leaderboard-row ${isWinner ? 'winner-row' : ''}">
+      <div>
+        <span class="abk-lb-rank lb-rank-badge">#${rank}</span>
+        <strong>${escapeHtml(uname)}</strong>
+      </div>
+      <div class="abk-lb-chips">
+        ${gameChips}
+        ${creditsChip}
+        <span class="abk-chip score lb-tag-score">${total.toLocaleString()} PTS</span>
+      </div>
+    </div>`;
+  }
+
   function renderGameSwitcher(opts) {
     const pillsEl = opts && opts.pillsEl;
     const actionsEl = opts && opts.actionsEl;
@@ -152,15 +190,24 @@
     const selectedId = String((opts && opts.selectedGameId) || '');
     const currentId = String((opts && opts.currentGameId) || '');
     const onSelectFn = String((opts && opts.onSelectFnName) || 'selectLeaderboardGame');
+    const includeGlobal = !(opts && opts.includeGlobal === false);
 
     if (pillsEl) {
-      pillsEl.innerHTML = liveGames.map(g => {
+      const globalBtn = includeGlobal
+        ? `<button type="button" class="abk-tab ${selectedId === 'global_points' ? 'active' : ''}" onclick="${onSelectFn}('global_points')">Global Points (All Games)</button>`
+        : '';
+      const gameBtns = liveGames.map(g => {
         const active = g.game_id === selectedId;
         const ver = g.current_version ? ` (${escapeHtml(g.current_version)})` : '';
         return `<button type="button" class="abk-tab ${active ? 'active' : ''}" onclick="${onSelectFn}('${escapeHtml(g.game_id)}')">${escapeHtml(g.game_title || g.game_id)}${ver}</button>`;
       }).join('');
+      pillsEl.innerHTML = globalBtn + gameBtns;
     }
     if (actionsEl) {
+      if (selectedId === 'global_points') {
+        actionsEl.innerHTML = `<span>Board: <strong>Global Points (Best-Run Sum across all games)</strong></span><span class="abk-lb-actions-links"><a href="https://users.abhikism.com/" target="_blank" rel="noopener">Member Portal</a><a href="../index.html">All Games</a></span>`;
+        return;
+      }
       const sel = liveGames.find(g => g.game_id === selectedId) || liveGames[0];
       if (!sel) {
         actionsEl.innerHTML = '';
@@ -260,7 +307,8 @@
           <button type="button" class="abk-btn compact" id="abk-auth-close-btn">Close</button>
         </div>
         <div id="abk-auth-signedin-pane" style="display:none;">
-          <p style="font-size:15px;margin-bottom:10px;">Signed in as <strong id="abk-auth-active-user" style="color:var(--abk-accent);">@member</strong></p>
+          <p style="font-size:15px;margin-bottom:8px;">Signed in as <strong id="abk-auth-active-user" style="color:var(--abk-accent);">@member</strong></p>
+          <div id="abk-auth-global-summary" class="abk-global-summary" style="display:none;"></div>
           <p class="abk-modal-sub" id="abk-auth-saved-social" style="margin-bottom:14px;"></p>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
             <button type="button" class="abk-btn primary" id="abk-auth-go-lb-btn">Official Leaderboard</button>
@@ -408,6 +456,29 @@
     document.getElementById('abk-auth-form-pane').style.display = authed ? 'none' : 'block';
     if (authed) {
       document.getElementById('abk-auth-active-user').textContent = '@' + String(st.username).replace(/^@+/, '');
+      const sumEl = document.getElementById('abk-auth-global-summary');
+      if (sumEl && root.ABHIKISM_PLAYER_SYNC && typeof root.ABHIKISM_PLAYER_SYNC.getProfile === 'function') {
+        const prof = root.ABHIKISM_PLAYER_SYNC.getProfile();
+        const byGame = (prof && prof.points_by_game) || {};
+        const chips = Object.keys(byGame)
+          .filter(gid => Number(byGame[gid] || 0) > 0)
+          .map(gid => `<span class="abk-chip">${escapeHtml(DEFAULT_GAME_LABELS[gid] || gid)}: ${Math.round(Number(byGame[gid])).toLocaleString()}</span>`)
+          .join('');
+        sumEl.style.display = 'flex';
+        sumEl.innerHTML = `
+          <div class="abk-global-summary-row">
+            <span class="abk-stat-k">Global Arcade Points</span>
+            <strong class="abk-global-summary-val">${Math.round(Number(prof.total_global_points || 0)).toLocaleString()} PTS</strong>
+          </div>
+          <div class="abk-global-summary-row">
+            <span class="abk-stat-k">Credits Balance</span>
+            <span class="abk-stat-v">${Math.round(Number(prof.credits_balance || 0)).toLocaleString()} (Rewards coming soon)</span>
+          </div>
+          ${chips ? `<div class="abk-lb-chips" style="margin-top:4px;">${chips}</div>` : `<span class="abk-stat-k">Auto-save is active. Play any game to grow your Global Points.</span>`}
+        `;
+      } else if (sumEl) {
+        sumEl.style.display = 'none';
+      }
       const socEl = document.getElementById('abk-auth-saved-social');
       if (socEl && root.ABHIKISM_SOCIAL) {
         const rec = root.ABHIKISM_SOCIAL.getForUser(st.username);
@@ -429,6 +500,44 @@
     if (modal) modal.classList.remove('open');
   }
 
+  /* ==================== 5. SHARED RESUME SAVED RUN TOAST ==================== */
+  function hideResumeToast() {
+    const el = document.getElementById('abk-resume-toast');
+    if (el) el.remove();
+  }
+
+  function showResumeToast(opts) {
+    hideResumeToast();
+    if (!opts) return;
+    const el = document.createElement('div');
+    el.id = 'abk-resume-toast';
+    el.className = 'abk-resume-toast';
+    el.setAttribute('role', 'status');
+    el.setAttribute('aria-live', 'polite');
+    const lvl = Number(opts.level || 1);
+    const col = Number(opts.collectedCount || 0);
+    const tgt = Number(opts.targetWords || 5);
+    const sc = Math.round(Number(opts.score || 0));
+    const msg = opts.message || `Resumed saved run: Level ${lvl} (${col}/${tgt} lyrics, ${sc.toLocaleString()} PTS)`;
+    el.innerHTML = `
+      <span class="abk-resume-toast-copy">${escapeHtml(msg)}</span>
+      <span class="abk-resume-toast-actions">
+        ${typeof opts.onStartFresh === 'function' ? `<button type="button" class="abk-btn compact" id="abk-resume-fresh-btn">Start Fresh</button>` : ''}
+        <button type="button" class="abk-btn compact primary" id="abk-resume-ok-btn">Continue</button>
+      </span>
+    `;
+    document.body.appendChild(el);
+    const okBtn = document.getElementById('abk-resume-ok-btn');
+    const freshBtn = document.getElementById('abk-resume-fresh-btn');
+    if (okBtn) okBtn.onclick = () => { hideResumeToast(); if (typeof opts.onContinue === 'function') opts.onContinue(); };
+    if (freshBtn) freshBtn.onclick = () => { hideResumeToast(); opts.onStartFresh(); };
+    if (opts.autoHideMs && opts.autoHideMs > 0) {
+      setTimeout(() => {
+        if (document.getElementById('abk-resume-toast') === el) hideResumeToast();
+      }, opts.autoHideMs);
+    }
+  }
+
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', restoreContrast);
   } else {
@@ -439,6 +548,7 @@
     version: VERSION,
     VERSION: VERSION,
     THEME_STORAGE_KEY: THEME_STORAGE_KEY,
+    DEFAULT_GAME_LABELS: DEFAULT_GAME_LABELS,
     escapeHtml: escapeHtml,
     safeHttpUrl: safeHttpUrl,
     parseSocialHandle: parseSocialHandle,
@@ -449,12 +559,15 @@
     scanFeedbackSecurity: scanFeedbackSecurity,
     renderLoadingWaveHtml: renderLoadingWaveHtml,
     buildUnifiedLeaderboardRowHtml: buildUnifiedLeaderboardRowHtml,
+    buildGlobalPointsRowHtml: buildGlobalPointsRowHtml,
     renderGameSwitcher: renderGameSwitcher,
     renderLevelFilters: renderLevelFilters,
     renderAdminChangelog: renderAdminChangelog,
     ensureStandaloneAuthModal: ensureStandaloneAuthModal,
     openAccountModal: openAccountModal,
     closeAccountModal: closeAccountModal,
-    syncAccountModal: syncAccountModal
+    syncAccountModal: syncAccountModal,
+    showResumeToast: showResumeToast,
+    hideResumeToast: hideResumeToast
   };
 })(window);

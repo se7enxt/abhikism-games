@@ -7,6 +7,8 @@
   <script src="../shared/abhikism-perf-governor.js"></script>
   <script src="../shared/abhikism-cert-export.js"></script>
   <script src="../shared/abhikism-social-identity.js"></script>
+  <script src="../shared/abhikism-player-sync.js"></script>
+  <script src="../shared/abhikism-intro-cinema.js"></script>
   <script src="../shared/abhikism-arcade-modals.js"></script>
   <link rel="stylesheet" href="../shared/abhikism-game-shell.css" />
   <title>Taar Kata Ektara (তার কাটা একতারা): Interactive First-Person Game | #ABHIKISM</title>
@@ -281,34 +283,19 @@
 
     .hud-center { text-align: center; flex: 1; max-width: 480px; min-width: 0; }
     .hud-center-slot {
-      position: relative; min-height: 36px;
+      position: relative; min-height: 24px;
       display: flex; flex-direction: column; align-items: center; justify-content: flex-start;
     }
     .world-crest {
-      font-family: var(--serif); font-size: 13px; letter-spacing: 0.02em;
+      font-family: var(--serif); font-size: clamp(14.5px, 1.65vw, 18.5px); font-weight: 700; letter-spacing: 0.01em;
       color: var(--gold); text-shadow: 0 1px 12px var(--shadow-black);
     }
     .rule-whisper {
-      font-size: 13px; font-style: italic; color: var(--ivory-soft);
+      font-size: 12px; font-style: normal; color: var(--ivory-soft);
       margin-top: 2px; text-shadow: 0 1px 10px var(--shadow-black);
       transition: opacity 0.20s ease;
     }
-    .compass {
-      margin: 8px auto 0; width: 204px; height: 12px; position: relative;
-      border-bottom: 1px solid var(--gold-border);
-      transition: opacity 0.20s ease;
-    }
-    html.js .hud-center.echo-active .rule-whisper,
-    html.js .hud-center.echo-active .compass { visibility: hidden; }
-    .compass-center {
-      position: absolute; left: 50%; bottom: -2px; width: 1px; height: 9px;
-      background: var(--ivory-muted); transform: translateX(-50%);
-    }
-    .compass-pip {
-      position: absolute; left: 50%; bottom: -4px; width: 8px; height: 8px;
-      background: var(--crimson); border: 1px solid var(--gold);
-      transform: translateX(-50%) rotate(45deg); transition: transform 0.08s linear;
-    }
+    html.js .hud-center.echo-active .rule-whisper { visibility: hidden; }
 
     /* Right Telemetry Plaque (with DBG-parity Live Timer MM:SS.t) */
     .hud-stats {
@@ -824,8 +811,7 @@
         left: max(8px, var(--sal));
         right: max(8px, var(--sar));
       }
-      .hud-center-slot { min-height: 32px; }
-      .compass { width: 144px; margin-top: 4px; height: 10px; }
+      .hud-center-slot { min-height: 22px; }
       .lyric-echo { font-size: 11.5px; padding: 4px 12px; max-width: 94%; line-height: 1.32; }
       .lyric-echo .bn { font-size: 13px; }
       .bottom-dock.abk-dock {
@@ -858,7 +844,7 @@
         right: max(8px, var(--sar));
       }
       .hud-center-slot { min-height: 0; }
-      .rule-whisper, .compass { display: none; }
+      .rule-whisper { display: none; }
       .lyric-echo { top: 0; font-size: 11px; padding: 4px 12px; max-width: 96%; }
       .lyric-echo .bn { font-size: 12.5px; }
       .touch-layer {
@@ -908,10 +894,10 @@
         <svg class="abk-ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg>
         <span>All Games</span>
       </a>
-      <span class="abk-ver-pill">v2.0.0</span>
+      <span class="abk-ver-pill">v2.1.0</span>
     </div>
     <div class="abk-cover-inner">
-      <div class="cover-issue">#ABHIKISM Edition Interactive N° 02, v2.0.0</div>
+      <div class="cover-issue">#ABHIKISM Edition Interactive N° 02, v2.1.0</div>
       <h1 class="cover-title">Taar Kata Ektara</h1>
       <div class="cover-bn">তার কাটা একতারা</div>
       <p class="cover-desc">
@@ -925,13 +911,14 @@
       </div>
       <div class="cover-actions">
         <button class="cover-cta" id="btnEnterWorld" onclick="enterWorld()">Enter Pre-Dawn</button>
+        <button class="cover-sub-btn" id="btnCoverWatchIntro" data-abk-watch-intro="1" style="display:none;" onclick="replayTkeIntro()">Watch Intro</button>
         <button class="cover-sub-btn" onclick="openLeaderboardModal()">Leaderboard</button>
         <button class="cover-sub-btn" id="btnCoverAuth" onclick="openAuthModal()">Sign In / Register</button>
       </div>
     </div>
   </section>
 
-  <!-- Unified #ABHIKISM Edge-Framed Cinema Top Bar (T1 Identity | T2 Crest | T3 Utilities + Stats) -->
+  <!-- Unified #ABHIKISM Edge-Framed Cinema Top Bar (T1 Identity | T2 Directive | T3 Utilities + Stats) -->
   <header class="hud-top abk-topbar" id="hudTop">
     <div class="abk-t1 hud-brand">
       <div class="abk-t1-nav">
@@ -940,7 +927,7 @@
           <span>All Games</span>
         </a>
         <button type="button" class="abk-btn compact" id="hudAuthBtn" onclick="openAuthModal()">Sign In</button>
-        <button type="button" class="abk-ver-pill" id="hudVerTag" onclick="openLeaderboardModal()" title="View Official Leaderboard and Version History">v2.0.0</button>
+        <button type="button" class="abk-ver-pill" id="hudVerTag" onclick="openLeaderboardModal()" title="View Official Leaderboard and Version History">v2.1.0</button>
       </div>
       <div class="abk-t1-brand">
         <div class="abk-game-title masthead-h1">Taar Kata Ektara</div>
@@ -949,13 +936,9 @@
     </div>
 
     <div class="abk-t2 hud-center" id="hudCenter">
-      <div class="abk-crest world-crest" id="worldCrest">I. La Forêt d’Illusion (মায়াবন)</div>
+      <div class="abk-crest world-crest" id="worldCrest">Collect the song lyrics</div>
       <div class="hud-center-slot">
-        <div class="abk-whisper rule-whisper" id="worldRule">Words carved into enchanted bark; walk toward the song</div>
-        <div class="compass" id="compassBar">
-          <div class="compass-center"></div>
-          <div class="compass-pip" id="compassPip"></div>
-        </div>
+        <div class="abk-whisper rule-whisper" id="worldRule">Ignore the decoys around you.</div>
         <div class="lyric-echo hud-toast" id="lyricEcho" role="status" aria-live="polite"></div>
       </div>
     </div>
@@ -999,8 +982,12 @@
       <div class="interlude-countdown-text" id="interludeCountdownText">Entering World 2 in 3s…</div>
     </div>
     <p class="finale-hint" id="finaleHint" style="display:none;">
-      You finished the game! Sign in or create a free #ABHIKISM account to claim &amp; download your official 9:16 Vogue Noir Certificate, or explore more games &amp; songs below.
+      You finished the game. Download your 9:16 Vogue Noir Certificate below, or sign in to save your progress and carry your points onto the Global Arcade Leaderboard.
     </p>
+    <div id="interludeGuestBanner" class="abk-guest-callout" style="display:none;max-width:520px;margin-left:auto;margin-right:auto;">
+      <span class="abk-guest-callout-copy">Playing as Guest. Sign in to auto-save your progress and carry your points forward onto the Global Arcade Leaderboard.</span>
+      <button type="button" class="abk-btn compact primary" onclick="openAuthFromInterlude()">Sign In</button>
+    </div>
     <div class="interlude-btns">
       <button class="cover-cta" id="btnNextWorld" onclick="proceedNextWorld()">Enter Next World Now</button>
       <button class="cover-sub-btn solid-dark" id="btnInterludeCert" onclick="openCertFromInterlude()">Claim Level 1 Certificate</button>
@@ -1109,6 +1096,7 @@
         <span class="lbl-full">Soundtrack</span><span class="lbl-short">Audio</span>
       </button>
       <button type="button" class="abk-btn" onclick="openLookbook()">Lookbook</button>
+      <button type="button" class="abk-btn" id="btnDockWatchIntro" data-abk-watch-intro="1" style="display:none;" onclick="replayTkeIntro()"><span class="lbl-full">Watch Intro</span><span class="lbl-short">Intro</span></button>
       <button type="button" class="abk-btn" id="btnScript" onclick="cycleScript()"><span id="btnScriptVal">Bilingual</span></button>
     </div>
     <div class="abk-hint controls-hint" id="controlsHint">WASD Move, Mouse Turn, SPACE 10× Speed, M Mute, R Restart 0:00</div>
@@ -1133,8 +1121,9 @@
         <button type="button" class="pill-btn" onclick="closeModal('authModal')">Close</button>
       </div>
       <div id="authSignedInPane" style="display:none;">
-        <p style="font-size:17px;margin-bottom:14px;">Signed in as <strong id="authSignedInUser" style="color:var(--gold);">@player</strong> <span id="authSignedInEmail" style="font-size:13px;color:var(--ivory-muted);"></span></p>
-        <p style="font-size:14px;color:var(--ivory-soft);margin-bottom:16px;">Your account syncs across <em>Taar Kata Ektara</em>, <em>DaakBaksher Gaan</em>, and <a href="https://users.abhikism.com/" target="_blank" rel="noopener" style="color:var(--gold);">users.abhikism.com</a>.</p>
+        <p style="font-size:17px;margin-bottom:10px;">Signed in as <strong id="authSignedInUser" style="color:var(--gold);">@player</strong> <span id="authSignedInEmail" style="font-size:13px;color:var(--ivory-muted);"></span></p>
+        <div id="tkeAuthGlobalSummary" class="abk-global-summary" style="display:none;"></div>
+        <p style="font-size:14px;color:var(--ivory-soft);margin-bottom:16px;">Your progress auto-saves and your Global Points carry across <em>Taar Kata Ektara</em>, <em>DaakBaksher Gaan</em>, and <a href="https://users.abhikism.com/" target="_blank" rel="noopener" style="color:var(--gold);">users.abhikism.com</a>.</p>
         <div style="display:flex;gap:10px;flex-wrap:wrap;">
           <button type="button" class="pill-btn gold" onclick="closeModal('authModal',true);openLeaderboardModal();">View Official Leaderboard</button>
           <button type="button" class="pill-btn" onclick="logoutMember()">Sign Out</button>
@@ -1203,8 +1192,9 @@
       </div>
       <div id="lbContentPane">
         <div class="abk-tabs" id="lbGameSwitcher">
-          <button type="button" class="abk-tab active" data-gid="taar-kata-ektara" onclick="switchLeaderboardGame('taar-kata-ektara')">Taar Kata Ektara (v2.0.0)</button>
-          <button type="button" class="abk-tab" data-gid="daakbaksher-gaan" onclick="switchLeaderboardGame('daakbaksher-gaan')">DaakBaksher Gaan (v9.0.0)</button>
+          <button type="button" class="abk-tab" data-gid="global_points" onclick="switchLeaderboardGame('global_points')">Global Points (All Games)</button>
+          <button type="button" class="abk-tab active" data-gid="taar-kata-ektara" onclick="switchLeaderboardGame('taar-kata-ektara')">Taar Kata Ektara (v2.1.0)</button>
+          <button type="button" class="abk-tab" data-gid="daakbaksher-gaan" onclick="switchLeaderboardGame('daakbaksher-gaan')">DaakBaksher Gaan (v9.1.0)</button>
           <button type="button" class="abk-btn compact" style="margin-left:auto;" onclick="refreshLeaderboard()">Refresh</button>
         </div>
         <div class="abk-lb-actions-bar" id="lbSelectedGameActions"></div>
@@ -1242,8 +1232,19 @@
           <div>
             <p style="font-size:15px;color:var(--gold);margin-bottom:12px;" id="certAchievementSummary">Achievement Earned: Level 1, 5/5 Words, 0 PTS, 00:00.0</p>
             <div id="certNeedAuthBox" class="cert-auth-box" style="display:none;">
-              <p style="margin-bottom:10px;">Please sign in with your #ABHIKISM account to issue your verified certificate and post to the leaderboard.</p>
-              <button type="button" class="pill-btn crimson" onclick="openAuthForCert()">Sign In / Create Account</button>
+              <p style="margin-bottom:10px;font-size:14px;line-height:1.45;">
+                <strong>Playing as Guest:</strong> You can download your 9:16 collector certificate right now. Sign in or create a free #ABHIKISM account to auto-save your progress and carry these points forward onto the Global Arcade Leaderboard.
+              </p>
+              <div class="form-field" style="margin-bottom:10px;">
+                <label for="guestCertName">Your Name on Certificate (Optional)</label>
+                <input type="text" id="guestCertName" placeholder="e.g. Listener" maxlength="40" oninput="refreshGuestCertPreview()" />
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px;">
+                <button type="button" class="cover-cta" id="btnGuestSavePhoto" onclick="saveGuestCertificateToPhotos()">Save to Photos / Share</button>
+                <button type="button" class="pill-btn gold" id="btnGuestDownloadCert" onclick="downloadGuestCertificatePng()">Download 9:16 PNG</button>
+                <button type="button" class="pill-btn crimson" onclick="openAuthForCert()">Sign In to Save Points &amp; Progress</button>
+              </div>
+              <div class="status-note" id="certGuestMsg"></div>
             </div>
             <div id="certStep1Box">
               <div class="form-grid">
@@ -2974,8 +2975,8 @@ window.VOGUE_ENGINE_ART = (function () {
     const CURRENT_GAME_TITLE_BN = "তার কাটা একতারা — পাঁচ ভোরের জগৎ";
     const CURRENT_SONG_ID = "taar-kata-ektara";
     const CURRENT_GAME_CATEGORY = "song";
-    const GAME_VERSION = "v2.0.0";
-    const GAME_VERSION_CHANGELOG = [{"version": "v2.0.0", "date": "2026-11-30", "summary": "Adopted the #ABHIKISM Unified Edge-Framed Cinema Game Shell (/shared/abhikism-game-shell.css + /shared/abhikism-arcade-modals.js): aligned all common HUD buttons (All Games, Sign In, Mute, Fit, Full, High-Contrast, Stats Box, Audio, Codex, Feedback, Leaderboard, 9:16 Cert) to exact cross-game coordinates while preserving French Vogue Noir typography and colors, added shared High-Contrast sync and R Restart-0:00 shortcut, and unified the Cross-Game Leaderboard modal with Level filters, Play/Song links, and Admin-only Version History."}, {"version": "v1.9.0", "date": "2026-11-30", "summary": "Unified cross-game social handle validation and automatic certificate pre-fill via shared /shared/abhikism-social-identity.js: matches DaakBaksher Gaan's strict per-platform handle/URL verification rules (Instagram, Facebook, X, YouTube, LinkedIn, Reddit), adds an optional validated Social Handle field during account Sign Up, saves verified handles per @username across all #ABHIKISM games, and auto-hydrates from cloud history on new devices."}, {"version": "v1.8.1", "date": "2026-11-30", "summary": "Fixed iOS Safari 9:16 certificate export via shared /shared/abhikism-cert-export.js: replaced oversized data: URI downloads with pre-cached binary PNG Blobs, added native Save to Photos / Share (Web Share API Level 2) plus a long-pressable certificate image preview for Apple Photos, and replaced verbose leaderboard loading text with a clean animated Loading 3-dot indicator."}, {"version": "v1.8.0", "date": "2026-11-30", "summary": "Added one-tap top-rail Mute Song button beside Full & Fit (plus M shortcut), integrated the shared #ABHIKISM Adaptive Performance & Memory Governor (/shared/abhikism-perf-governor.js) with closed-loop real-time frame-time scaling, eliminated per-frame Gaussian shadowBlur (40-80x/frame), memoized Bengali measureText font sizing, pre-baked the paper-grain & vignette post-pass into a cached offscreen canvas, stripped mobile backdrop-filter GPU blur passes over canvas+video, and pinned YouTube video playback to low-bandwidth quality while strictly keeping YouTube Music primary."}, {"version": "v1.7.1", "date": "2026-11-30", "summary": "Fixed soundtrack startup failure on mobile Safari and desktop browsers: pre-initialized the YouTube Music player on page load inside an in-viewport minimal mount so Enter Pre-Dawn starts playback synchronously inside the user tap gesture, added automatic gesture retry and error/autoplay-block detection (state 3 -> -1), and bundled the official master audio fallback (taar-kata-ektara.m4a) with iOS Safari silent gesture unlock and zero-overlap mutual exclusion."}, {"version": "v1.7.0", "date": "2026-11-30", "summary": "Added 2-layer zero-disruption touchscreen UI self-healing (Safari pinch-zoom gesture blocking, in-place 1-frame viewport zoom recovery, zero-finger stuck-pointer sweep, post-keyboard/rotation/app-switch settle bursts, and 2Hz geometry watchdog) plus a one-tap Fit recalibrate button beside Full and a dedicated Hallmark mobile landscape layout."}, {"version": "v1.6.1", "date": "2026-11-30", "summary": "Hallmark v2.0 visual and craft audit pass: stripped all synthetic wireframe grids (underwater ceiling/seabed, forest floor, and sky meridian cage), removed diagonal underwater light-ray cones and submerged solar halo glare in favor of organic ink-wash reef contours and swaying kelp fronds, snapped all 16 mobile spacing values onto the 4px scale (0 FAIL / 0 REFLEX / 0 WARN), resolved runtime middle-dot and ALL-CAPS header strings, and added clean corner-frame clearance."}, {"version": "v1.6.0", "date": "2026-11-30", "summary": "Locked the entire HUD and 3D stage inside Safari and mobile browser visualViewport safe bounds (viewport-fit=cover, 100dvh, live visualViewport sync, single-row mobile dock, plus Fullscreen / Cinema Focus toggle); moved collected-word lyric confirmations into a non-intrusive top whisper ribbon so the center playfield is never obstructed; visually stamped 10x boost directly onto the right-hand joystick ring and knob with labels tucked below the pads across all 5 worlds."}, {"version": "v1.5.0", "date": "2026-11-30", "summary": "Redesigned the 9:16 Collector Certificate under Hallmark v2.0 synced directly to the official Taar Kata Ektara cover artwork (TKE-C Atelier Cover architecture with Hallmark Archival Inset Hairline artwork frame, plate caption, obsidian folio, and circular crimson wax #ABHIKISM Fingerprint Seal)."}, {"version": "v1.4.0", "date": "2026-11-29", "summary": "Upgraded mobile controls: replaced left boost button with a dedicated 4-way Up/Down & Strafe Left/Right pad (full 3D climb/dive in Sky/Underwater/Space, gentle float + look up/down in Forest/Mirrors), and upgraded the right Move/Turn joystick with smooth analog speed plus stretch-beyond-the-ring overdrive boost (1x to 10x with glowing boost halo)."}, {"version": "v1.3.0", "date": "2026-11-29", "summary": "Fixed Level 1 completion freeze in Maya-Bon Forest (simultaneous lifted bark words no longer interrupt the frame loop), redesigned mobile controls with a single clearly labeled Move/Turn Joystick on the right and 10× Boost button on the left positioned cleanly above the bottom dock, added full touch-action scroll lock for smooth forward/backward movement, and added resilient frame-loop recovery."}, {"version": "v1.2.0", "date": "2026-11-28", "summary": "Added consistent hover-expanding Feedback button & security-hardened Bug/Improvement modal synced to User_Feedback_Bugs Google Sheet tab, private GitHub snapshot, and instant admin alert."}, {"version": "v1.1.0", "date": "2026-11-28", "summary": "Seamless auto-advance progression (Levels 1-4) with zero streaming words at 100% dawn, Level 5 Grand Finale completion screen with certificate/games/songs CTAs, and Admin-only Leaderboard versioning history & filters."}, {"version": "v1.0.0", "date": "2026-11-28", "summary": "Initial production launch of Taar Kata Ektara: Five Pre-Dawn Worlds with French Vogue Noir 2D-in-3D engine, 360° world-space backdrops, Level 5 Cocteau & Dalí mirror dreamscape, millisecond timer, and Unified_Games_Leaderboard v4.2 sync."}];
+    const GAME_VERSION = "v2.1.0";
+    const GAME_VERSION_CHANGELOG = [{"version": "v2.1.0", "date": "2026-12-01", "summary": "Replaced the top-center radar/compass and random world whispers with a crisp two-line directive (Collect the song lyrics / Ignore the decoys around you.), wired Global Points (Best-Run Sum across all games) & Mid-Level Cloud Auto-Save via /shared/abhikism-player-sync.js, added First-Time Cinematic Intro support with Watch Intro replay (/shared/abhikism-intro-cinema.js), unlocked direct 9:16 collector certificate download for guests alongside a sign-in progress callout, and added the Global Points (All Games) leaderboard view."}, {"version": "v2.0.0", "date": "2026-11-30", "summary": "Adopted the #ABHIKISM Unified Edge-Framed Cinema Game Shell (/shared/abhikism-game-shell.css + /shared/abhikism-arcade-modals.js): aligned all common HUD buttons (All Games, Sign In, Mute, Fit, Full, High-Contrast, Stats Box, Audio, Codex, Feedback, Leaderboard, 9:16 Cert) to exact cross-game coordinates while preserving French Vogue Noir typography and colors, added shared High-Contrast sync and R Restart-0:00 shortcut, and unified the Cross-Game Leaderboard modal with Level filters, Play/Song links, and Admin-only Version History."}, {"version": "v1.9.0", "date": "2026-11-30", "summary": "Unified cross-game social handle validation and automatic certificate pre-fill via shared /shared/abhikism-social-identity.js: matches DaakBaksher Gaan's strict per-platform handle/URL verification rules (Instagram, Facebook, X, YouTube, LinkedIn, Reddit), adds an optional validated Social Handle field during account Sign Up, saves verified handles per @username across all #ABHIKISM games, and auto-hydrates from cloud history on new devices."}, {"version": "v1.8.1", "date": "2026-11-30", "summary": "Fixed iOS Safari 9:16 certificate export via shared /shared/abhikism-cert-export.js: replaced oversized data: URI downloads with pre-cached binary PNG Blobs, added native Save to Photos / Share (Web Share API Level 2) plus a long-pressable certificate image preview for Apple Photos, and replaced verbose leaderboard loading text with a clean animated Loading 3-dot indicator."}, {"version": "v1.8.0", "date": "2026-11-30", "summary": "Added one-tap top-rail Mute Song button beside Full & Fit (plus M shortcut), integrated the shared #ABHIKISM Adaptive Performance & Memory Governor (/shared/abhikism-perf-governor.js) with closed-loop real-time frame-time scaling, eliminated per-frame Gaussian shadowBlur (40-80x/frame), memoized Bengali measureText font sizing, pre-baked the paper-grain & vignette post-pass into a cached offscreen canvas, stripped mobile backdrop-filter GPU blur passes over canvas+video, and pinned YouTube video playback to low-bandwidth quality while strictly keeping YouTube Music primary."}, {"version": "v1.7.1", "date": "2026-11-30", "summary": "Fixed soundtrack startup failure on mobile Safari and desktop browsers: pre-initialized the YouTube Music player on page load inside an in-viewport minimal mount so Enter Pre-Dawn starts playback synchronously inside the user tap gesture, added automatic gesture retry and error/autoplay-block detection (state 3 -> -1), and bundled the official master audio fallback (taar-kata-ektara.m4a) with iOS Safari silent gesture unlock and zero-overlap mutual exclusion."}, {"version": "v1.7.0", "date": "2026-11-30", "summary": "Added 2-layer zero-disruption touchscreen UI self-healing (Safari pinch-zoom gesture blocking, in-place 1-frame viewport zoom recovery, zero-finger stuck-pointer sweep, post-keyboard/rotation/app-switch settle bursts, and 2Hz geometry watchdog) plus a one-tap Fit recalibrate button beside Full and a dedicated Hallmark mobile landscape layout."}, {"version": "v1.6.1", "date": "2026-11-30", "summary": "Hallmark v2.0 visual and craft audit pass: stripped all synthetic wireframe grids (underwater ceiling/seabed, forest floor, and sky meridian cage), removed diagonal underwater light-ray cones and submerged solar halo glare in favor of organic ink-wash reef contours and swaying kelp fronds, snapped all 16 mobile spacing values onto the 4px scale (0 FAIL / 0 REFLEX / 0 WARN), resolved runtime middle-dot and ALL-CAPS header strings, and added clean corner-frame clearance."}, {"version": "v1.6.0", "date": "2026-11-30", "summary": "Locked the entire HUD and 3D stage inside Safari and mobile browser visualViewport safe bounds (viewport-fit=cover, 100dvh, live visualViewport sync, single-row mobile dock, plus Fullscreen / Cinema Focus toggle); moved collected-word lyric confirmations into a non-intrusive top whisper ribbon so the center playfield is never obstructed; visually stamped 10x boost directly onto the right-hand joystick ring and knob with labels tucked below the pads across all 5 worlds."}, {"version": "v1.5.0", "date": "2026-11-30", "summary": "Redesigned the 9:16 Collector Certificate under Hallmark v2.0 synced directly to the official Taar Kata Ektara cover artwork (TKE-C Atelier Cover architecture with Hallmark Archival Inset Hairline artwork frame, plate caption, obsidian folio, and circular crimson wax #ABHIKISM Fingerprint Seal)."}, {"version": "v1.4.0", "date": "2026-11-29", "summary": "Upgraded mobile controls: replaced left boost button with a dedicated 4-way Up/Down & Strafe Left/Right pad (full 3D climb/dive in Sky/Underwater/Space, gentle float + look up/down in Forest/Mirrors), and upgraded the right Move/Turn joystick with smooth analog speed plus stretch-beyond-the-ring overdrive boost (1x to 10x with glowing boost halo)."}, {"version": "v1.3.0", "date": "2026-11-29", "summary": "Fixed Level 1 completion freeze in Maya-Bon Forest (simultaneous lifted bark words no longer interrupt the frame loop), redesigned mobile controls with a single clearly labeled Move/Turn Joystick on the right and 10× Boost button on the left positioned cleanly above the bottom dock, added full touch-action scroll lock for smooth forward/backward movement, and added resilient frame-loop recovery."}, {"version": "v1.2.0", "date": "2026-11-28", "summary": "Added consistent hover-expanding Feedback button & security-hardened Bug/Improvement modal synced to User_Feedback_Bugs Google Sheet tab, private GitHub snapshot, and instant admin alert."}, {"version": "v1.1.0", "date": "2026-11-28", "summary": "Seamless auto-advance progression (Levels 1-4) with zero streaming words at 100% dawn, Level 5 Grand Finale completion screen with certificate/games/songs CTAs, and Admin-only Leaderboard versioning history & filters."}, {"version": "v1.0.0", "date": "2026-11-28", "summary": "Initial production launch of Taar Kata Ektara: Five Pre-Dawn Worlds with French Vogue Noir 2D-in-3D engine, 360° world-space backdrops, Level 5 Cocteau & Dalí mirror dreamscape, millisecond timer, and Unified_Games_Leaderboard v4.2 sync."}];
     const DEFAULT_CLOUD_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbwETZpwdI0c7xguhbsMv27F-86LKlXi9xnH4WtC1WLROeUCzqhV_2ONZtIrU0lXWA_1Xw/exec";
     const SESSION_STORAGE_KEY = "abhikism_dbg_active_session";
     const IS_AUTOTEST_ENV = new URLSearchParams(window.location.search).get('autotest') === '1';
@@ -3608,7 +3609,7 @@ window.VOGUE_ENGINE_ART = (function () {
       const world = WORLDS[idx];
       wordDeck = buildWorldDeck(world);
       deckCursor = 0; decoyCursor = idx * 17;
-      state.collected = 0; state.levelScore = 0; state.streak = 0;
+      state.collected = 0; state.collectedWordIds = []; state.levelScore = 0; state.streak = 0;
       state.px = 0; state.py = 0; state.pz = 0;
       state.vx = 0; state.vy = 0; state.vz = 0;
       state.yaw = 0; state.pitch = 0; state.roll = 0;
@@ -3677,15 +3678,14 @@ window.VOGUE_ENGINE_ART = (function () {
 
     function syncHud() {
       const world = WORLDS[state.worldIdx];
-      document.getElementById('worldCrest').textContent = state.scriptMode === 'bn' ? world.nameBn : `${world.nameFr} (${world.nameBn})`;
-      document.getElementById('worldRule').textContent = world.poeticHint;
+      document.getElementById('worldCrest').textContent = 'Collect the song lyrics';
+      document.getElementById('worldRule').textContent = 'Ignore the decoys around you.';
       document.getElementById('stLvl').textContent = world.level;
       document.getElementById('stProg').textContent = `${state.collected} / ${world.targetWords}`;
       document.getElementById('stPullPen').textContent = `${world.pullMultiplier}× / ${world.wrongPenaltyPct}%`;
       document.getElementById('stScore').textContent = state.totalScore.toLocaleString();
       document.getElementById('stTimer').textContent = formatElapsedTime(getElapsedMs());
       document.getElementById('dawnBar').style.transform = `scaleX(${Math.max(0, Math.min(1, state.dawn))})`;
-      document.getElementById('compassBar').style.opacity = world.level === 5 ? '0.28' : '1';
     }
 
     function showEcho(html, isPenalty = false) {
@@ -3737,6 +3737,8 @@ window.VOGUE_ENGINE_ART = (function () {
       const world = WORLDS[state.worldIdx];
       if (ent.isSong) {
         state.collected += 1; state.streak += 1;
+        if (!Array.isArray(state.collectedWordIds)) state.collectedWordIds = [];
+        state.collectedWordIds.push((ent.word && (ent.word.id || ent.word.roman || ent.word.bn)) || `w${state.collected}`);
         const pts = 100 + (state.streak - 1) * 20;
         state.levelScore += pts; state.totalScore += pts;
         state.dawn = Math.min(1.0, 0.06 + (state.collected / world.targetWords) * 0.94);
@@ -3784,9 +3786,21 @@ window.VOGUE_ENGINE_ART = (function () {
             completionTimeMs: elapsed,
             completionTimeFormatted: fmtTime
           };
+          if (window.ABHIKISM_PLAYER_SYNC) {
+            const isRunDone = world.level >= WORLDS.length;
+            window.ABHIKISM_PLAYER_SYNC.flushNow(
+              buildTkeProgressSnapshot(true),
+              state.completedAchievement.score,
+              isRunDone ? 'RUN_COMPLETE' : 'LEVEL_CLEAR',
+              isRunDone
+            );
+          }
           showDawnInterludeForCurrentWorld(world, fmtTime);
         } else {
           recycleEntity(ent, true);
+          if (window.ABHIKISM_PLAYER_SYNC) {
+            window.ABHIKISM_PLAYER_SYNC.scheduleSave(buildTkeProgressSnapshot(false), state.totalScore, 'MID_RUN_SAVE');
+          }
         }
       } else {
         const pct = world.wrongPenaltyPct;
@@ -3981,8 +3995,6 @@ window.VOGUE_ENGINE_ART = (function () {
       }
 
       if (state.timerRunning) document.getElementById('stTimer').textContent = formatElapsedTime(getElapsedMs());
-      const pipPct = 50 + Math.max(-46, Math.min(46, (nearestSongRelAng / (Math.PI * 0.72)) * 46));
-      document.getElementById('compassPip').style.transform = `translate(${((pipPct - 50) / 100) * 168}px, -50%)`;
 
       for (let i = state.shards.length - 1; i >= 0; i--) {
         const sh = state.shards[i];
@@ -4782,6 +4794,47 @@ window.VOGUE_ENGINE_ART = (function () {
       if (state.isAuthenticated && typeof hydrateAndPrefillTkeSocial === 'function') {
         hydrateAndPrefillTkeSocial();
       }
+      if (window.ABHIKISM_PLAYER_SYNC) {
+        if (state.isAuthenticated) {
+          window.ABHIKISM_PLAYER_SYNC.claimPendingGuestRun().then(res => {
+            syncAuthGlobalSummary();
+            if (res && res.claimed && res.score > 0) {
+              showEcho(`Signed in: ${res.score.toLocaleString()} guest PTS carried to your Global Profile.`);
+            }
+          });
+        } else {
+          window.ABHIKISM_PLAYER_SYNC.hydrate(false);
+        }
+      }
+    }
+
+    function syncAuthGlobalSummary() {
+      const box = document.getElementById('tkeAuthGlobalSummary');
+      if (!box) return;
+      if (!state.isAuthenticated || !window.ABHIKISM_PLAYER_SYNC) {
+        box.style.display = 'none';
+        return;
+      }
+      const prof = window.ABHIKISM_PLAYER_SYNC.getProfile();
+      const byGame = (prof && prof.points_by_game) || {};
+      const labels = (window.ABHIKISM_SHELL && window.ABHIKISM_SHELL.DEFAULT_GAME_LABELS) || {};
+      const esc = (window.ABHIKISM_SHELL && window.ABHIKISM_SHELL.escapeHtml) || (x => String(x || ''));
+      const chips = Object.keys(byGame)
+        .filter(gid => Number(byGame[gid] || 0) > 0)
+        .map(gid => `<span class="abk-chip">${esc(labels[gid] || gid)}: ${Math.round(Number(byGame[gid])).toLocaleString()}</span>`)
+        .join('');
+      box.style.display = 'flex';
+      box.innerHTML = `
+        <div class="abk-global-summary-row">
+          <span class="abk-stat-k">Global Arcade Points</span>
+          <strong class="abk-global-summary-val">${Math.round(Number(prof.total_global_points || 0)).toLocaleString()} PTS</strong>
+        </div>
+        <div class="abk-global-summary-row">
+          <span class="abk-stat-k">Credits Balance</span>
+          <span class="abk-stat-v">${Math.round(Number(prof.credits_balance || 0)).toLocaleString()} (Rewards coming soon)</span>
+        </div>
+        ${chips ? `<div class="abk-lb-chips" style="margin-top:4px;">${chips}</div>` : `<span class="abk-stat-k">Auto-save is active for your account.</span>`}
+      `;
     }
 
     function syncAuthUI() {
@@ -4794,6 +4847,9 @@ window.VOGUE_ENGINE_ART = (function () {
         document.getElementById('authSignedInUser').textContent = '@' + state.loggedInUser;
         document.getElementById('authSignedInEmail').textContent = state.emailMasked ? `(${state.emailMasked})` : '';
       }
+      const igBanner = document.getElementById('interludeGuestBanner');
+      if (igBanner) igBanner.style.display = state.isAuthenticated ? 'none' : 'flex';
+      syncAuthGlobalSummary();
       syncFinaleAuthCta();
       syncAdminLeaderboardUi();
     }
@@ -4975,6 +5031,7 @@ window.VOGUE_ENGINE_ART = (function () {
       if (scInp) { scInp.value = ''; scInp.classList.remove('input-valid', 'input-invalid'); }
       if (scMsg) { scMsg.textContent = ''; scMsg.className = 'social-val-msg'; }
       syncAuthUI();
+      if (window.ABHIKISM_PLAYER_SYNC) window.ABHIKISM_PLAYER_SYNC.hydrate(false);
       if (prevTok) {
         fetch(getWebhookUrl(), {
           method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
@@ -4986,7 +5043,7 @@ window.VOGUE_ENGINE_ART = (function () {
     // Admin-Only Version Filters & Changelog Gate + Unified #ABHIKISM Common Leaderboard Renderer
     const TKE_LIVE_GAMES = [
       { game_id: 'taar-kata-ektara', game_title: 'Taar Kata Ektara', song_title: 'Taar Kata Ektara', current_version: GAME_VERSION, status: 'live', play_url: '../taar-kata-ektara/index.html', song_url: 'https://songs.abhikism.com/taar-kata-ektara/' },
-      { game_id: 'daakbaksher-gaan', game_title: 'DaakBaksher Gaan', song_title: 'DaakBaksher Gaan', current_version: 'v9.0.0', status: 'live', play_url: '../daakbaksher-gaan/index.html', song_url: 'https://songs.abhikism.com/daakbaksher-gaan/' }
+      { game_id: 'daakbaksher-gaan', game_title: 'DaakBaksher Gaan', song_title: 'DaakBaksher Gaan', current_version: 'v9.1.0', status: 'live', play_url: '../daakbaksher-gaan/index.html', song_url: 'https://songs.abhikism.com/daakbaksher-gaan/' }
     ];
     state.lbLevelFilter = state.lbLevelFilter || 'all';
 
@@ -5008,6 +5065,7 @@ window.VOGUE_ENGINE_ART = (function () {
       const swBar = document.getElementById('lbGameSwitcher');
       const actBar = document.getElementById('lbSelectedGameActions');
       const admin = isAdminUser();
+      const isGlobal = state.selectedLbGameId === 'global_points';
       if (!admin) state.lbVersionFilter = 'all';
 
       if (window.ABHIKISM_SHELL) {
@@ -5017,7 +5075,8 @@ window.VOGUE_ENGINE_ART = (function () {
           liveGames: TKE_LIVE_GAMES,
           selectedGameId: state.selectedLbGameId,
           currentGameId: CURRENT_GAME_ID,
-          onSelectFnName: 'switchLeaderboardGame'
+          onSelectFnName: 'switchLeaderboardGame',
+          includeGlobal: true
         });
         if (swBar && !swBar.querySelector('[data-lb-refresh="1"]')) {
           const refBtn = document.createElement('button');
@@ -5029,12 +5088,15 @@ window.VOGUE_ENGINE_ART = (function () {
           refBtn.onclick = () => window.refreshLeaderboard();
           swBar.appendChild(refBtn);
         }
-        window.ABHIKISM_SHELL.renderLevelFilters(lvBar, state.lbLevelFilter, 'filterTkeLeaderboard');
+        if (lvBar) {
+          lvBar.style.display = isGlobal ? 'none' : 'flex';
+          if (!isGlobal) window.ABHIKISM_SHELL.renderLevelFilters(lvBar, state.lbLevelFilter, 'filterTkeLeaderboard');
+        }
         const extraVers = Array.from(new Set(state.lbCachedRows.map(r => r.game_version).filter(Boolean)))
           .filter(v => !GAME_VERSION_CHANGELOG.some(c => c.version === v))
           .map(v => ({ version: v, date: '', summary: 'Live leaderboard entries' }));
         window.ABHIKISM_SHELL.renderAdminChangelog({
-          isAdmin: admin,
+          isAdmin: admin && !isGlobal,
           filtersEl: bar,
           boxEl: box,
           listEl: list,
@@ -5053,6 +5115,18 @@ window.VOGUE_ENGINE_ART = (function () {
       const note = document.getElementById('lbStatusNote');
       const listEl = document.getElementById('lbUnifiedList');
       const allRows = Array.isArray(state.lbCachedRows) ? state.lbCachedRows : [];
+      if (state.selectedLbGameId === 'global_points') {
+        if (allRows.length === 0) {
+          if (note) note.textContent = 'No Global Points entries yet. Complete a run while signed in to claim Rank #1.';
+          if (listEl) listEl.innerHTML = '<div class="abk-lb-empty">No Global Points entries yet. Sign in and play any #ABHIKISM game to rank globally.</div>';
+          return;
+        }
+        if (note) note.textContent = `${allRows.length} players ranked by Best-Run Sum across all #ABHIKISM games`;
+        if (listEl && window.ABHIKISM_SHELL) {
+          listEl.innerHTML = allRows.slice(0, 50).map((r, idx) => window.ABHIKISM_SHELL.buildGlobalPointsRowHtml(r, idx)).join('');
+        }
+        return;
+      }
       const verFilter = isAdminUser() ? (state.lbVersionFilter || 'all') : 'all';
       const lvFilter = state.lbLevelFilter || 'all';
       const rows = allRows.filter(r => {
@@ -5099,6 +5173,13 @@ window.VOGUE_ENGINE_ART = (function () {
       note.className = 'status-note';
       note.innerHTML = '<span class="lb-loading-wave" role="status" aria-live="polite">Loading<span class="lb-dots" aria-hidden="true"><span></span><span></span><span></span></span></span>';
       try {
+        if (state.selectedLbGameId === 'global_points' && window.ABHIKISM_PLAYER_SYNC) {
+          const gRes = await window.ABHIKISM_PLAYER_SYNC.fetchGlobalLeaderboard(getWebhookUrl(), state.loggedInUser);
+          state.lbCachedRows = (gRes && Array.isArray(gRes.leaderboard)) ? gRes.leaderboard : [];
+          syncAdminLeaderboardUi();
+          renderLeaderboardRows();
+          return;
+        }
         const url = `${getWebhookUrl()}?game_id=${encodeURIComponent(state.selectedLbGameId)}&username=${encodeURIComponent(state.loggedInUser)}`;
         const res = await fetch(url);
         const data = await res.json();
@@ -5503,6 +5584,73 @@ window.VOGUE_ENGINE_ART = (function () {
       return res;
     };
 
+    window.refreshGuestCertPreview = function () {
+      const ach = state.completedAchievement;
+      if (!ach || state.isAuthenticated) return;
+      const rawName = (document.getElementById('guestCertName')?.value || '').trim();
+      renderVogueCertificate({
+        username: 'guest',
+        displayName: rawName || 'GUEST COLLECTOR',
+        platform: '',
+        socialHandle: '',
+        certId: `TKE-GUEST-L${ach.level}`,
+        level: ach.level,
+        score: ach.score,
+        timeFormatted: ach.completionTimeFormatted,
+        wordsCollected: ach.wordsCollected,
+        targetWords: ach.targetWords
+      });
+    };
+
+    window.saveGuestCertificateToPhotos = async function () {
+      const ach = state.completedAchievement;
+      if (!ach) return null;
+      window.refreshGuestCertPreview();
+      const c = document.getElementById('certCanvas');
+      const msg = document.getElementById('certGuestMsg');
+      const filename = `ABHIKISM_TaarKataEktara_Guest_L${ach.level}_${GAME_VERSION}_9x16.png`;
+      let res = null;
+      if (window.ABHIKISM_CERT_EXPORT && typeof window.ABHIKISM_CERT_EXPORT.saveOrSharePhoto === 'function') {
+        res = await window.ABHIKISM_CERT_EXPORT.saveOrSharePhoto(c, {
+          filename,
+          title: 'Taar Kata Ektara — 9:16 Collector Certificate',
+          text: `#ABHIKISM Taar Kata Ektara — Level ${ach.level}/5, ${ach.score.toLocaleString()} PTS`
+        });
+      } else {
+        return window.downloadGuestCertificatePng();
+      }
+      if (msg) {
+        msg.className = 'status-note ok';
+        msg.textContent = 'Guest certificate saved. Sign in to carry these points forward onto the Global Arcade Leaderboard.';
+      }
+      return res;
+    };
+
+    window.downloadGuestCertificatePng = async function () {
+      const ach = state.completedAchievement;
+      if (!ach) return null;
+      window.refreshGuestCertPreview();
+      const c = document.getElementById('certCanvas');
+      const msg = document.getElementById('certGuestMsg');
+      const filename = `ABHIKISM_TaarKataEktara_Guest_L${ach.level}_${GAME_VERSION}_9x16.png`;
+      let res = null;
+      if (window.ABHIKISM_CERT_EXPORT && typeof window.ABHIKISM_CERT_EXPORT.downloadPngFile === 'function') {
+        res = await window.ABHIKISM_CERT_EXPORT.downloadPngFile(c, filename);
+      } else {
+        const a = document.createElement('a');
+        a.download = filename;
+        a.href = c.toDataURL('image/png');
+        document.body.appendChild(a); a.click();
+        setTimeout(() => { if (a.parentNode) a.parentNode.removeChild(a); }, 1000);
+        res = { method: 'data_url_fallback', filename };
+      }
+      if (msg) {
+        msg.className = 'status-note ok';
+        msg.textContent = 'Guest 9:16 PNG downloaded. Sign in anytime to save your progress and Global Points.';
+      }
+      return res;
+    };
+
     window.submitVoluntaryNote = async function () {
       const msg = document.getElementById('certStep2Msg');
       const ach = state.completedAchievement;
@@ -5595,6 +5743,8 @@ window.VOGUE_ENGINE_ART = (function () {
     }
 
     function syncFinaleAuthCta() {
+      const igBanner = document.getElementById('interludeGuestBanner');
+      if (igBanner) igBanner.style.display = state.isAuthenticated ? 'none' : 'flex';
       const isFinale = state.levelCompleteOpen && state.worldIdx >= WORLDS.length - 1;
       if (!isFinale) return;
       const certBtn = document.getElementById('btnInterludeCert');
@@ -5602,12 +5752,12 @@ window.VOGUE_ENGINE_ART = (function () {
       if (certBtn) {
         certBtn.textContent = state.isAuthenticated
           ? 'Claim & Download 9:16 Certificate'
-          : 'Sign In to Download 9:16 Certificate';
+          : 'Download 9:16 Certificate';
       }
       if (hint) {
         hint.textContent = state.isAuthenticated
-          ? `Signed in as @${state.loggedInUser}. Claim and download your official 9:16 Vogue Noir Certificate below, or explore other #ABHIKISM games and songs.`
-          : 'You finished the game. Sign in or create a free #ABHIKISM account to claim and download your official 9:16 Vogue Noir Certificate, or explore more games and songs below.';
+          ? `Signed in as @${state.loggedInUser}. Your score is saved to your Global Points profile. Claim and download your official 9:16 Vogue Noir Certificate below, or explore more #ABHIKISM games.`
+          : 'You finished the game. Download your 9:16 Vogue Noir Certificate below, or sign in to save your progress and carry your points onto the Global Arcade Leaderboard.';
       }
     }
 
@@ -5660,8 +5810,15 @@ window.VOGUE_ENGINE_ART = (function () {
           if (textEl) textEl.textContent = `Auto-entering World ${state.worldIdx + 2} (${nextW.nameEn}) in 3s…`;
         }
       }
+      const igBanner = document.getElementById('interludeGuestBanner');
+      if (igBanner) igBanner.style.display = state.isAuthenticated ? 'none' : 'flex';
       overlay.classList.add('show');
     }
+
+    window.openAuthFromInterlude = function () {
+      cancelAutoAdvance();
+      openAuthModal();
+    };
 
     window.openAuthForCert = function () {
       state.pendingCertAfterAuth = true;
@@ -5890,9 +6047,103 @@ window.VOGUE_ENGINE_ART = (function () {
       return true;
     };
 
-    window.enterWorld = function () {
-      state.started = true;
+    let _tkeResumeChecked = false;
+
+    function buildTkeProgressSnapshot(levelJustCleared) {
+      const world = WORLDS[state.worldIdx] || WORLDS[0];
+      const cleared = levelJustCleared ? world.level : Math.max(0, world.level - 1);
+      const nextWorld = levelJustCleared && state.worldIdx < WORLDS.length - 1 ? WORLDS[state.worldIdx + 1] : world;
+      return {
+        game_version: GAME_VERSION,
+        level: levelJustCleared ? nextWorld.level : world.level,
+        highest_level_cleared: cleared,
+        collected_word_ids: levelJustCleared ? [] : (Array.isArray(state.collectedWordIds) ? state.collectedWordIds.slice(0, 150) : []),
+        collected_count: levelJustCleared ? 0 : state.collected,
+        target_words: levelJustCleared ? nextWorld.targetWords : world.targetWords,
+        score: Math.round(state.totalScore || 0),
+        raw_word_score: Math.round(state.levelScore || 0),
+        streak: Math.round(state.streak || 0),
+        elapsed_ms: Math.round(getElapsedMs()),
+        script_mode: state.scriptMode || 'bilingual'
+      };
+    }
+
+    function restoreTkeProgressSnapshot(snap) {
+      if (!snap || typeof snap !== 'object') return false;
+      const lvl = Math.max(1, Math.min(WORLDS.length, Number(snap.level || 1) || 1));
+      const idx = lvl - 1;
+      const world = WORLDS[idx];
+      spawnWorld(idx);
+      const restoredCount = Math.max(0, Math.min(world.targetWords - 1, Number(snap.collected_count || 0) || 0));
+      state.collected = restoredCount;
+      state.collectedWordIds = Array.isArray(snap.collected_word_ids) ? snap.collected_word_ids.slice(0, restoredCount) : [];
+      state.totalScore = Math.max(0, Math.round(Number(snap.score || 0) || 0));
+      state.levelScore = Math.max(0, Math.round(Number(snap.raw_word_score || 0) || 0));
+      state.streak = Math.max(0, Math.round(Number(snap.streak || 0) || 0));
+      state.elapsedMs = Math.max(0, Math.round(Number(snap.elapsed_ms || 0) || 0));
+      state.dawn = Math.min(0.98, 0.06 + (state.collected / world.targetWords) * 0.94);
+      if (snap.script_mode && ['bilingual', 'bn', 'roman'].includes(snap.script_mode)) {
+        state.scriptMode = snap.script_mode;
+      }
+      syncHud();
+      return true;
+    }
+
+    function pauseSoundtrackForIntro() {
+      pauseTimer();
+      try { if (ytPlayer && typeof ytPlayer.pauseVideo === 'function') ytPlayer.pauseVideo(); } catch (_) {}
+      try { if (fallbackAudioEl && !fallbackAudioEl.paused) fallbackAudioEl.pause(); } catch (_) {}
+    }
+
+    function resumeSoundtrackAfterIntro() {
+      if (state.started && !state.levelCompleteOpen && !anyModalOpen()) {
+        startTimer();
+        if (!songMuted) {
+          if (audioEngineMode === 'youtube') {
+            try { if (ytPlayer && typeof ytPlayer.playVideo === 'function') ytPlayer.playVideo(); } catch (_) {}
+          } else {
+            try { if (fallbackAudioEl) fallbackAudioEl.play().catch(() => {}); } catch (_) {}
+          }
+        }
+      }
+    }
+
+    window.replayTkeIntro = async function () {
+      if (!window.ABHIKISM_INTRO || !window.ABHIKISM_INTRO.hasConfiguredIntro()) return false;
+      return await window.ABHIKISM_INTRO.replay();
+    };
+
+    window.enterWorld = async function () {
       document.getElementById('coverOverlay').classList.add('hidden');
+      if (window.ABHIKISM_INTRO && window.ABHIKISM_INTRO.hasConfiguredIntro()) {
+        await window.ABHIKISM_INTRO.maybePlayOnStart();
+      }
+      state.started = true;
+      if (!_tkeResumeChecked && state.isAuthenticated && window.ABHIKISM_PLAYER_SYNC) {
+        _tkeResumeChecked = true;
+        const saved = window.ABHIKISM_PLAYER_SYNC.getSavedProgress(CURRENT_GAME_ID);
+        if (saved && (saved.level > 1 || saved.collected_count > 0 || saved.score > 0)) {
+          restoreTkeProgressSnapshot(saved);
+          if (window.ABHIKISM_SHELL && typeof window.ABHIKISM_SHELL.showResumeToast === 'function') {
+            const w = WORLDS[state.worldIdx];
+            window.ABHIKISM_SHELL.showResumeToast({
+              level: w.level,
+              collectedCount: state.collected,
+              targetWords: w.targetWords,
+              score: state.totalScore,
+              autoHideMs: 9000,
+              onStartFresh: () => {
+                state.elapsedMs = 0;
+                state.totalScore = 0;
+                spawnWorld(0);
+                if (window.ABHIKISM_PLAYER_SYNC) {
+                  window.ABHIKISM_PLAYER_SYNC.clearSavedProgress(CURRENT_GAME_ID, 0, 'START_FRESH');
+                }
+              }
+            });
+          }
+        }
+      }
       startTimer();
       initYouTubeSoundtrack();
       ensureAudio();
@@ -5902,8 +6153,18 @@ window.VOGUE_ENGINE_ART = (function () {
     window.proceedNextWorld = function () {
       cancelAutoAdvance();
       const nextIdx = (state.worldIdx + 1) % WORLDS.length;
-      if (nextIdx === 0) { state.elapsedMs = 0; state.totalScore = 0; }
+      if (nextIdx === 0) {
+        state.elapsedMs = 0;
+        state.totalScore = 0;
+      }
       spawnWorld(nextIdx);
+      if (window.ABHIKISM_PLAYER_SYNC) {
+        if (nextIdx === 0) {
+          window.ABHIKISM_PLAYER_SYNC.clearSavedProgress(CURRENT_GAME_ID, 0, 'REPLAY_START');
+        } else {
+          window.ABHIKISM_PLAYER_SYNC.scheduleSave(buildTkeProgressSnapshot(false), state.totalScore, 'LEVEL_START');
+        }
+      }
       startTimer();
       requestFpsLock();
     };
@@ -5945,10 +6206,13 @@ window.VOGUE_ENGINE_ART = (function () {
       getAudioHealth: () => getAudioHealthSnapshot(),
       triggerAudioFallback: (r) => activateFallbackSoundtrack(r),
       getPerfTelemetry: () => perfGov.getTelemetry(),
-      simulatePerfStress: (w, d, n) => perfGov.simulateStress(w, d, n)
+      simulatePerfStress: (w, d, n) => perfGov.simulateStress(w, d, n),
+      getSyncProfile: () => (window.ABHIKISM_PLAYER_SYNC ? window.ABHIKISM_PLAYER_SYNC.getProfile() : null),
+      getSavedProgress: () => (window.ABHIKISM_PLAYER_SYNC ? window.ABHIKISM_PLAYER_SYNC.getSavedProgress(CURRENT_GAME_ID) : null),
+      saveNow: () => (window.ABHIKISM_PLAYER_SYNC ? window.ABHIKISM_PLAYER_SYNC.flushNow(buildTkeProgressSnapshot(false), state.totalScore, 'QA_SAVE', false) : null)
     }, IS_AUTOTEST_ENV ? {
       setTestAuth: (u, role) => { saveSession(u, 'tke_qa_tok', `${u}@example.com`, role); state.lbCachedRows = [{ rank: 1, player_name: '@abhik', username: 'abhik', level: 5, score: 4200, completion_time_formatted: '01:12.4', game_version: GAME_VERSION, social_handle: '@abhikism' }]; syncAdminLeaderboardUi(); renderLeaderboardRows(); },
-      clearTestAuth: () => { state.isAuthenticated = false; state.loggedInUser = ''; state.userRole = 'member'; state.sessionToken = ''; try { localStorage.removeItem(SESSION_STORAGE_KEY); } catch (_) {} syncAuthUI(); }
+      clearTestAuth: () => { state.isAuthenticated = false; state.loggedInUser = ''; state.userRole = 'member'; state.sessionToken = ''; try { localStorage.removeItem(SESSION_STORAGE_KEY); } catch (_) {} if (window.ABHIKISM_PLAYER_SYNC) window.ABHIKISM_PLAYER_SYNC.hydrate(false); syncAuthUI(); }
     } : {});
 
     let lastTs = performance.now();
@@ -5974,6 +6238,36 @@ window.VOGUE_ENGINE_ART = (function () {
     const hudHubEl = document.getElementById('linkAllGames');
     if (hudHubEl) hudHubEl.setAttribute('href', resolveGamesHubHref());
     restoreSession();
+    if (window.ABHIKISM_PLAYER_SYNC) {
+      window.ABHIKISM_PLAYER_SYNC.configure({
+        gameId: CURRENT_GAME_ID,
+        gameTitle: CURRENT_GAME_TITLE,
+        gameVersion: GAME_VERSION,
+        webhookUrl: getWebhookUrl(),
+        getAuth: () => ({ isAuthenticated: state.isAuthenticated, username: state.loggedInUser, sessionToken: state.sessionToken })
+      });
+      window.ABHIKISM_PLAYER_SYNC.onChange(() => syncAuthGlobalSummary());
+      window.ABHIKISM_PLAYER_SYNC.hydrate(!IS_AUTOTEST_ENV);
+    }
+    if (window.ABHIKISM_INTRO) {
+      window.ABHIKISM_INTRO.configure({
+        gameId: CURRENT_GAME_ID,
+        title: 'Taar Kata Ektara',
+        tagline: 'Collect the song lyrics. Ignore the decoys around you.',
+        introConfig: { version: 'tke_intro_v1', source: 'youtube', youtube_id: '', video_url: '', duration_sec: 8 },
+        onBeforeOpen: pauseSoundtrackForIntro,
+        onAfterClose: resumeSoundtrackAfterIntro
+      });
+      fetch('../games_registry.json', { cache: 'no-store' })
+        .then(r => r.ok ? r.json() : null)
+        .then(reg => {
+          const entry = reg && Array.isArray(reg.games) ? reg.games.find(g => g.game_id === CURRENT_GAME_ID) : null;
+          if (entry && entry.intro_config) {
+            window.ABHIKISM_INTRO.configure({ introConfig: entry.intro_config });
+          }
+        })
+        .catch(() => {});
+    }
     onResize();
     spawnWorld(0);
     requestAnimationFrame(frame);
