@@ -10,7 +10,7 @@
 (function (root) {
   'use strict';
 
-  const VERSION = '1.1.0';
+  const VERSION = '1.2.0';
   const THEME_STORAGE_KEY = 'abhikism_dbg_theme_mode';
   const DEFAULT_GAME_LABELS = {
     'taar-kata-ektara': 'Taar Kata Ektara',
@@ -191,6 +191,10 @@
     const currentId = String((opts && opts.currentGameId) || '');
     const onSelectFn = String((opts && opts.onSelectFnName) || 'selectLeaderboardGame');
     const includeGlobal = !(opts && opts.includeGlobal === false);
+    const onOpenPointsFn = String((opts && opts.onOpenPointsFnName) || '');
+    const myPtsLink = onOpenPointsFn
+      ? `<button type="button" class="abk-link-btn" onclick="${onOpenPointsFn}()">My Points</button>`
+      : '';
 
     if (pillsEl) {
       const globalBtn = includeGlobal
@@ -205,7 +209,7 @@
     }
     if (actionsEl) {
       if (selectedId === 'global_points') {
-        actionsEl.innerHTML = `<span>Board: <strong>Global Points (Best-Run Sum across all games)</strong></span><span class="abk-lb-actions-links"><a href="https://users.abhikism.com/" target="_blank" rel="noopener">Member Portal</a><a href="../index.html">All Games</a></span>`;
+        actionsEl.innerHTML = `<span>Board: <strong>Global Points (Best-Run Sum across live games)</strong></span><span class="abk-lb-actions-links">${myPtsLink}<a href="https://users.abhikism.com/" target="_blank" rel="noopener">Member Portal</a><a href="../index.html">All Games</a></span>`;
         return;
       }
       const sel = liveGames.find(g => g.game_id === selectedId) || liveGames[0];
@@ -222,7 +226,7 @@
       const playLink = sel.game_id !== currentId
         ? `<a href="${escapeHtml(playHref)}">Play ${escapeHtml(sel.song_title || sel.game_title)}</a>`
         : `<span>Playing now</span>`;
-      actionsEl.innerHTML = `<span>Board: <strong>${escapeHtml(sel.game_title || sel.game_id)}</strong></span><span class="abk-lb-actions-links">${playLink}<a href="${escapeHtml(songHref)}" target="_blank" rel="noopener">Song Info</a><a href="../index.html">All Games</a></span>`;
+      actionsEl.innerHTML = `<span>Board: <strong>${escapeHtml(sel.game_title || sel.game_id)}</strong></span><span class="abk-lb-actions-links">${myPtsLink}${playLink}<a href="${escapeHtml(songHref)}" target="_blank" rel="noopener">Song Info</a><a href="../index.html">All Games</a></span>`;
     }
   }
 
@@ -311,7 +315,8 @@
           <div id="abk-auth-global-summary" class="abk-global-summary" style="display:none;"></div>
           <p class="abk-modal-sub" id="abk-auth-saved-social" style="margin-bottom:14px;"></p>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <button type="button" class="abk-btn primary" id="abk-auth-go-lb-btn">Official Leaderboard</button>
+            <button type="button" class="abk-btn primary" id="abk-auth-go-points-btn">My Points</button>
+            <button type="button" class="abk-btn" id="abk-auth-go-lb-btn">Official Leaderboard</button>
             <a class="abk-btn" href="https://users.abhikism.com/" target="_blank" rel="noopener">Member Portal</a>
             <button type="button" class="abk-btn" id="abk-auth-logout-btn">Sign Out</button>
           </div>
@@ -368,6 +373,7 @@
       document.getElementById('abk-auth-social-wrap').style.display = _authMode === 'register' ? 'block' : 'none';
       document.getElementById('abk-auth-submit-btn').textContent = _authMode === 'register' ? 'Create Account' : 'Sign In';
     };
+    modal._setMode = setMode;
 
     const validateSoc = () => {
       const plat = document.getElementById('abk-auth-soc-plat').value;
@@ -394,6 +400,14 @@
     document.getElementById('abk-tab-register').addEventListener('click', () => setMode('register'));
     document.getElementById('abk-auth-soc-plat').addEventListener('change', validateSoc);
     document.getElementById('abk-auth-soc-handle').addEventListener('input', validateSoc);
+    document.getElementById('abk-auth-go-points-btn').addEventListener('click', () => {
+      closeAccountModal();
+      if (_authHooks && typeof _authHooks.onOpenPoints === 'function') {
+        _authHooks.onOpenPoints();
+      } else if (_pointsHooks) {
+        openPointsModal(_pointsHooks);
+      }
+    });
     document.getElementById('abk-auth-go-lb-btn').addEventListener('click', () => {
       closeAccountModal();
       if (_authHooks && typeof _authHooks.onOpenLeaderboard === 'function') _authHooks.onOpenLeaderboard();
@@ -470,10 +484,6 @@
             <span class="abk-stat-k">Global Arcade Points</span>
             <strong class="abk-global-summary-val">${Math.round(Number(prof.total_global_points || 0)).toLocaleString()} PTS</strong>
           </div>
-          <div class="abk-global-summary-row">
-            <span class="abk-stat-k">Credits Balance</span>
-            <span class="abk-stat-v">${Math.round(Number(prof.credits_balance || 0)).toLocaleString()} (Rewards coming soon)</span>
-          </div>
           ${chips ? `<div class="abk-lb-chips" style="margin-top:4px;">${chips}</div>` : `<span class="abk-stat-k">Auto-save is active. Play any game to grow your Global Points.</span>`}
         `;
       } else if (sumEl) {
@@ -491,13 +501,328 @@
 
   function openAccountModal(hooks) {
     const modal = ensureStandaloneAuthModal(hooks);
+    if (hooks && hooks.initialMode && typeof modal._setMode === 'function') {
+      modal._setMode(hooks.initialMode);
+    }
     syncAccountModal();
+    if (_authHooks && typeof _authHooks.onOpen === 'function') {
+      try { _authHooks.onOpen(); } catch (_) {}
+    }
     modal.classList.add('open');
   }
 
   function closeAccountModal() {
     const modal = document.getElementById('abk-standalone-auth-modal');
-    if (modal) modal.classList.remove('open');
+    if (modal && modal.classList.contains('open')) {
+      modal.classList.remove('open');
+      if (_authHooks && typeof _authHooks.onClose === 'function') {
+        try { _authHooks.onClose(); } catch (_) {}
+      }
+    }
+  }
+
+  /* ==================== 5. HALLMARK MY POINTS MODAL (CROSS-GAME SCORECARD) ==================== */
+  let _pointsHooks = null;
+  let _pointsEscBound = false;
+
+  const DEFAULT_LIVE_GAMES_META = [
+    {
+      game_id: 'daakbaksher-gaan',
+      game_title: 'DaakBaksher Gaan',
+      play_rel: '../daakbaksher-gaan/index.html',
+      hub_rel: './daakbaksher-gaan/index.html'
+    },
+    {
+      game_id: 'taar-kata-ektara',
+      game_title: 'Taar Kata Ektara',
+      play_rel: '../taar-kata-ektara/index.html',
+      hub_rel: './taar-kata-ektara/index.html'
+    }
+  ];
+
+  function getLiveGamesListForPoints(hooks) {
+    const raw = (hooks && typeof hooks.getLiveGames === 'function') ? hooks.getLiveGames() : null;
+    if (Array.isArray(raw) && raw.length > 0) {
+      const filtered = raw.filter(g => g && String(g.status || 'live').toLowerCase() === 'live');
+      if (filtered.length > 0) return filtered;
+    }
+    return DEFAULT_LIVE_GAMES_META;
+  }
+
+  function resolvePlayHrefForPoints(gameObj, currentGameId, isHub) {
+    const gid = String((gameObj && gameObj.game_id) || '');
+    if (isHub) {
+      if (gid === 'daakbaksher-gaan') return './daakbaksher-gaan/index.html';
+      if (gid === 'taar-kata-ektara') return './taar-kata-ektara/index.html';
+      return safeHttpUrl(gameObj && (gameObj.play_url || gameObj.game_url), './index.html');
+    }
+    if (gid === 'daakbaksher-gaan') return '../daakbaksher-gaan/index.html';
+    if (gid === 'taar-kata-ektara') return '../taar-kata-ektara/index.html';
+    return safeHttpUrl(gameObj && (gameObj.play_url || gameObj.game_url), '../index.html');
+  }
+
+  function ensurePointsModal(hooks) {
+    if (hooks) _pointsHooks = Object.assign({}, _pointsHooks || {}, hooks);
+    let modal = document.getElementById('abk-points-modal');
+    if (modal) return modal;
+
+    modal = document.createElement('div');
+    modal.id = 'abk-points-modal';
+    modal.className = 'abk-modal-bg';
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.setAttribute('aria-labelledby', 'abk-pts-title');
+    modal.innerHTML = `
+      <div class="abk-modal-card narrow abk-pts-card">
+        <div class="abk-modal-head abk-pts-head">
+          <div>
+            <h2 class="abk-modal-title" id="abk-pts-title">My Arcade Points</h2>
+            <p class="abk-modal-sub" id="abk-pts-sub">Guest session</p>
+          </div>
+          <button type="button" class="abk-btn compact" id="abk-pts-close-btn">Close</button>
+        </div>
+        <div class="abk-pts-hero" id="abk-pts-hero"></div>
+        <div class="abk-pts-rows" id="abk-pts-rows"></div>
+        <div class="abk-pts-foot" id="abk-pts-foot"></div>
+      </div>
+    `;
+    document.body.appendChild(modal);
+
+    modal.addEventListener('click', (e) => { if (e.target === modal) closePointsModal(); });
+    document.getElementById('abk-pts-close-btn').addEventListener('click', closePointsModal);
+    if (!_pointsEscBound) {
+      _pointsEscBound = true;
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          const pm = document.getElementById('abk-points-modal');
+          if (pm && pm.classList.contains('open')) closePointsModal();
+        }
+      });
+    }
+    return modal;
+  }
+
+  function syncPointsModal() {
+    const modal = document.getElementById('abk-points-modal');
+    if (!modal) return;
+    const hooks = _pointsHooks || {};
+    const auth = (typeof hooks.getAuthState === 'function' ? hooks.getAuthState() : null) || {};
+    const authed = Boolean(auth.isAuthenticated && auth.username);
+    const uname = authed ? ('@' + String(auth.username).replace(/^@+/, '')) : '';
+    const currentGameId = String(hooks.currentGameId || '').trim().toLowerCase();
+    const isHub = Boolean(hooks.isHub);
+
+    const syncApi = root.ABHIKISM_PLAYER_SYNC;
+    const prof = (syncApi && typeof syncApi.getProfile === 'function')
+      ? syncApi.getProfile()
+      : { is_guest: !authed, total_global_points: 0, points_by_game: {}, saved_progress: {} };
+    const liveRun = (typeof hooks.getCurrentRun === 'function' ? hooks.getCurrentRun() : null) || null;
+    const pendingGuest = (syncApi && typeof syncApi.getPendingGuestRun === 'function')
+      ? syncApi.getPendingGuestRun()
+      : null;
+
+    const liveGames = getLiveGamesListForPoints(hooks);
+    const subEl = document.getElementById('abk-pts-sub');
+    const heroEl = document.getElementById('abk-pts-hero');
+    const rowsEl = document.getElementById('abk-pts-rows');
+    const footEl = document.getElementById('abk-pts-foot');
+
+    const guestLiveScore = Math.max(
+      Math.round(Number((liveRun && liveRun.score) || 0) || 0),
+      Math.round(Number((pendingGuest && pendingGuest.score) || 0) || 0)
+    );
+    const guestLiveLevel = Number((liveRun && liveRun.level) || (pendingGuest && pendingGuest.level) || 1);
+    const guestLiveCollected = Number((liveRun && liveRun.collectedCount) || (pendingGuest && pendingGuest.progress_snapshot && pendingGuest.progress_snapshot.collected_count) || 0);
+    const guestLiveTarget = Number((liveRun && liveRun.targetWords) || (pendingGuest && pendingGuest.progress_snapshot && pendingGuest.progress_snapshot.target_words) || 5);
+
+    const byGame = {};
+    liveGames.forEach(g => {
+      const gid = String(g.game_id || '').toLowerCase();
+      if (authed) {
+        let sc = Math.round(Number((prof.points_by_game && prof.points_by_game[gid]) || 0) || 0);
+        if (gid === currentGameId && liveRun && Number(liveRun.score || 0) > sc) {
+          sc = Math.round(Number(liveRun.score));
+        }
+        byGame[gid] = sc;
+      } else {
+        byGame[gid] = (gid === currentGameId) ? guestLiveScore : 0;
+      }
+    });
+
+    const totalPts = Object.keys(byGame).reduce((acc, k) => acc + byGame[k], 0);
+    const maxRowPts = Math.max(1, ...Object.values(byGame));
+
+    if (subEl) {
+      subEl.textContent = authed
+        ? `Signed in as ${uname}`
+        : (guestLiveScore > 0 ? 'Guest session (unsaved)' : 'Guest session');
+    }
+
+    if (heroEl) {
+      if (authed) {
+        heroEl.innerHTML = `
+          <div class="abk-pts-figure">
+            <span class="abk-pts-num">${totalPts.toLocaleString()}</span>
+            <span class="abk-pts-unit">PTS</span>
+          </div>
+          <p class="abk-pts-caption">Total Global Points across live #ABHIKISM games (Best-Run Sum). Your progress auto-saves as you play.</p>
+        `;
+      } else if (guestLiveScore > 0) {
+        heroEl.innerHTML = `
+          <div class="abk-pts-figure">
+            <span class="abk-pts-num">${guestLiveScore.toLocaleString()}</span>
+            <span class="abk-pts-unit">PTS</span>
+          </div>
+          <p class="abk-pts-caption">Unsaved points in your current run. Create a free account right now to transfer and keep them without losing your place.</p>
+          <div class="abk-pts-guest-actions">
+            <button type="button" class="abk-btn primary" id="abk-pts-signup-btn">Create Free Account &amp; Transfer</button>
+            <button type="button" class="abk-btn" id="abk-pts-signin-btn">Sign In</button>
+          </div>
+        `;
+      } else {
+        heroEl.innerHTML = `
+          <div class="abk-pts-figure">
+            <span class="abk-pts-num">0</span>
+            <span class="abk-pts-unit">PTS</span>
+          </div>
+          <p class="abk-pts-caption">Play any #ABHIKISM game to earn points, or create a free account so every score and checkpoint auto-saves.</p>
+          <div class="abk-pts-guest-actions">
+            <button type="button" class="abk-btn primary" id="abk-pts-signup-btn">Create Free Account</button>
+            <button type="button" class="abk-btn" id="abk-pts-signin-btn">Sign In</button>
+          </div>
+        `;
+      }
+      const signupBtn = document.getElementById('abk-pts-signup-btn');
+      const signinBtn = document.getElementById('abk-pts-signin-btn');
+      if (signupBtn) {
+        signupBtn.onclick = () => {
+          closePointsModal(true);
+          if (typeof hooks.onOpenAuth === 'function') hooks.onOpenAuth('register');
+        };
+      }
+      if (signinBtn) {
+        signinBtn.onclick = () => {
+          closePointsModal(true);
+          if (typeof hooks.onOpenAuth === 'function') hooks.onOpenAuth('login');
+        };
+      }
+    }
+
+    if (rowsEl) {
+      const sortedGames = liveGames.slice().sort((a, b) => {
+        const ga = String(a.game_id || '').toLowerCase();
+        const gb = String(b.game_id || '').toLowerCase();
+        if (byGame[gb] !== byGame[ga]) return byGame[gb] - byGame[ga];
+        if (ga === currentGameId) return -1;
+        if (gb === currentGameId) return 1;
+        return 0;
+      });
+      rowsEl.innerHTML = sortedGames.map(g => {
+        const gid = String(g.game_id || '').toLowerCase();
+        const title = DEFAULT_GAME_LABELS[gid] || g.song_title || g.game_title || gid;
+        const pts = byGame[gid] || 0;
+        const isCurrent = gid === currentGameId;
+        const saved = authed && prof.saved_progress ? prof.saved_progress[gid] : null;
+        let detail = 'Not played yet';
+        if (!authed) {
+          if (isCurrent && (guestLiveScore > 0 || guestLiveCollected > 0)) {
+            detail = `Unsaved run: Level ${guestLiveLevel}/5 (${guestLiveCollected}/${guestLiveTarget} lyrics)`;
+          } else if (isCurrent) {
+            detail = 'Playing now (guest)';
+          }
+        } else if (saved && (Number(saved.level || 1) > 1 || Number(saved.collected_count || 0) > 0)) {
+          detail = `Saved checkpoint: Level ${Number(saved.level || 1)}/5 (${Number(saved.collected_count || 0)}/${Number(saved.target_words || 5)} lyrics)`;
+        } else if (pts > 0) {
+          detail = isCurrent ? 'Playing now (personal best saved)' : 'Personal best saved';
+        } else if (isCurrent) {
+          detail = 'Playing now (auto-save active)';
+        }
+        const ratio = totalPts > 0 ? Math.max(pts > 0 ? 0.04 : 0, pts / maxRowPts) : 0;
+        const playHref = resolvePlayHrefForPoints(g, currentGameId, isHub);
+        const actionHtml = isCurrent
+          ? `<span class="abk-pts-state-tag">Playing now</span>`
+          : `<a class="abk-pts-play-link" href="${escapeHtml(playHref)}">Play</a>`;
+
+        return `
+          <div class="abk-pts-row">
+            <div class="abk-pts-row-top">
+              <div class="abk-pts-row-name">
+                <strong>${escapeHtml(title)}</strong>
+                <span class="abk-pts-row-detail">${escapeHtml(detail)}</span>
+              </div>
+              <div class="abk-pts-row-right">
+                <span class="abk-pts-row-score">${pts.toLocaleString()} PTS</span>
+                ${actionHtml}
+              </div>
+            </div>
+            <div class="abk-pts-bar-track" aria-hidden="true">
+              <div class="abk-pts-bar-fill" style="transform:scaleX(${ratio.toFixed(4)})"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    if (footEl) {
+      const lbBtn = `<button type="button" class="abk-btn" id="abk-pts-open-glb-btn">Global Leaderboard</button>`;
+      const acctBtn = authed
+        ? `<button type="button" class="abk-btn" id="abk-pts-open-acct-btn">Account</button>`
+        : (isHub ? '' : `<a class="abk-btn" href="../index.html">All Games</a>`);
+      footEl.innerHTML = lbBtn + acctBtn;
+      const glbBtn = document.getElementById('abk-pts-open-glb-btn');
+      if (glbBtn) {
+        glbBtn.onclick = () => {
+          closePointsModal(true);
+          if (typeof hooks.onOpenGlobalLeaderboard === 'function') hooks.onOpenGlobalLeaderboard();
+        };
+      }
+      const accBtn = document.getElementById('abk-pts-open-acct-btn');
+      if (accBtn) {
+        accBtn.onclick = () => {
+          closePointsModal(true);
+          if (typeof hooks.onOpenAccount === 'function') hooks.onOpenAccount();
+        };
+      }
+    }
+  }
+
+  function openPointsModal(hooks) {
+    const modal = ensurePointsModal(hooks);
+    syncPointsModal();
+    if (_pointsHooks && typeof _pointsHooks.onOpen === 'function') {
+      try { _pointsHooks.onOpen(); } catch (_) {}
+    }
+    modal.classList.add('open');
+  }
+
+  function closePointsModal(suppressOnClose) {
+    const modal = document.getElementById('abk-points-modal');
+    if (modal && modal.classList.contains('open')) {
+      modal.classList.remove('open');
+      if (!suppressOnClose && _pointsHooks && typeof _pointsHooks.onClose === 'function') {
+        try { _pointsHooks.onClose(); } catch (_) {}
+      }
+    }
+  }
+
+  function syncHudPointsButtons(liveScoreFallback) {
+    const syncApi = root.ABHIKISM_PLAYER_SYNC;
+    const prof = (syncApi && typeof syncApi.getProfile === 'function') ? syncApi.getProfile() : null;
+    const pending = (syncApi && typeof syncApi.getPendingGuestRun === 'function') ? syncApi.getPendingGuestRun() : null;
+    const isAuthed = Boolean(prof && !prof.is_guest && prof.username);
+    const fallbackNum = Math.round(Math.max(0, Number(liveScoreFallback || 0) || 0));
+    let displayPts = 0;
+    if (isAuthed) {
+      displayPts = Math.max(Math.round(Number(prof.total_global_points || 0) || 0), fallbackNum);
+    } else {
+      displayPts = Math.max(Math.round(Number((pending && pending.score) || 0) || 0), fallbackNum);
+    }
+    const label = (isAuthed || displayPts > 0) ? `${displayPts.toLocaleString()} PTS` : 'Points';
+    document.querySelectorAll('[data-abk-points-lbl="1"]').forEach(el => {
+      el.textContent = label;
+    });
+    const pm = document.getElementById('abk-points-modal');
+    if (pm && pm.classList.contains('open')) syncPointsModal();
   }
 
   /* ==================== 5. SHARED RESUME SAVED RUN TOAST ==================== */
@@ -567,6 +892,10 @@
     openAccountModal: openAccountModal,
     closeAccountModal: closeAccountModal,
     syncAccountModal: syncAccountModal,
+    openPointsModal: openPointsModal,
+    closePointsModal: closePointsModal,
+    syncPointsModal: syncPointsModal,
+    syncHudPointsButtons: syncHudPointsButtons,
     showResumeToast: showResumeToast,
     hideResumeToast: hideResumeToast
   };

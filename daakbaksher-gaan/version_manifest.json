@@ -1,18 +1,34 @@
 {
   "game_id": "WKS-003",
   "title": "DaakBaksher Gaan — 2D Sumi-e Wind Game",
-  "version": "v9.1.0",
+  "version": "v9.1.1",
   "semver": {
     "game": "daakbaksher-gaan",
     "song_id": "WKS-003",
-    "current_version": "v9.1.0",
+    "current_version": "v9.1.1",
     "semver": {
       "X_feature": 9,
       "Y_bugfix": 1,
-      "Z_additional": 0
+      "Z_additional": 1
     },
     "schema_rule": "vX.Y.Z — X: Feature Addition, Y: Bug Fix, Z: Additional",
     "changelog": [
+      {
+        "version": "v9.1.1",
+        "date": "2026-12-02",
+        "summary": "Added the Hallmark v2.0 My Arcade Points modal (top-left HUD Points pill + Account & Leaderboard links) showing Global Points across live playable games with zero-loss mid-game guest sign-up transfer, plus DBG modal clock pause/resume and deeper cloud checkpoint protection for returning accounts.",
+        "X_feature_additions": [
+          "Hallmark v2.0 My Arcade Points modal accessible from top-left HUD pill, Account modal, and Official Leaderboard",
+          "One-click mid-game guest Create Free Account & Transfer flow carrying live points forward without losing your place"
+        ],
+        "Y_bug_fixes": [
+          "Paused DBG physics loop and clock whenever standalone Auth or My Points modal is open and resumed cleanly on close",
+          "Protected deeper existing cloud checkpoints when returning members sign in mid-run"
+        ],
+        "Z_additional": [
+          "Synced v9.1.1 across manifests, games_registry.json, and Arcade Hub"
+        ]
+      },
       {
         "version": "v9.1.0",
         "date": "2026-12-01",

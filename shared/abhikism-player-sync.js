@@ -311,6 +311,14 @@
       score: cleanScore,
       progress_snapshot: cleanSnap
     };
+    notifyListeners();
+  }
+
+  function getPendingGuestRun() {
+    if (!_pendingGuestRun) return null;
+    return Object.assign({}, _pendingGuestRun, {
+      progress_snapshot: _pendingGuestRun.progress_snapshot ? Object.assign({}, _pendingGuestRun.progress_snapshot) : null
+    });
   }
 
   function scheduleSave(snapshot, score, eventType) {
@@ -420,22 +428,51 @@
     return out;
   }
 
-  async function claimPendingGuestRun() {
+  async function claimPendingGuestRun(liveFallback) {
     const auth = getAuthState();
     if (!auth.isAuthenticated) return { claimed: false, score: 0 };
     await hydrate(true);
-    if (!_pendingGuestRun || (_pendingGuestRun.score <= 0 && !_pendingGuestRun.progress_snapshot)) {
+    let run = _pendingGuestRun;
+    const fbScore = liveFallback ? Math.round(Math.max(0, Number(liveFallback.score || 0) || 0)) : 0;
+    const fbHasSnap = Boolean(liveFallback && liveFallback.progress_snapshot);
+    if (liveFallback && (fbScore > 0 || fbHasSnap) && (!run || fbScore > Number(run.score || 0) || (!run.progress_snapshot && fbHasSnap))) {
+      run = {
+        game_id: String(liveFallback.game_id || _cfg.gameId || '').trim().toLowerCase(),
+        game_title: liveFallback.game_title || _cfg.gameTitle || '',
+        game_version: liveFallback.game_version || _cfg.gameVersion || 'v1.0.0',
+        level: Number(liveFallback.level || (liveFallback.progress_snapshot && liveFallback.progress_snapshot.level) || 1),
+        score: fbScore,
+        progress_snapshot: normalizeSnapshot(liveFallback.progress_snapshot)
+      };
+    }
+    if (!run || (run.score <= 0 && !run.progress_snapshot)) {
       return { claimed: false, score: 0 };
     }
-    const run = _pendingGuestRun;
     _pendingGuestRun = null;
+    const gid = run.game_id || String(_cfg.gameId || '').trim().toLowerCase();
     const isFinished = Boolean(run.progress_snapshot && run.progress_snapshot.highest_level_cleared >= 5);
-    const res = await flushNow(run.progress_snapshot, run.score, 'GUEST_HANDOVER', isFinished);
+
+    // Protect deeper existing cloud checkpoints for returning accounts while always crediting any higher Best-Run score
+    const existingSaved = (_profile && _profile.saved_progress && gid) ? _profile.saved_progress[gid] : null;
+    let snapshotToPersist = run.progress_snapshot;
+    let clearFlag = isFinished;
+    if (existingSaved && run.progress_snapshot && !isFinished) {
+      const exLvl = Number(existingSaved.level || 1);
+      const exCnt = Number(existingSaved.collected_count || 0);
+      const gLvl = Number(run.progress_snapshot.level || 1);
+      const gCnt = Number(run.progress_snapshot.collected_count || 0);
+      if (exLvl > gLvl || (exLvl === gLvl && exCnt > gCnt)) {
+        snapshotToPersist = existingSaved;
+      }
+    }
+
+    const res = await flushNow(snapshotToPersist, run.score, 'GUEST_HANDOVER', clearFlag);
     return {
       claimed: true,
       score: run.score,
       newPersonalBest: Boolean(res && res.newPersonalBest),
-      pointsDelta: Number((res && res.pointsDelta) || 0)
+      pointsDelta: Number((res && res.pointsDelta) || 0),
+      preservedDeeperCheckpoint: Boolean(existingSaved && snapshotToPersist === existingSaved)
     };
   }
 
@@ -636,6 +673,7 @@
     flushNow: flushNow,
     clearSavedProgress: clearSavedProgress,
     claimPendingGuestRun: claimPendingGuestRun,
+    getPendingGuestRun: getPendingGuestRun,
     hasPendingGuestRun: hasPendingGuestRun,
     hasWatchedIntro: hasWatchedIntro,
     markIntroWatched: markIntroWatched,

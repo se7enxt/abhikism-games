@@ -981,12 +981,173 @@ body.perf-no-blur .abk-cover-slate {
   color: var(--abk-accent);
 }
 
+/* ================= HALLMARK MY POINTS SCORECARD MODAL ================= */
+.abk-link-btn {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--abk-accent);
+  font-family: var(--abk-font-body);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.abk-link-btn:hover {
+  text-decoration: underline;
+}
+.abk-link-btn:focus-visible {
+  outline: 2px solid var(--abk-border-strong);
+  outline-offset: 2px;
+}
+
+.abk-pts-card {
+  padding: 24px;
+}
+.abk-pts-head {
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+}
+.abk-pts-hero {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--abk-border);
+}
+.abk-pts-figure {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-variant-numeric: tabular-nums;
+}
+.abk-pts-num {
+  font-family: var(--abk-font-display);
+  font-size: clamp(32px, 5vw, 44px);
+  font-weight: 700;
+  line-height: 1.05;
+  color: var(--abk-accent);
+  font-variant-numeric: tabular-nums;
+}
+.abk-pts-unit {
+  font-family: var(--abk-font-mono);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--abk-ink-muted);
+}
+.abk-pts-caption {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--abk-ink-muted);
+}
+.abk-pts-guest-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 4px;
+}
+.abk-pts-rows {
+  display: flex;
+  flex-direction: column;
+}
+.abk-pts-row {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--abk-border);
+}
+.abk-pts-row:last-child {
+  border-bottom: 0;
+}
+.abk-pts-row-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+.abk-pts-row-name {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.abk-pts-row-name strong {
+  font-size: 14px;
+  color: var(--abk-ink);
+  line-height: 1.25;
+}
+.abk-pts-row-detail {
+  font-size: 12px;
+  color: var(--abk-ink-muted);
+  line-height: 1.35;
+}
+.abk-pts-row-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+  flex-shrink: 0;
+}
+.abk-pts-row-score {
+  font-family: var(--abk-font-mono);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--abk-ink);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.abk-pts-state-tag {
+  font-size: 11.5px;
+  color: var(--abk-accent);
+  font-weight: 600;
+}
+.abk-pts-play-link {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--abk-accent);
+  text-decoration: none;
+}
+.abk-pts-play-link:hover {
+  text-decoration: underline;
+}
+.abk-pts-play-link:focus-visible {
+  outline: 2px solid var(--abk-border-strong);
+  outline-offset: 2px;
+}
+.abk-pts-bar-track {
+  width: 100%;
+  height: 4px;
+  background: var(--abk-surface-2);
+  border-radius: 99px;
+  overflow: hidden;
+}
+.abk-pts-bar-fill {
+  width: 100%;
+  height: 100%;
+  background: var(--abk-accent);
+  transform-origin: left center;
+  transition: transform 0.2s ease;
+}
+.abk-pts-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--abk-border);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .abk-btn,
   .abk-cover-cta,
   .abk-cover-sub-btn,
   .abk-progress-fill,
   .abk-intro-progress-fill,
+  .abk-pts-bar-fill,
   .abk-dots span {
     transition-duration: 0.01ms !important;
     animation: none !important;
