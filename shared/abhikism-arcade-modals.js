@@ -10,7 +10,7 @@
 (function (root) {
   'use strict';
 
-  const VERSION = '1.2.0';
+  const VERSION = '1.3.0';
   const THEME_STORAGE_KEY = 'abhikism_dbg_theme_mode';
   const DEFAULT_GAME_LABELS = {
     'taar-kata-ektara': 'Taar Kata Ektara',
@@ -327,12 +327,12 @@
             <button type="button" class="abk-tab" id="abk-tab-register">Create Account</button>
           </div>
           <div class="abk-field">
-            <label for="abk-auth-user">Username (3 to 32 chars)</label>
-            <input type="text" id="abk-auth-user" class="abk-input" placeholder="e.g. username" autocomplete="username" />
+            <label for="abk-auth-user" id="abk-auth-user-lbl">Username or Email</label>
+            <input type="text" id="abk-auth-user" class="abk-input" placeholder="@username or you@example.com" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" />
           </div>
           <div class="abk-field" id="abk-auth-email-wrap" style="display:none;">
             <label for="abk-auth-email">Email Address (Required for registration, stays private)</label>
-            <input type="email" id="abk-auth-email" class="abk-input" placeholder="you@example.com" autocomplete="email" />
+            <input type="email" id="abk-auth-email" class="abk-input" placeholder="you@example.com" autocomplete="email" autocapitalize="none" autocorrect="off" spellcheck="false" />
           </div>
           <div class="abk-field">
             <label for="abk-auth-pass">Password (min 6 chars)</label>
@@ -353,17 +353,23 @@
               </div>
               <div class="abk-field">
                 <label for="abk-auth-soc-handle">Handle (Auto-fills Certificates)</label>
-                <input type="text" id="abk-auth-soc-handle" class="abk-input" placeholder="@handle or profile URL" autocomplete="off" />
+                <input type="text" id="abk-auth-soc-handle" class="abk-input" placeholder="@handle or profile URL" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" />
               </div>
             </div>
             <div id="abk-auth-soc-status" class="abk-status-note" style="margin-top:0;margin-bottom:8px;"></div>
           </div>
+          <div id="abk-auth-restore-box" class="abk-restore-box" style="display:none;"></div>
           <div id="abk-auth-msg" class="abk-status-note" style="display:none;margin-bottom:10px;"></div>
           <button type="button" class="abk-btn primary" id="abk-auth-submit-btn" style="width:100%;">Sign In</button>
         </div>
       </div>
     `;
     document.body.appendChild(modal);
+
+    const hideRestoreBox = () => {
+      const rb = document.getElementById('abk-auth-restore-box');
+      if (rb) { rb.style.display = 'none'; rb.innerHTML = ''; }
+    };
 
     const setMode = (m) => {
       _authMode = m === 'register' ? 'register' : 'login';
@@ -372,6 +378,17 @@
       document.getElementById('abk-auth-email-wrap').style.display = _authMode === 'register' ? 'flex' : 'none';
       document.getElementById('abk-auth-social-wrap').style.display = _authMode === 'register' ? 'block' : 'none';
       document.getElementById('abk-auth-submit-btn').textContent = _authMode === 'register' ? 'Create Account' : 'Sign In';
+      const uLbl = document.getElementById('abk-auth-user-lbl');
+      const uInp = document.getElementById('abk-auth-user');
+      if (uLbl) uLbl.textContent = _authMode === 'register' ? 'Username (3 to 32 chars)' : 'Username or Email';
+      if (uInp) uInp.placeholder = _authMode === 'register' ? 'e.g. username' : '@username or you@example.com';
+      if (_authMode === 'login') {
+        const emInp = document.getElementById('abk-auth-email');
+        if (emInp) emInp.value = '';
+      }
+      const msgEl = document.getElementById('abk-auth-msg');
+      if (msgEl) { msgEl.style.display = 'none'; msgEl.textContent = ''; msgEl.classList.remove('err'); }
+      hideRestoreBox();
     };
     modal._setMode = setMode;
 
@@ -422,8 +439,13 @@
     });
     document.getElementById('abk-auth-submit-btn').addEventListener('click', async () => {
       const msgEl = document.getElementById('abk-auth-msg');
-      const u = (document.getElementById('abk-auth-user').value || '').trim().replace(/^@+/, '');
-      const em = (document.getElementById('abk-auth-email').value || '').trim().toLowerCase();
+      const rbEl = document.getElementById('abk-auth-restore-box');
+      hideRestoreBox();
+      const rawUserInput = (document.getElementById('abk-auth-user').value || '').trim();
+      const u = rawUserInput.replace(/^@+/, '');
+      const em = _authMode === 'register'
+        ? (document.getElementById('abk-auth-email').value || '').trim().toLowerCase()
+        : '';
       const pw = document.getElementById('abk-auth-pass').value || '';
       let socRes = null;
       if (_authMode === 'register') {
@@ -450,6 +472,36 @@
           msgEl.style.display = 'none';
           syncAccountModal();
           setTimeout(() => closeAccountModal(), 250);
+        } else if (out && out.status === 'PENDING_DELETE' && out.can_restore && out.restore_token && rbEl) {
+          msgEl.style.display = 'none';
+          const hrs = out.hours_remaining ? `~${out.hours_remaining}h left` : 'within 25h window';
+          const dispU = '@' + String(out.username || u).replace(/^@+/, '');
+          rbEl.style.display = 'flex';
+          rbEl.innerHTML = `
+            <p class="abk-restore-copy">Account <strong>${escapeHtml(dispU)}</strong> is scheduled for deletion (${escapeHtml(hrs)}). Restore it now to recover your points and records.</p>
+            <button type="button" class="abk-btn primary" id="abk-auth-restore-btn">Restore My Account</button>
+          `;
+          const rstBtn = document.getElementById('abk-auth-restore-btn');
+          if (rstBtn) {
+            rstBtn.onclick = async () => {
+              rstBtn.disabled = true;
+              rstBtn.textContent = 'Restoring...';
+              if (_authHooks && typeof _authHooks.onRestoreAccount === 'function') {
+                const rOut = await _authHooks.onRestoreAccount(out.restore_token);
+                if (rOut && rOut.ok) {
+                  hideRestoreBox();
+                  msgEl.style.display = 'none';
+                  syncAccountModal();
+                  setTimeout(() => closeAccountModal(), 250);
+                  return;
+                }
+                msgEl.style.display = 'block';
+                msgEl.classList.add('err');
+                msgEl.textContent = (rOut && (rOut.error || rOut.message)) || 'Unable to restore account.';
+              }
+              hideRestoreBox();
+            };
+          }
         } else {
           msgEl.classList.add('err');
           msgEl.textContent = (out && (out.error || out.message)) || 'Authentication failed.';

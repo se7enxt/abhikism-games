@@ -1,18 +1,34 @@
 {
   "game_id": "WKS-003",
   "title": "DaakBaksher Gaan — 2D Sumi-e Wind Game",
-  "version": "v9.1.1",
+  "version": "v9.1.2",
   "semver": {
     "game": "daakbaksher-gaan",
     "song_id": "WKS-003",
-    "current_version": "v9.1.1",
+    "current_version": "v9.1.2",
     "semver": {
       "X_feature": 9,
       "Y_bugfix": 1,
-      "Z_additional": 1
+      "Z_additional": 2
     },
     "schema_rule": "vX.Y.Z — X: Feature Addition, Y: Bug Fix, Z: Additional",
     "changelog": [
+      {
+        "version": "v9.1.2",
+        "date": "2026-12-02",
+        "summary": "Fixed first-attempt mobile Sign In by upgrading to 2-field Sign In accepting Username or Email + Password (email required only on Create Account) with autocapitalize disabled, and added 1-click Restore My Account inside Sign In for accounts within the 25-hour deletion grace window.",
+        "X_feature_additions": [
+          "2-field Sign In accepting Username or Email + Password across all #ABHIKISM games and portal",
+          "1-click Restore My Account inside Sign In for accounts within the 25-hour silent soft-delete window"
+        ],
+        "Y_bug_fixes": [
+          "Fixed first-attempt Sign In rejection caused by hidden empty email field on mobile Sign In tab",
+          "Cleared hidden email field and stale error messages on Sign In / Create Account tab switch"
+        ],
+        "Z_additional": [
+          "Synced v9.1.2 across manifests, games_registry.json, and Arcade Hub"
+        ]
+      },
       {
         "version": "v9.1.1",
         "date": "2026-12-02",

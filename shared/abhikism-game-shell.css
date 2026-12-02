@@ -1141,6 +1141,24 @@ body.perf-no-blur .abk-cover-slate {
   border-top: 1px solid var(--abk-border);
 }
 
+.abk-restore-box {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  margin-bottom: 12px;
+  border: 1px solid var(--abk-border-strong);
+  border-radius: var(--abk-radius-btn, 6px);
+  background: var(--abk-surface-2);
+  color: var(--abk-ink);
+}
+.abk-restore-copy {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--abk-ink);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .abk-btn,
   .abk-cover-cta,
