@@ -6400,6 +6400,10 @@
     }
 
     async function syncServerAuth(action, username, password, sessionToken, email = '', updatesOptIn = true) {
+      const isLocalSrv = ['localhost', '127.0.0.1', '[::1]'].includes(String(window.location.hostname || '').toLowerCase());
+      if (!isLocalSrv) {
+        return { reachable: false, status: 0, ok: false, data: null };
+      }
       try {
         const res = await fetch('/api/game-auth', {
           method: 'POST',
@@ -6612,6 +6616,13 @@
         }
       }
 
+      if (msgEl) {
+        msgEl.style.display = 'block';
+        msgEl.style.color = '#1D4ED8';
+        msgEl.textContent = mode === 'register'
+          ? 'Creating account & syncing cloud ledger (usually 2–4s)...'
+          : 'Signing in & syncing cloud ledger (usually 2–4s)...';
+      }
       let res;
       if (mode === 'register') {
         res = await registerUserAccount(rawUser, rawPass, rawEmail, updatesOptIn);
@@ -8542,33 +8553,36 @@
         return;
       }
       let loadedFromServer = false;
-      try {
-        const headers = {};
-        if (gameState.sessionToken) {
-          headers['X-Game-Session-Token'] = gameState.sessionToken;
-        }
-        const res = await fetch(`/api/game-leaderboard?game_id=${encodeURIComponent(reqGameId)}`, { headers });
-        if (res.ok) {
-          const data = await res.json();
-          if (data && Array.isArray(data.live_games) && data.live_games.length > 0) {
-            gameState.liveGamesDirectory = data.live_games.filter(g => g && String(g.status || '').toLowerCase() === 'live');
+      const isLocalSrv = ['localhost', '127.0.0.1', '[::1]'].includes(String(window.location.hostname || '').toLowerCase());
+      if (isLocalSrv) {
+        try {
+          const headers = {};
+          if (gameState.sessionToken) {
+            headers['X-Game-Session-Token'] = gameState.sessionToken;
           }
-          if (data && Array.isArray(data.leaderboard)) {
-            loadedFromServer = true;
-            gameState.leaderboardByGameCache[reqGameId] = data.leaderboard;
-            if (reqGameId === CURRENT_GAME_ID) {
-              gameState.serverLeaderboard = data.leaderboard;
+          const res = await fetch(`/api/game-leaderboard?game_id=${encodeURIComponent(reqGameId)}`, { headers });
+          if (res.ok) {
+            const data = await res.json();
+            if (data && Array.isArray(data.live_games) && data.live_games.length > 0) {
+              gameState.liveGamesDirectory = data.live_games.filter(g => g && String(g.status || '').toLowerCase() === 'live');
             }
-            if (window.ABHIKISM_SOCIAL && gameState.loggedInUser) {
-              const hydrated = window.ABHIKISM_SOCIAL.hydrateFromLeaderboardRows(gameState.loggedInUser, data.leaderboard);
-              if (hydrated) applySavedSocialToDbgCert(hydrated);
+            if (data && Array.isArray(data.leaderboard)) {
+              loadedFromServer = true;
+              gameState.leaderboardByGameCache[reqGameId] = data.leaderboard;
+              if (reqGameId === CURRENT_GAME_ID) {
+                gameState.serverLeaderboard = data.leaderboard;
+              }
+              if (window.ABHIKISM_SOCIAL && gameState.loggedInUser) {
+                const hydrated = window.ABHIKISM_SOCIAL.hydrateFromLeaderboardRows(gameState.loggedInUser, data.leaderboard);
+                if (hydrated) applySavedSocialToDbgCert(hydrated);
+              }
+              gameState.leaderboardLoading = false;
+              renderLeaderboardGameSwitcher();
+              renderLeaderboard();
             }
-            gameState.leaderboardLoading = false;
-            renderLeaderboardGameSwitcher();
-            renderLeaderboard();
           }
-        }
-      } catch (_) {}
+        } catch (_) {}
+      }
 
       // Cloud static-host fallback (e.g. games.abhikism.com / songs.abhikism.com) via hardened Apps Script doGet (strips Cert IDs & PII, live games only)
       const wh = getSavedWebhookUrl();
@@ -8690,7 +8704,9 @@
           : [];
         if (listEl) {
           if (gRows.length === 0 && gameState.leaderboardLoading) {
-            listEl.innerHTML = `<div style="padding:18px;text-align:center;font-size:13px;"><span class="lb-loading-wave" role="status" aria-live="polite">Loading<span class="lb-dots" aria-hidden="true"><span></span><span></span><span></span></span></span></div>`;
+            listEl.innerHTML = (window.ABHIKISM_SHELL && typeof window.ABHIKISM_SHELL.renderLoadingWaveHtml === 'function')
+              ? window.ABHIKISM_SHELL.renderLoadingWaveHtml('Syncing live leaderboard', ' (usually 3–6s)', 5)
+              : `<div style="padding:18px;text-align:center;font-size:13px;"><span class="lb-loading-wave" role="status" aria-live="polite">Syncing live leaderboard (usually 3–6s)<span class="lb-dots" aria-hidden="true"><span></span><span></span><span></span></span></span></div>`;
           } else if (gRows.length === 0) {
             listEl.innerHTML = `<div style="padding:18px;text-align:center;color:var(--sumi-wash);font-size:12.5px;">No Global Points entries yet. Complete a run while signed in to claim Rank #1 across all #ABHIKISM games.</div>`;
           } else if (window.ABHIKISM_SHELL && typeof window.ABHIKISM_SHELL.buildGlobalPointsRowHtml === 'function') {
@@ -8715,7 +8731,9 @@
 
       if (listEl) {
         if (filtered.length === 0 && gameState.leaderboardLoading) {
-          listEl.innerHTML = `<div style="padding:18px;text-align:center;font-size:13px;"><span class="lb-loading-wave" role="status" aria-live="polite">Loading<span class="lb-dots" aria-hidden="true"><span></span><span></span><span></span></span></span></div>`;
+          listEl.innerHTML = (window.ABHIKISM_SHELL && typeof window.ABHIKISM_SHELL.renderLoadingWaveHtml === 'function')
+            ? window.ABHIKISM_SHELL.renderLoadingWaveHtml('Syncing live leaderboard', ' (usually 3–6s)', 5)
+            : `<div style="padding:18px;text-align:center;font-size:13px;"><span class="lb-loading-wave" role="status" aria-live="polite">Syncing live leaderboard (usually 3–6s)<span class="lb-dots" aria-hidden="true"><span></span><span></span><span></span></span></span></div>`;
         } else if (filtered.length === 0) {
           listEl.innerHTML = `<div style="padding:18px;text-align:center;color:var(--sumi-wash);font-size:12.5px;">No completions recorded yet for this filter. You are logged in and synced — complete any wind stage to claim the #1 Winner spot!</div>`;
         } else {
@@ -8726,7 +8744,11 @@
       if (previewEl) {
         const topPreview = previewEntries.slice(0, 4);
         if (topPreview.length === 0) {
-          previewEl.innerHTML = `<div style="padding:12px;text-align:center;color:var(--sumi-wash);font-size:12px;">${gameState.leaderboardLoading ? '<span class="lb-loading-wave" role="status" aria-live="polite">Loading<span class="lb-dots" aria-hidden="true"><span></span><span></span><span></span></span></span>' : 'No scores recorded yet — complete Level 1 or tap Full Leaderboard above.'}</div>`;
+          previewEl.innerHTML = gameState.leaderboardLoading
+            ? ((window.ABHIKISM_SHELL && typeof window.ABHIKISM_SHELL.renderLoadingWaveHtml === 'function')
+                ? window.ABHIKISM_SHELL.renderLoadingWaveHtml('Syncing live leaderboard', ' (usually 3–6s)', 3)
+                : `<div style="padding:12px;text-align:center;color:var(--sumi-wash);font-size:12px;"><span class="lb-loading-wave" role="status" aria-live="polite">Syncing live leaderboard (usually 3–6s)<span class="lb-dots" aria-hidden="true"><span></span><span></span><span></span></span></span></div>`)
+            : `<div style="padding:12px;text-align:center;color:var(--sumi-wash);font-size:12px;">No scores recorded yet — complete Level 1 or tap Full Leaderboard above.</div>`;
         } else {
           previewEl.innerHTML = topPreview.map((entry, i) => buildLeaderboardRowHtml(entry, i)).join('');
         }

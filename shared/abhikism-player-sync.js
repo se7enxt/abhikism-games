@@ -1,15 +1,16 @@
-/* #ABHIKISM Shared Player Sync, Auto-Save & Global Points Runtime v1.0.0
+/* #ABHIKISM Shared Player Sync, Auto-Save & Global Points Runtime v1.1.0
  * Works across Taar Kata Ektara, DaakBaksher Gaan, Arcade Hub, and every future #ABHIKISM game:
  *  - Best-Run Sum Global Points (differentiable by game_id; Credits-ready)
  *  - Mid-level + level-boundary auto-save for signed-in players (localStorage + debounced cloud sync)
  *  - Zero-loss guest-to-member session handover when a guest signs in
  *  - First-time intro watch state tracking (cloud + localStorage)
  *  - Graceful v4.3 -> v5.0 Global Leaderboard fallback aggregation
+ *  - Explicit cloud-hydration state (_hydrating / isHydrating) so UI displays wait timing clearly
  */
 (function (root) {
   'use strict';
 
-  const VERSION = '1.0.0';
+  const VERSION = '1.1.0';
   const GUEST_STATE_KEY = 'abhikism_v5_guest_state';
   const USER_PREFIX = 'abhikism_v5_global_profile_';
   const DEBOUNCE_MS = 2500;
@@ -28,6 +29,7 @@
   let _pendingSavePayload = null;
   let _listeners = [];
   let _lifecycleBound = false;
+  let _hydrating = false;
 
   function createEmptyProfile(isGuest, username) {
     return {
@@ -261,13 +263,19 @@
     notifyListeners();
 
     if (auth.sessionToken && _cfg.webhookUrl && forceCloud !== false) {
-      const data = await postJson({
-        action: 'player_get_state',
-        session_token: auth.sessionToken
-      }, false);
-      if (data && data.ok && data.global_profile) {
-        _profile = mergeProfiles(_profile, data.global_profile);
-        persistLocalUserProfile(_profile);
+      _hydrating = true;
+      notifyListeners();
+      try {
+        const data = await postJson({
+          action: 'player_get_state',
+          session_token: auth.sessionToken
+        }, false);
+        if (data && data.ok && data.global_profile) {
+          _profile = mergeProfiles(_profile, data.global_profile);
+          persistLocalUserProfile(_profile);
+        }
+      } finally {
+        _hydrating = false;
         notifyListeners();
       }
     }
@@ -678,6 +686,7 @@
     hasWatchedIntro: hasWatchedIntro,
     markIntroWatched: markIntroWatched,
     fetchGlobalLeaderboard: fetchGlobalLeaderboard,
+    isHydrating: function () { return _hydrating; },
     onChange: onChange
   };
 })(window);

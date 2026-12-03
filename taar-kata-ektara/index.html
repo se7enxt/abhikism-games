@@ -5259,8 +5259,16 @@ window.VOGUE_ENGINE_ART = (function () {
       gate.style.display = 'none'; pane.style.display = 'block';
       syncAdminLeaderboardUi();
       const note = document.getElementById('lbStatusNote');
-      note.className = 'status-note';
-      note.innerHTML = '<span class="lb-loading-wave" role="status" aria-live="polite">Loading<span class="lb-dots" aria-hidden="true"><span></span><span></span><span></span></span></span>';
+      const listEl = document.getElementById('lbUnifiedList');
+      if (note) {
+        note.className = 'status-note';
+        note.innerHTML = '<span class="lb-loading-wave" role="status" aria-live="polite">Syncing live leaderboard (usually 3–6s)<span class="lb-dots" aria-hidden="true"><span></span><span></span><span></span></span></span>';
+      }
+      if (listEl) {
+        listEl.innerHTML = (window.ABHIKISM_SHELL && typeof window.ABHIKISM_SHELL.renderLoadingWaveHtml === 'function')
+          ? window.ABHIKISM_SHELL.renderLoadingWaveHtml('Syncing live leaderboard')
+          : '<div class="abk-lb-empty">Syncing live leaderboard (usually 3–6s)...</div>';
+      }
       try {
         if (state.selectedLbGameId === 'global_points' && window.ABHIKISM_PLAYER_SYNC) {
           const gRes = await window.ABHIKISM_PLAYER_SYNC.fetchGlobalLeaderboard(getWebhookUrl(), state.loggedInUser);

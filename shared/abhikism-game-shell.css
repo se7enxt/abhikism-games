@@ -1159,6 +1159,51 @@ body.perf-no-blur .abk-cover-slate {
   color: var(--abk-ink);
 }
 
+.abk-skel-wrap {
+  display: grid;
+  gap: 8px;
+  margin-top: 10px;
+}
+.abk-skel-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 6px;
+  border: 1px solid var(--abk-border);
+  background: var(--abk-surface-2);
+}
+.abk-skel-block {
+  display: inline-block;
+  border-radius: 4px;
+  background: var(--abk-border);
+  animation: abkSkelPulse 1.3s ease-in-out infinite;
+}
+.abk-skel-line {
+  height: 11px;
+}
+.abk-skel-pill {
+  height: 20px;
+  width: 72px;
+  border-radius: 99px;
+}
+.abk-pts-sync-badge {
+  display: inline-block;
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 99px;
+  border: 1px solid var(--abk-border-strong);
+  background: var(--abk-surface-2);
+  color: var(--abk-ink-muted);
+  margin-left: 8px;
+  vertical-align: middle;
+}
+@keyframes abkSkelPulse {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 0.78; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .abk-btn,
   .abk-cover-cta,
@@ -1166,9 +1211,11 @@ body.perf-no-blur .abk-cover-slate {
   .abk-progress-fill,
   .abk-intro-progress-fill,
   .abk-pts-bar-fill,
+  .abk-skel-block,
   .abk-dots span {
     transition-duration: 0.01ms !important;
     animation: none !important;
   }
   .abk-dots span { opacity: 0.8; }
+  .abk-skel-block { opacity: 0.55; }
 }

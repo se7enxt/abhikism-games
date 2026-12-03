@@ -1375,32 +1375,41 @@
         }
         const userKey = u.toLowerCase();
         const tok = 'dbg_sess_' + hubSha256HexSync(`${userKey}:${Date.now()}:${Math.random()}`).slice(0, 32);
+        if (msgEl) {
+          msgEl.style.display = 'block';
+          msgEl.textContent = mode === 'register'
+            ? 'Creating your account and syncing live cloud ledger (usually 2–4s)...'
+            : 'Signing in and syncing live cloud ledger (usually 2–4s)...';
+        }
         let ok = false;
         let serverRespondedJson = false;
-        try {
-          const r = await fetch('/api/game-auth', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              action: mode, identifier: u, username: u, email: mode === 'register' ? em : '', updates_opt_in: optIn, password: p, session_token: tok,
-              social_platform: hubSocialValidated && hubSocialValidated.valid ? hubSocialValidated.platform : '',
-              social_link: hubSocialValidated && hubSocialValidated.valid ? hubSocialValidated.url : ''
-            })
-          });
-          const d = await r.json().catch(() => null);
-          if (d && typeof d === 'object') {
-            serverRespondedJson = true;
-            if (r.ok && (d.ok || d.status === 'SUCCESS')) {
-              hubState.user = d.username || u;
-              hubState.role = d.role || (String(hubState.user).toLowerCase() === 'admin' ? 'admin' : 'member');
-              hubState.token = d.session_token || tok;
-              ok = true;
-            } else if (d.error || d.message) {
-              if (msgEl) { msgEl.style.display = 'block'; msgEl.textContent = d.error || d.message; }
-              return;
+        const isLocalSrv = ['localhost', '127.0.0.1', '[::1]'].includes(String(window.location.hostname || '').toLowerCase());
+        if (isLocalSrv) {
+          try {
+            const r = await fetch('/api/game-auth', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                action: mode, identifier: u, username: u, email: mode === 'register' ? em : '', updates_opt_in: optIn, password: p, session_token: tok,
+                social_platform: hubSocialValidated && hubSocialValidated.valid ? hubSocialValidated.platform : '',
+                social_link: hubSocialValidated && hubSocialValidated.valid ? hubSocialValidated.url : ''
+              })
+            });
+            const d = await r.json().catch(() => null);
+            if (d && typeof d === 'object') {
+              serverRespondedJson = true;
+              if (r.ok && (d.ok || d.status === 'SUCCESS')) {
+                hubState.user = d.username || u;
+                hubState.role = d.role || (String(hubState.user).toLowerCase() === 'admin' ? 'admin' : 'member');
+                hubState.token = d.session_token || tok;
+                ok = true;
+              } else if (d.error || d.message) {
+                if (msgEl) { msgEl.style.display = 'block'; msgEl.textContent = d.error || d.message; }
+                return;
+              }
             }
-          }
-        } catch (_) {}
+          } catch (_) {}
+        }
 
         if (!ok && !serverRespondedJson) {
           // Live cloud auth via Apps Script v5.1 (2-field Username-or-Email + 25h Restore)
@@ -1542,7 +1551,9 @@
         const rows = fromServer.length > 0 ? fromServer : fromSeed;
         if (rows.length === 0) {
           box.innerHTML = hubState.loading
-            ? `<div class="hub-lb-empty syncing"><span class="lb-loading-wave" role="status" aria-live="polite">Loading<span class="lb-dots" aria-hidden="true"><span></span><span></span><span></span></span></span></div>`
+            ? ((window.ABHIKISM_SHELL && typeof window.ABHIKISM_SHELL.renderLoadingWaveHtml === 'function')
+                ? window.ABHIKISM_SHELL.renderLoadingWaveHtml('Syncing live leaderboard', ' (usually 3–6s)', 5)
+                : `<div class="hub-lb-empty syncing"><span class="lb-loading-wave" role="status" aria-live="polite">Syncing live leaderboard (usually 3–6s)<span class="lb-dots" aria-hidden="true"><span></span><span></span><span></span></span></span></div>`)
             : `<div class="hub-lb-empty">No live scores posted yet: you are logged in and synced. Be the first champion on the board.</div>`;
           return;
         }
@@ -1606,23 +1617,26 @@
           return;
         }
         let gotSrv = false;
-        try {
-          const hdrs = hubState.token ? { 'X-Game-Session-Token': hubState.token } : {};
-          const res = await fetch(`/api/game-leaderboard?game_id=${encodeURIComponent(gid)}`, { headers: hdrs });
-          if (res.ok) {
-            const data = await res.json();
-            if (Array.isArray(data.live_games) && data.live_games.length > 0) {
-              hubState.liveGames = data.live_games.filter(g => g && String(g.status || '').toLowerCase() === 'live');
-            }
-            if (Array.isArray(data.leaderboard)) {
-              hubState.rowsByGame[gid] = data.leaderboard;
-              gotSrv = true;
-              if (window.ABHIKISM_SOCIAL && hubState.user) {
-                window.ABHIKISM_SOCIAL.hydrateFromLeaderboardRows(hubState.user, data.leaderboard);
+        const isLocalSrv = ['localhost', '127.0.0.1', '[::1]'].includes(String(window.location.hostname || '').toLowerCase());
+        if (isLocalSrv) {
+          try {
+            const hdrs = hubState.token ? { 'X-Game-Session-Token': hubState.token } : {};
+            const res = await fetch(`/api/game-leaderboard?game_id=${encodeURIComponent(gid)}`, { headers: hdrs });
+            if (res.ok) {
+              const data = await res.json();
+              if (Array.isArray(data.live_games) && data.live_games.length > 0) {
+                hubState.liveGames = data.live_games.filter(g => g && String(g.status || '').toLowerCase() === 'live');
+              }
+              if (Array.isArray(data.leaderboard)) {
+                hubState.rowsByGame[gid] = data.leaderboard;
+                gotSrv = true;
+                if (window.ABHIKISM_SOCIAL && hubState.user) {
+                  window.ABHIKISM_SOCIAL.hydrateFromLeaderboardRows(hubState.user, data.leaderboard);
+                }
               }
             }
-          }
-        } catch (_) {}
+          } catch (_) {}
+        }
         if (!gotSrv && wh && wh.startsWith('https://script.google.com/')) {
           try {
             const [dRes, lRes] = await Promise.all([

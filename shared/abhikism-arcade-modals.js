@@ -10,7 +10,7 @@
 (function (root) {
   'use strict';
 
-  const VERSION = '1.3.0';
+  const VERSION = '1.3.2';
   const THEME_STORAGE_KEY = 'abhikism_dbg_theme_mode';
   const DEFAULT_GAME_LABELS = {
     'taar-kata-ektara': 'Taar Kata Ektara',
@@ -121,9 +121,20 @@
   }
 
   /* ==================== 3. SHARED COMMON LEADERBOARD RENDERER ==================== */
-  function renderLoadingWaveHtml(label) {
-    const txt = escapeHtml(label || 'Loading');
-    return `<div class="abk-lb-empty"><span class="abk-loading-wave lb-loading-wave" role="status" aria-live="polite">${txt}<span class="abk-dots lb-dots" aria-hidden="true"><span></span><span></span><span></span></span></span></div>`;
+  function renderLeaderboardSkeletonHtml(label, waitHint, rowCount) {
+    const txt = escapeHtml(label || 'Syncing live leaderboard');
+    const hint = (waitHint === false) ? '' : escapeHtml(typeof waitHint === 'string' && waitHint ? waitHint : ' (usually 3–6s)');
+    const n = Math.max(1, Math.min(8, Number(rowCount || 4)));
+    const widths = ['46%', '38%', '54%', '42%', '48%', '35%', '50%', '40%'];
+    let skel = '';
+    for (let i = 0; i < n; i++) {
+      skel += `<div class="abk-skel-row" aria-hidden="true"><div style="display:flex;align-items:center;gap:8px;flex:1;"><span class="abk-skel-block abk-skel-line" style="width:22px;"></span><span class="abk-skel-block abk-skel-line" style="width:${widths[i % widths.length]};"></span></div><div style="display:flex;gap:6px;"><span class="abk-skel-block abk-skel-pill"></span><span class="abk-skel-block abk-skel-line" style="width:52px;height:20px;"></span></div></div>`;
+    }
+    return `<div class="abk-lb-empty" style="text-align:left;"><div style="text-align:center;"><span class="abk-loading-wave lb-loading-wave" role="status" aria-live="polite">${txt}${hint}<span class="abk-dots lb-dots" aria-hidden="true"><span></span><span></span><span></span></span></span></div><div class="abk-skel-wrap">${skel}</div></div>`;
+  }
+
+  function renderLoadingWaveHtml(label, waitHint, skelCount) {
+    return renderLeaderboardSkeletonHtml(label, waitHint, skelCount || 4);
   }
 
   function buildUnifiedLeaderboardRowHtml(entry, idx) {
@@ -462,7 +473,9 @@
       }
       msgEl.style.display = 'block';
       msgEl.classList.remove('err');
-      msgEl.textContent = _authMode === 'register' ? 'Creating account...' : 'Signing in...';
+      msgEl.textContent = _authMode === 'register'
+        ? 'Creating account & syncing cloud ledger (usually 2–4s)...'
+        : 'Signing in & syncing cloud ledger (usually 2–4s)...';
       if (_authHooks && typeof _authHooks.onSubmitAuth === 'function') {
         const out = await _authHooks.onSubmitAuth({ mode: _authMode, username: u, email: em, password: pw, socialValidated: socRes });
         if (out && out.ok) {
@@ -485,7 +498,7 @@
           if (rstBtn) {
             rstBtn.onclick = async () => {
               rstBtn.disabled = true;
-              rstBtn.textContent = 'Restoring...';
+              rstBtn.textContent = 'Restoring (usually 2–4s)...';
               if (_authHooks && typeof _authHooks.onRestoreAccount === 'function') {
                 const rOut = await _authHooks.onRestoreAccount(out.restore_token);
                 if (rOut && rOut.ok) {
@@ -704,9 +717,14 @@
     const totalPts = Object.keys(byGame).reduce((acc, k) => acc + byGame[k], 0);
     const maxRowPts = Math.max(1, ...Object.values(byGame));
 
+    const isHydrating = Boolean(
+      syncApi && typeof syncApi.isHydrating === 'function' && syncApi.isHydrating()
+    );
     if (subEl) {
       subEl.textContent = authed
-        ? `Signed in as ${uname}`
+        ? (isHydrating
+            ? `Signed in as ${uname} · Syncing live cloud totals (usually 3–6s)...`
+            : `Signed in as ${uname}`)
         : (guestLiveScore > 0 ? 'Guest session (unsaved)' : 'Guest session');
     }
 
@@ -716,8 +734,9 @@
           <div class="abk-pts-figure">
             <span class="abk-pts-num">${totalPts.toLocaleString()}</span>
             <span class="abk-pts-unit">PTS</span>
+            ${isHydrating ? '<span class="abk-pts-sync-badge">Syncing live…</span>' : ''}
           </div>
-          <p class="abk-pts-caption">Total Global Points across live #ABHIKISM games (Best-Run Sum). Your progress auto-saves as you play.</p>
+          <p class="abk-pts-caption">${isHydrating ? 'Showing saved points while syncing latest cloud totals (usually 3–6s)...' : 'Total Global Points across live #ABHIKISM games (Best-Run Sum). Your progress auto-saves as you play.'}</p>
         `;
       } else if (guestLiveScore > 0) {
         heroEl.innerHTML = `
@@ -915,10 +934,62 @@
     }
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', restoreContrast);
-  } else {
+  function buildPortalHandoffUrl(baseHref) {
+    const raw = String(baseHref || '').trim();
+    if (!raw || raw.indexOf('users.abhikism.com') === -1) return raw;
+    try {
+      const cleanBase = raw.split('#')[0];
+      const sessRaw = localStorage.getItem('abhikism_dbg_active_session');
+      if (!sessRaw) return cleanBase;
+      const parsed = JSON.parse(sessRaw);
+      if (!parsed || !parsed.session_token || !parsed.username) return cleanBase;
+      const payload = JSON.stringify({
+        username: String(parsed.username).replace(/^@+/, ''),
+        role: String(parsed.role || 'member').toLowerCase(),
+        email_masked: String(parsed.email_masked || ''),
+        session_token: String(parsed.session_token).trim()
+      });
+      const b64 = btoa(unescape(encodeURIComponent(payload)))
+        .replace(/\+/g, '-')
+        .replace(/\//g, '_')
+        .replace(/=+$/, '');
+      return `${cleanBase}#abk_sso=${b64}`;
+    } catch (_) {
+      return raw.split('#')[0];
+    }
+  }
+
+  function bindPortalSsoHandoff() {
+    if (root.__abkPortalSsoBound) return;
+    root.__abkPortalSsoBound = true;
+    document.addEventListener('click', (e) => {
+      const link = e.target && e.target.closest ? e.target.closest('a[href*="users.abhikism.com"]') : null;
+      if (!link) return;
+      const origHref = link.getAttribute('href');
+      if (!origHref) return;
+      const ssoHref = buildPortalHandoffUrl(origHref);
+      if (!ssoHref || ssoHref === origHref) return;
+      if (link.target === '_blank' && !e.metaKey && !e.ctrlKey && !e.shiftKey) {
+        e.preventDefault();
+        window.open(ssoHref, '_blank', 'noopener');
+      } else {
+        link.setAttribute('href', ssoHref);
+        setTimeout(() => {
+          try { link.setAttribute('href', origHref.split('#')[0]); } catch (_) {}
+        }, 120);
+      }
+    });
+  }
+
+  function onDomReadyShellInit() {
     restoreContrast();
+    bindPortalSsoHandoff();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', onDomReadyShellInit);
+  } else {
+    onDomReadyShellInit();
   }
 
   root.ABHIKISM_SHELL = {
@@ -928,6 +999,7 @@
     DEFAULT_GAME_LABELS: DEFAULT_GAME_LABELS,
     escapeHtml: escapeHtml,
     safeHttpUrl: safeHttpUrl,
+    buildPortalHandoffUrl: buildPortalHandoffUrl,
     parseSocialHandle: parseSocialHandle,
     restoreContrast: restoreContrast,
     toggleContrast: toggleContrast,
@@ -935,6 +1007,7 @@
     syncContrastButtons: syncContrastButtons,
     scanFeedbackSecurity: scanFeedbackSecurity,
     renderLoadingWaveHtml: renderLoadingWaveHtml,
+    renderLeaderboardSkeletonHtml: renderLeaderboardSkeletonHtml,
     buildUnifiedLeaderboardRowHtml: buildUnifiedLeaderboardRowHtml,
     buildGlobalPointsRowHtml: buildGlobalPointsRowHtml,
     renderGameSwitcher: renderGameSwitcher,
