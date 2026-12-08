@@ -4,18 +4,18 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>#ABHIKISM Interactive Games Arcade &amp; Unified Leaderboard | games.abhikism.com</title>
-  <meta name="description" content="Official #ABHIKISM Interactive Song Games Arcade (games.abhikism.com). Play DaakBaksher Gaan (v9.1.2) and Taar Kata Ektara (v2.1.2), climb the Global Points and per-game leaderboards, and claim 9:16 Listener Certificates.">
+  <meta name="description" content="Official #ABHIKISM Interactive Song Games Arcade (games.abhikism.com). Play DaakBaksher Gaan (v9.2.1) and Taar Kata Ektara (v2.2.1), climb the Global Points and per-game leaderboards, and claim 9:16 Listener Certificates.">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://games.abhikism.com/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="#ABHIKISM Arcade">
   <meta property="og:title" content="#ABHIKISM Interactive Games Arcade &amp; Unified Leaderboard">
-  <meta property="og:description" content="Play #ABHIKISM’s interactive Bengali song games: Taar Kata Ektara (v2.1.2) and DaakBaksher Gaan (v9.1.2), and compete on the unified Global Points leaderboard.">
+  <meta property="og:description" content="Play #ABHIKISM’s interactive Bengali song games: Taar Kata Ektara (v2.2.1) and DaakBaksher Gaan (v9.2.1), and compete on the unified Global Points leaderboard.">
   <meta property="og:url" content="https://games.abhikism.com/">
   <meta property="og:image" content="https://songs.abhikism.com/assets/artworks/daakbaksher-gaan.webp">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="#ABHIKISM Interactive Games Arcade | games.abhikism.com">
-  <meta name="twitter:description" content="Play Taar Kata Ektara (v2.1.2) &amp; DaakBaksher Gaan (v9.1.2) on the unified #ABHIKISM Global Points leaderboard.">
+  <meta name="twitter:description" content="Play Taar Kata Ektara (v2.2.1) &amp; DaakBaksher Gaan (v9.2.1) on the unified #ABHIKISM Global Points leaderboard.">
   <meta name="twitter:image" content="https://songs.abhikism.com/assets/artworks/daakbaksher-gaan.webp">
   <script type="application/ld+json">
   {
@@ -56,7 +56,7 @@
                 "genre": ["Music Game", "First-Person 3D", "Arcade"],
                 "gamePlatform": "Web Browser",
                 "isAccessibleForFree": true,
-                "softwareVersion": "v2.1.2"
+                "softwareVersion": "v2.2.1"
               }
             },
             {
@@ -70,7 +70,7 @@
                 "genre": ["Music Game", "Word Game", "Arcade"],
                 "gamePlatform": "Web Browser",
                 "isAccessibleForFree": true,
-                "softwareVersion": "v9.1.2"
+                "softwareVersion": "v9.2.1"
               }
             }
           ]
@@ -331,40 +331,153 @@
       flex-direction: column;
       gap: 28px;
     }
-    .featured-hero-card {
+    .games-icon-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+      gap: 16px;
+    }
+    .game-icon-tile {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 16px;
       background: var(--card-bg);
       color: var(--ink-cream);
-      border: 2.5px solid var(--ink-cream);
+      border: 1.5px solid var(--border-subtle);
       border-radius: 16px;
-      padding: 32px;
-      box-shadow: 8px 8px 0px var(--saul-crimson);
-      position: relative;
-      overflow: hidden;
+      box-shadow: 4px 4px 0px var(--shadow-ink);
+      transition: transform 0.16s ease, border-color 0.16s ease, background-color 0.16s ease;
     }
-    .featured-hero-card.featured-vogue {
+    .game-icon-tile:hover {
+      transform: translateY(-2px);
+      background: var(--card-elevated);
+      border-color: var(--saul-crimson);
+    }
+    .game-icon-tile.tile-vogue:hover {
       border-color: var(--vogue-gold);
     }
-    .featured-hero-badge-strip {
+    .game-icon-thumb {
+      width: 88px;
+      height: 88px;
+      border-radius: 18px;
+      flex-shrink: 0;
+      overflow: hidden;
+      display: block;
+      border: 2px solid var(--saul-crimson);
+      background: var(--input-bg);
+      box-shadow: 0 6px 16px var(--shadow-ink);
+    }
+    .game-icon-tile.tile-vogue .game-icon-thumb {
+      border-color: var(--vogue-gold);
+    }
+    .game-icon-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .game-tile-body {
+      min-width: 0;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .game-tile-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .game-tile-name {
+      font-family: var(--font-display);
+      font-size: 17px;
+      font-weight: 800;
+      line-height: 1.2;
+      color: var(--ink-cream);
+      margin: 0;
+    }
+    .game-tile-name a {
+      color: inherit;
+      text-decoration: none;
+    }
+    .game-tile-name a:hover {
+      color: var(--ink-ochre);
+    }
+    .game-tile-ver {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--teal-bright);
+      background: var(--teal-tint);
+      border: 1px solid var(--teal-primary);
+      border-radius: 4px;
+      padding: 2px 6px;
+      white-space: nowrap;
+    }
+    .game-tile-bn {
+      font-family: var(--font-bn);
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink-ochre);
+      line-height: 1.45;
+    }
+    .game-tile-desc {
+      font-size: 13px;
+      color: var(--ink-muted);
+      line-height: 1.45;
+      margin: 2px 0 8px;
+    }
+    .game-tile-actions {
       display: flex;
       align-items: center;
       gap: 8px;
       flex-wrap: wrap;
-      margin-bottom: 12px;
     }
-    .badge-flagship {
-      background: var(--saul-crimson);
-      color: var(--ink-ivory);
-      font-family: var(--font-body);
-      font-size: 12px;
-      font-weight: 700;
-      padding: 4px 12px;
-      border-radius: 6px;
+    .tile-play-btn {
       display: inline-flex;
       align-items: center;
-      gap: 4px;
+      gap: 6px;
+      background: var(--saul-crimson);
+      color: var(--ink-ivory);
+      border: 1.5px solid var(--ink-cream);
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 12.5px;
+      text-decoration: none;
+      white-space: nowrap;
+      box-shadow: 2px 2px 0px var(--shadow-ink);
+      transition: transform 0.14s ease, background-color 0.14s ease;
     }
-    .badge-flagship.vogue-pill {
-      background: var(--vogue-crimson);
+    .tile-play-btn:hover {
+      background: var(--saul-crimson-hover);
+      transform: translateY(-1px);
+    }
+    .tile-play-btn:active {
+      transform: translateY(1px);
+    }
+    .tile-song-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: transparent;
+      color: var(--ink-cream);
+      border: 1px solid var(--border-subtle);
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 12px;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: border-color 0.14s ease, color 0.14s ease;
+    }
+    .tile-song-btn:hover {
+      border-color: var(--ink-ochre);
+      color: var(--ink-ochre);
     }
     .badge-sub {
       background: var(--teal-tint);
@@ -376,65 +489,6 @@
       border-radius: 6px;
       border: 1px solid var(--teal-primary);
     }
-    .featured-title {
-      font-family: var(--font-bn);
-      font-size: 36px;
-      font-weight: 800;
-      color: var(--ink-cream);
-      margin: 8px 0;
-      line-height: 1.25;
-      overflow-wrap: break-word;
-      min-width: 0;
-      text-wrap: balance;
-    }
-    .featured-subtitle {
-      font-family: var(--font-body);
-      font-size: 16px;
-      font-weight: 700;
-      color: var(--ink-ochre);
-      margin-bottom: 12px;
-    }
-    .featured-desc {
-      color: var(--ink-muted);
-      font-size: 15px;
-      line-height: 1.65;
-      margin-bottom: 20px;
-      max-width: 68ch;
-    }
-    .mechanics-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
-      gap: 12px;
-      margin-bottom: 24px;
-    }
-    .mechanic-item {
-      background: var(--card-elevated);
-      border: 1.5px solid var(--border-subtle);
-      border-radius: 10px;
-      padding: 12px 16px;
-    }
-    .mechanic-title {
-      font-family: var(--font-body);
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--ink-ochre);
-      margin-bottom: 4px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .mechanic-desc {
-      font-size: 12.5px;
-      color: var(--ink-cream);
-      line-height: 1.45;
-      opacity: 0.92;
-    }
-    .cta-row {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
     .play-cta {
       display: inline-flex;
       align-items: center;
@@ -442,44 +496,23 @@
       background: var(--saul-crimson);
       color: var(--ink-ivory);
       border: 2px solid var(--ink-cream);
-      padding: 12px 28px;
-      border-radius: 12px;
+      padding: 12px 24px;
+      border-radius: 10px;
       font-family: var(--font-display);
       font-weight: 800;
-      font-size: 16px;
+      font-size: 14px;
       text-decoration: none;
       white-space: nowrap;
-      box-shadow: 4px 4px 0px var(--shadow-ink);
-      transition: transform 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+      box-shadow: 3px 3px 0px var(--shadow-ink);
+      transition: transform 0.15s ease, background-color 0.15s ease;
     }
     .play-cta:hover {
       background: var(--saul-crimson-hover);
-      transform: translate(-1px, -1px);
-      box-shadow: 6px 6px 0px var(--shadow-ink);
+      transform: translateY(-1px);
     }
     .play-cta.compact {
       padding: 8px 16px;
       font-size: 13px;
-    }
-    .secondary-cta {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--card-elevated);
-      color: var(--ink-cream);
-      border: 2px solid var(--border-subtle);
-      padding: 12px 20px;
-      border-radius: 10px;
-      font-family: var(--font-body);
-      font-weight: 700;
-      font-size: 13.5px;
-      text-decoration: none;
-      white-space: nowrap;
-      transition: transform 0.15s ease, border-color 0.15s ease;
-    }
-    .secondary-cta:hover {
-      border-color: var(--ink-ochre);
-      transform: translate(-1px, -1px);
     }
     .shelf-section { margin-top: 8px; }
     .leaderboard-panel {
@@ -705,43 +738,75 @@
     }
     .upcoming-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 12px;
     }
     .upcoming-card {
+      display: flex;
+      align-items: center;
+      gap: 12px;
       background: var(--card-bg);
       color: var(--ink-cream);
       border: 1.5px dashed var(--border-subtle);
       border-radius: 14px;
-      padding: 20px;
-      position: relative;
+      padding: 12px 14px;
+    }
+    .upcoming-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 12px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--card-elevated);
+      border: 1.5px solid var(--ochre-border);
+      color: var(--ink-ochre);
+    }
+    .upcoming-icon svg {
+      width: 24px;
+      height: 24px;
+    }
+    .upcoming-body {
+      min-width: 0;
+      flex: 1;
+    }
+    .upcoming-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
     }
     .upcoming-badge {
-      font-family: var(--font-body);
-      font-size: 12px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
       font-weight: 700;
       background: var(--ochre-tint);
       color: var(--ink-ochre);
       border: 1px solid var(--ochre-border);
-      padding: 4px 8px;
+      padding: 2px 6px;
       border-radius: 4px;
-      display: inline-block;
-      margin-top: 8px;
+      white-space: nowrap;
     }
     .upcoming-title {
-      font-family: var(--font-bn);
-      font-size: 20px;
-      font-weight: 700;
+      font-family: var(--font-display);
+      font-size: 14.5px;
+      font-weight: 800;
       color: var(--ink-cream);
-      margin-bottom: 8px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
+      line-height: 1.25;
+      margin: 0;
+    }
+    .upcoming-bn {
+      font-family: var(--font-bn);
+      font-size: 12px;
+      color: var(--ink-ochre);
+      line-height: 1.4;
     }
     .upcoming-sub {
-      font-size: 13px;
+      font-size: 12px;
       color: var(--ink-muted);
-      line-height: 1.5;
+      line-height: 1.4;
+      margin-top: 2px;
     }
     footer {
       background: var(--footer-bg);
@@ -771,10 +836,11 @@
       header, .nav-bar, footer { padding: 12px 16px; }
       .brand-group { flex-direction: column; align-items: flex-start; gap: 8px; width: 100%; }
       .brand-logo { font-size: 20px; }
-      main { margin: 20px auto; padding: 0 16px; }
-      .featured-hero-card { padding: 20px; box-shadow: 5px 5px 0px var(--saul-crimson); }
-      .featured-title { font-size: 26px; }
-      .play-cta, .secondary-cta { width: 100%; justify-content: center; white-space: normal; text-align: center; }
+      main { margin: 20px auto; padding: 0 16px; gap: 20px; }
+      .games-icon-grid { grid-template-columns: minmax(0, 1fr); }
+      .game-icon-tile { padding: 12px 14px; gap: 14px; }
+      .game-icon-thumb { width: 72px; height: 72px; border-radius: 14px; }
+      .game-tile-name { font-size: 15.5px; }
     }
     .hub-fb-btn {
       display: inline-flex; align-items: center; gap: 4px;
@@ -872,132 +938,77 @@
       <svg class="ui-ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="18" height="12" rx="4"/><path d="M7 12h4M9 10v4M15.5 11.5h.01M17.5 13.5h.01"/></svg>
       <span>All Interactive Games</span>
     </a>
-    <a href="./taar-kata-ektara/index.html?v=2.1.2">
+    <a href="./taar-kata-ektara/index.html?v=2.2.1">
       <svg class="ui-ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg>
       <span>তার কাটা একতারা (Taar Kata Ektara)</span>
     </a>
-    <a href="./daakbaksher-gaan/index.html?v=9.1.2">
+    <a href="./daakbaksher-gaan/index.html?v=9.2.1">
       <svg class="ui-ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
       <span>ডাকবাক্সের গান (DaakBaksher Gaan)</span>
     </a>
   </nav>
 
   <main>
-    <!-- Featured Game #2 Hero Card (NEW RELEASE) -->
-    <article class="featured-hero-card featured-vogue" id="featured-game-2">
-      <div class="featured-hero-badge-strip">
-        <span class="badge-flagship vogue-pill">New Release: Featured Game #2</span>
-        <span class="badge-sub">Track WKS-007</span>
-        <span class="badge-sub">Build v2.1.2</span>
+    <!-- Shelf 1: Compact Icon-Forward Playable Games -->
+    <section class="shelf-section" aria-label="Playable Song Games">
+      <div class="shelf-header">
+        <div>
+          <h2 class="shelf-title">Playable Games</h2>
+          <div class="shelf-sub">Interactive Bengali song worlds with live speed rankings and 9:16 certificates.</div>
+        </div>
+        <span class="badge-sub">2 Live Games</span>
       </div>
 
-      <h2 class="featured-title">তার কাটা একতারা: পাঁচ ভোরের জগৎ</h2>
-      <div class="featured-subtitle">Taar Kata Ektara: Five Pre-Dawn Worlds</div>
+      <div class="games-icon-grid">
+        <article class="game-icon-tile tile-vogue" id="featured-game-2">
+          <a href="./taar-kata-ektara/index.html?v=2.2.1" class="game-icon-thumb" aria-label="Play Taar Kata Ektara">
+            <img src="./taar-kata-ektara/og-cover.jpg" alt="Taar Kata Ektara game icon" width="88" height="88" decoding="async">
+          </a>
+          <div class="game-tile-body">
+            <div class="game-tile-head">
+              <h3 class="game-tile-name"><a href="./taar-kata-ektara/index.html?v=2.2.1">Taar Kata Ektara</a></h3>
+              <span class="game-tile-ver">v2.2.1</span>
+            </div>
+            <div class="game-tile-bn">তার কাটা একতারা</div>
+            <p class="game-tile-desc">First-person 3D voyage across five pre-dawn worlds collecting song lyrics.</p>
+            <div class="game-tile-actions">
+              <a href="./taar-kata-ektara/index.html?v=2.2.1" class="tile-play-btn">
+                <svg class="ui-ico" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><polygon points="6,4 20,12 6,20"/></svg>
+                <span>Play</span>
+              </a>
+              <a href="https://songs.abhikism.com/taar-kata-ektara/" class="tile-song-btn" target="_blank" rel="noopener">
+                <svg class="ui-ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+                <span>Song</span>
+              </a>
+            </div>
+          </div>
+        </article>
 
-      <p class="featured-desc">
-        Explore five 3D worlds from pre-dawn into morning, collecting 5 to 125 lyrics at up to 10× speed for your 9:16 certificate.
-      </p>
-
-      <div class="mechanics-grid">
-        <div class="mechanic-item">
-          <div class="mechanic-title">
-            <svg class="ui-ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg>
-            <span>5 Pre-Dawn Worlds</span>
+        <article class="game-icon-tile" id="featured-game-1">
+          <a href="./daakbaksher-gaan/index.html?v=9.2.1" class="game-icon-thumb" aria-label="Play DaakBaksher Gaan">
+            <img src="./daakbaksher-gaan/assets/artwork-cover.jpg" alt="DaakBaksher Gaan game icon" width="88" height="88" decoding="async">
+          </a>
+          <div class="game-tile-body">
+            <div class="game-tile-head">
+              <h3 class="game-tile-name"><a href="./daakbaksher-gaan/index.html?v=9.2.1">DaakBaksher Gaan</a></h3>
+              <span class="game-tile-ver">v9.2.1</span>
+            </div>
+            <div class="game-tile-bn">ডাকবাক্সের গান</div>
+            <p class="game-tile-desc">Catch floating origami lyric letters into the postbox across five wind gusts.</p>
+            <div class="game-tile-actions">
+              <a href="./daakbaksher-gaan/index.html?v=9.2.1" class="tile-play-btn">
+                <svg class="ui-ico" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><polygon points="6,4 20,12 6,20"/></svg>
+                <span>Play</span>
+              </a>
+              <a href="https://songs.abhikism.com/daakbaksher-gaan/" class="tile-song-btn" target="_blank" rel="noopener">
+                <svg class="ui-ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+                <span>Song</span>
+              </a>
+            </div>
           </div>
-          <div class="mechanic-desc">Maya-Bon Forest, Cloud Sky, Abyssal Sea, Cosmos, and Mirror Dreamscape.</div>
-        </div>
-        <div class="mechanic-item">
-          <div class="mechanic-title">
-            <svg class="ui-ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg>
-            <span>Desktop &amp; Mobile Controls</span>
-          </div>
-          <div class="mechanic-desc">Desktop: WASD, Mouse, SPACE boost. Mobile: 4-way pad and stretch-boost joystick.</div>
-        </div>
-        <div class="mechanic-item">
-          <div class="mechanic-title">
-            <svg class="ui-ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18M5 8h14M3 16l3-8 3 8M15 16l3-8 3 8"/></svg>
-            <span>Pull &amp; Time Ranking</span>
-          </div>
-          <div class="mechanic-desc">Auto-pull scales 10× to 0×; ranked by Level, Score, and Fastest Time.</div>
-        </div>
-        <div class="mechanic-item">
-          <div class="mechanic-title">
-            <svg class="ui-ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="3" width="12" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>
-            <span>9:16 Collector Certificate</span>
-          </div>
-          <div class="mechanic-desc">Download your 1080×1920 certificate synced to the Unified Leaderboard.</div>
-        </div>
+        </article>
       </div>
-
-      <div class="cta-row">
-        <a href="./taar-kata-ektara/index.html?v=2.1.2" class="play-cta">
-          <svg class="ui-ico" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><polygon points="6,4 20,12 6,20"/></svg>
-          <span>Play Taar Kata Ektara (v2.1.2)</span>
-        </a>
-        <a href="https://songs.abhikism.com/taar-kata-ektara/" class="secondary-cta" target="_blank" rel="noopener">
-          <svg class="ui-ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
-          <span>Song Info &amp; Platforms</span>
-        </a>
-      </div>
-    </article>
-
-    <!-- Featured Game #1 Hero Card -->
-    <article class="featured-hero-card" id="featured-game-1">
-      <div class="featured-hero-badge-strip">
-        <span class="badge-flagship">Featured Game #1</span>
-        <span class="badge-sub">Track WKS-003</span>
-        <span class="badge-sub">Build v9.1.2</span>
-      </div>
-
-      <h2 class="featured-title">ডাকবাক্সের গান: বাতাসের চিঠি</h2>
-      <div class="featured-subtitle">DaakBaksher Gaan: Letters in the Wind</div>
-
-      <p class="featured-desc">
-        Catch 125 bilingual origami letters across 5 wind levels into the postbox while dodging 250 decoy slips.
-      </p>
-
-      <div class="mechanics-grid">
-        <div class="mechanic-item">
-          <div class="mechanic-title">
-            <svg class="ui-ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h13a3 3 0 1 0-3-3M3 12h16a3 3 0 1 1-3 3M3 16h9"/></svg>
-            <span>5 Wind Levels</span>
-          </div>
-          <div class="mechanic-desc">Level 1 (5 words, 1.0x) to Level 5 (125 words, 2.75x wind).</div>
-        </div>
-        <div class="mechanic-item">
-          <div class="mechanic-title">
-            <svg class="ui-ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
-            <span>Bilingual Origami Slips</span>
-          </div>
-          <div class="mechanic-desc">Cream folded slips with Bengali script and romanization.</div>
-        </div>
-        <div class="mechanic-item">
-          <div class="mechanic-title">
-            <svg class="ui-ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-            <span>Speed Index Scoring</span>
-          </div>
-          <div class="mechanic-desc">Penalties scale 0% to 500%; ranked by Level, Score, and Time.</div>
-        </div>
-        <div class="mechanic-item">
-          <div class="mechanic-title">
-            <svg class="ui-ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="3" width="12" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>
-            <span>9:16 Hanko Certificate</span>
-          </div>
-          <div class="mechanic-desc">Vermilion Hanko seal certificate at 100% completion.</div>
-        </div>
-      </div>
-
-      <div class="cta-row">
-        <a href="./daakbaksher-gaan/index.html?v=9.1.2" class="play-cta">
-          <svg class="ui-ico" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><polygon points="6,4 20,12 6,20"/></svg>
-          <span>Play DaakBaksher Gaan (v9.1.2)</span>
-        </a>
-        <a href="https://songs.abhikism.com/daakbaksher-gaan/" class="secondary-cta" target="_blank" rel="noopener">
-          <svg class="ui-ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
-          <span>Song Info &amp; Platforms</span>
-        </a>
-      </div>
-    </article>
+    </section>
 
     <!-- Shelf 2: Unified Cross-Game Leaderboard (Members-Only, Live Games Only) -->
     <section class="shelf-section leaderboard-panel" id="arcade-unified-leaderboard-section">
@@ -1069,19 +1080,43 @@
       </div>
       <div class="upcoming-grid">
         <div class="upcoming-card">
-          <h3 class="upcoming-title">আর একটু খেলি (Aar Ektu Kheli)</h3>
-          <div class="upcoming-sub">Rhythmic childhood puzzle across Bengali street games.</div>
-          <span class="upcoming-badge">Coming soon, Game #3</span>
+          <div class="upcoming-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r="1.4" fill="currentColor"/><circle cx="15" cy="9" r="1.4" fill="currentColor"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/><circle cx="9" cy="15" r="1.4" fill="currentColor"/><circle cx="15" cy="15" r="1.4" fill="currentColor"/></svg>
+          </div>
+          <div class="upcoming-body">
+            <div class="upcoming-head">
+              <h3 class="upcoming-title">Aar Ektu Kheli</h3>
+              <span class="upcoming-badge">Soon</span>
+            </div>
+            <div class="upcoming-bn">আর একটু খেলি</div>
+            <div class="upcoming-sub">Rhythmic puzzle across Bengali street games.</div>
+          </div>
         </div>
         <div class="upcoming-card">
-          <h3 class="upcoming-title">আমি রাজা (Ami Raja)</h3>
-          <div class="upcoming-sub">Royal strategy narrative of poetic rebellion.</div>
-          <span class="upcoming-badge">Coming soon, Game #4</span>
+          <div class="upcoming-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 18h18L19 7l-4 4-3-6-3 6-4-4-2 11z"/></svg>
+          </div>
+          <div class="upcoming-body">
+            <div class="upcoming-head">
+              <h3 class="upcoming-title">Ami Raja</h3>
+              <span class="upcoming-badge">Soon</span>
+            </div>
+            <div class="upcoming-bn">আমি রাজা</div>
+            <div class="upcoming-sub">Royal strategy narrative of poetic rebellion.</div>
+          </div>
         </div>
         <div class="upcoming-card">
-          <h3 class="upcoming-title">হে ভবঘুরে (Hey Bhoboghurey)</h3>
-          <div class="upcoming-sub">Open riverbanks exploration at twilight.</div>
-          <span class="upcoming-badge">Coming soon, Game #5</span>
+          <div class="upcoming-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 15c2-2 4-2 6 0s4 2 6 0 4-2 6 0M2 19c2-2 4-2 6 0s4 2 6 0 4-2 6 0M12 4v7M8 8l4-4 4 4"/></svg>
+          </div>
+          <div class="upcoming-body">
+            <div class="upcoming-head">
+              <h3 class="upcoming-title">Hey Bhoboghurey</h3>
+              <span class="upcoming-badge">Soon</span>
+            </div>
+            <div class="upcoming-bn">হে ভবঘুরে</div>
+            <div class="upcoming-sub">Open riverbanks exploration at twilight.</div>
+          </div>
         </div>
       </div>
     </section>
@@ -1140,7 +1175,7 @@
   <script src="./shared/abhikism-arcade-modals.js"></script>
   <script>
     (function() {
-      const HUB_REGISTRY = [{"game_id": "taar-kata-ektara", "game_title": "Taar Kata Ektara: Five Pre-Dawn Worlds", "game_title_bn": "তার কাটা একতারা — পাঁচ ভোরের জগৎ", "category": "song", "song_id": "taar-kata-ektara", "song_title": "Taar Kata Ektara", "catalog_code": "WKS-007", "status": "live", "leaderboard_tab": "Unified_Games_Leaderboard", "current_version": "v2.1.2", "play_url": "https://games.abhikism.com/taar-kata-ektara/", "song_url": "https://songs.abhikism.com/taar-kata-ektara/", "scoring_label": "Dawn Speed Index (PTS)", "updated_at": "2026-12-02"}, {"game_id": "daakbaksher-gaan", "game_title": "DaakBaksher Gaan: Letters in the Wind", "game_title_bn": "ডাকবাক্সের গান — বাতাসের চিঠি", "category": "song", "song_id": "daakbaksher-gaan", "song_title": "DaakBaksher Gaan", "catalog_code": "WKS-003", "status": "live", "leaderboard_tab": "Unified_Games_Leaderboard", "current_version": "v9.1.2", "play_url": "https://games.abhikism.com/daakbaksher-gaan/", "song_url": "https://songs.abhikism.com/daakbaksher-gaan/", "scoring_label": "Arcade Speed Index (PTS)", "updated_at": "2026-12-02"}, {"game_id": "aar-ektu-kheli", "game_title": "Aar Ektu Kheli", "game_title_bn": "আর একটু খেলি", "category": "song", "song_id": "aar-ektu-kheli", "song_title": "Aar Ektu Kheli", "catalog_code": "", "status": "coming_soon", "leaderboard_tab": "Unified_Games_Leaderboard", "current_version": "v1.0.0", "play_url": "https://games.abhikism.com/aar-ektu-kheli/", "song_url": "https://songs.abhikism.com/", "scoring_label": "Score (PTS)"}, {"game_id": "ami-raja", "game_title": "Ami Raja", "game_title_bn": "আমি রাজা", "category": "song", "song_id": "ami-raja", "song_title": "Ami Raja", "catalog_code": "", "status": "coming_soon", "leaderboard_tab": "Unified_Games_Leaderboard", "current_version": "v1.0.0", "play_url": "https://games.abhikism.com/ami-raja/", "song_url": "https://songs.abhikism.com/", "scoring_label": "Score (PTS)"}, {"game_id": "hey-bhoboghurey", "game_title": "Hey Bhoboghurey", "game_title_bn": "হে ভবঘুরে", "category": "song", "song_id": "hey-bhoboghurey", "song_title": "Hey Bhoboghurey", "catalog_code": "", "status": "coming_soon", "leaderboard_tab": "Unified_Games_Leaderboard", "current_version": "v1.0.0", "play_url": "https://games.abhikism.com/hey-bhoboghurey/", "song_url": "https://songs.abhikism.com/", "scoring_label": "Score (PTS)"}];
+      const HUB_REGISTRY = [{"game_id": "taar-kata-ektara", "game_title": "Taar Kata Ektara: Five Pre-Dawn Worlds", "game_title_bn": "তার কাটা একতারা — পাঁচ ভোরের জগৎ", "category": "song", "song_id": "taar-kata-ektara", "song_title": "Taar Kata Ektara", "catalog_code": "WKS-007", "status": "live", "leaderboard_tab": "Unified_Games_Leaderboard", "current_version": "v2.2.1", "play_url": "https://games.abhikism.com/taar-kata-ektara/", "song_url": "https://songs.abhikism.com/taar-kata-ektara/", "scoring_label": "Dawn Speed Index (PTS)", "updated_at": "2026-12-07"}, {"game_id": "daakbaksher-gaan", "game_title": "DaakBaksher Gaan: Letters in the Wind", "game_title_bn": "ডাকবাক্সের গান — বাতাসের চিঠি", "category": "song", "song_id": "daakbaksher-gaan", "song_title": "DaakBaksher Gaan", "catalog_code": "WKS-003", "status": "live", "leaderboard_tab": "Unified_Games_Leaderboard", "current_version": "v9.2.1", "play_url": "https://games.abhikism.com/daakbaksher-gaan/", "song_url": "https://songs.abhikism.com/daakbaksher-gaan/", "scoring_label": "Arcade Speed Index (PTS)", "updated_at": "2026-12-07"}, {"game_id": "aar-ektu-kheli", "game_title": "Aar Ektu Kheli", "game_title_bn": "আর একটু খেলি", "category": "song", "song_id": "aar-ektu-kheli", "song_title": "Aar Ektu Kheli", "catalog_code": "", "status": "coming_soon", "leaderboard_tab": "Unified_Games_Leaderboard", "current_version": "v1.0.0", "play_url": "https://games.abhikism.com/aar-ektu-kheli/", "song_url": "https://songs.abhikism.com/", "scoring_label": "Score (PTS)"}, {"game_id": "ami-raja", "game_title": "Ami Raja", "game_title_bn": "আমি রাজা", "category": "song", "song_id": "ami-raja", "song_title": "Ami Raja", "catalog_code": "", "status": "coming_soon", "leaderboard_tab": "Unified_Games_Leaderboard", "current_version": "v1.0.0", "play_url": "https://games.abhikism.com/ami-raja/", "song_url": "https://songs.abhikism.com/", "scoring_label": "Score (PTS)"}, {"game_id": "hey-bhoboghurey", "game_title": "Hey Bhoboghurey", "game_title_bn": "হে ভবঘুরে", "category": "song", "song_id": "hey-bhoboghurey", "song_title": "Hey Bhoboghurey", "catalog_code": "", "status": "coming_soon", "leaderboard_tab": "Unified_Games_Leaderboard", "current_version": "v1.0.0", "play_url": "https://games.abhikism.com/hey-bhoboghurey/", "song_url": "https://songs.abhikism.com/", "scoring_label": "Score (PTS)"}];
       const HUB_SEED_LB = [];
       const HUB_DEFAULT_WEBHOOK = "https://script.google.com/macros/s/AKfycbwETZpwdI0c7xguhbsMv27F-86LKlXi9xnH4WtC1WLROeUCzqhV_2ONZtIrU0lXWA_1Xw/exec";
       const saved = localStorage.getItem('abhikism_dbg_theme_mode');

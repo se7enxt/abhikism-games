@@ -1,18 +1,49 @@
 {
   "game_id": "WKS-003",
   "title": "DaakBaksher Gaan — 2D Sumi-e Wind Game",
-  "version": "v9.1.2",
+  "version": "v9.2.1",
   "semver": {
     "game": "daakbaksher-gaan",
     "song_id": "WKS-003",
-    "current_version": "v9.1.2",
+    "current_version": "v9.2.1",
     "semver": {
       "X_feature": 9,
-      "Y_bugfix": 1,
-      "Z_additional": 2
+      "Y_bugfix": 2,
+      "Z_additional": 1
     },
     "schema_rule": "vX.Y.Z — X: Feature Addition, Y: Bug Fix, Z: Additional",
     "changelog": [
+      {
+        "version": "v9.2.1",
+        "date": "2026-12-07",
+        "summary": "Eliminated mobile iOS WebKit memory reload crashes via shared perf-governor v1.1.0 (iOS BALANCED default + zero backdrop-filter blur), debounced visualViewport resize with 8px deadband, on-demand 1080x1920 certificate canvas allocation/release, and safe zoom calibration without viewport meta thrashing.",
+        "X_feature_additions": [],
+        "Y_bug_fixes": [
+          "Debounced visualViewport resize events (180ms) and raised canvas reallocation deadband to 8px to prevent iOS Safari toolbar GPU IOSurface thrashing",
+          "Deferred 1080x1920 #cert-canvas-9x16 allocation until certificate render and released back to 1x1 on modal close",
+          "Removed destructive viewport meta attribute mutation in resetDbgSafariZoomInPlace() and slowed UI watchdog to 4s",
+          "Upgraded shared perf-governor to v1.1.0 booting iOS devices in BALANCED mode with backdrop-filter disabled"
+        ],
+        "Z_additional": [
+          "Synced v9.2.1 across version_manifest.json, games_registry.json, and Arcade Hub"
+        ]
+      },
+      {
+        "version": "v9.2.0",
+        "date": "2026-12-05",
+        "summary": "Added strict 2-way Leaderboard & Progress sync (every signed-in run auto-syncs to Unified_Games_Leaderboard and resets cleanly when leaderboard scores are cleared), and added Levels 2-5 wrong-word -1 word penalty with a Game Over screen (Retry Current Level or Restart from Level 1 while preserving best leaderboard score) when hitting red below the level floor.",
+        "X_feature_additions": [
+          "Live 2-way Leaderboard <-> Progress sync via Apps Script v5.3 and shared player-sync v1.2.0",
+          "Levels 2-5 wrong-word -1 word penalty down to level floor (5/15/25/50) and Game Over screen with Retry Current Level or Restart from Level 1"
+        ],
+        "Y_bug_fixes": [
+          "Fixed stale browser localStorage resurrecting pre-reset progress after an admin leaderboard reset",
+          "Awaits authoritative cloud hydration before loading saved checkpoints on Play"
+        ],
+        "Z_additional": [
+          "Kept Level 1 safe as a 0-penalty tutorial level and synced v9.2.0 across Arcade Hub"
+        ]
+      },
       {
         "version": "v9.1.2",
         "date": "2026-12-02",

@@ -303,7 +303,14 @@
   padding: 16px;
   overflow-y: auto;
 }
-body.perf-no-blur .abk-modal-bg { backdrop-filter: none; }
+body.perf-no-blur .abk-modal-bg,
+body.perf-no-blur .abk-topbar,
+body.perf-no-blur .abk-dock,
+body.perf-no-blur .abk-telemetry,
+body.perf-no-blur .abk-btn {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
 .abk-modal-bg.open { display: flex; }
 .abk-modal-card {
   width: min(94vw, 660px);
@@ -806,6 +813,9 @@ body.perf-no-blur .abk-cover-slate {
   padding: 12px;
   box-shadow: var(--abk-shadow-panel);
 }
+.abk-intro-frame.is-vertical {
+  width: min(92vw, 440px);
+}
 .abk-intro-stage {
   position: relative;
   width: 100%;
@@ -818,6 +828,10 @@ body.perf-no-blur .abk-cover-slate {
   display: flex;
   align-items: center;
   justify-content: center;
+}
+.abk-intro-frame.is-vertical .abk-intro-stage {
+  aspect-ratio: 9 / 16;
+  max-height: 76vh;
 }
 .abk-intro-yt-mount,
 .abk-intro-yt-mount iframe,

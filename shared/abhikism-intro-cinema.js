@@ -37,9 +37,17 @@
     return qp.get('test_intro') === '1' || Boolean(qp.get('test_intro_yt'));
   }
 
+  function detectOrientation(qp) {
+    const forced = (qp && qp.get('test_intro_orient') || '').trim().toLowerCase();
+    if (forced === 'vertical' || forced === 'portrait') return 'vertical';
+    if (forced === 'horizontal' || forced === 'landscape') return 'horizontal';
+    return (window.innerHeight > window.innerWidth) ? 'vertical' : 'horizontal';
+  }
+
   function resolveConfig() {
     const base = (_cfg.introConfig && typeof _cfg.introConfig === 'object') ? _cfg.introConfig : {};
     const qp = getQueryParams();
+    const orient = detectOrientation(qp);
     const testYt = (qp.get('test_intro_yt') || '').trim();
     const testFlag = qp.get('test_intro') === '1';
 
@@ -50,12 +58,22 @@
         youtube_id: testYt,
         video_url: '',
         duration_sec: Number(base.duration_sec || 8) || 8,
+        orientation: orient,
         mode: 'youtube'
       };
     }
 
-    const ytId = String(base.youtube_id || '').trim();
-    const vidUrl = String(base.video_url || '').trim();
+    const ytHoriz = String(base.youtube_id_horizontal || base.youtube_id || '').trim();
+    const ytVert = String(base.youtube_id_vertical || '').trim();
+    const vidHoriz = String(base.video_url_horizontal || base.video_url || '').trim();
+    const vidVert = String(base.video_url_vertical || '').trim();
+
+    const preferVert = (orient === 'vertical');
+    const ytId = preferVert ? (ytVert || ytHoriz) : (ytHoriz || ytVert);
+    const vidUrl = preferVert ? (vidVert || vidHoriz) : (vidHoriz || vidVert);
+    const chosenOrient = (preferVert && (ytVert || vidVert))
+      ? 'vertical'
+      : ((!preferVert && (ytHoriz || vidHoriz)) ? 'horizontal' : ((ytVert || vidVert) && !(ytHoriz || vidHoriz) ? 'vertical' : orient));
     const src = String(base.source || 'youtube').trim().toLowerCase();
 
     if (src === 'video' && vidUrl) {
@@ -65,6 +83,7 @@
         youtube_id: '',
         video_url: vidUrl,
         duration_sec: Number(base.duration_sec || 8) || 8,
+        orientation: chosenOrient,
         mode: 'video'
       };
     }
@@ -75,6 +94,7 @@
         youtube_id: ytId,
         video_url: vidUrl,
         duration_sec: Number(base.duration_sec || 8) || 8,
+        orientation: chosenOrient,
         mode: 'youtube'
       };
     }
@@ -85,6 +105,7 @@
         youtube_id: '',
         video_url: vidUrl,
         duration_sec: Number(base.duration_sec || 8) || 8,
+        orientation: chosenOrient,
         mode: 'video'
       };
     }
@@ -95,6 +116,7 @@
         youtube_id: '',
         video_url: '',
         duration_sec: 5,
+        orientation: orient,
         mode: 'preview_card'
       };
     }
@@ -184,6 +206,10 @@
     _isOpen = true;
 
     const overlay = ensureOverlay();
+    const frameEl = overlay.querySelector('.abk-intro-frame');
+    if (frameEl) {
+      frameEl.classList.toggle('is-vertical', conf.orientation === 'vertical');
+    }
     const stage = document.getElementById('abk-intro-stage');
     const skipBtn = document.getElementById('abk-intro-skip-btn');
     const soundBtn = document.getElementById('abk-intro-sound-btn');

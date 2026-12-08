@@ -6,33 +6,33 @@
 (function (root) {
   'use strict';
 
-  const VERSION = '1.0.0';
+  const VERSION = '1.1.0';
   const TIER_NAMES = ['LITE', 'BALANCED', 'HIGH', 'ULTRA'];
 
-  // Tier specs: pixel budget protects mobile GPU & prevents iOS WebKit Jetsam reloads.
+  // Tier specs: pixel budget & FPS caps protect mobile GPU & prevent iOS WebKit Jetsam reloads.
   // Audio source is strictly untouched by FPS tiering (only low-bandwidth video quality hint).
   const TIER_SPECS = [
     {
       tier: 0, tierName: 'LITE',
-      maxDpr: 1.0, maxPixels: 440000,
+      maxDpr: 1.0, maxPixels: 380000,
       backdropBlur: false, paperOverlay: false,
-      particleScale: 0.3, speedLines: 8,
-      canvasFps: 30, ribbonCount: 2, ribbonStepX: 56, maxParticles: 10,
+      particleScale: 0.25, speedLines: 6,
+      canvasFps: 24, ribbonCount: 2, ribbonStepX: 60, maxParticles: 8,
       ytQuality: 'tiny'
     },
     {
       tier: 1, tierName: 'BALANCED',
-      maxDpr: 1.25, maxPixels: 700000,
+      maxDpr: 1.25, maxPixels: 620000,
       backdropBlur: false, paperOverlay: false,
-      particleScale: 0.55, speedLines: 14,
-      canvasFps: 45, ribbonCount: 3, ribbonStepX: 44, maxParticles: 16,
+      particleScale: 0.45, speedLines: 12,
+      canvasFps: 36, ribbonCount: 3, ribbonStepX: 46, maxParticles: 14,
       ytQuality: 'tiny'
     },
     {
       tier: 2, tierName: 'HIGH',
-      maxDpr: 1.5, maxPixels: 1150000,
+      maxDpr: 1.5, maxPixels: 1050000,
       backdropBlur: false, paperOverlay: true,
-      particleScale: 0.8, speedLines: 22,
+      particleScale: 0.78, speedLines: 20,
       canvasFps: 60, ribbonCount: 5, ribbonStepX: 36, maxParticles: 24,
       ytQuality: 'small'
     },
@@ -94,15 +94,16 @@
     const lowCpu = hardwareConcurrency !== null && hardwareConcurrency <= 4;
 
     // Boot tier assignment:
-    // - iOS flagships (iPhone 15/16/17 Pro) start at HIGH (maxDpr 1.5, zero CSS blur over canvas, cached offscreen grain)
+    // - iOS Safari & Chrome-on-iOS (WKWebView) do not expose navigator.deviceMemory and enforce strict Jetsam RAM limits;
+    //   booting iOS at BALANCED (maxDpr 1.25, 620k px cap, 36fps, zero offscreen paper-grain pass, zero blur) prevents tab reloads.
     // - Desktop starts at ULTRA (maxDpr 2.0)
-    // - Constrained memory / in-app WebView / saveData / reduced-motion starts at LITE or BALANCED
+    // - Constrained memory / in-app WebView / saveData / reduced-motion starts at LITE
     let bootTier = 3;
     if (veryLowMem || isInAppWebView || prefersReducedMotion || saveData) {
       bootTier = 0;
-    } else if (lowMem || lowCpu || bandwidthClass === 'constrained') {
+    } else if (isIOS || lowMem || lowCpu || bandwidthClass === 'constrained') {
       bootTier = 1;
-    } else if (isTouchMobile || isIOS || bandwidthClass === 'moderate') {
+    } else if (isTouchMobile || bandwidthClass === 'moderate') {
       bootTier = 2;
     }
 

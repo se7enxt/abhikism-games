@@ -1,5 +1,5 @@
 {
-  "schema_version": "5.1",
+  "schema_version": "5.3",
   "hub_title": "#ABHIKISM Interactive Arcade Hub",
   "unified_leaderboard_tab": "Unified_Games_Leaderboard",
   "global_profiles_tab": "Player_Global_Profiles",
@@ -15,18 +15,22 @@
       "catalog_code": "WKS-003",
       "status": "live",
       "leaderboard_tab": "Unified_Games_Leaderboard",
-      "current_version": "v9.1.2",
+      "current_version": "v9.2.1",
       "play_url": "https://games.abhikism.com/daakbaksher-gaan/",
       "song_url": "https://songs.abhikism.com/daakbaksher-gaan/",
       "scoring_label": "Arcade Speed Index (PTS)",
       "intro_config": {
         "version": "dbg_intro_v1",
-        "source": "youtube",
+        "source": "video",
         "youtube_id": "",
-        "video_url": "",
+        "youtube_id_horizontal": "",
+        "youtube_id_vertical": "",
+        "video_url": "./assets/intro_desktop_16x9.mp4",
+        "video_url_horizontal": "./assets/intro_desktop_16x9.mp4",
+        "video_url_vertical": "./assets/intro_mobile_9x16.mp4",
         "duration_sec": 8
       },
-      "updated_at": "2026-12-02"
+      "updated_at": "2026-12-07"
     },
     {
       "game_id": "taar-kata-ektara",
@@ -38,7 +42,7 @@
       "catalog_code": "WKS-007",
       "status": "live",
       "leaderboard_tab": "Unified_Games_Leaderboard",
-      "current_version": "v2.1.2",
+      "current_version": "v2.2.1",
       "play_url": "https://games.abhikism.com/taar-kata-ektara/",
       "song_url": "https://songs.abhikism.com/taar-kata-ektara/",
       "scoring_label": "Dawn Speed Index (PTS)",
@@ -49,7 +53,7 @@
         "video_url": "",
         "duration_sec": 8
       },
-      "updated_at": "2026-12-02"
+      "updated_at": "2026-12-07"
     },
     {
       "game_id": "aar-ektu-kheli",
@@ -97,5 +101,5 @@
       "scoring_label": "Score (PTS)"
     }
   ],
-  "updated_at": "2026-12-02"
+  "updated_at": "2026-12-07"
 }

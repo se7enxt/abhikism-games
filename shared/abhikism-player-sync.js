@@ -1,16 +1,16 @@
-/* #ABHIKISM Shared Player Sync, Auto-Save & Global Points Runtime v1.1.0
+/* #ABHIKISM Shared Player Sync, Auto-Save & Global Points Runtime v1.2.0
  * Works across Taar Kata Ektara, DaakBaksher Gaan, Arcade Hub, and every future #ABHIKISM game:
+ *  - Cloud-Authoritative Leaderboard <-> Progress Sync (clearing leaderboard resets saved progress & localStorage)
  *  - Best-Run Sum Global Points (differentiable by game_id; Credits-ready)
- *  - Mid-level + level-boundary auto-save for signed-in players (localStorage + debounced cloud sync)
+ *  - Mid-level + level-boundary auto-save for signed-in players (localStorage + debounced cloud sync + live leaderboard upsert)
  *  - Zero-loss guest-to-member session handover when a guest signs in
  *  - First-time intro watch state tracking (cloud + localStorage)
- *  - Graceful v4.3 -> v5.0 Global Leaderboard fallback aggregation
- *  - Explicit cloud-hydration state (_hydrating / isHydrating) so UI displays wait timing clearly
+ *  - Explicit ensureHydrated() guard so resumes always wait for cloud reconciliation first
  */
 (function (root) {
   'use strict';
 
-  const VERSION = '1.1.0';
+  const VERSION = '1.2.0';
   const GUEST_STATE_KEY = 'abhikism_v5_guest_state';
   const USER_PREFIX = 'abhikism_v5_global_profile_';
   const DEBOUNCE_MS = 2500;
@@ -30,6 +30,12 @@
   let _listeners = [];
   let _lifecycleBound = false;
   let _hydrating = false;
+  let _cloudHydratedUserKey = '';
+  let _activeHydratePromise = null;
+
+  function isSandboxMode() {
+    return Boolean(root.__ABHIKISM_STAGE__ && root.__ABHIKISM_STAGE__.sandbox);
+  }
 
   function createEmptyProfile(isGuest, username) {
     return {
@@ -141,36 +147,31 @@
 
   function mergeProfiles(localProf, cloudProf) {
     const out = createEmptyProfile(false, (cloudProf && cloudProf.username) || localProf.username);
-    const pbg = Object.assign({}, localProf.points_by_game || {});
+    // v1.2.0: Cloud is authoritative for scores & saved_progress so admin resets / Sheet deletions
+    // immediately clear stale browser localStorage instead of resurrecting deleted runs.
     const cpbg = (cloudProf && cloudProf.points_by_game && typeof cloudProf.points_by_game === 'object') ? cloudProf.points_by_game : {};
+    const pbg = {};
     Object.keys(cpbg).forEach(gid => {
       const val = Math.round(Number(cpbg[gid] || 0) || 0);
-      if (val > Number(pbg[gid] || 0)) pbg[gid] = val;
+      if (val > 0) pbg[gid] = val;
     });
     out.points_by_game = pbg;
     out.total_global_points = sumPointsMap(pbg);
-    out.credits_balance = Math.max(Number(localProf.credits_balance || 0) || 0, Number((cloudProf && cloudProf.credits_balance) || 0) || 0);
+    out.credits_balance = Number((cloudProf && cloudProf.credits_balance) || 0) || 0;
 
     // Union watched intros (never force re-watch if watched on either device)
     out.watched_intros = Object.assign({}, localProf.watched_intros || {}, (cloudProf && cloudProf.watched_intros) || {});
 
-    // Per-game saved_progress: pick freshest updated_at_utc
-    const sp = Object.assign({}, localProf.saved_progress || {});
+    // Per-game saved_progress: strictly trust cloud authority (wipes stale local checkpoints on reset)
     const csp = (cloudProf && cloudProf.saved_progress && typeof cloudProf.saved_progress === 'object') ? cloudProf.saved_progress : {};
+    const sp = {};
     Object.keys(csp).forEach(gid => {
       const cSnap = csp[gid];
-      if (!cSnap || typeof cSnap !== 'object') return;
-      const lSnap = sp[gid];
-      if (!lSnap) {
-        sp[gid] = cSnap;
-      } else {
-        const ct = Date.parse(cSnap.updated_at_utc || '') || 0;
-        const lt = Date.parse(lSnap.updated_at_utc || '') || 0;
-        if (ct >= lt) sp[gid] = cSnap;
-      }
+      if (cSnap && typeof cSnap === 'object') sp[gid] = Object.assign({}, cSnap);
     });
     out.saved_progress = sp;
-    out.updated_at_utc = (cloudProf && cloudProf.updated_at_utc) || localProf.updated_at_utc || new Date().toISOString();
+    out.reset_epoch_utc = String((cloudProf && cloudProf.reset_epoch_utc) || '');
+    out.updated_at_utc = (cloudProf && cloudProf.updated_at_utc) || new Date().toISOString();
     return out;
   }
 
@@ -247,6 +248,8 @@
   async function hydrate(forceCloud) {
     const auth = getAuthState();
     if (!auth.isAuthenticated) {
+      _cloudHydratedUserKey = '';
+      _activeHydratePromise = null;
       const g = loadLocalGuestState();
       _profile = createEmptyProfile(true, '');
       _profile.watched_intros = g.watched_intros;
@@ -265,20 +268,39 @@
     if (auth.sessionToken && _cfg.webhookUrl && forceCloud !== false) {
       _hydrating = true;
       notifyListeners();
-      try {
-        const data = await postJson({
-          action: 'player_get_state',
-          session_token: auth.sessionToken
-        }, false);
-        if (data && data.ok && data.global_profile) {
-          _profile = mergeProfiles(_profile, data.global_profile);
-          persistLocalUserProfile(_profile);
+      const reqPromise = (async () => {
+        try {
+          const data = await postJson({
+            action: 'player_get_state',
+            session_token: auth.sessionToken
+          }, false);
+          if (data && data.ok && data.global_profile) {
+            _profile = mergeProfiles(_profile, data.global_profile);
+            _cloudHydratedUserKey = auth.userKey;
+            persistLocalUserProfile(_profile);
+          }
+        } finally {
+          _hydrating = false;
+          _activeHydratePromise = null;
+          notifyListeners();
         }
-      } finally {
-        _hydrating = false;
-        notifyListeners();
-      }
+        return getProfile();
+      })();
+      _activeHydratePromise = reqPromise;
+      return await reqPromise;
     }
+    return getProfile();
+  }
+
+  async function ensureHydrated(timeoutMs) {
+    const auth = getAuthState();
+    if (!auth.isAuthenticated) return getProfile();
+    if (_cloudHydratedUserKey === auth.userKey && !_hydrating) return getProfile();
+    const waitMs = Math.max(500, Math.min(8000, Number(timeoutMs || 3500)));
+    const p = _activeHydratePromise || hydrate(true);
+    try {
+      await Promise.race([p, new Promise(resolve => setTimeout(resolve, waitMs))]);
+    } catch (_) {}
     return getProfile();
   }
 
@@ -633,6 +655,9 @@
 
   function mergeLocalIntoGlobalList(rows) {
     const list = Array.isArray(rows) ? rows.map(r => Object.assign({}, r, { points_by_game: Object.assign({}, r.points_by_game || {}) })) : [];
+    // v1.2.0: Only overlay local profile in Engine Sandbox mode (where live writes are blocked);
+    // on Frame/Live, trust the authoritative cloud leaderboard so cleared scores never reappear.
+    if (!isSandboxMode()) return list;
     const cur = getProfile();
     if (cur.is_guest || !cur.user_key || cur.total_global_points <= 0) return list;
     let found = list.find(r => String(r.username || '').trim().toLowerCase().replace(/^@+/, '') === cur.user_key);
@@ -675,6 +700,7 @@
     VERSION: VERSION,
     configure: configure,
     hydrate: hydrate,
+    ensureHydrated: ensureHydrated,
     getProfile: getProfile,
     getSavedProgress: getSavedProgress,
     scheduleSave: scheduleSave,

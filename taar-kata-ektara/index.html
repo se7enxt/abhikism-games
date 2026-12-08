@@ -259,13 +259,27 @@
     body.perf-no-blur .pill-btn,
     body.perf-no-blur #soundtrackTray,
     body.perf-no-blur #coverOverlay,
+    body.perf-no-blur #dawnInterlude,
+    body.perf-no-blur #gameOverOverlay,
     body.perf-no-blur .modal-bg {
       backdrop-filter: none;
       -webkit-backdrop-filter: none;
     }
+    body.perf-no-blur #coverOverlay {
+      background: var(--noir-deep);
+    }
     body.perf-no-blur .hud-stats,
     body.perf-no-blur .pill-btn:not(.gold) {
       background: var(--noir-hud-strong);
+    }
+    html.js body:not(.game-entered) #reticle,
+    html.js body:not(.game-entered) #reticleCue,
+    html.js body:not(.game-entered) #hudTop,
+    html.js body:not(.game-entered) .bottom-dock,
+    html.js body:not(.game-entered) #touchLayer {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
     }
     body.cinema-focus .nav-micro a,
     body.cinema-focus .nav-micro .nav-ver,
@@ -472,6 +486,12 @@
       font-size: 13px; color: var(--gold);
     }
     .cover-specs span { padding: 4px 12px; border: 1px solid var(--gold-soft); background: var(--noir-hud); }
+    @media (pointer: coarse) {
+      .cover-specs .cover-spec-desktop { display: none; }
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .cover-specs .cover-spec-mobile { display: none; }
+    }
     .cover-actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; align-items: center; }
     .cover-cta {
       font-family: var(--serif); font-size: 14px; letter-spacing: 0.04em; text-transform: uppercase;
@@ -502,6 +522,17 @@
       background: radial-gradient(circle at 50% 34%, var(--finale-rad-a) 0%, var(--finale-rad-b) 78%);
       color: var(--ivory);
     }
+    #gameOverOverlay {
+      position: fixed; inset: 0; z-index: 58; display: none;
+      align-items: center; justify-content: center; flex-direction: column; text-align: center;
+      background: radial-gradient(circle at 50% 34%, var(--finale-rad-a) 0%, var(--finale-rad-b) 80%);
+      color: var(--ivory); padding: 24px; overflow-y: auto; touch-action: pan-y;
+    }
+    #gameOverOverlay.show { display: flex; }
+    #gameOverOverlay h2 { font-family: var(--serif); font-size: clamp(32px, 5.2vw, 56px); font-weight: 500; color: var(--ivory); margin: 8px 0 8px; text-wrap: balance; }
+    #gameOverOverlay .gameover-sub { font-family: var(--serif); letter-spacing: 0.02em; font-size: 14px; color: var(--rose-warn); margin-bottom: 8px; }
+    #gameOverOverlay .gameover-copy { max-width: 52ch; font-size: 16px; line-height: 1.5; color: var(--ivory-soft); margin: 0 auto 16px; }
+    #gameOverOverlay .gameover-meta { font-family: var(--serif); font-size: 15px; color: var(--gold); margin-bottom: 20px; }
     #dawnInterlude h2 { font-family: var(--serif); font-size: clamp(28px, 4.8vw, 52px); font-weight: 500; margin: 12px 0 8px; text-wrap: balance; }
     #dawnInterlude .interlude-sub { font-family: var(--serif); letter-spacing: 0.02em; font-size: 14px; color: var(--crimson-deep); margin-bottom: 8px; }
     #dawnInterlude.finale-mode .interlude-sub { color: var(--gold); }
@@ -895,10 +926,10 @@
         <svg class="abk-ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg>
         <span>All Games</span>
       </a>
-      <span class="abk-ver-pill">v2.1.2</span>
+      <span class="abk-ver-pill">v2.2.1</span>
     </div>
     <div class="abk-cover-inner">
-      <div class="cover-issue">#ABHIKISM Edition Interactive N° 02, v2.1.2</div>
+      <div class="cover-issue">#ABHIKISM Edition Interactive N° 02, v2.2.1</div>
       <h1 class="cover-title">Taar Kata Ektara</h1>
       <div class="cover-bn">তার কাটা একতারা</div>
       <p class="cover-desc">
@@ -906,9 +937,8 @@
       </p>
       <div class="cover-specs">
         <span>5 Worlds (5 to 125 Words)</span>
-        <span>Auto-Pull (10× to 0×)</span>
-        <span>Desktop: WASD, Mouse/Arrows, SPACE Boost</span>
-        <span>Mobile: Left Up/Down &amp; Strafe, Right Joystick (10× Stretch Boost)</span>
+        <span class="cover-spec-desktop">Desktop: WASD, Mouse/Arrows, SPACE Boost</span>
+        <span class="cover-spec-mobile">Mobile: Left Up/Down &amp; Strafe, Right Joystick (10× Stretch Boost)</span>
       </div>
       <div class="cover-actions">
         <button class="cover-cta" id="btnEnterWorld" onclick="enterWorld()">Enter Pre-Dawn</button>
@@ -932,7 +962,7 @@
           <svg class="abk-ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
           <span id="hudPointsLabel" data-abk-points-lbl="1">Points</span>
         </button>
-        <button type="button" class="abk-ver-pill" id="hudVerTag" onclick="openLeaderboardModal()" title="View Official Leaderboard and Version History">v2.1.2</button>
+        <button type="button" class="abk-ver-pill" id="hudVerTag" onclick="openLeaderboardModal()" title="View Official Leaderboard and Version History">v2.2.1</button>
       </div>
       <div class="abk-t1-brand">
         <div class="abk-game-title masthead-h1">Taar Kata Ektara</div>
@@ -1019,6 +1049,23 @@
     </div>
   </div>
 
+  <!-- Game Over Overlay (Levels 2-5 when wrong word hits below the level floor) -->
+  <div id="gameOverOverlay" role="dialog" aria-modal="true" aria-labelledby="gameOverTitle">
+    <h2 id="gameOverTitle">Game Over</h2>
+    <div class="gameover-sub" id="gameOverSub">Level 2, Below Level Floor</div>
+    <p class="gameover-copy" id="gameOverCopy">
+      You touched a decoy at 0 words in this world. Your best score remains safe on the Official Leaderboard.
+    </p>
+    <div class="gameover-meta" id="gameOverMeta">Level 2 | Score 0 | Time 00:00.0</div>
+    <div class="interlude-btns">
+      <button type="button" class="cover-cta" id="btnRetryCurrentWorld" onclick="retryCurrentTkeWorld()">Retry Level 2</button>
+      <button type="button" class="cover-sub-btn solid-dark" id="btnRestartLevelOne" onclick="restartTkeFromLevelOne()">Restart from Level 1</button>
+    </div>
+    <div class="interlude-btns" style="margin-top:12px;">
+      <button type="button" class="pill-btn gold" onclick="openLeaderboardFromGameOver()">Official Leaderboard</button>
+    </div>
+  </div>
+
   <!-- Mobile Controls (v1.6.0): Left 4-Way Up/Down/Strafe Pad + Right Joystick with Integrated 10x Boost Across All Worlds -->
   <div class="touch-layer" id="touchLayer">
     <div class="touch-ctl-group">
@@ -1082,7 +1129,7 @@
     </div>
     <div class="st-pane" id="embed-pane-apple" style="display:none;">
       <iframe id="apple-music-embed-iframe" height="175" allow="autoplay *; encrypted-media *; fullscreen *; clipboard-write"
-        sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-top-navigation-by-user-activation"
+        sandbox="allow-forms allow-popups allow-same-origin allow-scripts"
         data-src="https://embed.music.apple.com/us/album/taar-kata-ektara-feat-sreemoyee/1474680098?i=1474680100&amp;theme=dark"
         src="about:blank" title="Taar Kata Ektara on Apple Music"></iframe>
     </div>
@@ -1200,8 +1247,8 @@
       <div id="lbContentPane">
         <div class="abk-tabs" id="lbGameSwitcher">
           <button type="button" class="abk-tab" data-gid="global_points" onclick="switchLeaderboardGame('global_points')">Global Points (All Games)</button>
-          <button type="button" class="abk-tab active" data-gid="taar-kata-ektara" onclick="switchLeaderboardGame('taar-kata-ektara')">Taar Kata Ektara (v2.1.2)</button>
-          <button type="button" class="abk-tab" data-gid="daakbaksher-gaan" onclick="switchLeaderboardGame('daakbaksher-gaan')">DaakBaksher Gaan (v9.1.2)</button>
+          <button type="button" class="abk-tab active" data-gid="taar-kata-ektara" onclick="switchLeaderboardGame('taar-kata-ektara')">Taar Kata Ektara (v2.2.1)</button>
+          <button type="button" class="abk-tab" data-gid="daakbaksher-gaan" onclick="switchLeaderboardGame('daakbaksher-gaan')">DaakBaksher Gaan (v9.2.1)</button>
           <button type="button" class="abk-btn compact" style="margin-left:auto;" onclick="refreshLeaderboard()">Refresh</button>
         </div>
         <div class="abk-lb-actions-bar" id="lbSelectedGameActions"></div>
@@ -1306,8 +1353,8 @@
           </div>
           <div>
             <div class="cert-preview-wrap">
-              <canvas id="certCanvas" width="1080" height="1920" aria-label="9:16 Artwork-Synced Collector Certificate Preview"></canvas>
-              <img id="certPreviewImg" src="./og-cover.jpg" alt="9:16 Taar Kata Ektara Collector Certificate — press and hold to save to Photos" />
+              <canvas id="certCanvas" width="1" height="1" aria-label="9:16 Artwork-Synced Collector Certificate Preview"></canvas>
+              <img id="certPreviewImg" src="./og-cover.jpg" loading="lazy" alt="9:16 Taar Kata Ektara Collector Certificate — press and hold to save to Photos" />
             </div>
             <p class="cert-save-hint" id="certSaveHint">On iPhone: tap Save to Photos / Share, or press and hold the image to save to Photos.</p>
           </div>
@@ -1833,15 +1880,15 @@ window.VOGUE_ENGINE_ART = (function () {
       ctx.beginPath(); ctx.moveTo(-42, -26); ctx.quadraticCurveTo(0, -36, 42, -26); ctx.stroke();
       ctx.beginPath(); ctx.moveTo(-42, 66); ctx.quadraticCurveTo(0, 76, 42, 66); ctx.stroke();
 
-      // Orbiting live fireflies (জোনাকী)
-      for (let f = 0; f < 5; f++) {
+      // Orbiting live fireflies (জোনাকী) — zero per-frame createRadialGradient allocation on iOS CoreGraphics
+      for (let f = 0; f < 4; f++) {
         const fx = Math.sin(time * 1.2 + phase + f * 1.5) * 115;
-        const fy = -60 + f * 48 + Math.cos(time * 1.5 + f) * 14;
-        const glow = 0.5 + 0.5 * Math.sin(time * 4 + f * 2);
-        const fg = ctx.createRadialGradient(fx, fy, 1, fx, fy, 10);
-        fg.addColorStop(0, `rgba(252, 232, 152, ${0.4 + glow * 0.6})`);
-        fg.addColorStop(1, 'rgba(252, 232, 152, 0)');
-        ctx.fillStyle = fg; ctx.beginPath(); ctx.arc(fx, fy, 10, 0, Math.PI * 2); ctx.fill();
+        const fy = -60 + f * 56 + Math.cos(time * 1.5 + f) * 14;
+        const glow = 0.45 + 0.55 * Math.sin(time * 4 + f * 2);
+        ctx.fillStyle = `rgba(252, 232, 152, ${(0.16 + glow * 0.22).toFixed(2)})`;
+        ctx.beginPath(); ctx.arc(fx, fy, 8.5, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = `rgba(255, 246, 206, ${(0.55 + glow * 0.42).toFixed(2)})`;
+        ctx.beginPath(); ctx.arc(fx, fy, 2.6, 0, Math.PI * 2); ctx.fill();
       }
 
       if (showWord) {
@@ -2943,7 +2990,15 @@ window.VOGUE_ENGINE_ART = (function () {
   let _postPassCanvas = null;
   let _postPassKey = '';
   function drawPaperPostPass(ctx, W, H, dawn, enabled) {
-    if (enabled === false) return;
+    if (enabled === false) {
+      if (_postPassCanvas) {
+        _postPassCanvas.width = 0;
+        _postPassCanvas.height = 0;
+        _postPassCanvas = null;
+        _postPassKey = '';
+      }
+      return;
+    }
     const bw = Math.max(160, Math.min(720, Math.round(W * 0.5)));
     const bh = Math.max(160, Math.min(720, Math.round(H * 0.5)));
     const dawnBucket = Math.round(Math.max(0, Math.min(1, dawn || 0)) * 8);
@@ -2982,8 +3037,8 @@ window.VOGUE_ENGINE_ART = (function () {
     const CURRENT_GAME_TITLE_BN = "তার কাটা একতারা — পাঁচ ভোরের জগৎ";
     const CURRENT_SONG_ID = "taar-kata-ektara";
     const CURRENT_GAME_CATEGORY = "song";
-    const GAME_VERSION = "v2.1.2";
-    const GAME_VERSION_CHANGELOG = [{"version": "v2.1.2", "date": "2026-12-02", "summary": "Upgraded to clean 2-field mobile Sign In accepting Username or Email + Password (email required only on Create Account) with autocapitalize disabled, and added inline 1-click Restore My Account inside Sign In for accounts within the 25-hour deletion grace window."}, {"version": "v2.1.1", "date": "2026-12-02", "summary": "Added the Hallmark v2.0 My Arcade Points modal (top-left HUD Points pill + Account & Leaderboard links) showing Global Points across live playable games with zero-loss mid-game guest sign-up transfer, and protected deeper cloud checkpoints for returning accounts."}, {"version": "v2.1.0", "date": "2026-12-01", "summary": "Replaced the top-center radar/compass and random world whispers with a crisp two-line directive (Collect the song lyrics / Ignore the decoys around you.), wired Global Points (Best-Run Sum across all games) & Mid-Level Cloud Auto-Save via /shared/abhikism-player-sync.js, added First-Time Cinematic Intro support with Watch Intro replay (/shared/abhikism-intro-cinema.js), unlocked direct 9:16 collector certificate download for guests alongside a sign-in progress callout, and added the Global Points (All Games) leaderboard view."}, {"version": "v2.0.0", "date": "2026-11-30", "summary": "Adopted the #ABHIKISM Unified Edge-Framed Cinema Game Shell (/shared/abhikism-game-shell.css + /shared/abhikism-arcade-modals.js): aligned all common HUD buttons (All Games, Sign In, Mute, Fit, Full, High-Contrast, Stats Box, Audio, Codex, Feedback, Leaderboard, 9:16 Cert) to exact cross-game coordinates while preserving French Vogue Noir typography and colors, added shared High-Contrast sync and R Restart-0:00 shortcut, and unified the Cross-Game Leaderboard modal with Level filters, Play/Song links, and Admin-only Version History."}, {"version": "v1.9.0", "date": "2026-11-30", "summary": "Unified cross-game social handle validation and automatic certificate pre-fill via shared /shared/abhikism-social-identity.js: matches DaakBaksher Gaan's strict per-platform handle/URL verification rules (Instagram, Facebook, X, YouTube, LinkedIn, Reddit), adds an optional validated Social Handle field during account Sign Up, saves verified handles per @username across all #ABHIKISM games, and auto-hydrates from cloud history on new devices."}, {"version": "v1.8.1", "date": "2026-11-30", "summary": "Fixed iOS Safari 9:16 certificate export via shared /shared/abhikism-cert-export.js: replaced oversized data: URI downloads with pre-cached binary PNG Blobs, added native Save to Photos / Share (Web Share API Level 2) plus a long-pressable certificate image preview for Apple Photos, and replaced verbose leaderboard loading text with a clean animated Loading 3-dot indicator."}, {"version": "v1.8.0", "date": "2026-11-30", "summary": "Added one-tap top-rail Mute Song button beside Full & Fit (plus M shortcut), integrated the shared #ABHIKISM Adaptive Performance & Memory Governor (/shared/abhikism-perf-governor.js) with closed-loop real-time frame-time scaling, eliminated per-frame Gaussian shadowBlur (40-80x/frame), memoized Bengali measureText font sizing, pre-baked the paper-grain & vignette post-pass into a cached offscreen canvas, stripped mobile backdrop-filter GPU blur passes over canvas+video, and pinned YouTube video playback to low-bandwidth quality while strictly keeping YouTube Music primary."}, {"version": "v1.7.1", "date": "2026-11-30", "summary": "Fixed soundtrack startup failure on mobile Safari and desktop browsers: pre-initialized the YouTube Music player on page load inside an in-viewport minimal mount so Enter Pre-Dawn starts playback synchronously inside the user tap gesture, added automatic gesture retry and error/autoplay-block detection (state 3 -> -1), and bundled the official master audio fallback (taar-kata-ektara.m4a) with iOS Safari silent gesture unlock and zero-overlap mutual exclusion."}, {"version": "v1.7.0", "date": "2026-11-30", "summary": "Added 2-layer zero-disruption touchscreen UI self-healing (Safari pinch-zoom gesture blocking, in-place 1-frame viewport zoom recovery, zero-finger stuck-pointer sweep, post-keyboard/rotation/app-switch settle bursts, and 2Hz geometry watchdog) plus a one-tap Fit recalibrate button beside Full and a dedicated Hallmark mobile landscape layout."}, {"version": "v1.6.1", "date": "2026-11-30", "summary": "Hallmark v2.0 visual and craft audit pass: stripped all synthetic wireframe grids (underwater ceiling/seabed, forest floor, and sky meridian cage), removed diagonal underwater light-ray cones and submerged solar halo glare in favor of organic ink-wash reef contours and swaying kelp fronds, snapped all 16 mobile spacing values onto the 4px scale (0 FAIL / 0 REFLEX / 0 WARN), resolved runtime middle-dot and ALL-CAPS header strings, and added clean corner-frame clearance."}, {"version": "v1.6.0", "date": "2026-11-30", "summary": "Locked the entire HUD and 3D stage inside Safari and mobile browser visualViewport safe bounds (viewport-fit=cover, 100dvh, live visualViewport sync, single-row mobile dock, plus Fullscreen / Cinema Focus toggle); moved collected-word lyric confirmations into a non-intrusive top whisper ribbon so the center playfield is never obstructed; visually stamped 10x boost directly onto the right-hand joystick ring and knob with labels tucked below the pads across all 5 worlds."}, {"version": "v1.5.0", "date": "2026-11-30", "summary": "Redesigned the 9:16 Collector Certificate under Hallmark v2.0 synced directly to the official Taar Kata Ektara cover artwork (TKE-C Atelier Cover architecture with Hallmark Archival Inset Hairline artwork frame, plate caption, obsidian folio, and circular crimson wax #ABHIKISM Fingerprint Seal)."}, {"version": "v1.4.0", "date": "2026-11-29", "summary": "Upgraded mobile controls: replaced left boost button with a dedicated 4-way Up/Down & Strafe Left/Right pad (full 3D climb/dive in Sky/Underwater/Space, gentle float + look up/down in Forest/Mirrors), and upgraded the right Move/Turn joystick with smooth analog speed plus stretch-beyond-the-ring overdrive boost (1x to 10x with glowing boost halo)."}, {"version": "v1.3.0", "date": "2026-11-29", "summary": "Fixed Level 1 completion freeze in Maya-Bon Forest (simultaneous lifted bark words no longer interrupt the frame loop), redesigned mobile controls with a single clearly labeled Move/Turn Joystick on the right and 10× Boost button on the left positioned cleanly above the bottom dock, added full touch-action scroll lock for smooth forward/backward movement, and added resilient frame-loop recovery."}, {"version": "v1.2.0", "date": "2026-11-28", "summary": "Added consistent hover-expanding Feedback button & security-hardened Bug/Improvement modal synced to User_Feedback_Bugs Google Sheet tab, private GitHub snapshot, and instant admin alert."}, {"version": "v1.1.0", "date": "2026-11-28", "summary": "Seamless auto-advance progression (Levels 1-4) with zero streaming words at 100% dawn, Level 5 Grand Finale completion screen with certificate/games/songs CTAs, and Admin-only Leaderboard versioning history & filters."}, {"version": "v1.0.0", "date": "2026-11-28", "summary": "Initial production launch of Taar Kata Ektara: Five Pre-Dawn Worlds with French Vogue Noir 2D-in-3D engine, 360° world-space backdrops, Level 5 Cocteau & Dalí mirror dreamscape, millisecond timer, and Unified_Games_Leaderboard v4.2 sync."}];
+    const GAME_VERSION = "v2.2.1";
+    const GAME_VERSION_CHANGELOG = [{"version": "v2.2.1", "date": "2026-12-07", "summary": "Hardened iOS Safari and mobile Chrome memory stability to eliminate post-play Jetsam reloads (enforced adaptive canvasFps pacing, debounced visualViewport canvas reallocations, stopped 500ms watchdog resize loops and viewport meta thrashing, lazy-allocated the 9:16 certificate and Lookbook surfaces, eliminated per-frame firefly radial gradients, and paused hidden-tab draws); removed the Auto-Pull pill and background reticle bleed from the opening cover screen."}, {"version": "v2.2.0", "date": "2026-12-05", "summary": "Added strict 2-way Leaderboard & Progress sync (every signed-in run auto-syncs to Unified_Games_Leaderboard and resets cleanly when leaderboard scores are cleared), and added Levels 2-5 wrong-word -1 word penalty with a Game Over screen (Retry Current Level or Restart from Level 1 while preserving best leaderboard score) when hitting red below the level floor."}, {"version": "v2.1.2", "date": "2026-12-02", "summary": "Upgraded to clean 2-field mobile Sign In accepting Username or Email + Password (email required only on Create Account) with autocapitalize disabled, and added inline 1-click Restore My Account inside Sign In for accounts within the 25-hour deletion grace window."}, {"version": "v2.1.1", "date": "2026-12-02", "summary": "Added the Hallmark v2.0 My Arcade Points modal (top-left HUD Points pill + Account & Leaderboard links) showing Global Points across live playable games with zero-loss mid-game guest sign-up transfer, and protected deeper cloud checkpoints for returning accounts."}, {"version": "v2.1.0", "date": "2026-12-01", "summary": "Replaced the top-center radar/compass and random world whispers with a crisp two-line directive (Collect the song lyrics / Ignore the decoys around you.), wired Global Points (Best-Run Sum across all games) & Mid-Level Cloud Auto-Save via /shared/abhikism-player-sync.js, added First-Time Cinematic Intro support with Watch Intro replay (/shared/abhikism-intro-cinema.js), unlocked direct 9:16 collector certificate download for guests alongside a sign-in progress callout, and added the Global Points (All Games) leaderboard view."}, {"version": "v2.0.0", "date": "2026-11-30", "summary": "Adopted the #ABHIKISM Unified Edge-Framed Cinema Game Shell (/shared/abhikism-game-shell.css + /shared/abhikism-arcade-modals.js): aligned all common HUD buttons (All Games, Sign In, Mute, Fit, Full, High-Contrast, Stats Box, Audio, Codex, Feedback, Leaderboard, 9:16 Cert) to exact cross-game coordinates while preserving French Vogue Noir typography and colors, added shared High-Contrast sync and R Restart-0:00 shortcut, and unified the Cross-Game Leaderboard modal with Level filters, Play/Song links, and Admin-only Version History."}, {"version": "v1.9.0", "date": "2026-11-30", "summary": "Unified cross-game social handle validation and automatic certificate pre-fill via shared /shared/abhikism-social-identity.js: matches DaakBaksher Gaan's strict per-platform handle/URL verification rules (Instagram, Facebook, X, YouTube, LinkedIn, Reddit), adds an optional validated Social Handle field during account Sign Up, saves verified handles per @username across all #ABHIKISM games, and auto-hydrates from cloud history on new devices."}, {"version": "v1.8.1", "date": "2026-11-30", "summary": "Fixed iOS Safari 9:16 certificate export via shared /shared/abhikism-cert-export.js: replaced oversized data: URI downloads with pre-cached binary PNG Blobs, added native Save to Photos / Share (Web Share API Level 2) plus a long-pressable certificate image preview for Apple Photos, and replaced verbose leaderboard loading text with a clean animated Loading 3-dot indicator."}, {"version": "v1.8.0", "date": "2026-11-30", "summary": "Added one-tap top-rail Mute Song button beside Full & Fit (plus M shortcut), integrated the shared #ABHIKISM Adaptive Performance & Memory Governor (/shared/abhikism-perf-governor.js) with closed-loop real-time frame-time scaling, eliminated per-frame Gaussian shadowBlur (40-80x/frame), memoized Bengali measureText font sizing, pre-baked the paper-grain & vignette post-pass into a cached offscreen canvas, stripped mobile backdrop-filter GPU blur passes over canvas+video, and pinned YouTube video playback to low-bandwidth quality while strictly keeping YouTube Music primary."}, {"version": "v1.7.1", "date": "2026-11-30", "summary": "Fixed soundtrack startup failure on mobile Safari and desktop browsers: pre-initialized the YouTube Music player on page load inside an in-viewport minimal mount so Enter Pre-Dawn starts playback synchronously inside the user tap gesture, added automatic gesture retry and error/autoplay-block detection (state 3 -> -1), and bundled the official master audio fallback (taar-kata-ektara.m4a) with iOS Safari silent gesture unlock and zero-overlap mutual exclusion."}, {"version": "v1.7.0", "date": "2026-11-30", "summary": "Added 2-layer zero-disruption touchscreen UI self-healing (Safari pinch-zoom gesture blocking, in-place 1-frame viewport zoom recovery, zero-finger stuck-pointer sweep, post-keyboard/rotation/app-switch settle bursts, and 2Hz geometry watchdog) plus a one-tap Fit recalibrate button beside Full and a dedicated Hallmark mobile landscape layout."}, {"version": "v1.6.1", "date": "2026-11-30", "summary": "Hallmark v2.0 visual and craft audit pass: stripped all synthetic wireframe grids (underwater ceiling/seabed, forest floor, and sky meridian cage), removed diagonal underwater light-ray cones and submerged solar halo glare in favor of organic ink-wash reef contours and swaying kelp fronds, snapped all 16 mobile spacing values onto the 4px scale (0 FAIL / 0 REFLEX / 0 WARN), resolved runtime middle-dot and ALL-CAPS header strings, and added clean corner-frame clearance."}, {"version": "v1.6.0", "date": "2026-11-30", "summary": "Locked the entire HUD and 3D stage inside Safari and mobile browser visualViewport safe bounds (viewport-fit=cover, 100dvh, live visualViewport sync, single-row mobile dock, plus Fullscreen / Cinema Focus toggle); moved collected-word lyric confirmations into a non-intrusive top whisper ribbon so the center playfield is never obstructed; visually stamped 10x boost directly onto the right-hand joystick ring and knob with labels tucked below the pads across all 5 worlds."}, {"version": "v1.5.0", "date": "2026-11-30", "summary": "Redesigned the 9:16 Collector Certificate under Hallmark v2.0 synced directly to the official Taar Kata Ektara cover artwork (TKE-C Atelier Cover architecture with Hallmark Archival Inset Hairline artwork frame, plate caption, obsidian folio, and circular crimson wax #ABHIKISM Fingerprint Seal)."}, {"version": "v1.4.0", "date": "2026-11-29", "summary": "Upgraded mobile controls: replaced left boost button with a dedicated 4-way Up/Down & Strafe Left/Right pad (full 3D climb/dive in Sky/Underwater/Space, gentle float + look up/down in Forest/Mirrors), and upgraded the right Move/Turn joystick with smooth analog speed plus stretch-beyond-the-ring overdrive boost (1x to 10x with glowing boost halo)."}, {"version": "v1.3.0", "date": "2026-11-29", "summary": "Fixed Level 1 completion freeze in Maya-Bon Forest (simultaneous lifted bark words no longer interrupt the frame loop), redesigned mobile controls with a single clearly labeled Move/Turn Joystick on the right and 10× Boost button on the left positioned cleanly above the bottom dock, added full touch-action scroll lock for smooth forward/backward movement, and added resilient frame-loop recovery."}, {"version": "v1.2.0", "date": "2026-11-28", "summary": "Added consistent hover-expanding Feedback button & security-hardened Bug/Improvement modal synced to User_Feedback_Bugs Google Sheet tab, private GitHub snapshot, and instant admin alert."}, {"version": "v1.1.0", "date": "2026-11-28", "summary": "Seamless auto-advance progression (Levels 1-4) with zero streaming words at 100% dawn, Level 5 Grand Finale completion screen with certificate/games/songs CTAs, and Admin-only Leaderboard versioning history & filters."}, {"version": "v1.0.0", "date": "2026-11-28", "summary": "Initial production launch of Taar Kata Ektara: Five Pre-Dawn Worlds with French Vogue Noir 2D-in-3D engine, 360° world-space backdrops, Level 5 Cocteau & Dalí mirror dreamscape, millisecond timer, and Unified_Games_Leaderboard v4.2 sync."}];
     const DEFAULT_CLOUD_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbwETZpwdI0c7xguhbsMv27F-86LKlXi9xnH4WtC1WLROeUCzqhV_2ONZtIrU0lXWA_1Xw/exec";
     const SESSION_STORAGE_KEY = "abhikism_dbg_active_session";
     const IS_AUTOTEST_ENV = new URLSearchParams(window.location.search).get('autotest') === '1';
@@ -3537,7 +3592,8 @@ window.VOGUE_ENGINE_ART = (function () {
       touchBoost: false, boostAmt: 0,
       pointerLocked: false, mouseX: -999, mouseY: -999,
       hoveredId: null, hoveredTooFar: false, renderedHits: [], selectFlashes: [],
-      levelCompleteOpen: false
+      levelCompleteOpen: false,
+      gameOverOpen: false
     };
 
     function formatElapsedTime(ms) {
@@ -3568,10 +3624,11 @@ window.VOGUE_ENGINE_ART = (function () {
     }
     document.addEventListener('visibilitychange', () => {
       if (document.hidden) pauseTimer();
-      else if (state.started && !state.levelCompleteOpen && !anyModalOpen()) startTimer();
+      else if (state.started && !state.levelCompleteOpen && !state.gameOverOpen && !anyModalOpen()) startTimer();
     });
 
     function anyModalOpen() {
+      if (state.gameOverOpen) return true;
       return ['authModal', 'leaderboardModal', 'certModal', 'lookbookModal', 'feedbackModal', 'abk-points-modal'].some(id => {
         const el = document.getElementById(id);
         return Boolean(el && el.classList.contains('open'));
@@ -3579,8 +3636,10 @@ window.VOGUE_ENGINE_ART = (function () {
     }
 
     function initAmbientMotes() {
+      const prof = perfGov.getProfile();
+      const moteCount = prof && (prof.isLite || prof.isIOS) ? 20 : (prof && prof.isTouchMobile ? 32 : 56);
       state.ambientMotes = [];
-      for (let i = 0; i < 65; i++) {
+      for (let i = 0; i < moteCount; i++) {
         state.ambientMotes.push({
           x: (Math.random() - 0.5) * 44, y: (Math.random() - 0.5) * 18,
           z: 2 + Math.random() * 38, size: 1.4 + Math.random() * 2.8, phase: Math.random() * Math.PI * 2
@@ -3624,12 +3683,15 @@ window.VOGUE_ENGINE_ART = (function () {
       state.vyaw = 0; state.vpitch = 0; state.worldAge = 0;
       resetTouchInputs();
       state.levelCompleteOpen = false;
+      state.gameOverOpen = false;
       state.entities = []; state.liftingWords = []; state.shards = [];
       state.dawn = 0.06;
       initAmbientMotes();
       if (world.id === 'dream') initDreamStars();
       const interludeEl = document.getElementById('dawnInterlude');
       interludeEl.classList.remove('show', 'finale-mode');
+      const goEl = document.getElementById('gameOverOverlay');
+      if (goEl) goEl.classList.remove('show');
 
       function isWellSpaced(cx, cy, cz, excludeId, minDist3D, minAngSep) {
         const cAng = Math.atan2(cx - state.px, cz - state.pz);
@@ -3651,7 +3713,8 @@ window.VOGUE_ENGINE_ART = (function () {
         { ang:  0.27, dist: 15.8, yMul:  0.42 }, { ang:  0.54, dist: 22.8, yMul: -0.22 },
         { ang:  0.82, dist: 17.2, yMul:  0.28 }
       ];
-      const totalSpawn = 20;
+      const profSpawn = perfGov.getProfile();
+      const totalSpawn = (profSpawn && (profSpawn.isLite || profSpawn.isIOS || profSpawn.isTouchMobile)) ? 14 : 20;
       for (let i = 0; i < totalSpawn; i++) {
         const isSong = (i % 2 === 0 || i < 5);
         const word = isSong ? nextSongWord() : nextDecoyWord();
@@ -3743,8 +3806,57 @@ window.VOGUE_ENGINE_ART = (function () {
       ent.x = bestX; ent.z = bestZ; ent.baseY = bestY; ent.y = bestY;
     }
 
+    function triggerTkeGameOver(world, decoyWord) {
+      state.gameOverOpen = true;
+      state.entities = [];
+      state.liftingWords = [];
+      state.renderedHits = [];
+      resetTouchInputs();
+      pauseTimer();
+      if (document.pointerLockElement) { try { document.exitPointerLock(); } catch (_) {} }
+      const elapsed = getElapsedMs();
+      const fmtTime = formatElapsedTime(elapsed);
+      const wordLabel = decoyWord ? (decoyWord.bn ? `${decoyWord.bn} (${decoyWord.roman || ''})` : (decoyWord.roman || 'decoy')) : 'decoy';
+      const subEl = document.getElementById('gameOverSub');
+      const copyEl = document.getElementById('gameOverCopy');
+      const metaEl = document.getElementById('gameOverMeta');
+      const retryBtn = document.getElementById('btnRetryCurrentWorld');
+      if (subEl) subEl.textContent = `Level ${world.level}, ${world.nameEn}`;
+      if (copyEl) copyEl.textContent = `You touched the decoy “${wordLabel}” while at 0 / ${world.targetWords} words. Your best score remains safe on the Official Leaderboard.`;
+      if (metaEl) metaEl.textContent = `Level ${world.level} | Run Score ${state.totalScore.toLocaleString()} | Time ${fmtTime}`;
+      if (retryBtn) retryBtn.textContent = `Retry Level ${world.level}`;
+      const goEl = document.getElementById('gameOverOverlay');
+      if (goEl) goEl.classList.add('show');
+    }
+
+    window.retryCurrentTkeWorld = function () {
+      const idx = Math.max(0, Math.min(WORLDS.length - 1, state.worldIdx));
+      spawnWorld(idx);
+      if (window.ABHIKISM_PLAYER_SYNC) {
+        window.ABHIKISM_PLAYER_SYNC.scheduleSave(buildTkeProgressSnapshot(false), state.totalScore, 'LEVEL_RETRY');
+      }
+      startTimer();
+      requestFpsLock();
+    };
+
+    window.restartTkeFromLevelOne = function () {
+      state.elapsedMs = 0;
+      state.totalScore = 0;
+      state.levelScore = 0;
+      spawnWorld(0);
+      if (window.ABHIKISM_PLAYER_SYNC) {
+        window.ABHIKISM_PLAYER_SYNC.clearSavedProgress(CURRENT_GAME_ID, 0, 'GAME_OVER_RESTART');
+      }
+      startTimer();
+      requestFpsLock();
+    };
+
+    window.openLeaderboardFromGameOver = function () {
+      openLeaderboardModal();
+    };
+
     function handleCollect(ent, sx, sy) {
-      if (state.levelCompleteOpen) return;
+      if (state.levelCompleteOpen || state.gameOverOpen) return;
       const world = WORLDS[state.worldIdx];
       if (ent.isSong) {
         state.collected += 1; state.streak += 1;
@@ -3819,15 +3931,39 @@ window.VOGUE_ENGINE_ART = (function () {
         const loss = Math.round(state.totalScore * (pct / 100));
         state.totalScore = Math.max(0, state.totalScore - loss);
         state.levelScore = Math.max(0, state.levelScore - Math.round(state.levelScore * (pct / 100)));
-        if (pct > 0) state.dawn = pct === 100 ? 0.06 : Math.max(0.06, state.dawn - (pct / 260));
         state.shake = pct === 0 ? 0.12 : (0.28 + pct * 0.004);
         playEktaraSfx(true, world.id === 'dream', 0);
         const fl = document.getElementById('penaltyFlash');
         fl.classList.add('hit'); setTimeout(() => fl.classList.remove('hit'), 320);
-        if (pct === 0) showEcho(`“<span class="bn">${ent.word.bn}</span>” is a decoy · Level 1 Penalty: 0%`, true);
-        else if (pct === 100) showEcho(`✕ Wrong Mirror “<span class="bn">${ent.word.bn}</span>” · -100% Score &amp; Dawn Dimmed (Mirrors Kept)`, true);
-        else showEcho(`✕ Decoy “<span class="bn">${ent.word.bn}</span>” · Level ${world.level} Penalty: -${pct}% (-${loss} pts)`, true);
-        recycleEntity(ent, false);
+
+        // v2.2.0: Level 1 remains a safe tutorial (0 score penalty, 0 word penalty, no Game Over).
+        // Levels 2-5 subtract -1 right word down to the level floor (0), and trigger Game Over if hit red again at 0.
+        if (world.level <= 1) {
+          showEcho(`“<span class="bn">${ent.word.bn}</span>” is a decoy, Level 1 Tutorial (0 Penalty)`, true);
+          recycleEntity(ent, false);
+        } else if (state.collected <= 0) {
+          triggerTkeGameOver(world, ent.word);
+        } else {
+          state.collected = Math.max(0, state.collected - 1);
+          if (Array.isArray(state.collectedWordIds) && state.collectedWordIds.length > state.collected) {
+            state.collectedWordIds.length = state.collected;
+          }
+          state.dawn = Math.min(1.0, 0.06 + (state.collected / world.targetWords) * 0.94);
+          if (world.id === 'dream') {
+            state.moonScale = Math.min(2.75, 1.0 + (state.collected / Math.min(world.targetWords, 25)) * 1.45);
+          }
+          if (state.collected === 0) {
+            showEcho(`✕ Decoy “<span class="bn">${ent.word.bn}</span>”, -1 Word (0/${world.targetWords}), -${pct}% Score. One more wrong word ends the run.`, true);
+          } else if (pct === 100) {
+            showEcho(`✕ Wrong Mirror “<span class="bn">${ent.word.bn}</span>”, -1 Word (${state.collected}/${world.targetWords}) &amp; -100% Score`, true);
+          } else {
+            showEcho(`✕ Decoy “<span class="bn">${ent.word.bn}</span>”, -1 Word (${state.collected}/${world.targetWords}), -${pct}% (-${loss} pts)`, true);
+          }
+          recycleEntity(ent, false);
+          if (window.ABHIKISM_PLAYER_SYNC) {
+            window.ABHIKISM_PLAYER_SYNC.scheduleSave(buildTkeProgressSnapshot(false), state.totalScore, 'MID_RUN_SAVE');
+          }
+        }
       }
       syncHud();
     }
@@ -4203,20 +4339,16 @@ window.VOGUE_ENGINE_ART = (function () {
       return { w, h };
     }
 
+    let _resizeDebounceTimer = null;
+    let _lastCanvasDprApplied = 0;
+
     function resetSafariZoomInPlace() {
+      // v2.2.1: Avoid mutating <meta name="viewport"> on iOS WebKit during gameplay (causes full surface rebuild & Jetsam RAM spikes).
       if (_zoomPulseLock || isTypingInFormField()) return false;
-      const meta = document.querySelector('meta[name="viewport"]');
-      if (!meta) return false;
       _zoomPulseLock = true;
       uiHealth.zoomResets++;
-      meta.setAttribute('content', 'width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover');
-      requestAnimationFrame(() => {
-        setTimeout(() => {
-          meta.setAttribute('content', BASE_VIEWPORT_CONTENT);
-          _zoomPulseLock = false;
-          syncViewportBounds();
-        }, 80);
-      });
+      try { window.scrollTo(0, 0); } catch (_) {}
+      setTimeout(() => { _zoomPulseLock = false; }, 400);
       return true;
     }
 
@@ -4232,37 +4364,48 @@ window.VOGUE_ENGINE_ART = (function () {
       if (!isTypingInFormField() && (window.scrollY !== 0 || window.scrollX !== 0)) {
         try { window.scrollTo(0, 0); } catch (_) {}
       }
-      if (vv && typeof vv.scale === 'number' && vv.scale > 1.015 && !isTypingInFormField()) {
-        resetSafariZoomInPlace();
-      }
     }
 
     function getActiveCanvasDpr(w, h) {
       const prof = perfGov.getProfile();
       return (prof && typeof prof.computeDpr === 'function')
         ? prof.computeDpr(w, h)
-        : Math.min(window.devicePixelRatio || 1, (prof && prof.maxDpr) || 1.5);
+        : Math.min(window.devicePixelRatio || 1, (prof && prof.maxDpr) || 1.25);
     }
 
-    function onResize() {
+    function onResize(forceRealloc) {
       syncViewportBounds();
       const { w, h } = getViewportSize();
       const dpr = getActiveCanvasDpr(w, h);
-      const targetW = Math.floor(w * dpr);
-      const targetH = Math.floor(h * dpr);
-      if (canvas.width !== targetW || canvas.height !== targetH) {
+      const targetW = Math.max(1, Math.floor(w * dpr));
+      const targetH = Math.max(1, Math.floor(h * dpr));
+      // v2.2.1: Ignore minor iOS Safari/Chrome toolbar jitter (<= 8px) to prevent GPU IOSurface realloc churn
+      const dw = Math.abs(canvas.width - targetW);
+      const dh = Math.abs(canvas.height - targetH);
+      const dprChanged = Math.abs(dpr - _lastCanvasDprApplied) > 0.01;
+      if (forceRealloc || canvas.width < 10 || dw >= 8 || dh >= 8 || dprChanged) {
         canvas.width = targetW;
         canvas.height = targetH;
+        _lastCanvasDprApplied = dpr;
       }
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       syncTouchControlsVisibility();
     }
 
+    function scheduleDebouncedResize(delayMs) {
+      syncViewportBounds();
+      if (_resizeDebounceTimer) clearTimeout(_resizeDebounceTimer);
+      _resizeDebounceTimer = setTimeout(() => {
+        _resizeDebounceTimer = null;
+        onResize(false);
+      }, delayMs || 180);
+    }
+
     // Re-fit canvas pixel density and hint low-bandwidth YouTube video stream whenever governor adapts tier
     perfGov.onTierChange((prof) => {
-      onResize();
+      onResize(true);
       if (audioEngineMode === 'youtube' && ytReady && ytPlayer && typeof ytPlayer.setPlaybackQuality === 'function') {
-        try { ytPlayer.setPlaybackQuality(prof.ytQuality || 'small'); } catch (_) {}
+        try { ytPlayer.setPlaybackQuality(prof.ytQuality || 'tiny'); } catch (_) {}
       }
     });
 
@@ -4325,11 +4468,17 @@ window.VOGUE_ENGINE_ART = (function () {
     }
 
     function runUiHealthWatchdog(nowTs) {
-      if (nowTs - _lastWatchdogTs < 500 || isTypingInFormField()) return;
+      // v2.2.1: Run at 0.25Hz (every 4s) and ONLY repair substantial canvas drift (>16px) so iOS Safari/Chrome
+      // bottom toolbars never trigger a 2Hz canvas reallocation storm.
+      if (nowTs - _lastWatchdogTs < 4000 || isTypingInFormField()) return;
       _lastWatchdogTs = nowTs;
-      const snap = getUiHealthSnapshot();
-      if (snap.canvasDrift || snap.hudClipped || snap.dockClipped || snap.zoomed || window.scrollY !== 0 || window.scrollX !== 0) {
+      const vp = getViewportSize();
+      const dpr = getActiveCanvasDpr(vp.w, vp.h);
+      const majorDrift = Math.abs(canvas.width - Math.floor(vp.w * dpr)) > 16 || Math.abs(canvas.height - Math.floor(vp.h * dpr)) > 16;
+      if (majorDrift) {
         recalibrateUI({ manual: false, resetPointers: false, reason: 'watchdog' });
+      } else if (window.scrollY !== 0 || window.scrollX !== 0) {
+        try { window.scrollTo(0, 0); } catch (_) {}
       }
     }
 
@@ -4340,7 +4489,7 @@ window.VOGUE_ENGINE_ART = (function () {
       }, { passive: false });
     });
 
-    window.addEventListener('resize', onResize);
+    window.addEventListener('resize', () => scheduleDebouncedResize(180), { passive: true });
     window.addEventListener('orientationchange', () => {
       recalibrateUI({ manual: false, resetPointers: true, reason: 'orientationchange' });
       scheduleCalibrateBurst('orientationchange-settle');
@@ -4368,7 +4517,7 @@ window.VOGUE_ENGINE_ART = (function () {
       }
     });
     if (window.visualViewport) {
-      window.visualViewport.addEventListener('resize', onResize);
+      window.visualViewport.addEventListener('resize', () => scheduleDebouncedResize(180));
       window.visualViewport.addEventListener('scroll', syncViewportBounds);
     }
 
@@ -5131,7 +5280,7 @@ window.VOGUE_ENGINE_ART = (function () {
     // Admin-Only Version Filters & Changelog Gate + Unified #ABHIKISM Common Leaderboard Renderer
     const TKE_LIVE_GAMES = [
       { game_id: 'taar-kata-ektara', game_title: 'Taar Kata Ektara', song_title: 'Taar Kata Ektara', current_version: GAME_VERSION, status: 'live', play_url: '../taar-kata-ektara/index.html', song_url: 'https://songs.abhikism.com/taar-kata-ektara/' },
-      { game_id: 'daakbaksher-gaan', game_title: 'DaakBaksher Gaan', song_title: 'DaakBaksher Gaan', current_version: 'v9.1.2', status: 'live', play_url: '../daakbaksher-gaan/index.html', song_url: 'https://songs.abhikism.com/daakbaksher-gaan/' }
+      { game_id: 'daakbaksher-gaan', game_title: 'DaakBaksher Gaan', song_title: 'DaakBaksher Gaan', current_version: 'v9.2.1', status: 'live', play_url: '../daakbaksher-gaan/index.html', song_url: 'https://songs.abhikism.com/daakbaksher-gaan/' }
     ];
     state.lbLevelFilter = state.lbLevelFilter || 'all';
 
@@ -5376,8 +5525,12 @@ window.VOGUE_ENGINE_ART = (function () {
       lastCertMeta = meta;
       const c = document.getElementById('certCanvas');
       if (!c) return;
-      const g = c.getContext('2d');
       const W = 1080, H = 1920;
+      if (c.width !== W || c.height !== H) {
+        c.width = W;
+        c.height = H;
+      }
+      const g = c.getContext('2d');
       const sansFam = '-apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
       const monoFam = 'ui-monospace, SFMono-Regular, Menlo, monospace';
 
@@ -5942,6 +6095,11 @@ window.VOGUE_ENGINE_ART = (function () {
     }
     window.closeModal = function (id, keepPending = false) {
       document.getElementById(id).classList.remove('open');
+      // Release 8.3MB 9:16 GPU backing store immediately when certificate modal closes on iOS
+      if (id === 'certModal') {
+        const cc = document.getElementById('certCanvas');
+        if (cc) { cc.width = 1; cc.height = 1; }
+      }
       scheduleCalibrateBurst('modal-close');
       if (!keepPending && state.levelCompleteOpen && !anyModalOpen()) {
         if (state.worldIdx < WORLDS.length - 1) {
@@ -6052,15 +6210,28 @@ window.VOGUE_ENGINE_ART = (function () {
           ['mirror','boudoir',SONG_WORDS[72],'L5 · Erté Crescent'], ['mirror','eye_portal',SONG_WORDS[73],'L5 · Dalí Eye Portal'],
           ['mirror','octagonal',SONG_WORDS[74],'L5 · Emerald Lozenge'], ['mirror','monolith',SONG_WORDS[76],'L5 · Magritte Monolith']
         ];
+        // v2.2.1: Use ONE temporary canvas converted to compressed JPEG images instead of pinning 25 live canvases (12.8MB GPU) in DOM!
+        const tmpC = document.createElement('canvas');
+        tmpC.width = 240; tmpC.height = 300;
+        const cx = tmpC.getContext('2d');
         specs.forEach(([kind, variant, word, cap]) => {
           const card = document.createElement('div'); card.className = 'lb-card';
-          const c = document.createElement('canvas'); c.width = 320; c.height = 400;
-          const cx = c.getContext('2d'); cx.translate(160, 200);
-          drawLivingEntity(cx, kind, variant, word, { time: 1.2, phase: 0.4, dawn: 0.30, scriptMode: 'bilingual', scalePx: 0.62, mirrorStyle: 'blend' });
-          card.appendChild(c);
+          cx.setTransform(1, 0, 0, 1, 0, 0);
+          cx.fillStyle = '#0B0B14';
+          cx.fillRect(0, 0, 240, 300);
+          cx.translate(120, 150);
+          drawLivingEntity(cx, kind, variant, word, { time: 1.2, phase: 0.4, dawn: 0.30, scriptMode: 'bilingual', scalePx: 0.48, mirrorStyle: 'blend' });
+          const imgEl = document.createElement('img');
+          imgEl.src = tmpC.toDataURL('image/jpeg', 0.82);
+          imgEl.alt = cap;
+          imgEl.loading = 'lazy';
+          imgEl.style.width = '100%';
+          imgEl.style.display = 'block';
+          card.appendChild(imgEl);
           const lb = document.createElement('div'); lb.className = 'lb-cap'; lb.textContent = cap; card.appendChild(lb);
           grid.appendChild(card);
         });
+        tmpC.width = 0; tmpC.height = 0;
       }
       document.getElementById('lookbookModal').classList.add('open');
     };
@@ -6248,15 +6419,23 @@ window.VOGUE_ENGINE_ART = (function () {
 
     window.enterWorld = async function () {
       document.getElementById('coverOverlay').classList.add('hidden');
+      document.body.classList.add('game-entered');
       if (window.ABHIKISM_INTRO && window.ABHIKISM_INTRO.hasConfiguredIntro()) {
         await window.ABHIKISM_INTRO.maybePlayOnStart();
       }
       state.started = true;
       if (!_tkeResumeChecked && state.isAuthenticated && window.ABHIKISM_PLAYER_SYNC) {
         _tkeResumeChecked = true;
+        // v2.2.0: Await authoritative cloud hydration before resuming so reset leaderboard scores never resurrect stale localStorage
+        if (typeof window.ABHIKISM_PLAYER_SYNC.ensureHydrated === 'function') {
+          await window.ABHIKISM_PLAYER_SYNC.ensureHydrated(3500);
+        }
         const saved = window.ABHIKISM_PLAYER_SYNC.getSavedProgress(CURRENT_GAME_ID);
         if (saved && (saved.level > 1 || saved.collected_count > 0 || saved.score > 0)) {
           restoreTkeProgressSnapshot(saved);
+          if (saved.score > 0) {
+            window.ABHIKISM_PLAYER_SYNC.flushNow(buildTkeProgressSnapshot(false), state.totalScore, 'RESUME_SYNC', false);
+          }
           if (window.ABHIKISM_SHELL && typeof window.ABHIKISM_SHELL.showResumeToast === 'function') {
             const w = WORLDS[state.worldIdx];
             window.ABHIKISM_SHELL.showResumeToast({
@@ -6323,11 +6502,11 @@ window.VOGUE_ENGINE_ART = (function () {
         joyMove: { x: state.joyMove.x, y: state.joyMove.y },
         moonScale: state.moonScale, shardsCount: state.shards.length,
         entitiesCount: state.entities.length, liftingCount: state.liftingWords.length,
-        levelCompleteOpen: state.levelCompleteOpen, isAdmin: isAdminUser(),
+        levelCompleteOpen: state.levelCompleteOpen, gameOverOpen: state.gameOverOpen, isAdmin: isAdminUser(),
         hasAchievement: !!state.completedAchievement,
         renderedHits: state.renderedHits.map(h => ({ id: h.ent.id, isSong: h.ent.isSong, sx: Math.round(h.sx), sy: Math.round(h.sy), dist: +h.dist.toFixed(1) }))
       }),
-      jumpWorld: (i) => { state.started = true; document.getElementById('coverOverlay').classList.add('hidden'); spawnWorld(i); startTimer(); render(); },
+      jumpWorld: (i) => { state.started = true; document.getElementById('coverOverlay').classList.add('hidden'); document.body.classList.add('game-entered'); spawnWorld(i); startTimer(); render(); },
       step: (dt) => { update(dt); render(); },
       collectNextSong: () => { const e = state.entities.find(x => x.isSong); if (e) handleCollect(e, window.innerWidth * 0.5, window.innerHeight * 0.5); render(); },
       collectNextDecoy: () => { const e = state.entities.find(x => !x.isSong); if (e) handleCollect(e, window.innerWidth * 0.5, window.innerHeight * 0.5); render(); },
@@ -6349,23 +6528,39 @@ window.VOGUE_ENGINE_ART = (function () {
     } : {});
 
     let lastTs = performance.now();
+    let lastRenderTs = 0;
+    let coverInitialRendered = false;
     function frame(ts) {
       requestAnimationFrame(frame);
+      if (document.hidden) {
+        lastTs = ts;
+        return;
+      }
       const rawDeltaMs = Math.max(0, ts - lastTs);
       const dt = Math.min(0.05, rawDeltaMs / 1000);
       lastTs = ts;
       try {
-        const workStart = performance.now();
+        const prof = perfGov.getProfile();
+        // v2.2.1: Enforce adaptive canvasFps pacing (prevents 60-120Hz GPU/CoreGraphics exhaustion on iOS ProMotion!)
+        // On opening cover slate, idle slowly (~6fps) after initial paint so cover never burns mobile battery/RAM.
+        const targetFps = !state.started && coverInitialRendered ? 6 : Math.max(20, (prof && prof.canvasFps) || 36);
+        const minInterval = (1000 / targetFps) - 1;
         runUiHealthWatchdog(ts);
         update(dt);
-        render();
-        perfGov.recordFrame(performance.now() - workStart, rawDeltaMs, ts);
+        if (ts - lastRenderTs >= minInterval || !coverInitialRendered) {
+          const workStart = performance.now();
+          render();
+          lastRenderTs = ts;
+          coverInitialRendered = true;
+          if (state.started) {
+            perfGov.recordFrame(performance.now() - workStart, rawDeltaMs, ts);
+          }
+        }
       } catch (err) {
         console.error('[TKE frame error]', err);
       }
     }
 
-    ensureCertAssetsLoaded();
     const coverHubEl = document.getElementById('btnCoverAllGames');
     if (coverHubEl) coverHubEl.setAttribute('href', resolveGamesHubHref());
     const hudHubEl = document.getElementById('linkAllGames');
