@@ -1,9 +1,9 @@
-/* Hallmark · v2.0.0 · genre: atmospheric · shape: workbench · theme: custom (#ABHIKISM unified token-driven game shell) · posture: committed · hero: settled · nav: masthead-bar · footer: hairline-colophon · surface: tokenized */
+/* Hallmark · v2.0.0 · genre: atmospheric · shape: workbench · theme: custom (#abhikism unified token-driven game shell) · posture: committed · hero: settled · nav: masthead-bar · footer: hairline-colophon · surface: tokenized */
 /* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V5 · weakest: R, shared shell must never impose hardcoded colors or fonts over game skins; solved via 100% --abk-* semantic token consumption */
-/* #ABHIKISM Shared Edge-Framed Cinema Game Shell v1.0.0
+/* #abhikism Shared Edge-Framed Cinema Game Shell v1.0.0
  * Consumes ONLY semantic --abk-* tokens defined in each game's :root and high-contrast theme blocks.
  * Unifies Top Bar (T1/T2/T3), Bottom Action Dock (B1/B2/B3), Utility Strip (Mute/Fit/Full/Contrast),
- * Telemetry Box, and Shared Theme-Adaptive Modals across every #ABHIKISM game.
+ * Telemetry Box, and Shared Theme-Adaptive Modals across every #abhikism game.
  */
 
 .abk-ico {
@@ -19,8 +19,8 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 5px;
-  padding: 5px 10px;
+  gap: 4px;
+  padding: 4px 12px;
   border-radius: var(--abk-radius-btn, 6px);
   border: 1px solid var(--abk-border);
   background: var(--abk-surface);
@@ -72,19 +72,17 @@
 
 .abk-btn .lbl-short { display: none; }
 
-/* Consistent Hover-Expanding Feedback Button across all #ABHIKISM games */
+/* Consistent Hover-Expanding Feedback Button across all #abhikism games */
 .abk-btn.fb-expand {
   overflow: hidden;
   border-color: var(--abk-border-strong);
 }
 .abk-btn.fb-expand .fb-extra,
 .abk-btn.fb-expand .fb-expand-extra {
-  display: inline-block;
-  max-width: 0;
+  display: none;
   opacity: 0;
-  overflow: hidden;
-  vertical-align: bottom;
-  transition: max-width 0.28s ease, opacity 0.2s ease;
+  clip-path: inset(0 100% 0 0);
+  transition: opacity 0.2s ease, clip-path 0.22s ease, display 0.22s allow-discrete;
 }
 @media (hover: hover) and (min-width: 720px) {
   .abk-btn.fb-expand:hover .fb-extra,
@@ -93,8 +91,20 @@
   .abk-btn.fb-expand:hover .fb-expand-extra,
   .abk-btn.fb-expand:focus-visible .fb-expand-extra,
   .abk-btn.fb-expand.demo-hover .fb-expand-extra {
-    max-width: 260px;
+    display: inline-block;
     opacity: 1;
+    clip-path: inset(0 0 0 0);
+  }
+  @starting-style {
+    .abk-btn.fb-expand:hover .fb-extra,
+    .abk-btn.fb-expand:focus-visible .fb-extra,
+    .abk-btn.fb-expand.demo-hover .fb-extra,
+    .abk-btn.fb-expand:hover .fb-expand-extra,
+    .abk-btn.fb-expand:focus-visible .fb-expand-extra,
+    .abk-btn.fb-expand.demo-hover .fb-expand-extra {
+      opacity: 0;
+      clip-path: inset(0 100% 0 0);
+    }
   }
 }
 
@@ -120,14 +130,14 @@
 .abk-t1 {
   display: flex;
   flex-direction: column;
-  gap: 5px;
+  gap: 4px;
   min-width: 0;
   pointer-events: auto;
 }
 .abk-t1-nav {
   display: flex;
   align-items: center;
-  gap: 5px;
+  gap: 4px;
   flex-wrap: wrap;
 }
 .abk-t1-brand {
@@ -158,7 +168,7 @@
   font-family: var(--abk-font-mono);
   font-size: 10.5px;
   font-weight: 700;
-  padding: 3px 7px;
+  padding: 4px 8px;
   border-radius: var(--abk-radius-btn, 6px);
   background: var(--abk-tag-bg);
   border: 1px solid var(--abk-border);
@@ -198,14 +208,14 @@
   display: flex;
   flex-direction: column;
   align-items: flex-end;
-  gap: 5px;
+  gap: 4px;
   min-width: 0;
   pointer-events: auto;
 }
 .abk-util-strip {
   display: flex;
   align-items: center;
-  gap: 5px;
+  gap: 4px;
   flex-wrap: wrap;
   justify-content: flex-end;
 }
@@ -215,7 +225,7 @@
   background: var(--abk-surface);
   border: 1px solid var(--abk-border);
   border-radius: var(--abk-radius-panel, 8px);
-  padding: 5px 9px;
+  padding: 4px 8px;
   display: flex;
   flex-direction: column;
   gap: 2px;
@@ -263,7 +273,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  padding: 7px max(12px, env(safe-area-inset-right)) max(7px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+  padding: 8px max(12px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
   background: var(--abk-hud-bg);
   border-top: 1.5px solid var(--abk-border);
   color: var(--abk-ink);
@@ -275,7 +285,7 @@
 .abk-dock-group {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
   flex-wrap: nowrap;
   min-width: 0;
 }
@@ -330,8 +340,8 @@ body.perf-no-blur .abk-btn {
   justify-content: space-between;
   align-items: flex-start;
   gap: 12px;
-  margin-bottom: 14px;
-  padding-bottom: 10px;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
   border-bottom: 1px solid var(--abk-border);
 }
 .abk-modal-title {
@@ -345,20 +355,20 @@ body.perf-no-blur .abk-btn {
 .abk-modal-sub {
   font-size: 12.5px;
   color: var(--abk-ink-muted);
-  margin-top: 3px;
+  margin-top: 4px;
 }
 
 .abk-tabs {
   display: flex;
-  gap: 6px;
+  gap: 8px;
   flex-wrap: wrap;
-  margin-bottom: 10px;
+  margin-bottom: 12px;
 }
 .abk-tab {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  padding: 6px 11px;
+  gap: 4px;
+  padding: 8px 12px;
   border-radius: var(--abk-radius-btn, 6px);
   border: 1px solid var(--abk-border);
   background: var(--abk-surface-2);
@@ -382,13 +392,13 @@ body.perf-no-blur .abk-btn {
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 8px;
-  margin-bottom: 10px;
+  margin-bottom: 12px;
   font-size: 12px;
   color: var(--abk-ink-muted);
 }
 .abk-lb-actions-links {
   display: flex;
-  gap: 10px;
+  gap: 12px;
   flex-wrap: wrap;
   align-items: center;
 }
@@ -402,8 +412,8 @@ body.perf-no-blur .abk-btn {
 .abk-lb-list {
   display: flex;
   flex-direction: column;
-  gap: 7px;
-  margin-top: 6px;
+  gap: 8px;
+  margin-top: 8px;
 }
 .abk-lb-row {
   display: flex;
@@ -411,7 +421,7 @@ body.perf-no-blur .abk-btn {
   align-items: center;
   flex-wrap: wrap;
   gap: 8px;
-  padding: 9px 12px;
+  padding: 8px 12px;
   background: var(--abk-surface-2);
   border: 1px solid var(--abk-border);
   border-radius: var(--abk-radius-btn, 6px);
@@ -425,7 +435,7 @@ body.perf-no-blur .abk-btn {
   font-family: var(--abk-font-mono);
   color: var(--abk-accent);
   font-weight: 700;
-  margin-right: 6px;
+  margin-right: 8px;
 }
 .abk-lb-handle {
   color: var(--abk-ink-muted);
@@ -434,14 +444,14 @@ body.perf-no-blur .abk-btn {
 }
 .abk-lb-chips {
   display: flex;
-  gap: 5px;
-  font-family: var(--abk-font-mono);
+  gap: 4px;
+  font-family: var(--abk-font-body);
   font-size: 11px;
   flex-wrap: wrap;
   align-items: center;
 }
 .abk-chip {
-  padding: 2px 7px;
+  padding: 4px 8px;
   border-radius: 4px;
   background: var(--abk-bg);
   border: 1px solid var(--abk-border);
@@ -494,14 +504,14 @@ body.perf-no-blur .abk-btn {
 .abk-form-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
-  margin-bottom: 10px;
+  gap: 12px;
+  margin-bottom: 12px;
 }
 .abk-field {
   display: flex;
   flex-direction: column;
   gap: 4px;
-  margin-bottom: 10px;
+  margin-bottom: 12px;
 }
 .abk-field label {
   font-size: 12px;
@@ -510,7 +520,7 @@ body.perf-no-blur .abk-btn {
 }
 .abk-input {
   width: 100%;
-  padding: 8px 10px;
+  padding: 8px 12px;
   border-radius: var(--abk-radius-btn, 6px);
   border: 1px solid var(--abk-border);
   background: var(--abk-bg);
@@ -521,14 +531,14 @@ body.perf-no-blur .abk-btn {
 }
 .abk-status-note {
   font-size: 12px;
-  margin-top: 6px;
+  margin-top: 8px;
   color: var(--abk-ok);
   font-weight: 600;
 }
 .abk-status-note.err { color: var(--abk-err); }
 .abk-admin-box {
   margin-top: 12px;
-  padding: 10px 12px;
+  padding: 12px;
   border-radius: var(--abk-radius-btn, 6px);
   border: 1px dashed var(--abk-border-strong);
   background: var(--abk-bg);
@@ -536,7 +546,7 @@ body.perf-no-blur .abk-btn {
   color: var(--abk-ink-muted);
 }
 .abk-admin-item {
-  padding: 6px 0;
+  padding: 8px 0;
   border-bottom: 1px solid var(--abk-border);
   font-size: 11.5px;
   line-height: 1.45;
@@ -574,17 +584,17 @@ body.perf-no-blur .abk-cover-slate {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: 12px;
   width: 100%;
   box-sizing: border-box;
-  padding: max(12px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) 8px max(14px, env(safe-area-inset-left));
+  padding: max(12px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) 8px max(16px, env(safe-area-inset-left));
   flex-shrink: 0;
 }
 .abk-cover-back {
-  padding: 6px 12px;
+  padding: 8px 12px;
   font-size: 12.5px;
   border-color: var(--abk-border-strong);
-  background: var(--abk-surface);
+  background: transparent;
   color: var(--abk-ink);
 }
 .abk-cover-back:hover {
@@ -607,7 +617,7 @@ body.perf-no-blur .abk-cover-slate {
   font-family: var(--abk-font-mono);
   font-size: 12px;
   color: var(--abk-accent-2);
-  margin-bottom: 10px;
+  margin-bottom: 12px;
 }
 .abk-cover-title {
   margin: 0;
@@ -624,7 +634,7 @@ body.perf-no-blur .abk-cover-slate {
   font-size: clamp(20px, 2.8vw, 32px);
   line-height: 1.48;
   color: var(--abk-accent-2);
-  margin: 6px 0 12px;
+  margin: 8px 0 12px;
 }
 .abk-cover-desc {
   max-width: 56ch;
@@ -638,12 +648,12 @@ body.perf-no-blur .abk-cover-slate {
   flex-wrap: wrap;
   justify-content: center;
   gap: 8px;
-  margin-bottom: 22px;
+  margin-bottom: 24px;
   font-size: 12.5px;
   color: var(--abk-ink);
 }
 .abk-cover-specs span {
-  padding: 5px 12px;
+  padding: 4px 12px;
   border-radius: var(--abk-radius-btn, 6px);
   border: 1px solid var(--abk-border);
   background: var(--abk-surface);
@@ -653,7 +663,7 @@ body.perf-no-blur .abk-cover-slate {
   flex-wrap: wrap;
   justify-content: center;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
 }
 .abk-cover-cta {
   display: inline-flex;
@@ -681,8 +691,8 @@ body.perf-no-blur .abk-cover-slate {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
-  padding: 11px 22px;
+  gap: 8px;
+  padding: 12px 24px;
   border-radius: var(--abk-radius-btn, 6px);
   border: 1px solid var(--abk-border-strong);
   background: var(--abk-surface);
@@ -701,19 +711,19 @@ body.perf-no-blur .abk-cover-slate {
 /* ================= RESPONSIVE MOBILE PORTRAIT & LANDSCAPE ================= */
 @media (max-width: 780px) {
   .abk-cover-topbar {
-    padding: max(8px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right)) 6px max(10px, env(safe-area-inset-left));
+    padding: max(8px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) 8px max(12px, env(safe-area-inset-left));
   }
   .abk-cover-inner {
-    padding: 8px 16px max(22px, env(safe-area-inset-bottom));
+    padding: 8px 16px max(24px, env(safe-area-inset-bottom));
   }
   .abk-cover-desc { font-size: 14.5px; margin-bottom: 16px; }
-  .abk-cover-specs { gap: 6px; margin-bottom: 18px; font-size: 11.5px; }
-  .abk-cover-cta { padding: 11px 24px; font-size: 13px; }
-  .abk-cover-sub-btn { padding: 10px 16px; font-size: 12px; }
+  .abk-cover-specs { gap: 8px; margin-bottom: 20px; font-size: 11.5px; }
+  .abk-cover-cta { padding: 12px 24px; font-size: 13px; }
+  .abk-cover-sub-btn { padding: 12px 16px; font-size: 12px; }
   .abk-topbar {
     grid-template-columns: minmax(0, 1fr) auto;
-    padding: max(6px, env(safe-area-inset-top)) max(9px, env(safe-area-inset-right)) 6px max(9px, env(safe-area-inset-left));
-    gap: 5px;
+    padding: max(8px, env(safe-area-inset-top)) max(8px, env(safe-area-inset-right)) 8px max(8px, env(safe-area-inset-left));
+    gap: 4px;
   }
   .abk-t2 {
     grid-column: 1 / -1;
@@ -722,7 +732,7 @@ body.perf-no-blur .abk-cover-slate {
   }
   .abk-game-title { font-size: 16px; }
   .abk-game-bn { font-size: 11.5px; }
-  .abk-telemetry { width: 186px; padding: 4px 7px; }
+  .abk-telemetry { width: 186px; padding: 4px 8px; }
   .abk-stat-k { font-size: 10px; }
   .abk-stat-v { font-size: 10.5px; }
   .abk-whisper { font-size: 10.5px; }
@@ -730,60 +740,60 @@ body.perf-no-blur .abk-cover-slate {
   .abk-btn .lbl-full { display: none; }
   .abk-btn .lbl-short { display: inline; }
   .abk-dock {
-    padding: 6px max(8px, env(safe-area-inset-right)) max(6px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left));
+    padding: 8px max(8px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left));
     gap: 4px;
   }
-  .abk-dock .abk-btn { padding: 5px 7px; font-size: 11px; }
+  .abk-dock .abk-btn { padding: 4px 8px; font-size: 11px; }
   .abk-form-grid { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (max-width: 440px) {
   .abk-dock {
-    padding: 5px max(6px, env(safe-area-inset-right)) max(5px, env(safe-area-inset-bottom)) max(6px, env(safe-area-inset-left));
-    gap: 3px;
+    padding: 4px max(8px, env(safe-area-inset-right)) max(4px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left));
+    gap: 4px;
   }
-  .abk-dock-group { gap: 3px; }
-  .abk-dock .abk-btn { padding: 4px 6px; font-size: 10.5px; gap: 3px; }
+  .abk-dock-group { gap: 4px; }
+  .abk-dock .abk-btn { padding: 4px 8px; font-size: 10.5px; gap: 4px; }
   .abk-dock .abk-ico { width: 12px; height: 12px; }
-  .abk-util-strip { gap: 3px; }
-  .abk-util-strip .abk-btn.compact { padding: 4px 6px; font-size: 10.5px; }
+  .abk-util-strip { gap: 4px; }
+  .abk-util-strip .abk-btn.compact { padding: 4px 8px; font-size: 10.5px; }
   .abk-telemetry { width: 172px; }
 }
 
 @media (max-height: 520px) and (orientation: landscape) {
   .abk-cover-topbar {
-    padding: 6px max(12px, env(safe-area-inset-right)) 4px max(12px, env(safe-area-inset-left));
+    padding: 8px max(12px, env(safe-area-inset-right)) 4px max(12px, env(safe-area-inset-left));
   }
   .abk-cover-inner {
-    padding: 4px 16px 14px;
+    padding: 4px 16px 16px;
   }
   .abk-cover-meta { margin-bottom: 4px; font-size: 11px; }
   .abk-cover-title { font-size: clamp(24px, 4.4vw, 38px); }
-  .abk-cover-bn { font-size: 18px; margin: 2px 0 6px; }
-  .abk-cover-desc { font-size: 13px; margin-bottom: 10px; line-height: 1.4; }
-  .abk-cover-specs { margin-bottom: 12px; gap: 5px; font-size: 11px; }
-  .abk-cover-specs span { padding: 3px 9px; }
-  .abk-cover-cta { padding: 9px 22px; font-size: 12.5px; }
-  .abk-cover-sub-btn { padding: 8px 14px; font-size: 11.5px; }
+  .abk-cover-bn { font-size: 18px; margin: 4px 0 8px; }
+  .abk-cover-desc { font-size: 13px; margin-bottom: 12px; line-height: 1.4; }
+  .abk-cover-specs { margin-bottom: 12px; gap: 4px; font-size: 11px; }
+  .abk-cover-specs span { padding: 4px 8px; }
+  .abk-cover-cta { padding: 8px 24px; font-size: 12.5px; }
+  .abk-cover-sub-btn { padding: 8px 16px; font-size: 11.5px; }
   .abk-topbar {
     grid-template-columns: minmax(0, 1fr) auto;
-    padding: 4px max(10px, env(safe-area-inset-right)) 4px max(10px, env(safe-area-inset-left));
-    gap: 6px;
+    padding: 4px max(12px, env(safe-area-inset-right)) 4px max(12px, env(safe-area-inset-left));
+    gap: 8px;
     align-items: center;
   }
   .abk-t1 { flex-direction: row; align-items: center; gap: 8px; flex-wrap: nowrap; }
-  .abk-t1-brand { flex-wrap: nowrap; gap: 6px; }
+  .abk-t1-brand { flex-wrap: nowrap; gap: 8px; }
   .abk-game-title { font-size: 14px; white-space: nowrap; }
   .abk-game-bn { display: none; }
   .abk-t2 { display: none; }
-  .abk-t3 { flex-direction: row; align-items: center; gap: 6px; }
-  .abk-telemetry { width: 178px; padding: 3px 7px; gap: 1px; }
+  .abk-t3 { flex-direction: row; align-items: center; gap: 8px; }
+  .abk-telemetry { width: 178px; padding: 4px 8px; gap: 1px; }
   .abk-stat-row:nth-child(2) { display: none; }
   .abk-hint { display: none; }
   .abk-dock {
-    padding: 4px max(10px, env(safe-area-inset-right)) max(4px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left));
+    padding: 4px max(12px, env(safe-area-inset-right)) max(4px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
   }
-  .abk-dock .abk-btn { padding: 4px 7px; font-size: 10.5px; }
+  .abk-dock .abk-btn { padding: 4px 8px; font-size: 10.5px; }
 }
 
 /* ================= CINEMATIC INTRO OVERLAY, RESUME TOAST & GLOBAL POINTS ================= */
@@ -1176,14 +1186,14 @@ body.perf-no-blur .abk-cover-slate {
 .abk-skel-wrap {
   display: grid;
   gap: 8px;
-  margin-top: 10px;
+  margin-top: 12px;
 }
 .abk-skel-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
-  padding: 10px 12px;
+  gap: 12px;
+  padding: 12px;
   border-radius: 6px;
   border: 1px solid var(--abk-border);
   background: var(--abk-surface-2);
@@ -1192,6 +1202,7 @@ body.perf-no-blur .abk-cover-slate {
   display: inline-block;
   border-radius: 4px;
   background: var(--abk-border);
+  color: var(--abk-ink);
   animation: abkSkelPulse 1.3s ease-in-out infinite;
 }
 .abk-skel-line {

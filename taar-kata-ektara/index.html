@@ -11,16 +11,16 @@
   <script src="../shared/abhikism-intro-cinema.js"></script>
   <script src="../shared/abhikism-arcade-modals.js"></script>
   <link rel="stylesheet" href="../shared/abhikism-game-shell.css" />
-  <title>Taar Kata Ektara (তার কাটা একতারা): Interactive First-Person Game | #ABHIKISM</title>
-  <meta name="description" content="Explore five pre-dawn worlds (Maya-Bon Forest, Cloud Vault Sky, Abyssal Underwater, Warp-Speed Cosmos, and the Mirror Dreamscape) in #ABHIKISM's French Vogue first-person musical experience for Taar Kata Ektara." />
+  <title>Taar Kata Ektara (তার কাটা একতারা): Interactive First-Person Game | #abhikism</title>
+  <meta name="description" content="Explore five pre-dawn worlds (Maya-Bon Forest, Cloud Vault Sky, Abyssal Underwater, Warp-Speed Cosmos, and the Mirror Dreamscape) in #abhikism's French Vogue first-person musical experience for Taar Kata Ektara." />
   <link rel="canonical" href="https://games.abhikism.com/taar-kata-ektara/" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Taar Kata Ektara: Five Pre-Dawn Worlds | #ABHIKISM" />
+  <meta property="og:title" content="Taar Kata Ektara: Five Pre-Dawn Worlds | #abhikism" />
   <meta property="og:description" content="First-person French Vogue musical voyage across 5 surreal worlds. Awaken Morning, shatter mirrors under the devouring Moon, and claim your 9:16 collector certificate." />
   <meta property="og:url" content="https://games.abhikism.com/taar-kata-ektara/" />
   <meta property="og:image" content="https://games.abhikism.com/taar-kata-ektara/og-cover.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Taar Kata Ektara: Five Pre-Dawn Worlds | #ABHIKISM" />
+  <meta name="twitter:title" content="Taar Kata Ektara: Five Pre-Dawn Worlds | #abhikism" />
   <meta name="twitter:image" content="https://games.abhikism.com/taar-kata-ektara/og-cover.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -93,7 +93,7 @@
       --editorial: 'Cormorant Garamond', Georgia, serif;
       --bn: 'Tiro Bangla', 'Kohinoor Bangla', serif;
       --mono-shell: ui-monospace, SFMono-Regular, Menlo, monospace;
-      /* Semantic #ABHIKISM Unified Game Shell Tokens (French Vogue Noir Skin) */
+      /* Semantic #abhikism Unified Game Shell Tokens (French Vogue Noir Skin) */
       --abk-bg: var(--noir);
       --abk-hud-bg: var(--noir-hud-strong);
       --abk-surface: var(--noir-card);
@@ -188,7 +188,7 @@
     .vogue-frame::before { top: -1px; left: -1px; border-width: 2px 0 0 2px; }
     .vogue-frame::after  { bottom: -1px; right: -1px; border-width: 0 2px 2px 0; }
 
-    /* Quiet Vogue Paris Corner HUD (Unified #ABHIKISM Edge-Framed Shell) */
+    /* Quiet Vogue Paris Corner HUD (Unified #abhikism Edge-Framed Shell) */
     .hud-top.abk-topbar {
       position: fixed;
       top: calc(var(--vv-top, 0px) + max(10px, var(--sat)));
@@ -414,12 +414,16 @@
     .pill-btn.crimson { background: var(--crimson); color: var(--ivory); border-color: var(--gold); }
     .pill-btn.fb-expand { display: inline-flex; align-items: center; gap: 4px; border-color: var(--gold); color: var(--gold); }
     .pill-btn.fb-expand .fb-extra {
-      display: inline-block; max-width: 0; opacity: 0; overflow: hidden; vertical-align: bottom;
-      transition: max-width 0.30s ease, opacity 0.22s ease;
+      display: none; opacity: 0; clip-path: inset(0 100% 0 0);
+      transition: opacity 0.22s ease, clip-path 0.26s ease, display 0.26s allow-discrete;
     }
     @media (hover: hover) and (min-width: 720px) {
       .pill-btn.fb-expand:hover .fb-extra,
-      .pill-btn.fb-expand:focus-visible .fb-extra { max-width: 270px; opacity: 1; }
+      .pill-btn.fb-expand:focus-visible .fb-extra { display: inline-block; opacity: 1; clip-path: inset(0 0 0 0); }
+      @starting-style {
+        .pill-btn.fb-expand:hover .fb-extra,
+        .pill-btn.fb-expand:focus-visible .fb-extra { opacity: 0; clip-path: inset(0 100% 0 0); }
+      }
     }
     .fb-cat-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
     .fb-cat-pill {
@@ -479,7 +483,7 @@
       letter-spacing: 0.02em; line-height: 1.04; text-transform: uppercase;
       overflow-wrap: break-word; min-width: 0; text-wrap: balance;
     }
-    .cover-bn { font-family: var(--bn); font-size: clamp(20px, 2.8vw, 32px); color: var(--gold); margin: 8px 0 12px; }
+    .cover-bn { font-family: var(--bn); font-size: clamp(20px, 2.8vw, 32px); color: var(--gold); margin: 8px 0 12px; line-height: 1.48; }
     .cover-desc { max-width: 56ch; font-size: 17px; line-height: 1.52; color: var(--ivory-soft); margin-bottom: 20px; }
     .cover-specs {
       display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 24px;
@@ -922,14 +926,14 @@
   <!-- Vogue Paris Opening Cover -->
   <section id="coverOverlay" aria-label="Taar Kata Ektara Opening Cover">
     <div class="abk-cover-topbar">
-      <a href="../index.html" class="abk-btn compact abk-cover-back" id="btnCoverAllGames" onclick="return navigateToGamesHub(event)" title="Explore all #ABHIKISM interactive games and leaderboards">
+      <a href="../index.html" class="abk-btn compact abk-cover-back" id="btnCoverAllGames" onclick="return navigateToGamesHub(event)" title="Explore all #abhikism interactive games and leaderboards">
         <svg class="abk-ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg>
         <span>All Games</span>
       </a>
       <span class="abk-ver-pill">v2.2.1</span>
     </div>
     <div class="abk-cover-inner">
-      <div class="cover-issue">#ABHIKISM Edition Interactive N° 02, v2.2.1</div>
+      <div class="cover-issue">#abhikism Edition Interactive N° 02, v2.2.1</div>
       <h1 class="cover-title">Taar Kata Ektara</h1>
       <div class="cover-bn">তার কাটা একতারা</div>
       <p class="cover-desc">
@@ -949,16 +953,16 @@
     </div>
   </section>
 
-  <!-- Unified #ABHIKISM Edge-Framed Cinema Top Bar (T1 Identity | T2 Directive | T3 Utilities + Stats) -->
+  <!-- Unified #abhikism Edge-Framed Cinema Top Bar (T1 Identity | T2 Directive | T3 Utilities + Stats) -->
   <header class="hud-top abk-topbar" id="hudTop">
     <div class="abk-t1 hud-brand">
       <div class="abk-t1-nav">
-        <a href="../index.html" class="abk-btn compact" id="linkAllGames" onclick="return navigateToGamesHub(event)" title="Explore all #ABHIKISM interactive games and leaderboards">
+        <a href="../index.html" class="abk-btn compact" id="linkAllGames" onclick="return navigateToGamesHub(event)" title="Explore all #abhikism interactive games and leaderboards">
           <svg class="abk-ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg>
           <span>All Games</span>
         </a>
         <button type="button" class="abk-btn compact" id="hudAuthBtn" onclick="openAuthModal()">Sign In</button>
-        <button type="button" class="abk-btn compact" id="btnHudPoints" onclick="openTkePointsModal()" title="View your points across all live #ABHIKISM games">
+        <button type="button" class="abk-btn compact" id="btnHudPoints" onclick="openTkePointsModal()" title="View your points across all live #abhikism games">
           <svg class="abk-ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
           <span id="hudPointsLabel" data-abk-points-lbl="1">Points</span>
         </button>
@@ -1034,7 +1038,7 @@
           <small>Saul Bass 2D Wind Game</small>
         </a>
         <a class="finale-promo-card" id="linkFinaleHub" href="https://games.abhikism.com/">
-          <span>Try Other #ABHIKISM Games</span>
+          <span>Try Other #abhikism Games</span>
           <small>games.abhikism.com Arcade</small>
         </a>
         <a class="finale-promo-card" id="linkFinaleSongs" href="https://songs.abhikism.com/" target="_blank" rel="noopener">
@@ -1140,7 +1144,7 @@
     </div>
   </aside>
 
-  <!-- Unified #ABHIKISM Slim Bottom Dock (B1 Audio & Codex | B2 Hint | B3 Feedback, Leaderboard, Cert) -->
+  <!-- Unified #abhikism Slim Bottom Dock (B1 Audio & Codex | B2 Hint | B3 Feedback, Leaderboard, Cert) -->
   <footer class="bottom-dock abk-dock">
     <div class="abk-dock-group dock-group">
       <button type="button" class="abk-btn" id="btnSoundtrack" onclick="toggleSoundtrackTray()">
@@ -1162,13 +1166,13 @@
     </div>
   </footer>
 
-  <!-- Auth Modal (Unified #ABHIKISM Account — Mandatory Email for Registration + Server Hashing) -->
+  <!-- Auth Modal (Unified #abhikism Account — Mandatory Email for Registration + Server Hashing) -->
   <div class="modal-bg" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
     <div class="modal-card narrow">
       <div class="modal-head">
         <div>
           <h2 class="modal-title" id="authModalTitle">Sign In or Create Account</h2>
-          <p class="modal-subline">#ABHIKISM Unified Account across games and users.abhikism.com</p>
+          <p class="modal-subline">#abhikism Unified Account across games and users.abhikism.com</p>
         </div>
         <button type="button" class="pill-btn" onclick="closeModal('authModal')">Close</button>
       </div>
@@ -1221,7 +1225,7 @@
         </div>
         <label class="check-row" id="authOptInRow" style="display:none;">
           <input type="checkbox" id="authUpdatesOptIn" checked />
-          <span>Receive #ABHIKISM game &amp; release updates by email</span>
+          <span>Receive #abhikism game &amp; release updates by email</span>
         </label>
         <div id="authRestoreBox" class="abk-restore-box" style="display:none;"></div>
         <button type="button" class="cover-cta" style="width:100%;" id="authSubmitBtn" onclick="submitAuthForm()">Sign In</button>
@@ -1230,18 +1234,18 @@
     </div>
   </div>
 
-  <!-- Unified #ABHIKISM Common Cross-Game Leaderboard Modal (Zero-PII + Game Switcher + Level Filters + Admin-Only Version History) -->
+  <!-- Unified #abhikism Common Cross-Game Leaderboard Modal (Zero-PII + Game Switcher + Level Filters + Admin-Only Version History) -->
   <div class="modal-bg abk-modal-bg" id="leaderboardModal" role="dialog" aria-modal="true" aria-labelledby="lbModalTitle">
     <div class="modal-card abk-modal-card">
       <div class="modal-head abk-modal-head">
         <div>
-          <h2 class="modal-title abk-modal-title" id="lbModalTitle">Official #ABHIKISM Leaderboard</h2>
+          <h2 class="modal-title abk-modal-title" id="lbModalTitle">Official #abhikism Leaderboard</h2>
           <p class="modal-subline abk-modal-sub">Unified multi-game leaderboard ranked by Highest Level, Score, and Fastest Time</p>
         </div>
         <button type="button" class="abk-btn compact" onclick="closeModal('leaderboardModal')">Close</button>
       </div>
       <div id="lbAuthGate" style="display:none;text-align:center;padding:24px 12px;">
-        <p style="font-size:16px;margin-bottom:14px;">Sign in with your #ABHIKISM account to view the live cross-game leaderboard.</p>
+        <p style="font-size:16px;margin-bottom:14px;">Sign in with your #abhikism account to view the live cross-game leaderboard.</p>
         <button type="button" class="abk-btn primary" onclick="closeModal('leaderboardModal',true);openAuthModal();">Sign In / Create Account</button>
       </div>
       <div id="lbContentPane">
@@ -1287,7 +1291,7 @@
             <p style="font-size:15px;color:var(--gold);margin-bottom:12px;" id="certAchievementSummary">Achievement Earned: Level 1, 5/5 Words, 0 PTS, 00:00.0</p>
             <div id="certNeedAuthBox" class="cert-auth-box" style="display:none;">
               <p style="margin-bottom:10px;font-size:14px;line-height:1.45;">
-                <strong>Playing as Guest:</strong> You can download your 9:16 collector certificate right now. Sign in or create a free #ABHIKISM account to auto-save your progress and carry these points forward onto the Global Arcade Leaderboard.
+                <strong>Playing as Guest:</strong> You can download your 9:16 collector certificate right now. Sign in or create a free #abhikism account to auto-save your progress and carry these points forward onto the Global Arcade Leaderboard.
               </p>
               <div class="form-field" style="margin-bottom:10px;">
                 <label for="guestCertName">Your Name on Certificate (Optional)</label>
@@ -1322,7 +1326,7 @@
               <input type="text" id="certHpCheck" style="position:absolute;left:-9999px;" tabindex="-1" autocomplete="off" aria-hidden="true" />
               <label class="check-row">
                 <input type="checkbox" id="certConsentCheck" />
-                <span>I consent to displaying my @username, public handle, score, level &amp; completion time on the official #ABHIKISM Leaderboard.</span>
+                <span>I consent to displaying my @username, public handle, score, level &amp; completion time on the official #abhikism Leaderboard.</span>
               </label>
               <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
                 <button type="button" class="cover-cta" onclick="issueCertificateAndPost()">Issue Certificate &amp; Post</button>
@@ -1334,18 +1338,18 @@
 
             <!-- Step 2: Optional Contact & Updates Consent -->
             <div class="step2-box" id="certStep2Box">
-              <p class="modal-subline" style="margin-bottom:8px;">Optional Step 2: Stay Connected with #ABHIKISM</p>
+              <p class="modal-subline" style="margin-bottom:8px;">Optional Step 2: Stay Connected with #abhikism</p>
               <div class="form-grid">
                 <div class="form-field"><label for="volName">Full Name</label><input type="text" id="volName" placeholder="Optional" /></div>
                 <div class="form-field"><label for="volEmail">Email</label><input type="email" id="volEmail" placeholder="Optional" /></div>
                 <div class="form-field"><label for="volPhone">Phone / WhatsApp</label><input type="text" id="volPhone" placeholder="Optional" /></div>
                 <div class="form-field"><label for="volLocation">City / Country</label><input type="text" id="volLocation" placeholder="Optional" /></div>
-                <div class="form-field full"><label for="volFavSong">Favorite #ABHIKISM Song</label><input type="text" id="volFavSong" value="Taar Kata Ektara" /></div>
+                <div class="form-field full"><label for="volFavSong">Favorite #abhikism Song</label><input type="text" id="volFavSong" value="Taar Kata Ektara" /></div>
                 <div class="form-field full"><label for="volMsg">Personal Note or Feedback</label><textarea id="volMsg" rows="2" placeholder="Share a thought with Abhik…"></textarea></div>
               </div>
               <label class="check-row">
                 <input type="checkbox" id="volFreeWillCheck" />
-                <span>I consent to #ABHIKISM collecting and storing the optional details I provide above to contact me with artist updates and game releases. I understand these details will not be displayed publicly and I can withdraw consent or delete them anytime at <a href="https://users.abhikism.com/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;">users.abhikism.com</a>.</span>
+                <span>I consent to #abhikism collecting and storing the optional details I provide above to contact me with artist updates and game releases. I understand these details will not be displayed publicly and I can withdraw consent or delete them anytime at <a href="https://users.abhikism.com/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;">users.abhikism.com</a>.</span>
               </label>
               <button type="button" class="pill-btn gold" onclick="submitVoluntaryNote()">Send Optional Note</button>
               <div class="status-note" id="certStep2Msg"></div>
@@ -1383,12 +1387,12 @@
       <div class="modal-head">
         <div>
           <h2 class="modal-title" id="feedbackModalTitle">Feedback, Bugs &amp; Improvements</h2>
-          <p class="modal-subline">#ABHIKISM Studio: Security-Screened Feedback</p>
+          <p class="modal-subline">#abhikism Studio: Security-Screened Feedback</p>
         </div>
         <button type="button" class="pill-btn" onclick="closeModal('feedbackModal')">Close</button>
       </div>
       <div id="fbAuthGate" style="display:none;text-align:center;padding:18px 8px;">
-        <p style="font-size:16px;margin-bottom:14px;">Please sign in with your #ABHIKISM account to share feedback, report bugs, or suggest improvements.</p>
+        <p style="font-size:16px;margin-bottom:14px;">Please sign in with your #abhikism account to share feedback, report bugs, or suggest improvements.</p>
         <button type="button" class="cover-cta" id="btnFbSignIn" onclick="openAuthForFeedback()">Sign In / Create Account</button>
       </div>
       <div id="fbFormPane" style="display:none;">
@@ -1418,7 +1422,7 @@
 
   <script>
 /**
- * #ABHIKISM — Taar Kata Ektara (তার কাটা একতারা)
+ * #abhikism — Taar Kata Ektara (তার কাটা একতারা)
  * Audio-Verified & Grammar-Audited Lyric Deck (80 Unique Song Words + 120 Poetic Decoys)
  * Work ID: WKS-007 | ISRC: QZGWW1944761 | IPRS: 35410376 | Status: APPROVED (2026-11-28)
  */
@@ -1606,7 +1610,7 @@ window.TKE_DATA = (function () {
   </script>
   <script>
 /**
- * #ABHIKISM — Taar Kata Ektara (তার কাটা একতারা)
+ * #abhikism — Taar Kata Ektara (তার কাটা একতারা)
  * Awwwards-Calibre French Vogue / Gazette du Bon Ton / Moebius 2D Living Illustration Engine (v2.0)
  *
  * Key v2.0 Upgrades from Brutal Self-Audit:
@@ -3038,12 +3042,12 @@ window.VOGUE_ENGINE_ART = (function () {
     const CURRENT_SONG_ID = "taar-kata-ektara";
     const CURRENT_GAME_CATEGORY = "song";
     const GAME_VERSION = "v2.2.1";
-    const GAME_VERSION_CHANGELOG = [{"version": "v2.2.1", "date": "2026-12-07", "summary": "Hardened iOS Safari and mobile Chrome memory stability to eliminate post-play Jetsam reloads (enforced adaptive canvasFps pacing, debounced visualViewport canvas reallocations, stopped 500ms watchdog resize loops and viewport meta thrashing, lazy-allocated the 9:16 certificate and Lookbook surfaces, eliminated per-frame firefly radial gradients, and paused hidden-tab draws); removed the Auto-Pull pill and background reticle bleed from the opening cover screen."}, {"version": "v2.2.0", "date": "2026-12-05", "summary": "Added strict 2-way Leaderboard & Progress sync (every signed-in run auto-syncs to Unified_Games_Leaderboard and resets cleanly when leaderboard scores are cleared), and added Levels 2-5 wrong-word -1 word penalty with a Game Over screen (Retry Current Level or Restart from Level 1 while preserving best leaderboard score) when hitting red below the level floor."}, {"version": "v2.1.2", "date": "2026-12-02", "summary": "Upgraded to clean 2-field mobile Sign In accepting Username or Email + Password (email required only on Create Account) with autocapitalize disabled, and added inline 1-click Restore My Account inside Sign In for accounts within the 25-hour deletion grace window."}, {"version": "v2.1.1", "date": "2026-12-02", "summary": "Added the Hallmark v2.0 My Arcade Points modal (top-left HUD Points pill + Account & Leaderboard links) showing Global Points across live playable games with zero-loss mid-game guest sign-up transfer, and protected deeper cloud checkpoints for returning accounts."}, {"version": "v2.1.0", "date": "2026-12-01", "summary": "Replaced the top-center radar/compass and random world whispers with a crisp two-line directive (Collect the song lyrics / Ignore the decoys around you.), wired Global Points (Best-Run Sum across all games) & Mid-Level Cloud Auto-Save via /shared/abhikism-player-sync.js, added First-Time Cinematic Intro support with Watch Intro replay (/shared/abhikism-intro-cinema.js), unlocked direct 9:16 collector certificate download for guests alongside a sign-in progress callout, and added the Global Points (All Games) leaderboard view."}, {"version": "v2.0.0", "date": "2026-11-30", "summary": "Adopted the #ABHIKISM Unified Edge-Framed Cinema Game Shell (/shared/abhikism-game-shell.css + /shared/abhikism-arcade-modals.js): aligned all common HUD buttons (All Games, Sign In, Mute, Fit, Full, High-Contrast, Stats Box, Audio, Codex, Feedback, Leaderboard, 9:16 Cert) to exact cross-game coordinates while preserving French Vogue Noir typography and colors, added shared High-Contrast sync and R Restart-0:00 shortcut, and unified the Cross-Game Leaderboard modal with Level filters, Play/Song links, and Admin-only Version History."}, {"version": "v1.9.0", "date": "2026-11-30", "summary": "Unified cross-game social handle validation and automatic certificate pre-fill via shared /shared/abhikism-social-identity.js: matches DaakBaksher Gaan's strict per-platform handle/URL verification rules (Instagram, Facebook, X, YouTube, LinkedIn, Reddit), adds an optional validated Social Handle field during account Sign Up, saves verified handles per @username across all #ABHIKISM games, and auto-hydrates from cloud history on new devices."}, {"version": "v1.8.1", "date": "2026-11-30", "summary": "Fixed iOS Safari 9:16 certificate export via shared /shared/abhikism-cert-export.js: replaced oversized data: URI downloads with pre-cached binary PNG Blobs, added native Save to Photos / Share (Web Share API Level 2) plus a long-pressable certificate image preview for Apple Photos, and replaced verbose leaderboard loading text with a clean animated Loading 3-dot indicator."}, {"version": "v1.8.0", "date": "2026-11-30", "summary": "Added one-tap top-rail Mute Song button beside Full & Fit (plus M shortcut), integrated the shared #ABHIKISM Adaptive Performance & Memory Governor (/shared/abhikism-perf-governor.js) with closed-loop real-time frame-time scaling, eliminated per-frame Gaussian shadowBlur (40-80x/frame), memoized Bengali measureText font sizing, pre-baked the paper-grain & vignette post-pass into a cached offscreen canvas, stripped mobile backdrop-filter GPU blur passes over canvas+video, and pinned YouTube video playback to low-bandwidth quality while strictly keeping YouTube Music primary."}, {"version": "v1.7.1", "date": "2026-11-30", "summary": "Fixed soundtrack startup failure on mobile Safari and desktop browsers: pre-initialized the YouTube Music player on page load inside an in-viewport minimal mount so Enter Pre-Dawn starts playback synchronously inside the user tap gesture, added automatic gesture retry and error/autoplay-block detection (state 3 -> -1), and bundled the official master audio fallback (taar-kata-ektara.m4a) with iOS Safari silent gesture unlock and zero-overlap mutual exclusion."}, {"version": "v1.7.0", "date": "2026-11-30", "summary": "Added 2-layer zero-disruption touchscreen UI self-healing (Safari pinch-zoom gesture blocking, in-place 1-frame viewport zoom recovery, zero-finger stuck-pointer sweep, post-keyboard/rotation/app-switch settle bursts, and 2Hz geometry watchdog) plus a one-tap Fit recalibrate button beside Full and a dedicated Hallmark mobile landscape layout."}, {"version": "v1.6.1", "date": "2026-11-30", "summary": "Hallmark v2.0 visual and craft audit pass: stripped all synthetic wireframe grids (underwater ceiling/seabed, forest floor, and sky meridian cage), removed diagonal underwater light-ray cones and submerged solar halo glare in favor of organic ink-wash reef contours and swaying kelp fronds, snapped all 16 mobile spacing values onto the 4px scale (0 FAIL / 0 REFLEX / 0 WARN), resolved runtime middle-dot and ALL-CAPS header strings, and added clean corner-frame clearance."}, {"version": "v1.6.0", "date": "2026-11-30", "summary": "Locked the entire HUD and 3D stage inside Safari and mobile browser visualViewport safe bounds (viewport-fit=cover, 100dvh, live visualViewport sync, single-row mobile dock, plus Fullscreen / Cinema Focus toggle); moved collected-word lyric confirmations into a non-intrusive top whisper ribbon so the center playfield is never obstructed; visually stamped 10x boost directly onto the right-hand joystick ring and knob with labels tucked below the pads across all 5 worlds."}, {"version": "v1.5.0", "date": "2026-11-30", "summary": "Redesigned the 9:16 Collector Certificate under Hallmark v2.0 synced directly to the official Taar Kata Ektara cover artwork (TKE-C Atelier Cover architecture with Hallmark Archival Inset Hairline artwork frame, plate caption, obsidian folio, and circular crimson wax #ABHIKISM Fingerprint Seal)."}, {"version": "v1.4.0", "date": "2026-11-29", "summary": "Upgraded mobile controls: replaced left boost button with a dedicated 4-way Up/Down & Strafe Left/Right pad (full 3D climb/dive in Sky/Underwater/Space, gentle float + look up/down in Forest/Mirrors), and upgraded the right Move/Turn joystick with smooth analog speed plus stretch-beyond-the-ring overdrive boost (1x to 10x with glowing boost halo)."}, {"version": "v1.3.0", "date": "2026-11-29", "summary": "Fixed Level 1 completion freeze in Maya-Bon Forest (simultaneous lifted bark words no longer interrupt the frame loop), redesigned mobile controls with a single clearly labeled Move/Turn Joystick on the right and 10× Boost button on the left positioned cleanly above the bottom dock, added full touch-action scroll lock for smooth forward/backward movement, and added resilient frame-loop recovery."}, {"version": "v1.2.0", "date": "2026-11-28", "summary": "Added consistent hover-expanding Feedback button & security-hardened Bug/Improvement modal synced to User_Feedback_Bugs Google Sheet tab, private GitHub snapshot, and instant admin alert."}, {"version": "v1.1.0", "date": "2026-11-28", "summary": "Seamless auto-advance progression (Levels 1-4) with zero streaming words at 100% dawn, Level 5 Grand Finale completion screen with certificate/games/songs CTAs, and Admin-only Leaderboard versioning history & filters."}, {"version": "v1.0.0", "date": "2026-11-28", "summary": "Initial production launch of Taar Kata Ektara: Five Pre-Dawn Worlds with French Vogue Noir 2D-in-3D engine, 360° world-space backdrops, Level 5 Cocteau & Dalí mirror dreamscape, millisecond timer, and Unified_Games_Leaderboard v4.2 sync."}];
+    const GAME_VERSION_CHANGELOG = [{"version": "v2.2.1", "date": "2026-12-07", "summary": "Hardened iOS Safari and mobile Chrome memory stability to eliminate post-play Jetsam reloads (enforced adaptive canvasFps pacing, debounced visualViewport canvas reallocations, stopped 500ms watchdog resize loops and viewport meta thrashing, lazy-allocated the 9:16 certificate and Lookbook surfaces, eliminated per-frame firefly radial gradients, and paused hidden-tab draws); removed the Auto-Pull pill and background reticle bleed from the opening cover screen."}, {"version": "v2.2.0", "date": "2026-12-05", "summary": "Added strict 2-way Leaderboard & Progress sync (every signed-in run auto-syncs to Unified_Games_Leaderboard and resets cleanly when leaderboard scores are cleared), and added Levels 2-5 wrong-word -1 word penalty with a Game Over screen (Retry Current Level or Restart from Level 1 while preserving best leaderboard score) when hitting red below the level floor."}, {"version": "v2.1.2", "date": "2026-12-02", "summary": "Upgraded to clean 2-field mobile Sign In accepting Username or Email + Password (email required only on Create Account) with autocapitalize disabled, and added inline 1-click Restore My Account inside Sign In for accounts within the 25-hour deletion grace window."}, {"version": "v2.1.1", "date": "2026-12-02", "summary": "Added the Hallmark v2.0 My Arcade Points modal (top-left HUD Points pill + Account & Leaderboard links) showing Global Points across live playable games with zero-loss mid-game guest sign-up transfer, and protected deeper cloud checkpoints for returning accounts."}, {"version": "v2.1.0", "date": "2026-12-01", "summary": "Replaced the top-center radar/compass and random world whispers with a crisp two-line directive (Collect the song lyrics / Ignore the decoys around you.), wired Global Points (Best-Run Sum across all games) & Mid-Level Cloud Auto-Save via /shared/abhikism-player-sync.js, added First-Time Cinematic Intro support with Watch Intro replay (/shared/abhikism-intro-cinema.js), unlocked direct 9:16 collector certificate download for guests alongside a sign-in progress callout, and added the Global Points (All Games) leaderboard view."}, {"version": "v2.0.0", "date": "2026-11-30", "summary": "Adopted the #abhikism Unified Edge-Framed Cinema Game Shell (/shared/abhikism-game-shell.css + /shared/abhikism-arcade-modals.js): aligned all common HUD buttons (All Games, Sign In, Mute, Fit, Full, High-Contrast, Stats Box, Audio, Codex, Feedback, Leaderboard, 9:16 Cert) to exact cross-game coordinates while preserving French Vogue Noir typography and colors, added shared High-Contrast sync and R Restart-0:00 shortcut, and unified the Cross-Game Leaderboard modal with Level filters, Play/Song links, and Admin-only Version History."}, {"version": "v1.9.0", "date": "2026-11-30", "summary": "Unified cross-game social handle validation and automatic certificate pre-fill via shared /shared/abhikism-social-identity.js: matches DaakBaksher Gaan's strict per-platform handle/URL verification rules (Instagram, Facebook, X, YouTube, LinkedIn, Reddit), adds an optional validated Social Handle field during account Sign Up, saves verified handles per @username across all #abhikism games, and auto-hydrates from cloud history on new devices."}, {"version": "v1.8.1", "date": "2026-11-30", "summary": "Fixed iOS Safari 9:16 certificate export via shared /shared/abhikism-cert-export.js: replaced oversized data: URI downloads with pre-cached binary PNG Blobs, added native Save to Photos / Share (Web Share API Level 2) plus a long-pressable certificate image preview for Apple Photos, and replaced verbose leaderboard loading text with a clean animated Loading 3-dot indicator."}, {"version": "v1.8.0", "date": "2026-11-30", "summary": "Added one-tap top-rail Mute Song button beside Full & Fit (plus M shortcut), integrated the shared #abhikism Adaptive Performance & Memory Governor (/shared/abhikism-perf-governor.js) with closed-loop real-time frame-time scaling, eliminated per-frame Gaussian shadowBlur (40-80x/frame), memoized Bengali measureText font sizing, pre-baked the paper-grain & vignette post-pass into a cached offscreen canvas, stripped mobile backdrop-filter GPU blur passes over canvas+video, and pinned YouTube video playback to low-bandwidth quality while strictly keeping YouTube Music primary."}, {"version": "v1.7.1", "date": "2026-11-30", "summary": "Fixed soundtrack startup failure on mobile Safari and desktop browsers: pre-initialized the YouTube Music player on page load inside an in-viewport minimal mount so Enter Pre-Dawn starts playback synchronously inside the user tap gesture, added automatic gesture retry and error/autoplay-block detection (state 3 -> -1), and bundled the official master audio fallback (taar-kata-ektara.m4a) with iOS Safari silent gesture unlock and zero-overlap mutual exclusion."}, {"version": "v1.7.0", "date": "2026-11-30", "summary": "Added 2-layer zero-disruption touchscreen UI self-healing (Safari pinch-zoom gesture blocking, in-place 1-frame viewport zoom recovery, zero-finger stuck-pointer sweep, post-keyboard/rotation/app-switch settle bursts, and 2Hz geometry watchdog) plus a one-tap Fit recalibrate button beside Full and a dedicated Hallmark mobile landscape layout."}, {"version": "v1.6.1", "date": "2026-11-30", "summary": "Hallmark v2.0 visual and craft audit pass: stripped all synthetic wireframe grids (underwater ceiling/seabed, forest floor, and sky meridian cage), removed diagonal underwater light-ray cones and submerged solar halo glare in favor of organic ink-wash reef contours and swaying kelp fronds, snapped all 16 mobile spacing values onto the 4px scale (0 FAIL / 0 REFLEX / 0 WARN), resolved runtime middle-dot and ALL-CAPS header strings, and added clean corner-frame clearance."}, {"version": "v1.6.0", "date": "2026-11-30", "summary": "Locked the entire HUD and 3D stage inside Safari and mobile browser visualViewport safe bounds (viewport-fit=cover, 100dvh, live visualViewport sync, single-row mobile dock, plus Fullscreen / Cinema Focus toggle); moved collected-word lyric confirmations into a non-intrusive top whisper ribbon so the center playfield is never obstructed; visually stamped 10x boost directly onto the right-hand joystick ring and knob with labels tucked below the pads across all 5 worlds."}, {"version": "v1.5.0", "date": "2026-11-30", "summary": "Redesigned the 9:16 Collector Certificate under Hallmark v2.0 synced directly to the official Taar Kata Ektara cover artwork (TKE-C Atelier Cover architecture with Hallmark Archival Inset Hairline artwork frame, plate caption, obsidian folio, and circular crimson wax #abhikism Fingerprint Seal)."}, {"version": "v1.4.0", "date": "2026-11-29", "summary": "Upgraded mobile controls: replaced left boost button with a dedicated 4-way Up/Down & Strafe Left/Right pad (full 3D climb/dive in Sky/Underwater/Space, gentle float + look up/down in Forest/Mirrors), and upgraded the right Move/Turn joystick with smooth analog speed plus stretch-beyond-the-ring overdrive boost (1x to 10x with glowing boost halo)."}, {"version": "v1.3.0", "date": "2026-11-29", "summary": "Fixed Level 1 completion freeze in Maya-Bon Forest (simultaneous lifted bark words no longer interrupt the frame loop), redesigned mobile controls with a single clearly labeled Move/Turn Joystick on the right and 10× Boost button on the left positioned cleanly above the bottom dock, added full touch-action scroll lock for smooth forward/backward movement, and added resilient frame-loop recovery."}, {"version": "v1.2.0", "date": "2026-11-28", "summary": "Added consistent hover-expanding Feedback button & security-hardened Bug/Improvement modal synced to User_Feedback_Bugs Google Sheet tab, private GitHub snapshot, and instant admin alert."}, {"version": "v1.1.0", "date": "2026-11-28", "summary": "Seamless auto-advance progression (Levels 1-4) with zero streaming words at 100% dawn, Level 5 Grand Finale completion screen with certificate/games/songs CTAs, and Admin-only Leaderboard versioning history & filters."}, {"version": "v1.0.0", "date": "2026-11-28", "summary": "Initial production launch of Taar Kata Ektara: Five Pre-Dawn Worlds with French Vogue Noir 2D-in-3D engine, 360° world-space backdrops, Level 5 Cocteau & Dalí mirror dreamscape, millisecond timer, and Unified_Games_Leaderboard v4.2 sync."}];
     const DEFAULT_CLOUD_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbwETZpwdI0c7xguhbsMv27F-86LKlXi9xnH4WtC1WLROeUCzqhV_2ONZtIrU0lXWA_1Xw/exec";
     const SESSION_STORAGE_KEY = "abhikism_dbg_active_session";
     const IS_AUTOTEST_ENV = new URLSearchParams(window.location.search).get('autotest') === '1';
 
-    // Shared #ABHIKISM Adaptive Performance & Memory Governor (never switches away from YouTube primary for FPS)
+    // Shared #abhikism Adaptive Performance & Memory Governor (never switches away from YouTube primary for FPS)
     const perfGov = (window.ABHIKISM_PERF && typeof window.ABHIKISM_PERF.createGovernor === 'function')
       ? window.ABHIKISM_PERF.createGovernor({ gameId: CURRENT_GAME_ID, isAutotest: IS_AUTOTEST_ENV })
       : {
@@ -4892,7 +4896,7 @@ window.VOGUE_ENGINE_ART = (function () {
     window.addEventListener('touchcancel', sweepOrphanedTouchInputs, { passive: true });
 
     // =========================================================================
-    // UNIFIED #ABHIKISM AUTH + UNIFIED CLOUD LEADERBOARD (v4.2) + 9:16 CERT
+    // UNIFIED #abhikism AUTH + UNIFIED CLOUD LEADERBOARD (v4.2) + 9:16 CERT
     // =========================================================================
     function getWebhookUrl() {
       const p = new URLSearchParams(window.location.search);
@@ -5202,7 +5206,7 @@ window.VOGUE_ENGINE_ART = (function () {
         }
       }
 
-      msg.textContent = state.authMode === 'register' ? 'Creating #ABHIKISM account…' : 'Signing in…';
+      msg.textContent = state.authMode === 'register' ? 'Creating #abhikism account…' : 'Signing in…';
       try {
         const payload = {
           action: state.authMode === 'register' ? 'auth_register' : 'auth_login',
@@ -5255,7 +5259,7 @@ window.VOGUE_ENGINE_ART = (function () {
         }
       } catch (e) {
         msg.className = 'status-note err';
-        msg.textContent = 'Unable to reach #ABHIKISM cloud auth right now.';
+        msg.textContent = 'Unable to reach #abhikism cloud auth right now.';
       }
     };
 
@@ -5277,7 +5281,7 @@ window.VOGUE_ENGINE_ART = (function () {
       }
     };
 
-    // Admin-Only Version Filters & Changelog Gate + Unified #ABHIKISM Common Leaderboard Renderer
+    // Admin-Only Version Filters & Changelog Gate + Unified #abhikism Common Leaderboard Renderer
     const TKE_LIVE_GAMES = [
       { game_id: 'taar-kata-ektara', game_title: 'Taar Kata Ektara', song_title: 'Taar Kata Ektara', current_version: GAME_VERSION, status: 'live', play_url: '../taar-kata-ektara/index.html', song_url: 'https://songs.abhikism.com/taar-kata-ektara/' },
       { game_id: 'daakbaksher-gaan', game_title: 'DaakBaksher Gaan', song_title: 'DaakBaksher Gaan', current_version: 'v9.2.1', status: 'live', play_url: '../daakbaksher-gaan/index.html', song_url: 'https://songs.abhikism.com/daakbaksher-gaan/' }
@@ -5356,10 +5360,10 @@ window.VOGUE_ENGINE_ART = (function () {
       if (state.selectedLbGameId === 'global_points') {
         if (allRows.length === 0) {
           if (note) note.textContent = 'No Global Points entries yet. Complete a run while signed in to claim Rank #1.';
-          if (listEl) listEl.innerHTML = '<div class="abk-lb-empty">No Global Points entries yet. Sign in and play any #ABHIKISM game to rank globally.</div>';
+          if (listEl) listEl.innerHTML = '<div class="abk-lb-empty">No Global Points entries yet. Sign in and play any #abhikism game to rank globally.</div>';
           return;
         }
-        if (note) note.textContent = `${allRows.length} players ranked by Best-Run Sum across all #ABHIKISM games`;
+        if (note) note.textContent = `${allRows.length} players ranked by Best-Run Sum across all #abhikism games`;
         if (listEl && window.ABHIKISM_SHELL) {
           listEl.innerHTML = allRows.slice(0, 50).map((r, idx) => window.ABHIKISM_SHELL.buildGlobalPointsRowHtml(r, idx)).join('');
         }
@@ -5700,7 +5704,7 @@ window.VOGUE_ENGINE_ART = (function () {
       }
       if (!document.getElementById('certConsentCheck').checked) { msg.className = 'status-note err'; msg.textContent = 'Please tick the leaderboard consent box.'; return; }
 
-      // Save verified handle per user across ALL #ABHIKISM games
+      // Save verified handle per user across ALL #abhikism games
       if (window.ABHIKISM_SOCIAL) {
         window.ABHIKISM_SOCIAL.saveForUser(state.loggedInUser, [socialCheck]);
       }
@@ -5793,7 +5797,7 @@ window.VOGUE_ENGINE_ART = (function () {
         res = await window.ABHIKISM_CERT_EXPORT.saveOrSharePhoto(c, {
           filename,
           title: 'Taar Kata Ektara — 9:16 Collector Certificate',
-          text: `#ABHIKISM Taar Kata Ektara · Level ${ach.level}/5 · ${ach.score.toLocaleString()} PTS`
+          text: `#abhikism Taar Kata Ektara · Level ${ach.level}/5 · ${ach.score.toLocaleString()} PTS`
         });
       } else {
         return window.downloadCertificatePng();
@@ -5864,7 +5868,7 @@ window.VOGUE_ENGINE_ART = (function () {
         res = await window.ABHIKISM_CERT_EXPORT.saveOrSharePhoto(c, {
           filename,
           title: 'Taar Kata Ektara — 9:16 Collector Certificate',
-          text: `#ABHIKISM Taar Kata Ektara — Level ${ach.level}/5, ${ach.score.toLocaleString()} PTS`
+          text: `#abhikism Taar Kata Ektara — Level ${ach.level}/5, ${ach.score.toLocaleString()} PTS`
         });
       } else {
         return window.downloadGuestCertificatePng();
@@ -5952,7 +5956,7 @@ window.VOGUE_ENGINE_ART = (function () {
       });
       if (resp && resp.ok !== false && (resp.ok === true || resp.status === 'SUCCESS')) {
         msg.className = 'status-note ok';
-        msg.textContent = '✓ Thank you — your personal note has been shared with #ABHIKISM.';
+        msg.textContent = '✓ Thank you — your personal note has been shared with #abhikism.';
       } else {
         msg.className = 'status-note err';
         msg.textContent = 'Your optional note could not be verified with the server right now. Please try again.';
@@ -6006,7 +6010,7 @@ window.VOGUE_ENGINE_ART = (function () {
       }
       if (hint) {
         hint.textContent = state.isAuthenticated
-          ? `Signed in as @${state.loggedInUser}. Your score is saved to your Global Points profile. Claim and download your official 9:16 Vogue Noir Certificate below, or explore more #ABHIKISM games.`
+          ? `Signed in as @${state.loggedInUser}. Your score is saved to your Global Points profile. Claim and download your official 9:16 Vogue Noir Certificate below, or explore more #abhikism games.`
           : 'You finished the game. Download your 9:16 Vogue Noir Certificate below, or sign in to save your progress and carry your points onto the Global Arcade Leaderboard.';
       }
     }
@@ -6315,7 +6319,7 @@ window.VOGUE_ENGINE_ART = (function () {
           inp.value = '';
           document.getElementById('fbCharCount').textContent = '0 / 1500';
           msg.className = 'status-note ok';
-          msg.textContent = `${data.message || 'Thank you, feedback sent to #ABHIKISM.'}`;
+          msg.textContent = `${data.message || 'Thank you, feedback sent to #abhikism.'}`;
           return { ok: true, data };
         }
         msg.className = 'status-note err';
@@ -6323,7 +6327,7 @@ window.VOGUE_ENGINE_ART = (function () {
         return { ok: false, data };
       } catch (_) {
         msg.className = 'status-note err';
-        msg.textContent = 'Unable to reach #ABHIKISM feedback service right now.';
+        msg.textContent = 'Unable to reach #abhikism feedback service right now.';
         return { ok: false };
       } finally {
         btn.disabled = false; btn.textContent = 'Send Feedback';

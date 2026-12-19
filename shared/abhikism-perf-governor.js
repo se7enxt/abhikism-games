@@ -1,5 +1,5 @@
-/* #ABHIKISM Shared Adaptive Performance, Bandwidth & Memory Governor v1.0.0
- * Reusable across all #ABHIKISM interactive song games (Taar Kata Ektara,
+/* #abhikism Shared Adaptive Performance, Bandwidth & Memory Governor v1.0.0
+ * Reusable across all #abhikism interactive song games (Taar Kata Ektara,
  * DaakBaksher Gaan, and future arcade titles). Zero external dependencies,
  * zero hot-loop allocations, iOS Safari & Android/Desktop compatible.
  */

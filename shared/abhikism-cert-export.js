@@ -1,4 +1,4 @@
-/* #ABHIKISM Shared Certificate Exporter v1.0.0
+/* #abhikism Shared Certificate Exporter v1.0.0
  * Fixes iOS Safari multi-MB data: URI download silence and enables native
  * "Save to Photos / Share" via Web Share API Level 2 (navigator.share files),
  * reliable Blob URL downloads for Files/Desktop, and long-pressable <img> sync.
@@ -114,7 +114,7 @@
   async function saveOrSharePhoto(canvas, opts) {
     const cfg = opts || {};
     const filename = cfg.filename || 'ABHIKISM_Certificate_9x16.png';
-    const title = cfg.title || '#ABHIKISM Collector Certificate';
+    const title = cfg.title || '#abhikism Collector Certificate';
     const text = cfg.text || '';
     // Use pre-cached PNG Blob synchronously when available so iOS Safari never loses user activation!
     const syncBlob = canvas && cachedCanvasBlobs.get(canvas);

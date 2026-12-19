@@ -1,5 +1,5 @@
-/* #ABHIKISM Shared Player Sync, Auto-Save & Global Points Runtime v1.2.0
- * Works across Taar Kata Ektara, DaakBaksher Gaan, Arcade Hub, and every future #ABHIKISM game:
+/* #abhikism Shared Player Sync, Auto-Save & Global Points Runtime v1.2.0
+ * Works across Taar Kata Ektara, DaakBaksher Gaan, Arcade Hub, and every future #abhikism game:
  *  - Cloud-Authoritative Leaderboard <-> Progress Sync (clearing leaderboard resets saved progress & localStorage)
  *  - Best-Run Sum Global Points (differentiable by game_id; Credits-ready)
  *  - Mid-level + level-boundary auto-save for signed-in players (localStorage + debounced cloud sync + live leaderboard upsert)

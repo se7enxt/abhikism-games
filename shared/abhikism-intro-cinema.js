@@ -1,4 +1,4 @@
-/* #ABHIKISM Shared Cinematic Intro Cinema Player v1.0.0
+/* #abhikism Shared Cinematic Intro Cinema Player v1.0.0
  * Hybrid 3-10s in-game intro player:
  *  - Default: YouTube IFrame Embed (zero page exit; auto-closes 0.35s before end to avoid suggested videos)
  *  - Fallback: Native HTML5 <video playsinline>
@@ -276,7 +276,7 @@
         const started = Date.now();
         stage.innerHTML = `
           <div class="abk-intro-test-card">
-            <div class="abk-intro-test-kicker">#ABHIKISM Cinema Intro Preview</div>
+            <div class="abk-intro-test-kicker">#abhikism Cinema Intro Preview</div>
             <h3 class="abk-intro-test-title">${escapeHtml(_cfg.title || 'Game World')}</h3>
             <p class="abk-intro-test-sub">${escapeHtml(_cfg.tagline || 'First-time intro playback verified. Attach YouTube ID in games_registry.json when ready.')}</p>
             <div class="abk-intro-test-timer" id="abk-intro-test-timer">00:05</div>

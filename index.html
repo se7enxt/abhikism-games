@@ -3,19 +3,19 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>#ABHIKISM Interactive Games Arcade &amp; Unified Leaderboard | games.abhikism.com</title>
-  <meta name="description" content="Official #ABHIKISM Interactive Song Games Arcade (games.abhikism.com). Play DaakBaksher Gaan (v9.2.1) and Taar Kata Ektara (v2.2.1), climb the Global Points and per-game leaderboards, and claim 9:16 Listener Certificates.">
+  <title>#abhikism Interactive Games Arcade &amp; Unified Leaderboard | games.abhikism.com</title>
+  <meta name="description" content="Official #abhikism Interactive Song Games Arcade (games.abhikism.com). Play DaakBaksher Gaan (v9.2.1) and Taar Kata Ektara (v2.2.1), climb the Global Points and per-game leaderboards, and claim 9:16 Listener Certificates.">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://games.abhikism.com/">
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="#ABHIKISM Arcade">
-  <meta property="og:title" content="#ABHIKISM Interactive Games Arcade &amp; Unified Leaderboard">
-  <meta property="og:description" content="Play #ABHIKISM’s interactive Bengali song games: Taar Kata Ektara (v2.2.1) and DaakBaksher Gaan (v9.2.1), and compete on the unified Global Points leaderboard.">
+  <meta property="og:site_name" content="#abhikism Arcade">
+  <meta property="og:title" content="#abhikism Interactive Games Arcade &amp; Unified Leaderboard">
+  <meta property="og:description" content="Play #abhikism’s interactive Bengali song games: Taar Kata Ektara (v2.2.1) and DaakBaksher Gaan (v9.2.1), and compete on the unified Global Points leaderboard.">
   <meta property="og:url" content="https://games.abhikism.com/">
   <meta property="og:image" content="https://songs.abhikism.com/assets/artworks/daakbaksher-gaan.webp">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="#ABHIKISM Interactive Games Arcade | games.abhikism.com">
-  <meta name="twitter:description" content="Play Taar Kata Ektara (v2.2.1) &amp; DaakBaksher Gaan (v9.2.1) on the unified #ABHIKISM Global Points leaderboard.">
+  <meta name="twitter:title" content="#abhikism Interactive Games Arcade | games.abhikism.com">
+  <meta name="twitter:description" content="Play Taar Kata Ektara (v2.2.1) &amp; DaakBaksher Gaan (v9.2.1) on the unified #abhikism Global Points leaderboard.">
   <meta name="twitter:image" content="https://songs.abhikism.com/assets/artworks/daakbaksher-gaan.webp">
   <script type="application/ld+json">
   {
@@ -23,12 +23,12 @@
     "@graph": [
       {
         "@type": "WebSite",
-        "name": "#ABHIKISM Interactive Games Arcade",
+        "name": "#abhikism Interactive Games Arcade",
         "url": "https://games.abhikism.com/",
         "inLanguage": ["en", "bn"],
         "publisher": {
           "@type": "MusicGroup",
-          "name": "#ABHIKISM",
+          "name": "#abhikism",
           "url": "https://abhikism.com/",
           "sameAs": [
             "https://abhikism.com/",
@@ -39,9 +39,9 @@
       },
       {
         "@type": "CollectionPage",
-        "name": "#ABHIKISM Interactive Song Games Arcade",
+        "name": "#abhikism Interactive Song Games Arcade",
         "url": "https://games.abhikism.com/",
-        "description": "Playable interactive song games and unified member leaderboards by #ABHIKISM.",
+        "description": "Playable interactive song games and unified member leaderboards by #abhikism.",
         "mainEntity": {
           "@type": "ItemList",
           "itemListElement": [
@@ -79,7 +79,7 @@
       {
         "@type": "BreadcrumbList",
         "itemListElement": [
-          { "@type": "ListItem", "position": 1, "name": "#ABHIKISM", "item": "https://abhikism.com/" },
+          { "@type": "ListItem", "position": 1, "name": "#abhikism", "item": "https://abhikism.com/" },
           { "@type": "ListItem", "position": 2, "name": "Games Arcade", "item": "https://games.abhikism.com/" }
         ]
       }
@@ -848,12 +848,16 @@
       white-space: nowrap; overflow: hidden;
     }
     .hub-fb-btn .fb-extra {
-      display: inline-block; max-width: 0; opacity: 0; overflow: hidden; vertical-align: bottom;
-      transition: max-width 0.30s ease, opacity 0.22s ease;
+      display: none; opacity: 0; clip-path: inset(0 100% 0 0);
+      transition: opacity 0.22s ease, clip-path 0.26s ease, display 0.26s allow-discrete;
     }
     @media (hover: hover) and (min-width: 720px) {
       .hub-fb-btn:hover .fb-extra,
-      .hub-fb-btn:focus-visible .fb-extra { max-width: 270px; opacity: 1; }
+      .hub-fb-btn:focus-visible .fb-extra { display: inline-block; opacity: 1; clip-path: inset(0 0 0 0); }
+      @starting-style {
+        .hub-fb-btn:hover .fb-extra,
+        .hub-fb-btn:focus-visible .fb-extra { opacity: 0; clip-path: inset(0 100% 0 0); }
+      }
     }
     .hub-modal-bg {
       position: fixed; inset: 0; z-index: 300; background: var(--modal-backdrop);
@@ -902,11 +906,11 @@
 <body>
   <header>
     <div class="brand-group">
-      <h1 class="brand-logo"><a href="./index.html" style="color:inherit;text-decoration:none;">#ABHIKISM Arcade</a></h1>
+      <h1 class="brand-logo"><a href="./index.html" style="color:inherit;text-decoration:none;">#abhikism Arcade</a></h1>
       <span class="brand-sub">games.abhikism.com</span>
     </div>
     <div class="header-links">
-      <button type="button" class="header-link" id="btn-hub-points" onclick="openHubPointsModal()" title="View your Global Points across all live #ABHIKISM games">
+      <button type="button" class="header-link" id="btn-hub-points" onclick="openHubPointsModal()" title="View your Global Points across all live #abhikism games">
         <svg class="ui-ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
         <span data-abk-points-lbl="1">Points</span>
       </button>
@@ -1016,7 +1020,7 @@
         <div>
           <h2 class="shelf-title">
             <svg class="ui-ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 21h8M12 17v4M7 4h10v6a5 5 0 0 1-10 0V4zM7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3"/></svg>
-            <span>Unified #ABHIKISM Leaderboard</span>
+            <span>Unified #abhikism Leaderboard</span>
           </h2>
           <div class="shelf-sub">Live speed rankings across playable games.</div>
         </div>
@@ -1028,7 +1032,7 @@
           <svg class="ui-ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
           <span>Sign in to view Official Leaderboards</span>
         </div>
-        <div class="hub-auth-note">One account works across every #ABHIKISM game and users.abhikism.com; emails stay private.</div>
+        <div class="hub-auth-note">One account works across every #abhikism game and users.abhikism.com; emails stay private.</div>
         <div class="hub-auth-form-row">
           <input type="text" id="hub-auth-username" class="hub-input" placeholder="@username or email" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" aria-label="Username or Email">
           <input type="email" id="hub-auth-email" class="hub-input email" placeholder="you@example.com (for registration)" autocomplete="email" autocapitalize="none" autocorrect="off" spellcheck="false" aria-label="Email address">
@@ -1050,7 +1054,7 @@
         <div id="hub-auth-social-status" class="hub-social-status" aria-live="polite"></div>
         <label class="hub-optin-label">
           <input type="checkbox" id="hub-auth-updates-optin" checked>
-          <span>Email me about new #ABHIKISM games</span>
+          <span>Email me about new #abhikism games</span>
         </label>
         <div id="hub-auth-restore-box" class="abk-restore-box" style="display:none;margin-top:8px;"></div>
         <div id="hub-auth-msg" class="hub-auth-msg"></div>
@@ -1123,7 +1127,7 @@
   </main>
 
   <footer id="privacy-data-rights">
-    <div>© 2026 #ABHIKISM Interactive Games Arcade (WKS-003 &amp; WKS-007)</div>
+    <div>© 2026 #abhikism Interactive Games Arcade (WKS-003 &amp; WKS-007)</div>
     <nav class="footer-links" aria-label="Footer Links">
       <a href="https://abhikism.com">abhikism.com</a>
       <a href="https://songs.abhikism.com">songs.abhikism.com</a>
@@ -1141,12 +1145,12 @@
             <svg class="ui-ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
             <span>Feedback, Bugs &amp; Improvements</span>
           </h2>
-          <p class="hub-modal-sub">Share feedback, report a bug, or suggest improvements across #ABHIKISM Arcade.</p>
+          <p class="hub-modal-sub">Share feedback, report a bug, or suggest improvements across #abhikism Arcade.</p>
         </div>
         <button type="button" class="header-link" onclick="closeHubFeedbackModal()" aria-label="Close">✕</button>
       </div>
       <div id="hub-fb-auth-gate" class="hub-fb-auth-gate">
-        <p class="hub-fb-auth-text">Please sign in with your #ABHIKISM account on the Arcade Hub (or create a free account) to submit feedback or report a bug.</p>
+        <p class="hub-fb-auth-text">Please sign in with your #abhikism account on the Arcade Hub (or create a free account) to submit feedback or report a bug.</p>
         <button type="button" class="play-cta compact" onclick="scrollToHubLoginForFeedback()">Sign In / Create Account</button>
       </div>
       <div id="hub-fb-form-pane" style="display:none;">
@@ -1247,7 +1251,7 @@
           const res = window.ABHIKISM_SOCIAL.validateAndFormat(plat, raw);
           if (res.valid) {
             stEl.classList.add('is-valid');
-            stEl.textContent = `✓ Verified ${plat}: ${res.handle} (will auto-fill certificates across all #ABHIKISM games)`;
+            stEl.textContent = `✓ Verified ${plat}: ${res.handle} (will auto-fill certificates across all #abhikism games)`;
           } else {
             stEl.classList.add('is-invalid');
             stEl.textContent = `✗ ${res.error || 'Invalid social handle or profile link.'}`;
@@ -1390,7 +1394,7 @@
           return;
         }
         if (mode === 'register' && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)) {
-          if (msgEl) { msgEl.style.display = 'block'; msgEl.textContent = 'A valid email address is required to register so we can notify you about #ABHIKISM game updates and new launches.'; }
+          if (msgEl) { msgEl.style.display = 'block'; msgEl.textContent = 'A valid email address is required to register so we can notify you about #abhikism game updates and new launches.'; }
           return;
         }
         if (em && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)) {
@@ -1761,7 +1765,7 @@
               feedback_category: hubState.fbCat || 'feedback',
               message: sec.cleaned,
               game_id: 'arcade-hub',
-              game_title: '#ABHIKISM Arcade Hub',
+              game_title: '#abhikism Arcade Hub',
               game_version: 'hub-v1.0.0',
               level: 0,
               device_info: `${window.innerWidth}x${window.innerHeight} | ${window.innerWidth <= 768 ? 'Mobile' : 'Desktop'}`,
@@ -1822,7 +1826,7 @@
       if (window.ABHIKISM_PLAYER_SYNC) {
         window.ABHIKISM_PLAYER_SYNC.configure({
           gameId: '',
-          gameTitle: '#ABHIKISM Arcade Hub',
+          gameTitle: '#abhikism Arcade Hub',
           gameVersion: 'hub-v1.1.0',
           webhookUrl: localStorage.getItem('abhikism_dbg_webhook_url') || HUB_DEFAULT_WEBHOOK || '',
           getAuth: () => ({

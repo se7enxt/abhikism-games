@@ -1,6 +1,6 @@
-/* #ABHIKISM Shared Arcade Shell & Unified Modals Runtime v1.0.0
+/* #abhikism Shared Arcade Shell & Unified Modals Runtime v1.0.0
  * Single source of truth across DaakBaksher Gaan, Taar Kata Ektara, Arcade Hub,
- * and every future #ABHIKISM game:
+ * and every future #abhikism game:
  *  - Shared High-Contrast mode sync (abhikism_dbg_theme_mode)
  *  - Shared Common Leaderboard renderer (Game Switcher, Level Filters, XSS-safe rows,
  *    animated Loading wave, Admin-only Version Filters & Semantic Changelog)
@@ -10,15 +10,26 @@
 (function (root) {
   'use strict';
 
-  const VERSION = '1.3.2';
+  const VERSION = '1.4.0';
   const THEME_STORAGE_KEY = 'abhikism_dbg_theme_mode';
   const DEFAULT_GAME_LABELS = {
+    'er-kom-jabo-na': 'Er Kom Jabo Na',
     'taar-kata-ektara': 'Taar Kata Ektara',
     'daakbaksher-gaan': 'DaakBaksher Gaan',
     'aar-ektu-kheli': 'Aar Ektu Kheli',
     'ami-raja': 'Ami Raja',
     'hey-bhoboghurey': 'Hey Bhoboghurey'
   };
+
+  function isEngineStageActive() {
+    return Boolean(root.__ABHIKISM_STAGE__ && String(root.__ABHIKISM_STAGE__.stage || '').toLowerCase() === 'engine');
+  }
+
+  function isGameVisibleInStage(g) {
+    if (!g) return false;
+    const st = String(g.status || '').toLowerCase();
+    return st === 'live' || (isEngineStageActive() && st === 'staging');
+  }
 
   function escapeHtml(raw) {
     return String(raw ?? '')
@@ -197,7 +208,7 @@
   function renderGameSwitcher(opts) {
     const pillsEl = opts && opts.pillsEl;
     const actionsEl = opts && opts.actionsEl;
-    const liveGames = Array.isArray(opts && opts.liveGames) ? opts.liveGames.filter(g => g && String(g.status || '').toLowerCase() === 'live') : [];
+    const liveGames = Array.isArray(opts && opts.liveGames) ? opts.liveGames.filter(isGameVisibleInStage) : [];
     const selectedId = String((opts && opts.selectedGameId) || '');
     const currentId = String((opts && opts.currentGameId) || '');
     const onSelectFn = String((opts && opts.onSelectFnName) || 'selectLeaderboardGame');
@@ -229,6 +240,7 @@
         return;
       }
       const relMap = {
+        'er-kom-jabo-na': '../er-kom-jabo-na/index.html',
         'taar-kata-ektara': '../taar-kata-ektara/index.html',
         'daakbaksher-gaan': '../daakbaksher-gaan/index.html'
       };
@@ -316,8 +328,8 @@
       <div class="abk-modal-card narrow">
         <div class="abk-modal-head">
           <div>
-            <h2 class="abk-modal-title" id="abk-auth-title">Unified #ABHIKISM Account</h2>
-            <p class="abk-modal-sub">One account works across every #ABHIKISM game and users.abhikism.com</p>
+            <h2 class="abk-modal-title" id="abk-auth-title">Unified #abhikism Account</h2>
+            <p class="abk-modal-sub">One account works across every #abhikism game and users.abhikism.com</p>
           </div>
           <button type="button" class="abk-btn compact" id="abk-auth-close-btn">Close</button>
         </div>
@@ -608,7 +620,11 @@
   function getLiveGamesListForPoints(hooks) {
     const raw = (hooks && typeof hooks.getLiveGames === 'function') ? hooks.getLiveGames() : null;
     if (Array.isArray(raw) && raw.length > 0) {
-      const filtered = raw.filter(g => g && String(g.status || 'live').toLowerCase() === 'live');
+      const filtered = raw.filter(g => {
+        if (!g) return false;
+        const st = String(g.status || 'live').toLowerCase();
+        return st === 'live' || (isEngineStageActive() && st === 'staging');
+      });
       if (filtered.length > 0) return filtered;
     }
     return DEFAULT_LIVE_GAMES_META;
@@ -617,10 +633,12 @@
   function resolvePlayHrefForPoints(gameObj, currentGameId, isHub) {
     const gid = String((gameObj && gameObj.game_id) || '');
     if (isHub) {
+      if (gid === 'er-kom-jabo-na') return './er-kom-jabo-na/index.html';
       if (gid === 'daakbaksher-gaan') return './daakbaksher-gaan/index.html';
       if (gid === 'taar-kata-ektara') return './taar-kata-ektara/index.html';
       return safeHttpUrl(gameObj && (gameObj.play_url || gameObj.game_url), './index.html');
     }
+    if (gid === 'er-kom-jabo-na') return '../er-kom-jabo-na/index.html';
     if (gid === 'daakbaksher-gaan') return '../daakbaksher-gaan/index.html';
     if (gid === 'taar-kata-ektara') return '../taar-kata-ektara/index.html';
     return safeHttpUrl(gameObj && (gameObj.play_url || gameObj.game_url), '../index.html');
@@ -736,7 +754,7 @@
             <span class="abk-pts-unit">PTS</span>
             ${isHydrating ? '<span class="abk-pts-sync-badge">Syncing live…</span>' : ''}
           </div>
-          <p class="abk-pts-caption">${isHydrating ? 'Showing saved points while syncing latest cloud totals (usually 3–6s)...' : 'Total Global Points across live #ABHIKISM games (Best-Run Sum). Your progress auto-saves as you play.'}</p>
+          <p class="abk-pts-caption">${isHydrating ? 'Showing saved points while syncing latest cloud totals (usually 3–6s)...' : 'Total Global Points across live #abhikism games (Best-Run Sum). Your progress auto-saves as you play.'}</p>
         `;
       } else if (guestLiveScore > 0) {
         heroEl.innerHTML = `
@@ -756,7 +774,7 @@
             <span class="abk-pts-num">0</span>
             <span class="abk-pts-unit">PTS</span>
           </div>
-          <p class="abk-pts-caption">Play any #ABHIKISM game to earn points, or create a free account so every score and checkpoint auto-saves.</p>
+          <p class="abk-pts-caption">Play any #abhikism game to earn points, or create a free account so every score and checkpoint auto-saves.</p>
           <div class="abk-pts-guest-actions">
             <button type="button" class="abk-btn primary" id="abk-pts-signup-btn">Create Free Account</button>
             <button type="button" class="abk-btn" id="abk-pts-signin-btn">Sign In</button>

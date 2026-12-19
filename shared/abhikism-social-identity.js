@@ -1,7 +1,7 @@
-/* #ABHIKISM Shared Canonical Social Identity, Verification & Cross-Game Pre-Fill v1.0.0
+/* #abhikism Shared Canonical Social Identity, Verification & Cross-Game Pre-Fill v1.0.0
  * Single source of truth for social handle validation, normalization, and per-user
  * cross-game pre-fill across DaakBaksher Gaan, Taar Kata Ektara, Arcade Hub, and
- * every future #ABHIKISM game.
+ * every future #abhikism game.
  */
 (function (root) {
   'use strict';
