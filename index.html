@@ -498,7 +498,7 @@
     /* Compact Game Icon Tiles */
     .games-icon-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(min(330px, 100%), 1fr));
       gap: 16px;
     }
     .game-icon-tile {
@@ -673,7 +673,7 @@
     .hub-input:focus, .hub-fb-textarea:focus {
       border-color: var(--color-accent);
     }
-    .hub-input.email { min-width: 210px; }
+    .hub-input.email { flex: 1 1 210px; min-width: 0; max-width: 100%; }
     .hub-auth-social-row {
       display: flex;
       flex-wrap: wrap;
@@ -681,7 +681,7 @@
       align-items: center;
       margin-top: 8px;
     }
-    .hub-input.social-handle { min-width: 240px; flex: 1 1 240px; }
+    .hub-input.social-handle { min-width: 0; max-width: 100%; flex: 1 1 240px; }
     .hub-social-status {
       font-size: 12px;
       margin-top: 8px;
@@ -811,7 +811,7 @@
     /* Upcoming Song Games */
     .upcoming-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr));
       gap: 12px;
     }
     .upcoming-card {
@@ -841,6 +841,7 @@
     .upcoming-body { min-width: 0; flex: 1; }
     .upcoming-head {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
@@ -957,6 +958,9 @@
         padding-left: 16px;
         padding-right: 16px;
       }
+    }
+    @media (max-width: 400px) {
+      .game-icon-tile { flex-direction: column; align-items: flex-start; }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
