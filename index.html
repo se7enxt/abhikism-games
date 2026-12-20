@@ -86,10 +86,10 @@
     ]
   }
   </script>
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='12' fill='%230E0F12'/><rect x='6' y='6' width='52' height='52' rx='8' fill='none' stroke='%23C7242B' stroke-width='4'/><path d='M20 22h24v20H20z' fill='%23C7242B'/><path d='M24 28h16v4H24z' fill='%23F5EFE1'/></svg>">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='6' fill='%231c1916' stroke='%23d4974e' stroke-width='4'/><path d='M20 22h24v20H20z' fill='%23d4974e'/></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@500;600;700&family=Noto+Serif+Bengali:wght@600;700;800&family=Questrial&family=Syne:wght@700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Noto+Serif+Bengali:wght@600;700&family=Sofia+Sans+Extra+Condensed:wght@200;400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./shared/abhikism-game-shell.css">
   <style>
     /* Hallmark · v2.0.0 · genre: editorial · shape: workbench · theme: custom (Saul Bass constructivist noir, by request) · posture: committed · hero: settled · nav: masthead-bar · footer: hairline-colophon · surface: obsidian-cream */
@@ -901,41 +901,487 @@
         scroll-behavior: auto !important;
       }
     }
+  
+    /* Hallmark | darkroom: amber | genre atmospheric | 2026-12-20 */
+    :root {
+      --color-paper: oklch(12.5% 0.008 55);
+      --color-paper-2: oklch(16% 0.009 55);
+      --color-paper-3: oklch(20.5% 0.010 55);
+      --color-ink: oklch(92% 0.012 78);
+      --color-ink-2: oklch(80% 0.012 75);
+      --color-muted: oklch(66% 0.012 65);
+      --color-rule: oklch(29% 0.010 55);
+      --color-accent: oklch(73% 0.15 58);
+      --color-accent-ink: oklch(12.5% 0.008 55);
+      --color-focus: oklch(73% 0.15 58);
+      --font-display: "Sofia Sans Extra Condensed", ui-sans-serif, sans-serif;
+      --font-body: "Barlow", ui-sans-serif, sans-serif;
+      --font-bn: "Noto Serif Bengali", serif;
+      --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+      --dur-micro: 140ms;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+      /* Remap arcade + shared shell tokens to Darkroom */
+      --bg-void: var(--color-paper);
+      --header-bg: var(--color-paper);
+      --nav-bg: var(--color-paper-2);
+      --footer-bg: var(--color-paper);
+      --card-bg: var(--color-paper-2);
+      --card-surface: var(--color-paper-2);
+      --card-elevated: var(--color-paper-3);
+      --card-hover: var(--color-paper-3);
+      --input-bg: var(--color-paper);
+      --ink-cream: var(--color-ink);
+      --ink-ivory: var(--color-ink);
+      --ink-ochre: var(--color-accent);
+      --ink-muted: var(--color-muted);
+      --saul-crimson: var(--color-accent);
+      --saul-crimson-hover: var(--color-ink);
+      --saul-crimson-tint: var(--color-paper-3);
+      --vogue-crimson: var(--color-accent);
+      --vogue-gold: var(--color-accent);
+      --teal-primary: var(--color-paper-3);
+      --teal-tint: var(--color-paper-3);
+      --teal-bright: var(--color-accent);
+      --ochre-tint: var(--color-paper-3);
+      --ochre-border: var(--color-rule);
+      --neon-lime: var(--color-accent);
+      --border-subtle: var(--color-rule);
+      --shadow-ink: transparent;
+      --modal-backdrop: rgba(12, 10, 8, 0.84);
+      --modal-shadow: transparent;
+      --abk-bg: var(--color-paper);
+      --abk-hud-bg: var(--color-paper);
+      --abk-surface: var(--color-paper-2);
+      --abk-surface-2: var(--color-paper-3);
+      --abk-ink: var(--color-ink);
+      --abk-ink-muted: var(--color-muted);
+      --abk-accent: var(--color-accent);
+      --abk-accent-ink: var(--color-accent-ink);
+      --abk-accent-2: var(--color-accent);
+      --abk-accent-2-ink: var(--color-accent-ink);
+      --abk-border: var(--color-rule);
+      --abk-border-strong: var(--color-accent);
+      --abk-ok: var(--color-accent);
+      --abk-radius-btn: 2px;
+      --abk-radius-panel: 2px;
+      --abk-shadow-panel: none;
+      --abk-shadow-btn: none;
+      --abk-font-display: var(--font-display);
+      --abk-font-body: var(--font-body);
+      --abk-font-bn: var(--font-bn);
+      --abk-font-mono: var(--font-mono);
+      --abk-bar-fill: var(--color-accent);
+      --abk-tag-bg: var(--color-paper-3);
+      --hc2-paper: #000000;
+      --hc2-paper-2: #0a0a0a;
+      --hc2-paper-3: #141414;
+      --hc2-ink: #ffffff;
+      --hc2-ink-2: #f0f0f0;
+      --hc2-muted: #d0d0d0;
+      --hc2-accent: #ffcf66;
+      --abk-modal-backdrop: rgba(12, 10, 8, 0.84);
+    }
+
+    body.theme-high-contrast {
+      --color-paper: var(--hc2-paper);
+      --color-paper-2: var(--hc2-paper-2);
+      --color-paper-3: var(--hc2-paper-3);
+      --color-ink: var(--hc2-ink);
+      --color-ink-2: var(--hc2-ink-2);
+      --color-muted: var(--hc2-muted);
+      --color-rule: var(--hc2-ink);
+      --color-accent: var(--hc2-accent);
+      --color-accent-ink: var(--hc2-paper);
+      --color-focus: var(--hc2-accent);
+    }
+
+    html, body {
+      background: var(--color-paper) !important;
+      color: var(--color-ink-2) !important;
+      font-family: var(--font-body) !important;
+      overflow-x: clip !important;
+    }
+
+    /* Unified Top Masthead (matches abhikism.com/, /work/, /tools/, songs.abhikism.com) */
+    header.site-nav {
+      width: 100%;
+      background: var(--color-paper) !important;
+      border-bottom: 1px solid var(--color-rule) !important;
+      padding: 22px 0 !important;
+      margin: 0 !important;
+      box-shadow: none !important;
+      display: block !important;
+      position: static !important;
+    }
+    .nav-wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 28px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 18px;
+    }
+    .site-nav .wordmark {
+      font-family: var(--font-display);
+      font-size: 32px;
+      font-weight: 400;
+      color: var(--color-ink);
+      text-decoration: none;
+      letter-spacing: 0.01em;
+    }
+    .site-nav .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 26px;
+      font-size: 15px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .site-nav .nav-links a {
+      text-decoration: none;
+      color: var(--color-ink-2);
+      transition: color var(--dur-micro) var(--ease-out);
+    }
+    .site-nav .nav-links a[aria-current="page"],
+    .site-nav .nav-links a:hover {
+      color: var(--color-ink);
+      text-decoration: underline;
+      text-decoration-color: var(--color-accent);
+      text-underline-offset: 6px;
+    }
+
+    /* Slim Arcade Utility Strip */
+    .arcade-utility-bar {
+      width: 100%;
+      background: var(--color-paper-2);
+      border-bottom: 1px solid var(--color-rule);
+      padding: 12px 0;
+    }
+    .arcade-utility-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 28px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand-group { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+    .brand-logo {
+      font-family: var(--font-display) !important;
+      font-size: 28px !important;
+      font-weight: 400 !important;
+      color: var(--color-ink) !important;
+      letter-spacing: 0.01em !important;
+      text-transform: uppercase !important;
+      line-height: 1.0 !important;
+      margin: 0 !important;
+    }
+    .brand-sub {
+      font-family: var(--font-mono) !important;
+      font-size: 11.5px !important;
+      color: var(--color-muted) !important;
+      background: var(--color-paper) !important;
+      border: 1px solid var(--color-rule) !important;
+      border-radius: 2px !important;
+      padding: 3px 8px !important;
+    }
+    .header-links { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .header-link {
+      background: var(--color-paper) !important;
+      color: var(--color-ink) !important;
+      border: 1px solid var(--color-rule) !important;
+      border-radius: 2px !important;
+      box-shadow: none !important;
+      font-family: var(--font-mono) !important;
+      font-size: 11.5px !important;
+      text-transform: none !important;
+      letter-spacing: 0 !important;
+      padding: 7px 12px !important;
+      transition: border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out) !important;
+    }
+    .header-link:hover {
+      border-color: var(--color-accent) !important;
+      color: var(--color-accent) !important;
+      background: var(--color-paper-3) !important;
+      transform: none !important;
+    }
+    .hub-fb-btn {
+      border-color: var(--color-accent) !important;
+      color: var(--color-ink) !important;
+    }
+    .hub-fb-btn:hover {
+      background: var(--color-accent) !important;
+      color: var(--color-accent-ink) !important;
+    }
+
+    /* Game Switcher Sub-Nav */
+    nav.nav-bar {
+      max-width: 1180px !important;
+      width: 100% !important;
+      margin: 0 auto !important;
+      padding: 16px 28px !important;
+      background: transparent !important;
+      border-bottom: 1px solid var(--color-rule) !important;
+      box-shadow: none !important;
+      display: flex !important;
+      flex-wrap: wrap !important;
+      gap: 8px !important;
+      justify-content: flex-start !important;
+    }
+    nav.nav-bar a {
+      background: var(--color-paper-2) !important;
+      color: var(--color-ink-2) !important;
+      border: 1px solid var(--color-rule) !important;
+      border-radius: 2px !important;
+      box-shadow: none !important;
+      font-family: var(--font-body) !important;
+      font-size: 13.5px !important;
+      line-height: 1.48 !important;
+      padding: 8px 14px !important;
+      transition: border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out) !important;
+    }
+    nav.nav-bar a:hover {
+      border-color: var(--color-accent) !important;
+      color: var(--color-ink) !important;
+    }
+    nav.nav-bar a.active {
+      background: var(--color-accent) !important;
+      color: var(--color-accent-ink) !important;
+      border-color: var(--color-accent) !important;
+      font-weight: 600 !important;
+    }
+
+    /* Main Content & Shelves */
+    main {
+      max-width: 1180px !important;
+      width: 100% !important;
+      margin: 0 auto !important;
+      padding: 36px 28px 64px !important;
+      gap: 44px !important;
+    }
+    .shelf-section, .leaderboard-panel {
+      background: transparent !important;
+      border: none !important;
+      border-radius: 0 !important;
+      box-shadow: none !important;
+      padding: 0 !important;
+    }
+    .shelf-header {
+      border-bottom: 1px solid var(--color-rule) !important;
+      padding-bottom: 16px !important;
+      margin-bottom: 24px !important;
+    }
+    .shelf-title {
+      font-family: var(--font-display) !important;
+      font-size: clamp(32px, 4vw, 48px) !important;
+      font-weight: 200 !important;
+      text-transform: uppercase !important;
+      letter-spacing: -0.005em !important;
+      color: var(--color-ink) !important;
+      line-height: 1.04 !important;
+    }
+    .shelf-sub {
+      color: var(--color-muted) !important;
+      font-size: 15px !important;
+    }
+    .badge-sub {
+      font-family: var(--font-mono) !important;
+      font-size: 11.5px !important;
+      text-transform: none !important;
+      letter-spacing: 0 !important;
+      background: var(--color-paper-2) !important;
+      color: var(--color-accent) !important;
+      border: 1px solid var(--color-rule) !important;
+      border-radius: 2px !important;
+      padding: 5px 10px !important;
+    }
+
+    /* Compact Game Icon Tiles & Upcoming Cards */
+    .game-icon-tile, .upcoming-card, .hub-auth-gate, .hub-modal-card {
+      background: var(--color-paper-2) !important;
+      border: 1px solid var(--color-rule) !important;
+      border-radius: 2px !important;
+      box-shadow: none !important;
+      transition: border-color var(--dur-micro) var(--ease-out) !important;
+    }
+    .game-icon-tile:hover, .upcoming-card:hover {
+      border-color: var(--color-accent) !important;
+      transform: none !important;
+    }
+    .game-icon-thumb {
+      border: 1px solid var(--color-rule) !important;
+      border-radius: 2px !important;
+      background: var(--color-paper) !important;
+    }
+    .game-tile-name, .upcoming-title {
+      font-family: var(--font-display) !important;
+      font-size: 28px !important;
+      font-weight: 400 !important;
+      line-height: 1.08 !important;
+      color: var(--color-ink) !important;
+    }
+    .game-tile-name a { color: var(--color-ink) !important; text-decoration: none !important; }
+    .game-tile-name a:hover { color: var(--color-accent) !important; }
+    .game-tile-bn, .upcoming-bn {
+      font-family: var(--font-bn) !important;
+      line-height: 1.54 !important;
+      color: var(--color-accent) !important;
+    }
+    .game-tile-desc, .upcoming-sub {
+      color: var(--color-ink-2) !important;
+      font-size: 14px !important;
+    }
+    .game-tile-ver, .upcoming-badge {
+      font-family: var(--font-mono) !important;
+      font-size: 11px !important;
+      background: var(--color-paper) !important;
+      color: var(--color-muted) !important;
+      border: 1px solid var(--color-rule) !important;
+      border-radius: 2px !important;
+    }
+    .upcoming-icon {
+      background: var(--color-paper) !important;
+      border: 1px solid var(--color-rule) !important;
+      border-radius: 2px !important;
+      color: var(--color-accent) !important;
+    }
+
+    /* Buttons (strict dark-on-amber contrast) */
+    .tile-play-btn, .hub-btn.crimson, .hub-btn.teal, .play-cta, .hub-lb-tab.active, .hub-fb-cat.active {
+      background: var(--color-accent) !important;
+      color: var(--color-accent-ink) !important;
+      border: 1px solid var(--color-accent) !important;
+      border-radius: 2px !important;
+      box-shadow: none !important;
+      font-family: var(--font-mono) !important;
+      font-size: 11.5px !important;
+      font-weight: 500 !important;
+      text-transform: none !important;
+      letter-spacing: 0 !important;
+    }
+    .tile-play-btn:hover, .hub-btn.crimson:hover, .hub-btn.teal:hover, .play-cta:hover {
+      background: var(--color-ink) !important;
+      color: var(--color-paper) !important;
+      border-color: var(--color-ink) !important;
+      transform: none !important;
+    }
+    .tile-song-btn, .hub-btn.ghost, .hub-lb-tab, .hub-fb-cat {
+      background: var(--color-paper) !important;
+      color: var(--color-ink) !important;
+      border: 1px solid var(--color-rule) !important;
+      border-radius: 2px !important;
+      box-shadow: none !important;
+      font-family: var(--font-mono) !important;
+      font-size: 11.5px !important;
+      text-transform: none !important;
+      letter-spacing: 0 !important;
+    }
+    .tile-song-btn:hover, .hub-btn.ghost:hover, .hub-lb-tab:hover, .hub-fb-cat:hover {
+      border-color: var(--color-accent) !important;
+      color: var(--color-accent) !important;
+    }
+
+    /* Inputs & Leaderboard */
+    .hub-input, .hub-fb-textarea {
+      background: var(--color-paper) !important;
+      color: var(--color-ink) !important;
+      border: 1px solid var(--color-rule) !important;
+      border-radius: 2px !important;
+      font-family: var(--font-body) !important;
+    }
+    .hub-input:focus-visible, .hub-fb-textarea:focus-visible, button:focus-visible, a:focus-visible {
+      outline: 2px solid var(--color-focus) !important;
+      outline-offset: 2px !important;
+      border-color: var(--color-accent) !important;
+    }
+    .hub-auth-heading, .hub-modal-title {
+      font-family: var(--font-display) !important;
+      font-size: 28px !important;
+      font-weight: 400 !important;
+      color: var(--color-ink) !important;
+    }
+    .hub-privacy-note, .hub-lb-cta {
+      background: var(--color-paper-2) !important;
+      border: 1px solid var(--color-rule) !important;
+      border-radius: 2px !important;
+      color: var(--color-ink-2) !important;
+    }
+    .hub-lb-row, .hub-lb-table th, .hub-lb-table td {
+      border-color: var(--color-rule) !important;
+      color: var(--color-ink-2) !important;
+    }
+
+    /* Footer */
+    footer#privacy-data-rights {
+      max-width: 1180px !important;
+      width: 100% !important;
+      margin: auto auto 0 !important;
+      padding: 28px 28px 44px !important;
+      background: transparent !important;
+      border-top: 1px solid var(--color-rule) !important;
+      color: var(--color-muted) !important;
+      font-size: 13.5px !important;
+    }
+    footer#privacy-data-rights a { color: var(--color-ink-2) !important; }
+    footer#privacy-data-rights a:hover { color: var(--color-accent) !important; }
+
+    @media (max-width: 580px) {
+      .nav-wrap, .arcade-utility-inner, nav.nav-bar, main, footer#privacy-data-rights {
+        padding-left: 18px !important;
+        padding-right: 18px !important;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+
   </style>
 </head>
 <body>
-  <header>
-    <div class="brand-group">
-      <h1 class="brand-logo"><a href="./index.html" style="color:inherit;text-decoration:none;">#abhikism Arcade</a></h1>
-      <span class="brand-sub">games.abhikism.com</span>
-    </div>
-    <div class="header-links">
-      <button type="button" class="header-link" id="btn-hub-points" onclick="openHubPointsModal()" title="View your Global Points across all live #abhikism games">
-        <svg class="ui-ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-        <span data-abk-points-lbl="1">Points</span>
-      </button>
-      <button type="button" class="header-link hub-fb-btn" id="btn-hub-feedback" onclick="openHubFeedbackModal()" title="Add Feedback, Report Bugs &amp; Suggest Improvements">
-        <svg class="ui-ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-        <span>Feedback</span><span class="fb-extra">&nbsp;· Report Bugs &amp; Suggest Improvements</span>
-      </button>
-      <button type="button" class="header-link ghost-toggle" id="hub-theme-toggle" onclick="toggleHubContrast()">
-        <svg class="ui-ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3v18a9 9 0 0 0 0-18z" fill="currentColor"/></svg>
-        <span>High-Contrast</span>
-      </button>
-      <a href="https://abhikism.com" class="header-link">
-        <svg class="ui-ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5 12 3l9 7.5V21h-6v-6h-6v6H3z"/></svg>
-        <span>abhikism.com</span>
-      </a>
-      <a href="https://songs.abhikism.com" class="header-link">
-        <svg class="ui-ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
-        <span>songs.abhikism.com</span>
-      </a>
-      <a href="https://users.abhikism.com" class="header-link">
-        <svg class="ui-ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-6 8-6s8 2 8 6"/></svg>
-        <span>Member Portal</span>
-      </a>
+    <header class="site-nav">
+    <div class="nav-wrap">
+      <a class="wordmark" href="https://abhikism.com/">#abhikism</a>
+      <ul class="nav-links">
+        <li><a href="https://songs.abhikism.com/" target="_blank" rel="noopener">Music</a></li>
+        <li><a href="https://games.abhikism.com/" aria-current="page">Song Games</a></li>
+        <li><a href="https://abhikism.com/tools/">Tools Lab</a></li>
+        <li><a href="https://abhikism.com/work/">Work &amp; Enquiries</a></li>
+        <li><a href="https://users.abhikism.com/" target="_blank" rel="noopener">Member Portal</a></li>
+      </ul>
     </div>
   </header>
+
+  <div class="arcade-utility-bar">
+    <div class="arcade-utility-inner">
+      <div class="brand-group">
+        <h1 class="brand-logo"><a href="./index.html" style="color:inherit;text-decoration:none;">#abhikism Arcade</a></h1>
+        <span class="brand-sub">games.abhikism.com</span>
+      </div>
+      <div class="header-links">
+        <button type="button" class="header-link" id="btn-hub-points" onclick="openHubPointsModal()" title="View your Global Points across all live #abhikism games">
+          <svg class="ui-ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <span data-abk-points-lbl="1">Points</span>
+        </button>
+        <button type="button" class="header-link hub-fb-btn" id="btn-hub-feedback" onclick="openHubFeedbackModal()" title="Add Feedback, Report Bugs &amp; Suggest Improvements">
+          <svg class="ui-ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          <span>Feedback</span><span class="fb-extra">&nbsp;- Report Bugs &amp; Suggest Improvements</span>
+        </button>
+        <button type="button" class="header-link ghost-toggle" id="hub-theme-toggle" onclick="toggleHubContrast()">
+          <svg class="ui-ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3v18a9 9 0 0 0 0-18z" fill="currentColor"/></svg>
+          <span>High-Contrast</span>
+        </button>
+      </div>
+    </div>
+  </div>
 
   <nav class="nav-bar" aria-label="Arcade Games Navigation">
     <a href="./index.html" class="active">
@@ -1035,7 +1481,7 @@
         <div class="hub-auth-note">One account works across every #abhikism game and users.abhikism.com; emails stay private.</div>
         <div class="hub-auth-form-row">
           <input type="text" id="hub-auth-username" class="hub-input" placeholder="@username or email" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" aria-label="Username or Email">
-          <input type="email" id="hub-auth-email" class="hub-input email" placeholder="you@example.com (for registration)" autocomplete="email" autocapitalize="none" autocorrect="off" spellcheck="false" aria-label="Email address">
+          <input type="email" id="hub-auth-email" class="hub-input email" placeholder="Email address (for registration)" autocomplete="email" autocapitalize="none" autocorrect="off" spellcheck="false" aria-label="Email address">
           <input type="password" id="hub-auth-password" class="hub-input" placeholder="Password (min 6 chars)" autocomplete="current-password" aria-label="Password">
           <button type="button" class="hub-btn teal" onclick="hubAuthAction('login')">Sign In</button>
           <button type="button" class="hub-btn crimson" onclick="hubAuthAction('register')">Register Account</button>
@@ -1179,7 +1625,7 @@
   <script src="./shared/abhikism-arcade-modals.js"></script>
   <script>
     (function() {
-      const HUB_REGISTRY = [{"game_id": "taar-kata-ektara", "game_title": "Taar Kata Ektara: Five Pre-Dawn Worlds", "game_title_bn": "তার কাটা একতারা — পাঁচ ভোরের জগৎ", "category": "song", "song_id": "taar-kata-ektara", "song_title": "Taar Kata Ektara", "catalog_code": "WKS-007", "status": "live", "leaderboard_tab": "Unified_Games_Leaderboard", "current_version": "v2.2.1", "play_url": "https://games.abhikism.com/taar-kata-ektara/", "song_url": "https://songs.abhikism.com/taar-kata-ektara/", "scoring_label": "Dawn Speed Index (PTS)", "updated_at": "2026-12-07"}, {"game_id": "daakbaksher-gaan", "game_title": "DaakBaksher Gaan: Letters in the Wind", "game_title_bn": "ডাকবাক্সের গান — বাতাসের চিঠি", "category": "song", "song_id": "daakbaksher-gaan", "song_title": "DaakBaksher Gaan", "catalog_code": "WKS-003", "status": "live", "leaderboard_tab": "Unified_Games_Leaderboard", "current_version": "v9.2.1", "play_url": "https://games.abhikism.com/daakbaksher-gaan/", "song_url": "https://songs.abhikism.com/daakbaksher-gaan/", "scoring_label": "Arcade Speed Index (PTS)", "updated_at": "2026-12-07"}, {"game_id": "aar-ektu-kheli", "game_title": "Aar Ektu Kheli", "game_title_bn": "আর একটু খেলি", "category": "song", "song_id": "aar-ektu-kheli", "song_title": "Aar Ektu Kheli", "catalog_code": "", "status": "coming_soon", "leaderboard_tab": "Unified_Games_Leaderboard", "current_version": "v1.0.0", "play_url": "https://games.abhikism.com/aar-ektu-kheli/", "song_url": "https://songs.abhikism.com/", "scoring_label": "Score (PTS)"}, {"game_id": "ami-raja", "game_title": "Ami Raja", "game_title_bn": "আমি রাজা", "category": "song", "song_id": "ami-raja", "song_title": "Ami Raja", "catalog_code": "", "status": "coming_soon", "leaderboard_tab": "Unified_Games_Leaderboard", "current_version": "v1.0.0", "play_url": "https://games.abhikism.com/ami-raja/", "song_url": "https://songs.abhikism.com/", "scoring_label": "Score (PTS)"}, {"game_id": "hey-bhoboghurey", "game_title": "Hey Bhoboghurey", "game_title_bn": "হে ভবঘুরে", "category": "song", "song_id": "hey-bhoboghurey", "song_title": "Hey Bhoboghurey", "catalog_code": "", "status": "coming_soon", "leaderboard_tab": "Unified_Games_Leaderboard", "current_version": "v1.0.0", "play_url": "https://games.abhikism.com/hey-bhoboghurey/", "song_url": "https://songs.abhikism.com/", "scoring_label": "Score (PTS)"}];
+      const HUB_REGISTRY = [{"game_id": "taar-kata-ektara", "game_title": "Taar Kata Ektara: Five Pre-Dawn Worlds", "game_title_bn": "তার কাটা একতারা: পাঁচ ভোরের জগৎ", "category": "song", "song_id": "taar-kata-ektara", "song_title": "Taar Kata Ektara", "catalog_code": "WKS-007", "status": "live", "leaderboard_tab": "Unified_Games_Leaderboard", "current_version": "v2.2.1", "play_url": "https://games.abhikism.com/taar-kata-ektara/", "song_url": "https://songs.abhikism.com/taar-kata-ektara/", "scoring_label": "Dawn Speed Index (PTS)", "updated_at": "2026-12-07"}, {"game_id": "daakbaksher-gaan", "game_title": "DaakBaksher Gaan: Letters in the Wind", "game_title_bn": "ডাকবাক্সের গান: বাতাসের চিঠি", "category": "song", "song_id": "daakbaksher-gaan", "song_title": "DaakBaksher Gaan", "catalog_code": "WKS-003", "status": "live", "leaderboard_tab": "Unified_Games_Leaderboard", "current_version": "v9.2.1", "play_url": "https://games.abhikism.com/daakbaksher-gaan/", "song_url": "https://songs.abhikism.com/daakbaksher-gaan/", "scoring_label": "Arcade Speed Index (PTS)", "updated_at": "2026-12-07"}, {"game_id": "aar-ektu-kheli", "game_title": "Aar Ektu Kheli", "game_title_bn": "আর একটু খেলি", "category": "song", "song_id": "aar-ektu-kheli", "song_title": "Aar Ektu Kheli", "catalog_code": "", "status": "coming_soon", "leaderboard_tab": "Unified_Games_Leaderboard", "current_version": "v1.0.0", "play_url": "https://games.abhikism.com/aar-ektu-kheli/", "song_url": "https://songs.abhikism.com/", "scoring_label": "Score (PTS)"}, {"game_id": "ami-raja", "game_title": "Ami Raja", "game_title_bn": "আমি রাজা", "category": "song", "song_id": "ami-raja", "song_title": "Ami Raja", "catalog_code": "", "status": "coming_soon", "leaderboard_tab": "Unified_Games_Leaderboard", "current_version": "v1.0.0", "play_url": "https://games.abhikism.com/ami-raja/", "song_url": "https://songs.abhikism.com/", "scoring_label": "Score (PTS)"}, {"game_id": "hey-bhoboghurey", "game_title": "Hey Bhoboghurey", "game_title_bn": "হে ভবঘুরে", "category": "song", "song_id": "hey-bhoboghurey", "song_title": "Hey Bhoboghurey", "catalog_code": "", "status": "coming_soon", "leaderboard_tab": "Unified_Games_Leaderboard", "current_version": "v1.0.0", "play_url": "https://games.abhikism.com/hey-bhoboghurey/", "song_url": "https://songs.abhikism.com/", "scoring_label": "Score (PTS)"}];
       const HUB_SEED_LB = [];
       const HUB_DEFAULT_WEBHOOK = "https://script.google.com/macros/s/AKfycbwETZpwdI0c7xguhbsMv27F-86LKlXi9xnH4WtC1WLROeUCzqhV_2ONZtIrU0lXWA_1Xw/exec";
       const saved = localStorage.getItem('abhikism_dbg_theme_mode');
