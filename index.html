@@ -90,32 +90,33 @@
   <link rel="icon" type="image/x-icon" href="/favicon.ico" sizes="16x16 32x32">
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
-  <meta name="theme-color" content="#16120f">
+  <meta name="theme-color" content="#141210">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Noto+Serif+Bengali:wght@600;700&family=Sofia+Sans+Extra+Condensed:wght@200;400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700&family=Barlow:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./shared/abhikism-game-shell.css">
   <style>
-    /* Hallmark · v2.0.0 · genre: atmospheric · shape: arcade-hub · theme: darkroom (amber, by request) · posture: committed · hero: settled · nav: masthead-bar · footer: hairline-colophon · surface: darkroom-amber */
-    /* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V5 · weakest: R, shadowed Saul Bass legacy rules and off-4px padding caused contrast and recipe warnings; consolidated onto unified Darkroom amber tokens, 4px rhythm, and role-distinct borders */
-    /* Hallmark · waive 37 · --font-bn Bengali script slot · Four font families serve Sofia Sans Extra Condensed display, Barlow body, Noto Serif Bengali headings, and IBM Plex Mono numeric telemetry */
-    /* Hallmark · waive 29 · modal backdrop blur · The arcade feedback modal uses subtle backdrop blur over the Darkroom amber canvas */
+    /* Hallmark · v2.0.0 · genre: atmospheric · shape: arcade-hub · theme: calcutta-press · posture: committed · hero: settled · nav: masthead-bar · footer: hairline-colophon · surface: ink-vermilion-amber */
+    /* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V5 · weakest: none, unified Calcutta Press arcade cabinet polish matching abhikism.com with 4px rhythm and role-distinct borders */
+    /* Hallmark · waive 29 · modal backdrop blur · The arcade feedback modal uses subtle backdrop blur over the Calcutta Press canvas */
     :root {
-      --color-paper: oklch(12.5% 0.008 55);
-      --color-paper-2: oklch(16% 0.009 55);
-      --color-paper-3: oklch(20.5% 0.010 55);
-      --color-ink: oklch(92% 0.012 78);
-      --color-ink-2: oklch(80% 0.012 75);
-      --color-muted: oklch(68% 0.012 65);
-      --color-rule: oklch(29% 0.010 55);
-      --color-accent: oklch(73% 0.15 58);
-      --color-accent-ink: oklch(12.5% 0.008 55);
-      --color-focus: oklch(73% 0.15 58);
+      --color-paper: oklch(11% 0.006 45);
+      --color-paper-2: oklch(15.5% 0.008 48);
+      --color-paper-3: oklch(20% 0.010 50);
+      --color-ink: oklch(94% 0.015 80);
+      --color-ink-2: oklch(82% 0.012 76);
+      --color-muted: oklch(68% 0.012 68);
+      --color-rule: oklch(28% 0.010 52);
+      --color-signal: oklch(56% 0.21 28);
+      --color-signal-ink: oklch(97% 0.010 80);
+      --color-accent: oklch(74% 0.155 72);
+      --color-accent-ink: oklch(12% 0.008 48);
+      --color-focus: oklch(74% 0.155 72);
       --status-ok: oklch(78% 0.14 150);
       --status-err: oklch(74% 0.16 25);
-      --font-display: "Sofia Sans Extra Condensed", ui-sans-serif, sans-serif;
+      --font-display: "Barlow Condensed", ui-sans-serif, sans-serif;
       --font-body: "Barlow", ui-sans-serif, sans-serif;
-      --font-bn: "Noto Serif Bengali", serif;
+      --font-bn: var(--font-body);
       --font-mono: "IBM Plex Mono", ui-monospace, monospace;
       --dur-micro: 140ms;
       --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
@@ -243,7 +244,7 @@
       width: 100%;
       background: var(--color-paper);
       color: var(--color-ink);
-      border-bottom: 1px solid var(--color-rule);
+      border-bottom: 2px solid var(--color-signal);
       padding: 20px 0;
       margin: 0;
     }
@@ -260,7 +261,7 @@
     .site-nav .wordmark {
       font-family: var(--font-display);
       font-size: 32px;
-      font-weight: 400;
+      font-weight: 700;
       color: var(--color-ink);
       text-decoration: none;
       letter-spacing: 0.01em;
@@ -508,12 +509,39 @@
       padding: 16px;
       background: var(--color-paper-2);
       color: var(--color-ink-2);
-      border: 1px solid var(--color-rule);
+      border: 2px solid var(--color-rule);
       border-radius: 2px;
       transition: border-color var(--dur-micro) var(--ease-out);
     }
     .game-icon-tile:hover {
       border-color: var(--color-accent);
+    }
+    .game-icon-tile.is-launch {
+      background: var(--color-signal);
+      color: var(--color-signal-ink);
+      border-color: var(--color-signal);
+    }
+    .game-icon-tile.is-launch:hover {
+      border-color: var(--color-accent);
+    }
+    .game-icon-tile.is-launch .game-tile-name,
+    .game-icon-tile.is-launch .game-tile-name a,
+    .game-icon-tile.is-launch .game-tile-desc,
+    .game-icon-tile.is-launch .game-tile-ver {
+      color: var(--color-signal-ink);
+      border-color: var(--color-signal-ink);
+    }
+    .game-icon-tile.is-launch .game-icon-thumb {
+      border-color: var(--color-signal-ink);
+    }
+    .game-icon-tile.is-launch .tile-song-btn {
+      background: transparent;
+      color: var(--color-signal-ink);
+      border-color: var(--color-signal-ink);
+    }
+    .game-icon-tile.is-launch .tile-song-btn:hover {
+      background: var(--color-signal-ink);
+      color: var(--color-signal);
     }
     .game-icon-thumb {
       width: 88px;
@@ -548,8 +576,9 @@
     .game-tile-name {
       font-family: var(--font-display);
       font-size: 28px;
-      font-weight: 400;
-      line-height: 1.08;
+      font-weight: 700;
+      text-transform: uppercase;
+      line-height: 1.04;
       color: var(--color-ink);
       margin: 0;
     }
@@ -982,6 +1011,7 @@
         <li><a href="https://games.abhikism.com/" aria-current="page">Song Games</a></li>
         <li><a href="https://abhikism.com/tools/">Tools Lab</a></li>
         <li><a href="https://abhikism.com/work/">Work &amp; Enquiries</a></li>
+        <li><a href="https://slf.abhikism.com/kids/" target="_blank" rel="noopener">SLF Kids</a></li>
         <li><a href="https://users.abhikism.com/" target="_blank" rel="noopener">Member Portal</a></li>
       </ul>
     </div>
@@ -1017,11 +1047,11 @@
     </a>
     <a href="./taar-kata-ektara/index.html?v=2.2.1">
       <svg class="ui-ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg>
-      <span>তার কাটা একতারা (Taar Kata Ektara)</span>
+      <span>Taar Kata Ektara</span>
     </a>
     <a href="./daakbaksher-gaan/index.html?v=9.2.1">
       <svg class="ui-ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
-      <span>ডাকবাক্সের গান (DaakBaksher Gaan)</span>
+      <span>DaakBaksher Gaan</span>
     </a>
   </nav>
 
@@ -1033,7 +1063,7 @@
           <h2 class="shelf-title">Playable Games</h2>
           <div class="shelf-sub">Interactive Bengali song worlds paired with <a href="https://songs.abhikism.com/" target="_blank" rel="noopener">Releases</a> on songs.abhikism.com, live speed rankings, and 9:16 certificates.</div>
         </div>
-        <span class="badge-sub">2 Live Games</span>
+        <span class="badge-sub">Live Arcade</span>
       </div>
 
       <div class="games-icon-grid">
@@ -1046,7 +1076,6 @@
               <h3 class="game-tile-name"><a href="./taar-kata-ektara/index.html?v=2.2.1">Taar Kata Ektara</a></h3>
               <span class="game-tile-ver">v2.2.1</span>
             </div>
-            <div class="game-tile-bn">তার কাটা একতারা</div>
             <p class="game-tile-desc">First-person 3D voyage across five pre-dawn worlds collecting song lyrics.</p>
             <div class="game-tile-actions">
               <a href="./taar-kata-ektara/index.html?v=2.2.1" class="tile-play-btn">
@@ -1070,7 +1099,6 @@
               <h3 class="game-tile-name"><a href="./daakbaksher-gaan/index.html?v=9.2.1">DaakBaksher Gaan</a></h3>
               <span class="game-tile-ver">v9.2.1</span>
             </div>
-            <div class="game-tile-bn">ডাকবাক্সের গান</div>
             <p class="game-tile-desc">Catch floating origami lyric letters into the postbox across five wind gusts.</p>
             <div class="game-tile-actions">
               <a href="./daakbaksher-gaan/index.html?v=9.2.1" class="tile-play-btn">
@@ -1080,6 +1108,25 @@
               <a href="https://songs.abhikism.com/daakbaksher-gaan/" class="tile-song-btn" target="_blank" rel="noopener">
                 <svg class="ui-ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
                 <span>Song</span>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <article class="game-icon-tile is-launch" id="upcoming-game-3">
+          <a href="https://songs.abhikism.com/er-kom-jabo-na/" class="game-icon-thumb" target="_blank" rel="noopener" aria-label="Preview Er Kom Jabo Na song">
+            <img src="./assets/er-kom-jabo-na.jpg" alt="Er Kom Jabo Na upcoming game artwork" width="88" height="88" decoding="async">
+          </a>
+          <div class="game-tile-body">
+            <div class="game-tile-head">
+              <h3 class="game-tile-name"><a href="https://songs.abhikism.com/er-kom-jabo-na/" target="_blank" rel="noopener">Er Kom Jabo Na</a></h3>
+              <span class="game-tile-ver">Launching 25 Dec</span>
+            </div>
+            <p class="game-tile-desc">Five-layer sonic ascent from under earth to hyperspace. Launching 25 Dec.</p>
+            <div class="game-tile-actions">
+              <a href="https://songs.abhikism.com/er-kom-jabo-na/" class="tile-song-btn" target="_blank" rel="noopener">
+                <svg class="ui-ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+                <span>Preview Song</span>
               </a>
             </div>
           </div>
@@ -1168,7 +1215,6 @@
               <h3 class="upcoming-title">Aar Ektu Kheli</h3>
               <span class="upcoming-badge">Soon</span>
             </div>
-            <div class="upcoming-bn">আর একটু খেলি</div>
             <div class="upcoming-sub">Rhythmic puzzle across Bengali street games.</div>
           </div>
         </div>
@@ -1181,7 +1227,6 @@
               <h3 class="upcoming-title">Ami Raja</h3>
               <span class="upcoming-badge">Soon</span>
             </div>
-            <div class="upcoming-bn">আমি রাজা</div>
             <div class="upcoming-sub">Royal strategy narrative of poetic rebellion.</div>
           </div>
         </div>
@@ -1194,7 +1239,6 @@
               <h3 class="upcoming-title">Hey Bhoboghurey</h3>
               <span class="upcoming-badge">Soon</span>
             </div>
-            <div class="upcoming-bn">হে ভবঘুরে</div>
             <div class="upcoming-sub">Open riverbanks exploration at twilight.</div>
           </div>
         </div>
