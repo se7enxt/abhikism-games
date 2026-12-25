@@ -11,9 +11,25 @@
   'use strict';
 
   const VERSION = '1.2.0';
+  const CANONICAL_WEBHOOK = 'https://script.google.com/macros/s/AKfycbwETZpwdI0c7xguhbsMv27F-86LKlXi9xnH4WtC1WLROeUCzqhV_2ONZtIrU0lXWA_1Xw/exec';
   const GUEST_STATE_KEY = 'abhikism_v5_guest_state';
   const USER_PREFIX = 'abhikism_v5_global_profile_';
   const DEBOUNCE_MS = 2500;
+
+  function isLocalhostEnv() {
+    try {
+      const h = String(root.location && root.location.hostname || '').toLowerCase();
+      return ['localhost', '127.0.0.1', '[::1]'].includes(h);
+    } catch (_) {
+      return false;
+    }
+  }
+
+  function resolveSafeWebhookUrl(rawUrl) {
+    const candidate = String(rawUrl || _cfg.webhookUrl || '').trim();
+    if (!isLocalhostEnv()) return CANONICAL_WEBHOOK;
+    return candidate || CANONICAL_WEBHOOK;
+  }
 
   let _cfg = {
     gameId: '',
@@ -195,9 +211,10 @@
   }
 
   async function postJson(payload, keepalive) {
-    if (!_cfg.webhookUrl) return null;
+    const url = resolveSafeWebhookUrl(_cfg.webhookUrl);
+    if (!url) return null;
     try {
-      const resp = await fetch(_cfg.webhookUrl, {
+      const resp = await fetch(url, {
         method: 'POST',
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
         body: JSON.stringify(payload),
@@ -232,6 +249,7 @@
 
   function configure(opts) {
     _cfg = Object.assign({}, _cfg, opts || {});
+    _cfg.webhookUrl = resolveSafeWebhookUrl(_cfg.webhookUrl);
     bindLifecycleFlush();
     const auth = getAuthState();
     if (auth.isAuthenticated) {
@@ -628,22 +646,39 @@
   }
 
   async function fetchGlobalLeaderboard(webhookUrl, username) {
-    const url = webhookUrl || _cfg.webhookUrl;
-    const uname = String(username || getAuthState().username || '').trim();
+    const url = resolveSafeWebhookUrl(webhookUrl || _cfg.webhookUrl);
+    const auth = getAuthState();
+    const uname = String(username || auth.username || '').trim();
     if (!url || !uname) return { ok: false, auth_required: true, leaderboard: [] };
     try {
+      let data = null;
+      if (auth.sessionToken) {
+        data = await postJson({
+          action: 'global_points_leaderboard',
+          game_id: 'global_points',
+          session_token: auth.sessionToken,
+          username: uname,
+          dry_run: true
+        }, false);
+        if (data && data.status === 'AUTH_REQUIRED') {
+          return { ok: false, auth_required: true, leaderboard: [] };
+        }
+      }
+      if (data && data.action === 'global_points_leaderboard' && Array.isArray(data.leaderboard)) {
+        const merged = mergeLocalIntoGlobalList(data.leaderboard);
+        return { ok: true, mode: 'global_points', schema_version: data.schema_version || '5.6', leaderboard: merged, live_games: data.live_games || [] };
+      }
+      // Backwards-compat fallback while live GAS is still v5.5 (v5.5 answers dry_run:true without leaderboard array)
       const sep = url.includes('?') ? '&' : '?';
       const resp = await fetch(`${url}${sep}action=global_points_leaderboard&game_id=global_points&username=${encodeURIComponent(uname)}&t=${Date.now()}`, { cache: 'no-store' });
-      const data = await resp.json();
+      data = await resp.json();
       if (data && data.status === 'AUTH_REQUIRED') {
         return { ok: false, auth_required: true, leaderboard: [] };
       }
       if (data && data.action === 'global_points_leaderboard' && Array.isArray(data.leaderboard)) {
-        // Merge any unsynced local best-run from sandbox so preview reflects immediately
         const merged = mergeLocalIntoGlobalList(data.leaderboard);
-        return { ok: true, mode: 'global_points', schema_version: data.schema_version || '5.0', leaderboard: merged, live_games: data.live_games || [] };
+        return { ok: true, mode: 'global_points', schema_version: data.schema_version || '5.5', leaderboard: merged, live_games: data.live_games || [] };
       }
-      // Graceful bridge if live Apps Script is still v4.3 before v5.0 deploy: fetch game_id=all and compute Best-Run Sum
       const fallbackResp = await fetch(`${url}${sep}game_id=all&username=${encodeURIComponent(uname)}&t=${Date.now()}`, { cache: 'no-store' });
       const fbData = await fallbackResp.json();
       const aggregated = aggregateRowsToGlobal((fbData && fbData.leaderboard) || []);

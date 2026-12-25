@@ -15,8 +15,19 @@ const CURRENT_GAME_TITLE = 'Er Kom Jabo Na: Five Realms of Sound';
 const CURRENT_SONG_ID = 'er-kom-jabo-na';
 const CURRENT_GAME_CATEGORY = 'song';
 const GAME_VERSION = 'v1.0.0';
-const SESSION_STORAGE_KEY = 'abhikism_dbg_auth_session_v1';
+const SESSION_STORAGE_KEY = 'abhikism_dbg_active_session';
+const LEGACY_SESSION_STORAGE_KEY = 'abhikism_dbg_auth_session_v1';
 const DEFAULT_CLOUD_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbwETZpwdI0c7xguhbsMv27F-86LKlXi9xnH4WtC1WLROeUCzqhV_2ONZtIrU0lXWA_1Xw/exec';
+
+function isLocalhostHost() {
+  const h = String(window.location.hostname || '').toLowerCase();
+  return ['localhost', '127.0.0.1', '[::1]'].includes(h);
+}
+
+function isNonProdHost() {
+  const h = String(window.location.hostname || '').toLowerCase();
+  return isLocalhostHost() || h.endsWith('.pages.dev');
+}
 
 const EKJN_DSP = {
   youtubeMusicId: 'Es8vNStdDZA',
@@ -40,10 +51,10 @@ const EKJN_LIVE_GAMES = [
   { game_id: 'daakbaksher-gaan', game_title: 'DaakBaksher Gaan', song_title: 'DaakBaksher Gaan', current_version: 'v9.2.1', status: 'live', play_url: '../daakbaksher-gaan/index.html', song_url: 'https://songs.abhikism.com/daakbaksher-gaan/' }
 ];
 
-const IS_AUTOTEST_ENV = /(?:[?&]autotest=1(?:&|$))/.test(window.location.search) || Boolean(navigator.webdriver);
+const IS_AUTOTEST_ENV = isNonProdHost() && /(?:[?&]autotest=1(?:&|$))/.test(window.location.search);
 
-const perfGov = (window.ABHIKISM_PERF && typeof window.ABHIKISM_PERF.init === 'function')
-  ? window.ABHIKISM_PERF.init({ gameId: CURRENT_GAME_ID })
+const perfGov = (window.ABHIKISM_PERF && typeof window.ABHIKISM_PERF.createGovernor === 'function')
+  ? window.ABHIKISM_PERF.createGovernor({ gameId: CURRENT_GAME_ID, isAutotest: IS_AUTOTEST_ENV })
   : {
       getTier: () => 3,
       getProfile: () => ({
@@ -1163,6 +1174,7 @@ function bindKeyboardAndLifecycle() {
  * 6. UNIFIED #abhikism CLOUD AUTH, PLAYER SYNC & LEADERBOARD
  * ========================================================================= */
 function getWebhookUrl() {
+  if (!isLocalhostHost()) return DEFAULT_CLOUD_WEBHOOK_URL;
   const p = new URLSearchParams(window.location.search);
   return p.get('webhook') || localStorage.getItem('abhikism_dbg_webhook_url') || DEFAULT_CLOUD_WEBHOOK_URL;
 }
@@ -1303,7 +1315,7 @@ async function hydrateAndPrefillSocial() {
     return rec;
   }
   if (!IS_AUTOTEST_ENV) {
-    rec = await window.ABHIKISM_SOCIAL.hydrateFromCloud(appState.loggedInUser, getWebhookUrl());
+    rec = await window.ABHIKISM_SOCIAL.hydrateFromCloud(appState.loggedInUser, getWebhookUrl(), appState.sessionToken);
     if (rec) applySavedSocialToCert(rec);
   }
   return rec;
@@ -1317,13 +1329,21 @@ function saveSession(username, token, emailMasked, role) {
   appState.sessionToken = token || '';
   appState.emailMasked = emailMasked || '';
   try {
-    localStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify({
+    const sessPayload = JSON.stringify({
       username: appState.loggedInUser,
       role: appState.userRole,
       email_masked: appState.emailMasked,
       session_token: appState.sessionToken,
       authenticated_at: new Date().toISOString()
-    }));
+    });
+    if (appState.userRole === 'admin') {
+      sessionStorage.setItem(SESSION_STORAGE_KEY, sessPayload);
+      localStorage.removeItem(SESSION_STORAGE_KEY);
+    } else {
+      localStorage.setItem(SESSION_STORAGE_KEY, sessPayload);
+      sessionStorage.removeItem(SESSION_STORAGE_KEY);
+    }
+    localStorage.removeItem(LEGACY_SESSION_STORAGE_KEY);
   } catch (_) {}
   syncAuthUI();
   hydrateAndPrefillSocial();
@@ -1352,8 +1372,29 @@ function saveSession(username, token, emailMasked, role) {
 }
 
 function restoreSession() {
+  appState.isAuthenticated = false;
+  appState.loggedInUser = '';
+  appState.userRole = 'member';
+  appState.emailMasked = '';
+  appState.sessionToken = '';
   try {
-    const raw = localStorage.getItem(SESSION_STORAGE_KEY);
+    let raw = sessionStorage.getItem(SESSION_STORAGE_KEY) || localStorage.getItem(SESSION_STORAGE_KEY);
+    if (!raw) {
+      const legacyRaw = localStorage.getItem(LEGACY_SESSION_STORAGE_KEY);
+      if (legacyRaw) {
+        const leg = JSON.parse(legacyRaw);
+        if (leg && leg.username) {
+          const legRole = String(leg.role || '').trim().toLowerCase();
+          if (legRole === 'admin' || String(leg.username).trim().toLowerCase() === 'admin') {
+            sessionStorage.setItem(SESSION_STORAGE_KEY, legacyRaw);
+          } else {
+            localStorage.setItem(SESSION_STORAGE_KEY, legacyRaw);
+          }
+          raw = legacyRaw;
+        }
+        localStorage.removeItem(LEGACY_SESSION_STORAGE_KEY);
+      }
+    }
     if (raw) {
       const obj = JSON.parse(raw);
       if (obj && obj.username) {
@@ -1369,6 +1410,12 @@ function restoreSession() {
   syncAuthUI();
   if (appState.isAuthenticated) hydrateAndPrefillSocial();
 }
+
+window.addEventListener('storage', (ev) => {
+  if (!ev || !ev.key || ev.key === SESSION_STORAGE_KEY || ev.key === LEGACY_SESSION_STORAGE_KEY) {
+    restoreSession();
+  }
+});
 
 window.setAuthMode = function (mode) {
   appState.authMode = mode === 'register' ? 'register' : 'login';
@@ -1512,7 +1559,17 @@ window.logoutMember = async function () {
   appState.lbVersionFilter = 'all';
   appState.sessionToken = '';
   appState.emailMasked = '';
-  try { localStorage.removeItem(SESSION_STORAGE_KEY); } catch (_) {}
+  try {
+    sessionStorage.removeItem(SESSION_STORAGE_KEY);
+    localStorage.removeItem(SESSION_STORAGE_KEY);
+    localStorage.removeItem(LEGACY_SESSION_STORAGE_KEY);
+  } catch (_) {}
+  ['volName', 'volEmail', 'volPhone', 'volLocation', 'volFavSong', 'volMsg'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.value = '';
+  });
+  const volChk = document.getElementById('volFreeWillCheck');
+  if (volChk) volChk.checked = false;
   syncAuthUI();
   if (window.ABHIKISM_PLAYER_SYNC) window.ABHIKISM_PLAYER_SYNC.hydrate(false);
   if (prevTok) {
@@ -1658,9 +1715,30 @@ window.refreshLeaderboard = async function () {
       renderLeaderboardRows();
       return;
     }
-    const url = `${getWebhookUrl()}?game_id=${encodeURIComponent(appState.selectedLbGameId)}&username=${encodeURIComponent(appState.loggedInUser)}`;
-    const res = await fetch(url);
-    const data = await res.json();
+    let data = null;
+    if (appState.sessionToken) {
+      const pRes = await fetch(getWebhookUrl(), {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({
+          action: 'leaderboard',
+          game_id: appState.selectedLbGameId,
+          session_token: appState.sessionToken,
+          username: appState.loggedInUser,
+          dry_run: true
+        })
+      });
+      const pData = await pRes.json().catch(() => null);
+      if (pData && (Array.isArray(pData.leaderboard) || pData.status === 'AUTH_REQUIRED')) {
+        data = pData;
+      }
+    }
+    if (!data) {
+      // Backwards-compat fallback while live GAS is still v5.5
+      const url = `${getWebhookUrl()}?game_id=${encodeURIComponent(appState.selectedLbGameId)}&username=${encodeURIComponent(appState.loggedInUser)}`;
+      const res = await fetch(url);
+      data = await res.json();
+    }
     appState.lbCachedRows = (data && Array.isArray(data.leaderboard)) ? data.leaderboard : [];
     if (window.ABHIKISM_SOCIAL && appState.loggedInUser) {
       window.ABHIKISM_SOCIAL.hydrateFromLeaderboardRows(appState.loggedInUser, appState.lbCachedRows);
@@ -2464,7 +2542,7 @@ window.enterWorld = async function () {
 /* =========================================================================
  * 11. AUTOMATED QA BRIDGE (READ-ONLY + ?autotest=1 DRY-RUN HOOKS)
  * ========================================================================= */
-window.__EKJN_PROD_QA__ = Object.assign({
+window.__EKJN_PROD_QA__ = isNonProdHost() ? Object.assign({
   getState: () => Object.assign({}, engine.getTelemetry(), {
     gameId: CURRENT_GAME_ID,
     version: GAME_VERSION,
@@ -2520,11 +2598,18 @@ window.__EKJN_PROD_QA__ = Object.assign({
     appState.loggedInUser = '';
     appState.userRole = 'member';
     appState.sessionToken = '';
-    try { localStorage.removeItem(SESSION_STORAGE_KEY); } catch (_) {}
+    try {
+      sessionStorage.removeItem(SESSION_STORAGE_KEY);
+      localStorage.removeItem(SESSION_STORAGE_KEY);
+      localStorage.removeItem(LEGACY_SESSION_STORAGE_KEY);
+    } catch (_) {}
     if (window.ABHIKISM_PLAYER_SYNC) window.ABHIKISM_PLAYER_SYNC.hydrate(false);
     syncAuthUI();
   }
-} : {});
+} : {}) : {
+  getPerfTelemetry: () => perfGov.getTelemetry(),
+  getAudioHealth: () => getAudioHealthSnapshot()
+};
 
 /* =========================================================================
  * 12. INITIALIZE SHELL, SYNC, YOUTUBE PRELOAD & 14-FRAME CALIBRATION

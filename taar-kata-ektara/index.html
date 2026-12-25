@@ -1224,7 +1224,7 @@
           <div class="social-val-msg" id="authSocialValidationMsg"></div>
         </div>
         <label class="check-row" id="authOptInRow" style="display:none;">
-          <input type="checkbox" id="authUpdatesOptIn" checked />
+          <input type="checkbox" id="authUpdatesOptIn" />
           <span>Receive #abhikism game &amp; release updates by email</span>
         </label>
         <div id="authRestoreBox" class="abk-restore-box" style="display:none;"></div>
@@ -3045,7 +3045,8 @@ window.VOGUE_ENGINE_ART = (function () {
     const GAME_VERSION_CHANGELOG = [{"version": "v2.2.1", "date": "2026-12-07", "summary": "Hardened iOS Safari and mobile Chrome memory stability to eliminate post-play Jetsam reloads (enforced adaptive canvasFps pacing, debounced visualViewport canvas reallocations, stopped 500ms watchdog resize loops and viewport meta thrashing, lazy-allocated the 9:16 certificate and Lookbook surfaces, eliminated per-frame firefly radial gradients, and paused hidden-tab draws); removed the Auto-Pull pill and background reticle bleed from the opening cover screen."}, {"version": "v2.2.0", "date": "2026-12-05", "summary": "Added strict 2-way Leaderboard & Progress sync (every signed-in run auto-syncs to Unified_Games_Leaderboard and resets cleanly when leaderboard scores are cleared), and added Levels 2-5 wrong-word -1 word penalty with a Game Over screen (Retry Current Level or Restart from Level 1 while preserving best leaderboard score) when hitting red below the level floor."}, {"version": "v2.1.2", "date": "2026-12-02", "summary": "Upgraded to clean 2-field mobile Sign In accepting Username or Email + Password (email required only on Create Account) with autocapitalize disabled, and added inline 1-click Restore My Account inside Sign In for accounts within the 25-hour deletion grace window."}, {"version": "v2.1.1", "date": "2026-12-02", "summary": "Added the Hallmark v2.0 My Arcade Points modal (top-left HUD Points pill + Account & Leaderboard links) showing Global Points across live playable games with zero-loss mid-game guest sign-up transfer, and protected deeper cloud checkpoints for returning accounts."}, {"version": "v2.1.0", "date": "2026-12-01", "summary": "Replaced the top-center radar/compass and random world whispers with a crisp two-line directive (Collect the song lyrics / Ignore the decoys around you.), wired Global Points (Best-Run Sum across all games) & Mid-Level Cloud Auto-Save via /shared/abhikism-player-sync.js, added First-Time Cinematic Intro support with Watch Intro replay (/shared/abhikism-intro-cinema.js), unlocked direct 9:16 collector certificate download for guests alongside a sign-in progress callout, and added the Global Points (All Games) leaderboard view."}, {"version": "v2.0.0", "date": "2026-11-30", "summary": "Adopted the #abhikism Unified Edge-Framed Cinema Game Shell (/shared/abhikism-game-shell.css + /shared/abhikism-arcade-modals.js): aligned all common HUD buttons (All Games, Sign In, Mute, Fit, Full, High-Contrast, Stats Box, Audio, Codex, Feedback, Leaderboard, 9:16 Cert) to exact cross-game coordinates while preserving French Vogue Noir typography and colors, added shared High-Contrast sync and R Restart-0:00 shortcut, and unified the Cross-Game Leaderboard modal with Level filters, Play/Song links, and Admin-only Version History."}, {"version": "v1.9.0", "date": "2026-11-30", "summary": "Unified cross-game social handle validation and automatic certificate pre-fill via shared /shared/abhikism-social-identity.js: matches DaakBaksher Gaan's strict per-platform handle/URL verification rules (Instagram, Facebook, X, YouTube, LinkedIn, Reddit), adds an optional validated Social Handle field during account Sign Up, saves verified handles per @username across all #abhikism games, and auto-hydrates from cloud history on new devices."}, {"version": "v1.8.1", "date": "2026-11-30", "summary": "Fixed iOS Safari 9:16 certificate export via shared /shared/abhikism-cert-export.js: replaced oversized data: URI downloads with pre-cached binary PNG Blobs, added native Save to Photos / Share (Web Share API Level 2) plus a long-pressable certificate image preview for Apple Photos, and replaced verbose leaderboard loading text with a clean animated Loading 3-dot indicator."}, {"version": "v1.8.0", "date": "2026-11-30", "summary": "Added one-tap top-rail Mute Song button beside Full & Fit (plus M shortcut), integrated the shared #abhikism Adaptive Performance & Memory Governor (/shared/abhikism-perf-governor.js) with closed-loop real-time frame-time scaling, eliminated per-frame Gaussian shadowBlur (40-80x/frame), memoized Bengali measureText font sizing, pre-baked the paper-grain & vignette post-pass into a cached offscreen canvas, stripped mobile backdrop-filter GPU blur passes over canvas+video, and pinned YouTube video playback to low-bandwidth quality while strictly keeping YouTube Music primary."}, {"version": "v1.7.1", "date": "2026-11-30", "summary": "Fixed soundtrack startup failure on mobile Safari and desktop browsers: pre-initialized the YouTube Music player on page load inside an in-viewport minimal mount so Enter Pre-Dawn starts playback synchronously inside the user tap gesture, added automatic gesture retry and error/autoplay-block detection (state 3 -> -1), and bundled the official master audio fallback (taar-kata-ektara.m4a) with iOS Safari silent gesture unlock and zero-overlap mutual exclusion."}, {"version": "v1.7.0", "date": "2026-11-30", "summary": "Added 2-layer zero-disruption touchscreen UI self-healing (Safari pinch-zoom gesture blocking, in-place 1-frame viewport zoom recovery, zero-finger stuck-pointer sweep, post-keyboard/rotation/app-switch settle bursts, and 2Hz geometry watchdog) plus a one-tap Fit recalibrate button beside Full and a dedicated Hallmark mobile landscape layout."}, {"version": "v1.6.1", "date": "2026-11-30", "summary": "Hallmark v2.0 visual and craft audit pass: stripped all synthetic wireframe grids (underwater ceiling/seabed, forest floor, and sky meridian cage), removed diagonal underwater light-ray cones and submerged solar halo glare in favor of organic ink-wash reef contours and swaying kelp fronds, snapped all 16 mobile spacing values onto the 4px scale (0 FAIL / 0 REFLEX / 0 WARN), resolved runtime middle-dot and ALL-CAPS header strings, and added clean corner-frame clearance."}, {"version": "v1.6.0", "date": "2026-11-30", "summary": "Locked the entire HUD and 3D stage inside Safari and mobile browser visualViewport safe bounds (viewport-fit=cover, 100dvh, live visualViewport sync, single-row mobile dock, plus Fullscreen / Cinema Focus toggle); moved collected-word lyric confirmations into a non-intrusive top whisper ribbon so the center playfield is never obstructed; visually stamped 10x boost directly onto the right-hand joystick ring and knob with labels tucked below the pads across all 5 worlds."}, {"version": "v1.5.0", "date": "2026-11-30", "summary": "Redesigned the 9:16 Collector Certificate under Hallmark v2.0 synced directly to the official Taar Kata Ektara cover artwork (TKE-C Atelier Cover architecture with Hallmark Archival Inset Hairline artwork frame, plate caption, obsidian folio, and circular crimson wax #abhikism Fingerprint Seal)."}, {"version": "v1.4.0", "date": "2026-11-29", "summary": "Upgraded mobile controls: replaced left boost button with a dedicated 4-way Up/Down & Strafe Left/Right pad (full 3D climb/dive in Sky/Underwater/Space, gentle float + look up/down in Forest/Mirrors), and upgraded the right Move/Turn joystick with smooth analog speed plus stretch-beyond-the-ring overdrive boost (1x to 10x with glowing boost halo)."}, {"version": "v1.3.0", "date": "2026-11-29", "summary": "Fixed Level 1 completion freeze in Maya-Bon Forest (simultaneous lifted bark words no longer interrupt the frame loop), redesigned mobile controls with a single clearly labeled Move/Turn Joystick on the right and 10× Boost button on the left positioned cleanly above the bottom dock, added full touch-action scroll lock for smooth forward/backward movement, and added resilient frame-loop recovery."}, {"version": "v1.2.0", "date": "2026-11-28", "summary": "Added consistent hover-expanding Feedback button & security-hardened Bug/Improvement modal synced to User_Feedback_Bugs Google Sheet tab, private GitHub snapshot, and instant admin alert."}, {"version": "v1.1.0", "date": "2026-11-28", "summary": "Seamless auto-advance progression (Levels 1-4) with zero streaming words at 100% dawn, Level 5 Grand Finale completion screen with certificate/games/songs CTAs, and Admin-only Leaderboard versioning history & filters."}, {"version": "v1.0.0", "date": "2026-11-28", "summary": "Initial production launch of Taar Kata Ektara: Five Pre-Dawn Worlds with French Vogue Noir 2D-in-3D engine, 360° world-space backdrops, Level 5 Cocteau & Dalí mirror dreamscape, millisecond timer, and Unified_Games_Leaderboard v4.2 sync."}];
     const DEFAULT_CLOUD_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbwETZpwdI0c7xguhbsMv27F-86LKlXi9xnH4WtC1WLROeUCzqhV_2ONZtIrU0lXWA_1Xw/exec";
     const SESSION_STORAGE_KEY = "abhikism_dbg_active_session";
-    const IS_AUTOTEST_ENV = new URLSearchParams(window.location.search).get('autotest') === '1';
+    const IS_NON_PROD_HOST = ['localhost', '127.0.0.1', '[::1]'].includes(String(window.location.hostname || '').toLowerCase()) || String(window.location.hostname || '').toLowerCase().endsWith('.pages.dev');
+    const IS_AUTOTEST_ENV = IS_NON_PROD_HOST && new URLSearchParams(window.location.search).get('autotest') === '1';
 
     // Shared #abhikism Adaptive Performance & Memory Governor (never switches away from YouTube primary for FPS)
     const perfGov = (window.ABHIKISM_PERF && typeof window.ABHIKISM_PERF.createGovernor === 'function')
@@ -4899,6 +4900,8 @@ window.VOGUE_ENGINE_ART = (function () {
     // UNIFIED #abhikism AUTH + UNIFIED CLOUD LEADERBOARD (v4.2) + 9:16 CERT
     // =========================================================================
     function getWebhookUrl() {
+      const isLocal = ['localhost', '127.0.0.1', '[::1]'].includes(String(window.location.hostname || '').toLowerCase());
+      if (!isLocal) return DEFAULT_CLOUD_WEBHOOK_URL;
       const p = new URLSearchParams(window.location.search);
       return p.get('webhook') || localStorage.getItem('abhikism_dbg_webhook_url') || DEFAULT_CLOUD_WEBHOOK_URL;
     }
@@ -4913,17 +4916,23 @@ window.VOGUE_ENGINE_ART = (function () {
     }
 
     function restoreSession() {
+      state.isAuthenticated = false;
+      state.loggedInUser = '';
+      state.userRole = 'member';
+      state.emailMasked = '';
+      state.sessionToken = '';
       try {
-        const raw = localStorage.getItem(SESSION_STORAGE_KEY);
-        if (!raw) return;
-        const obj = JSON.parse(raw);
-        if (obj && obj.username) {
-          state.isAuthenticated = true;
-          state.loggedInUser = String(obj.username).replace(/^@+/, '');
-          const r = String(obj.role || '').trim().toLowerCase();
-          state.userRole = r === 'admin' ? 'admin' : (r ? r : (state.loggedInUser.toLowerCase() === 'admin' ? 'admin' : 'member'));
-          state.emailMasked = obj.email_masked || '';
-          state.sessionToken = obj.session_token || '';
+        const raw = sessionStorage.getItem(SESSION_STORAGE_KEY) || localStorage.getItem(SESSION_STORAGE_KEY);
+        if (raw) {
+          const obj = JSON.parse(raw);
+          if (obj && obj.username) {
+            state.isAuthenticated = true;
+            state.loggedInUser = String(obj.username).replace(/^@+/, '');
+            const r = String(obj.role || '').trim().toLowerCase();
+            state.userRole = r === 'admin' ? 'admin' : (r ? r : (state.loggedInUser.toLowerCase() === 'admin' ? 'admin' : 'member'));
+            state.emailMasked = obj.email_masked || '';
+            state.sessionToken = obj.session_token || '';
+          }
         }
       } catch (_) {}
       syncAuthUI();
@@ -4946,13 +4955,20 @@ window.VOGUE_ENGINE_ART = (function () {
       state.sessionToken = token || '';
       state.emailMasked = emailMasked || '';
       try {
-        localStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify({
+        const sessPayload = JSON.stringify({
           username: state.loggedInUser,
           role: state.userRole,
           email_masked: state.emailMasked,
           session_token: state.sessionToken,
           authenticated_at: new Date().toISOString()
-        }));
+        });
+        if (state.userRole === 'admin') {
+          sessionStorage.setItem(SESSION_STORAGE_KEY, sessPayload);
+          localStorage.removeItem(SESSION_STORAGE_KEY);
+        } else {
+          localStorage.setItem(SESSION_STORAGE_KEY, sessPayload);
+          sessionStorage.removeItem(SESSION_STORAGE_KEY);
+        }
       } catch (_) {}
       syncAuthUI();
       if (state.isAuthenticated && typeof hydrateAndPrefillTkeSocial === 'function') {
@@ -5113,7 +5129,7 @@ window.VOGUE_ENGINE_ART = (function () {
         return rec;
       }
       if (!IS_AUTOTEST_ENV) {
-        rec = await window.ABHIKISM_SOCIAL.hydrateFromCloud(state.loggedInUser, getWebhookUrl());
+        rec = await window.ABHIKISM_SOCIAL.hydrateFromCloud(state.loggedInUser, getWebhookUrl(), state.sessionToken);
         if (rec) applySavedSocialToTkeCert(rec);
       }
       return rec;
@@ -5266,7 +5282,17 @@ window.VOGUE_ENGINE_ART = (function () {
     window.logoutMember = async function () {
       const prevTok = state.sessionToken;
       state.isAuthenticated = false; state.loggedInUser = ''; state.userRole = 'member'; state.lbVersionFilter = 'all'; state.sessionToken = ''; state.emailMasked = '';
-      try { localStorage.removeItem(SESSION_STORAGE_KEY); } catch (_) {}
+      try {
+        sessionStorage.removeItem(SESSION_STORAGE_KEY);
+        localStorage.removeItem(SESSION_STORAGE_KEY);
+        localStorage.removeItem('abhikism_dbg_auth_session_v1');
+      } catch (_) {}
+      ['volName', 'volEmail', 'volPhone', 'volLocation', 'volFavSong', 'volMsg'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = '';
+      });
+      const volChk = document.getElementById('volFreeWillCheck');
+      if (volChk) volChk.checked = false;
       const scInp = document.getElementById('certSocialLink');
       const scMsg = document.getElementById('certSocialValidationMsg');
       if (scInp) { scInp.value = ''; scInp.classList.remove('input-valid', 'input-invalid'); }
@@ -5430,9 +5456,30 @@ window.VOGUE_ENGINE_ART = (function () {
           renderLeaderboardRows();
           return;
         }
-        const url = `${getWebhookUrl()}?game_id=${encodeURIComponent(state.selectedLbGameId)}&username=${encodeURIComponent(state.loggedInUser)}`;
-        const res = await fetch(url);
-        const data = await res.json();
+        let data = null;
+        if (state.sessionToken) {
+          const pRes = await fetch(getWebhookUrl(), {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({
+              action: 'leaderboard',
+              game_id: state.selectedLbGameId,
+              session_token: state.sessionToken,
+              username: state.loggedInUser,
+              dry_run: true
+            })
+          });
+          const pData = await pRes.json().catch(() => null);
+          if (pData && (Array.isArray(pData.leaderboard) || pData.status === 'AUTH_REQUIRED')) {
+            data = pData;
+          }
+        }
+        if (!data) {
+          // Backwards-compat fallback while live GAS is still v5.5
+          const url = `${getWebhookUrl()}?game_id=${encodeURIComponent(state.selectedLbGameId)}&username=${encodeURIComponent(state.loggedInUser)}`;
+          const res = await fetch(url);
+          data = await res.json();
+        }
         state.lbCachedRows = (data && Array.isArray(data.leaderboard)) ? data.leaderboard : [];
         if (window.ABHIKISM_SOCIAL && state.loggedInUser) {
           window.ABHIKISM_SOCIAL.hydrateFromLeaderboardRows(state.loggedInUser, state.lbCachedRows);
@@ -6493,8 +6540,8 @@ window.VOGUE_ENGINE_ART = (function () {
       syncHud();
     };
 
-    // Read-only test & verification bridge for automated QA
-    window.__TKE_PROD_QA__ = Object.assign({
+    // Read-only test & verification bridge for automated QA (full bridge restricted to non-prod hosts)
+    window.__TKE_PROD_QA__ = IS_NON_PROD_HOST ? Object.assign({
       getState: () => ({
         gameId: CURRENT_GAME_ID, version: GAME_VERSION, started: state.started,
         worldIdx: state.worldIdx, dawn: state.dawn, collected: state.collected,
@@ -6528,8 +6575,11 @@ window.VOGUE_ENGINE_ART = (function () {
       saveNow: () => (window.ABHIKISM_PLAYER_SYNC ? window.ABHIKISM_PLAYER_SYNC.flushNow(buildTkeProgressSnapshot(false), state.totalScore, 'QA_SAVE', false) : null)
     }, IS_AUTOTEST_ENV ? {
       setTestAuth: (u, role) => { saveSession(u, 'tke_qa_tok', `${u}@example.com`, role); state.lbCachedRows = [{ rank: 1, player_name: '@abhik', username: 'abhik', level: 5, score: 4200, completion_time_formatted: '01:12.4', game_version: GAME_VERSION, social_handle: '@abhikism' }]; syncAdminLeaderboardUi(); renderLeaderboardRows(); },
-      clearTestAuth: () => { state.isAuthenticated = false; state.loggedInUser = ''; state.userRole = 'member'; state.sessionToken = ''; try { localStorage.removeItem(SESSION_STORAGE_KEY); } catch (_) {} if (window.ABHIKISM_PLAYER_SYNC) window.ABHIKISM_PLAYER_SYNC.hydrate(false); syncAuthUI(); }
-    } : {});
+      clearTestAuth: () => { state.isAuthenticated = false; state.loggedInUser = ''; state.userRole = 'member'; state.sessionToken = ''; try { sessionStorage.removeItem(SESSION_STORAGE_KEY); localStorage.removeItem(SESSION_STORAGE_KEY); } catch (_) {} if (window.ABHIKISM_PLAYER_SYNC) window.ABHIKISM_PLAYER_SYNC.hydrate(false); syncAuthUI(); }
+    } : {}) : {
+      getPerfTelemetry: () => perfGov.getTelemetry(),
+      getAudioHealth: () => getAudioHealthSnapshot()
+    };
 
     let lastTs = performance.now();
     let lastRenderTs = 0;

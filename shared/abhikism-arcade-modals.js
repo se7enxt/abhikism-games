@@ -215,21 +215,44 @@
     const includeGlobal = !(opts && opts.includeGlobal === false);
     const onOpenPointsFn = String((opts && opts.onOpenPointsFnName) || '');
     const myPtsLink = onOpenPointsFn
-      ? `<button type="button" class="abk-link-btn" onclick="${onOpenPointsFn}()">My Points</button>`
+      ? `<button type="button" class="abk-link-btn" data-abk-points-fn="${escapeHtml(onOpenPointsFn)}">My Points</button>`
       : '';
 
     if (pillsEl) {
+      pillsEl.dataset.abkSelectFn = onSelectFn;
+      if (!pillsEl.dataset.abkSelectBound) {
+        pillsEl.dataset.abkSelectBound = '1';
+        pillsEl.addEventListener('click', (ev) => {
+          const btn = ev.target && ev.target.closest ? ev.target.closest('[data-abk-select-game]') : null;
+          if (!btn || !pillsEl.contains(btn)) return;
+          const fnName = pillsEl.dataset.abkSelectFn;
+          if (fnName && typeof root[fnName] === 'function') {
+            root[fnName](btn.dataset.abkSelectGame || '');
+          }
+        });
+      }
       const globalBtn = includeGlobal
-        ? `<button type="button" class="abk-tab ${selectedId === 'global_points' ? 'active' : ''}" onclick="${onSelectFn}('global_points')">Global Points (All Games)</button>`
+        ? `<button type="button" class="abk-tab ${selectedId === 'global_points' ? 'active' : ''}" data-abk-select-game="global_points">Global Points (All Games)</button>`
         : '';
       const gameBtns = liveGames.map(g => {
         const active = g.game_id === selectedId;
         const ver = g.current_version ? ` (${escapeHtml(g.current_version)})` : '';
-        return `<button type="button" class="abk-tab ${active ? 'active' : ''}" onclick="${onSelectFn}('${escapeHtml(g.game_id)}')">${escapeHtml(g.game_title || g.game_id)}${ver}</button>`;
+        return `<button type="button" class="abk-tab ${active ? 'active' : ''}" data-abk-select-game="${escapeHtml(g.game_id)}">${escapeHtml(g.game_title || g.game_id)}${ver}</button>`;
       }).join('');
       pillsEl.innerHTML = globalBtn + gameBtns;
     }
     if (actionsEl) {
+      if (!actionsEl.dataset.abkPtsBound) {
+        actionsEl.dataset.abkPtsBound = '1';
+        actionsEl.addEventListener('click', (ev) => {
+          const btn = ev.target && ev.target.closest ? ev.target.closest('[data-abk-points-fn]') : null;
+          if (!btn || !actionsEl.contains(btn)) return;
+          const fnName = btn.dataset.abkPointsFn;
+          if (fnName && typeof root[fnName] === 'function') {
+            root[fnName]();
+          }
+        });
+      }
       if (selectedId === 'global_points') {
         actionsEl.innerHTML = `<span>Board: <strong>Global Points (Best-Run Sum across live games)</strong></span><span class="abk-lb-actions-links">${myPtsLink}<a href="https://users.abhikism.com/" target="_blank" rel="noopener">Member Portal</a><a href="../index.html">All Games</a></span>`;
         return;
@@ -264,9 +287,21 @@
       { v: '2', lbl: 'Lv 2' },
       { v: '1', lbl: 'Lv 1' }
     ];
+    containerEl.dataset.abkFilterFn = fn;
+    if (!containerEl.dataset.abkFilterBound) {
+      containerEl.dataset.abkFilterBound = '1';
+      containerEl.addEventListener('click', (ev) => {
+        const btn = ev.target && ev.target.closest ? ev.target.closest('[data-abk-filter-kind]') : null;
+        if (!btn || !containerEl.contains(btn)) return;
+        const fnName = containerEl.dataset.abkFilterFn;
+        if (fnName && typeof root[fnName] === 'function') {
+          root[fnName](btn.dataset.abkFilterKind || 'level', btn.dataset.abkFilterVal || 'all');
+        }
+      });
+    }
     containerEl.innerHTML = lvls.map(item => {
       const on = String(activeLevel || 'all') === item.v;
-      return `<button type="button" class="abk-tab lb-filter-btn ${on ? 'active' : ''}" data-lb-level="${item.v}" onclick="${fn}('level', '${item.v}')">${item.lbl}</button>`;
+      return `<button type="button" class="abk-tab lb-filter-btn ${on ? 'active' : ''}" data-lb-level="${escapeHtml(item.v)}" data-abk-filter-kind="level" data-abk-filter-val="${escapeHtml(item.v)}">${escapeHtml(item.lbl)}</button>`;
     }).join('');
   }
 
@@ -284,6 +319,18 @@
         filtersEl.style.display = 'none';
       } else {
         filtersEl.style.display = 'flex';
+        filtersEl.dataset.abkFilterFn = onFilterFn;
+        if (!filtersEl.dataset.abkFilterBound) {
+          filtersEl.dataset.abkFilterBound = '1';
+          filtersEl.addEventListener('click', (ev) => {
+            const btn = ev.target && ev.target.closest ? ev.target.closest('[data-abk-filter-kind]') : null;
+            if (!btn || !filtersEl.contains(btn)) return;
+            const fnName = filtersEl.dataset.abkFilterFn;
+            if (fnName && typeof root[fnName] === 'function') {
+              root[fnName](btn.dataset.abkFilterKind || 'version', btn.dataset.abkFilterVal || 'all');
+            }
+          });
+        }
         const vers = ['all'].concat(changelog.map(c => c.version).filter(Boolean));
         const seen = new Set();
         const uniqueVers = vers.filter(v => { if (seen.has(v)) return false; seen.add(v); return true; });
@@ -291,7 +338,7 @@
           uniqueVers.map(v => {
             const on = activeVer === v;
             const lbl = v === 'all' ? 'All Versions' : v;
-            return `<button type="button" class="abk-tab lb-filter-btn ${on ? 'active' : ''}" data-lb-version="${escapeHtml(v)}" onclick="${onFilterFn}('version', '${escapeHtml(v)}')">${escapeHtml(lbl)}</button>`;
+            return `<button type="button" class="abk-tab lb-filter-btn ${on ? 'active' : ''}" data-lb-version="${escapeHtml(v)}" data-abk-filter-kind="version" data-abk-filter-val="${escapeHtml(v)}">${escapeHtml(lbl)}</button>`;
           }).join('');
       }
     }
@@ -954,10 +1001,12 @@
 
   function buildPortalHandoffUrl(baseHref) {
     const raw = String(baseHref || '').trim();
-    if (!raw || raw.indexOf('users.abhikism.com') === -1) return raw;
+    if (!raw) return raw;
     try {
+      const parsedUrl = new URL(raw, root.location ? root.location.origin : 'https://games.abhikism.com');
+      if (parsedUrl.protocol !== 'https:' || parsedUrl.hostname !== 'users.abhikism.com') return raw;
       const cleanBase = raw.split('#')[0];
-      const sessRaw = localStorage.getItem('abhikism_dbg_active_session');
+      const sessRaw = sessionStorage.getItem('abhikism_dbg_active_session') || localStorage.getItem('abhikism_dbg_active_session');
       if (!sessRaw) return cleanBase;
       const parsed = JSON.parse(sessRaw);
       if (!parsed || !parsed.session_token || !parsed.username) return cleanBase;

@@ -3248,7 +3248,7 @@
                 </div>
               </div>
               <label class="auth-optin-row">
-                <input type="checkbox" id="cert-auth-updates-optin" checked>
+                <input type="checkbox" id="cert-auth-updates-optin">
                 <span>Email me updates on #abhikism games and new launches (your email is kept strictly private and never shown on the leaderboard).</span>
               </label>
               <div id="cert-auth-msg" class="auth-msg-line"></div>
@@ -3546,7 +3546,7 @@
           </div>
         </div>
         <label class="auth-optin-row">
-          <input type="checkbox" id="lb-auth-updates-optin" checked>
+          <input type="checkbox" id="lb-auth-updates-optin">
           <span>Email me updates on #abhikism games and new launches (kept strictly private; never shown to other players).</span>
         </label>
         <div id="lb-auth-msg" class="auth-msg-line"></div>
@@ -4085,7 +4085,8 @@
     window.enterDaakbaksherWorld = enterDaakbaksherWorld;
 
     // Resize 2D Canvas & dynamically fit between top HUD and bottom dock (prevents overlap on <360px viewports)
-    const IS_AUTOTEST_ENV = new URLSearchParams(window.location.search).get('autotest') === '1';
+    const IS_NON_PROD_HOST = ['localhost', '127.0.0.1', '[::1]'].includes(String(window.location.hostname || '').toLowerCase()) || String(window.location.hostname || '').toLowerCase().endsWith('.pages.dev');
+    const IS_AUTOTEST_ENV = IS_NON_PROD_HOST && new URLSearchParams(window.location.search).get('autotest') === '1';
     // Shared #abhikism Adaptive Performance, Bandwidth & Memory Governor (strictly preserves YouTube primary)
     const dbgPerfGov = (window.ABHIKISM_PERF && typeof window.ABHIKISM_PERF.createGovernor === 'function')
       ? window.ABHIKISM_PERF.createGovernor({ gameId: CURRENT_GAME_ID, isAutotest: IS_AUTOTEST_ENV })
@@ -5072,6 +5073,7 @@
     };
 
     window.instantCompleteRound = function() {
+      if (!IS_NON_PROD_HOST) return false;
       startTimerIfNeeded();
       const target = Math.max(1, gameState.targetWords);
       for (const w of GAME_WORD_POOL.song_words) {
@@ -6515,13 +6517,20 @@
       gameState.userRole = resolvedRole;
       gameState.sessionToken = tok;
       try {
-        localStorage.setItem('abhikism_dbg_active_session', JSON.stringify({
+        const sessPayload = JSON.stringify({
           username,
           role: resolvedRole,
           email_masked: emailMasked || '',
           session_token: tok,
           authenticated_at: new Date().toISOString()
-        }));
+        });
+        if (resolvedRole === 'admin') {
+          sessionStorage.setItem('abhikism_dbg_active_session', sessPayload);
+          localStorage.removeItem('abhikism_dbg_active_session');
+        } else {
+          localStorage.setItem('abhikism_dbg_active_session', sessPayload);
+          sessionStorage.removeItem('abhikism_dbg_active_session');
+        }
       } catch (_) {}
       syncAuthUIState();
       if (typeof hydrateAndPrefillDbgSocial === 'function') hydrateAndPrefillDbgSocial();
@@ -6852,8 +6861,18 @@
       gameState.leaderboardFilterVersion = 'all';
       gameState.sessionToken = '';
       try {
+        sessionStorage.removeItem('abhikism_dbg_active_session');
         localStorage.removeItem('abhikism_dbg_active_session');
+        localStorage.removeItem('abhikism_dbg_auth_session_v1');
+        localStorage.removeItem('abhikism_dbg_submissions');
+        localStorage.removeItem('abhikism_dbg_email_notifications');
+        localStorage.removeItem('abhikism_dbg_users');
+        for (let i = localStorage.length - 1; i >= 0; i--) {
+          const k = localStorage.key(i);
+          if (k && k.startsWith('abhikism_v5_global_profile_')) localStorage.removeItem(k);
+        }
       } catch (_) {}
+      gameState.emailNotificationsSent = [];
       for (const id of ['cert-auth-msg', 'lb-auth-msg', 'cert-auth-status-msg', 'lb-auth-status-msg']) {
         const el = document.getElementById(id);
         if (el) {
@@ -6878,13 +6897,24 @@
       syncAuthUIState();
       if (window.ABHIKISM_PLAYER_SYNC) window.ABHIKISM_PLAYER_SYNC.hydrate(false);
       if (prevToken) {
-        try {
-          await fetch('/api/game-auth', {
+        const isLocalSrv = ['localhost', '127.0.0.1', '[::1]'].includes(String(window.location.hostname || '').toLowerCase());
+        if (isLocalSrv) {
+          try {
+            await fetch('/api/game-auth', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ action: 'logout', session_token: prevToken })
+            });
+          } catch (_) {}
+        }
+        const whLogout = getSavedWebhookUrl();
+        if (whLogout && whLogout.startsWith('https://script.google.com/')) {
+          fetch(whLogout, {
             method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ action: 'logout', session_token: prevToken })
-          });
-        } catch (_) {}
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({ action: 'auth_logout', session_token: prevToken })
+          }).catch(() => {});
+        }
       }
       showFeedbackWhisper('🔒 Logged out. Leaderboard & Social/Personal Inputs are now locked.');
       return true;
@@ -7067,7 +7097,7 @@
       }
       let restored = false;
       try {
-        const raw = localStorage.getItem('abhikism_dbg_active_session');
+        const raw = sessionStorage.getItem('abhikism_dbg_active_session') || localStorage.getItem('abhikism_dbg_active_session');
         if (raw) {
           const parsed = JSON.parse(raw);
           if (parsed && parsed.username && parsed.session_token) {
@@ -7190,7 +7220,7 @@
       }
       if (!IS_AUTOTEST_ENV) {
         const wh = (typeof getSavedWebhookUrl === 'function') ? getSavedWebhookUrl() : DEFAULT_CLOUD_WEBHOOK_URL;
-        rec = await window.ABHIKISM_SOCIAL.hydrateFromCloud(gameState.loggedInUser, wh);
+        rec = await window.ABHIKISM_SOCIAL.hydrateFromCloud(gameState.loggedInUser, wh, gameState.sessionToken);
         if (rec) applySavedSocialToDbgCert(rec);
       }
       return rec;
@@ -8329,6 +8359,8 @@
     // SILENT BACKGROUND SUBMISSION & TELEMETRY PIPELINE (ZERO HARDCODED SECRETS)
     // ==============================================================
     function getSavedWebhookUrl() {
+      const isLocal = ['localhost', '127.0.0.1', '[::1]'].includes(String(window.location.hostname || '').toLowerCase());
+      if (!isLocal) return DEFAULT_CLOUD_WEBHOOK_URL || '';
       const urlParams = new URLSearchParams(window.location.search);
       return urlParams.get('webhook') || localStorage.getItem('abhikism_dbg_webhook_url') || DEFAULT_CLOUD_WEBHOOK_URL || '';
     }
@@ -8444,28 +8476,31 @@
       // 2. Record telemetry envelope (server handles actual notification dispatch)
       await sendSilentEmailNotification(mergedRecord);
 
-      // 3. Post to backend server (/api/game-submissions) with session token header
+      // 3. Post to local backend server (/api/game-submissions) strictly on localhost dev server
       let serverRelayedWebhook = false;
-      try {
-        const headers = { 'Content-Type': 'application/json' };
-        if (gameState.sessionToken) {
-          headers['X-Game-Session-Token'] = gameState.sessionToken;
-        }
-        const srvRes = await fetch('/api/game-submissions', {
-          method: 'POST',
-          headers,
-          body: JSON.stringify(mergedRecord)
-        });
-        if (srvRes && srvRes.ok) {
-          const srvJson = await srvRes.json().catch(() => null);
-          if (srvJson && srvJson.webhook_relayed) {
-            serverRelayedWebhook = true;
+      const isLocalSrvSubmit = ['localhost', '127.0.0.1', '[::1]'].includes(String(window.location.hostname || '').toLowerCase());
+      if (isLocalSrvSubmit) {
+        try {
+          const headers = { 'Content-Type': 'application/json' };
+          if (gameState.sessionToken) {
+            headers['X-Game-Session-Token'] = gameState.sessionToken;
           }
-        }
-      } catch (_) {}
+          const srvRes = await fetch('/api/game-submissions', {
+            method: 'POST',
+            headers,
+            body: JSON.stringify(mergedRecord)
+          });
+          if (srvRes && srvRes.ok) {
+            const srvJson = await srvRes.json().catch(() => null);
+            if (srvJson && srvJson.webhook_relayed) {
+              serverRelayedWebhook = true;
+            }
+          }
+        } catch (_) {}
+      }
 
       // 4. Direct browser relay to Google Apps Script Web App URL on static hosts (skip if server already relayed or synthetic test ID)
-      const wh = mergedRecord.webhook_url || getSavedWebhookUrl();
+      const wh = getSavedWebhookUrl();
       if (
         wh &&
         wh.startsWith('https://script.google.com/') &&
@@ -8556,13 +8591,20 @@
       }
 
       if (pillsGroup) {
+        if (!pillsGroup.dataset.dbgPillBound) {
+          pillsGroup.dataset.dbgPillBound = '1';
+          pillsGroup.addEventListener('click', (ev) => {
+            const btn = ev.target && ev.target.closest ? ev.target.closest('[data-lb-game]') : null;
+            if (btn && pillsGroup.contains(btn)) selectLeaderboardGame(btn.dataset.lbGame || CURRENT_GAME_ID);
+          });
+        }
         const labelHtml = `<span style="font-family:var(--font-mono); font-size:11px; font-weight:700; color:var(--sumi-wash);">Arcade Boards:</span>`;
-        const globalPill = `<button type="button" class="lb-game-pill ${isGlobal ? 'active' : ''}" data-lb-game="global_points" onclick="selectLeaderboardGame('global_points')">Global Points (All Games)</button>`;
+        const globalPill = `<button type="button" class="lb-game-pill ${isGlobal ? 'active' : ''}" data-lb-game="global_points">Global Points (All Games)</button>`;
         const pillsHtml = liveGames.map(g => {
           const gid = escapeHtml(g.game_id || '');
           const gtitle = escapeHtml(g.game_title || gid);
           const isActive = g.game_id === gameState.selectedLeaderboardGameId;
-          return `<button type="button" class="lb-game-pill ${isActive ? 'active' : ''}" data-lb-game="${gid}" onclick="selectLeaderboardGame('${gid}')">${gtitle}</button>`;
+          return `<button type="button" class="lb-game-pill ${isActive ? 'active' : ''}" data-lb-game="${gid}">${gtitle}</button>`;
         }).join('');
         pillsGroup.innerHTML = labelHtml + globalPill + pillsHtml;
       }
@@ -8749,27 +8791,49 @@
       const wh = getSavedWebhookUrl();
       if (!loadedFromServer && wh && wh.startsWith('https://script.google.com/')) {
         try {
-          const [dirRes, lbRes] = await Promise.all([
-            fetch(`${wh}?action=directory`).catch(() => null),
-            fetch(`${wh}?action=leaderboard&game_id=${encodeURIComponent(reqGameId)}&username=${encodeURIComponent(gameState.loggedInUser || '')}`).catch(() => null)
-          ]);
+          let lbData = null;
+          const dirPromise = fetch(`${wh}?action=directory`).catch(() => null);
+          if (gameState.sessionToken) {
+            const pRes = await fetch(wh, {
+              method: 'POST',
+              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+              body: JSON.stringify({
+                action: 'leaderboard',
+                game_id: reqGameId,
+                session_token: gameState.sessionToken,
+                username: gameState.loggedInUser || '',
+                dry_run: true
+              })
+            }).catch(() => null);
+            if (pRes && pRes.ok) {
+              const pd = await pRes.json().catch(() => null);
+              if (pd && (Array.isArray(pd.leaderboard) || pd.status === 'AUTH_REQUIRED')) {
+                lbData = pd;
+                if (Array.isArray(pd.live_games) && pd.live_games.length > 0) {
+                  gameState.liveGamesDirectory = pd.live_games.filter(g => g && String(g.status || '').toLowerCase() === 'live');
+                }
+              }
+            }
+          }
+          const dirRes = await dirPromise;
           if (dirRes && dirRes.ok) {
             const dirData = await dirRes.json().catch(() => null);
             if (dirData && Array.isArray(dirData.games) && dirData.games.length > 0) {
               gameState.liveGamesDirectory = dirData.games.filter(g => g && String(g.status || '').toLowerCase() === 'live');
             }
           }
-          if (lbRes && lbRes.ok) {
-            const lbData = await lbRes.json().catch(() => null);
-            if (lbData && Array.isArray(lbData.leaderboard)) {
-              gameState.leaderboardByGameCache[reqGameId] = lbData.leaderboard;
-              if (reqGameId === CURRENT_GAME_ID) {
-                gameState.serverLeaderboard = lbData.leaderboard;
-              }
-              if (window.ABHIKISM_SOCIAL && gameState.loggedInUser) {
-                const hydrated = window.ABHIKISM_SOCIAL.hydrateFromLeaderboardRows(gameState.loggedInUser, lbData.leaderboard);
-                if (hydrated) applySavedSocialToDbgCert(hydrated);
-              }
+          if (!lbData) {
+            const lbRes = await fetch(`${wh}?action=leaderboard&game_id=${encodeURIComponent(reqGameId)}&username=${encodeURIComponent(gameState.loggedInUser || '')}`).catch(() => null);
+            if (lbRes && lbRes.ok) lbData = await lbRes.json().catch(() => null);
+          }
+          if (lbData && Array.isArray(lbData.leaderboard)) {
+            gameState.leaderboardByGameCache[reqGameId] = lbData.leaderboard;
+            if (reqGameId === CURRENT_GAME_ID) {
+              gameState.serverLeaderboard = lbData.leaderboard;
+            }
+            if (window.ABHIKISM_SOCIAL && gameState.loggedInUser) {
+              const hydrated = window.ABHIKISM_SOCIAL.hydrateFromLeaderboardRows(gameState.loggedInUser, lbData.leaderboard);
+              if (hydrated) applySavedSocialToDbgCert(hydrated);
             }
           }
         } catch (_) {}

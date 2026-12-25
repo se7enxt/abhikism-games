@@ -32,15 +32,28 @@
     }
   }
 
+  function isNonProdHost() {
+    try {
+      const h = String(root.location && root.location.hostname || '').toLowerCase();
+      return ['localhost', '127.0.0.1', '[::1]'].includes(h) || h.endsWith('.pages.dev');
+    } catch (_) {
+      return false;
+    }
+  }
+
   function isTestMode() {
+    if (!isNonProdHost()) return false;
     const qp = getQueryParams();
-    return qp.get('test_intro') === '1' || Boolean(qp.get('test_intro_yt'));
+    const testYt = (qp.get('test_intro_yt') || '').trim();
+    return qp.get('test_intro') === '1' || /^[A-Za-z0-9_-]{11}$/.test(testYt);
   }
 
   function detectOrientation(qp) {
-    const forced = (qp && qp.get('test_intro_orient') || '').trim().toLowerCase();
-    if (forced === 'vertical' || forced === 'portrait') return 'vertical';
-    if (forced === 'horizontal' || forced === 'landscape') return 'horizontal';
+    if (isNonProdHost()) {
+      const forced = (qp && qp.get('test_intro_orient') || '').trim().toLowerCase();
+      if (forced === 'vertical' || forced === 'portrait') return 'vertical';
+      if (forced === 'horizontal' || forced === 'landscape') return 'horizontal';
+    }
     return (window.innerHeight > window.innerWidth) ? 'vertical' : 'horizontal';
   }
 
@@ -48,8 +61,10 @@
     const base = (_cfg.introConfig && typeof _cfg.introConfig === 'object') ? _cfg.introConfig : {};
     const qp = getQueryParams();
     const orient = detectOrientation(qp);
-    const testYt = (qp.get('test_intro_yt') || '').trim();
-    const testFlag = qp.get('test_intro') === '1';
+    const nonProd = isNonProdHost();
+    const rawTestYt = nonProd ? (qp.get('test_intro_yt') || '').trim() : '';
+    const testYt = /^[A-Za-z0-9_-]{11}$/.test(rawTestYt) ? rawTestYt : '';
+    const testFlag = nonProd && qp.get('test_intro') === '1';
 
     if (testYt) {
       return {

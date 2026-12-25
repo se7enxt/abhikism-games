@@ -326,14 +326,47 @@
     return null;
   }
 
-  async function hydrateFromCloud(username, webhookUrl) {
+  const CANONICAL_WEBHOOK = 'https://script.google.com/macros/s/AKfycbwETZpwdI0c7xguhbsMv27F-86LKlXi9xnH4WtC1WLROeUCzqhV_2ONZtIrU0lXWA_1Xw/exec';
+
+  function isLocalhostSocialEnv() {
+    try {
+      const h = String(root.location && root.location.hostname || '').toLowerCase();
+      return ['localhost', '127.0.0.1', '[::1]'].includes(h);
+    } catch (_) {
+      return false;
+    }
+  }
+
+  async function hydrateFromCloud(username, webhookUrl, sessionToken) {
     const key = normUserKey(username);
     if (!key) return null;
     const local = getForUser(key);
     if (local && local.profiles.length > 0) return local;
-    if (!webhookUrl || !String(webhookUrl).startsWith('https://')) return null;
+    const safeUrl = isLocalhostSocialEnv() ? String(webhookUrl || CANONICAL_WEBHOOK).trim() : CANONICAL_WEBHOOK;
+    if (!safeUrl || !safeUrl.startsWith('https://')) return null;
     try {
-      const url = `${webhookUrl}?game_id=all&username=${encodeURIComponent(key)}`;
+      let tok = String(sessionToken || '').trim();
+      if (!tok) {
+        try {
+          const sRaw = sessionStorage.getItem('abhikism_dbg_active_session') || localStorage.getItem('abhikism_dbg_active_session');
+          const sObj = sRaw ? JSON.parse(sRaw) : null;
+          if (sObj && sObj.session_token) tok = String(sObj.session_token).trim();
+        } catch (_) {}
+      }
+      if (tok) {
+        const pr = await fetch(safeUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'leaderboard', game_id: 'all', session_token: tok, username: key, dry_run: true })
+        });
+        const pd = await pr.json().catch(() => null);
+        if (pd && Array.isArray(pd.leaderboard)) {
+          return hydrateFromLeaderboardRows(key, pd.leaderboard);
+        }
+        if (pd && pd.status === 'AUTH_REQUIRED') return null;
+      }
+      // Fallback for GAS v5.5 before v5.6 deploy (v5.5 answers dry_run:true without leaderboard array)
+      const url = `${safeUrl}?game_id=all&username=${encodeURIComponent(key)}`;
       const res = await fetch(url);
       const data = await res.json().catch(() => null);
       const rows = (data && Array.isArray(data.leaderboard)) ? data.leaderboard : [];
