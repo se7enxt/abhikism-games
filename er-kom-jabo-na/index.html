@@ -1,0 +1,1037 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <script>document.documentElement.classList.add('js');</script>
+  <script src="../shared/abhikism-perf-governor.js"></script>
+  <script src="../shared/abhikism-cert-export.js"></script>
+  <script src="../shared/abhikism-social-identity.js"></script>
+  <script src="../shared/abhikism-player-sync.js"></script>
+  <script src="../shared/abhikism-arcade-modals.js"></script>
+  <link rel="stylesheet" href="../shared/abhikism-game-shell.css" />
+  <title>Er Kom Jabo Na (এর কম যাব না): Five Realms of Sound | #abhikism</title>
+  <meta name="description" content="Blast through five surreal 3D realms from Under Earth to the Velvet Eclipse Mirage, dissolving the true Bengali lyrics of Er Kom Jabo Na by #abhikism." />
+  <link rel="canonical" href="https://games.abhikism.com/er-kom-jabo-na/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Er Kom Jabo Na: Five Realms of Sound | #abhikism" />
+  <meta property="og:description" content="First-person acoustic wave journey across five neon-obsidian realms. Dissolve true Bengali lyrics, surge at 25x BOOST, and claim your 9:16 collector certificate." />
+  <meta property="og:url" content="https://games.abhikism.com/er-kom-jabo-na/" />
+  <meta property="og:image" content="https://games.abhikism.com/er-kom-jabo-na/og-cover.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Er Kom Jabo Na: Five Realms of Sound | #abhikism" />
+  <meta name="twitter:image" content="https://games.abhikism.com/er-kom-jabo-na/og-cover.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Alkatra:wght@500;600;700&family=Hanken+Grotesk:ital,wght@0,400;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@500;700&family=Noto+Serif+Bengali:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* Hallmark · v2.0.0 · genre: atmospheric · shape: app screen · theme: custom (Velvet Obsidian x Synth Fractal) · posture: drenched · hero: poster · nav: micro-bar · footer: dock-bar · surface: obsidian-ivory */
+    /* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V5 · weakest: R, 3D neon geometry can fight HUD legibility; solved via smoked obsidian tokens, 1px Fresnel borders, and zero aurora blur behind copy */
+    /* Hallmark · waive 29 · smoked obsidian HUD plaques over live 3D WebGL · Translucent smoked plaques preserve full-bleed 3D motion visibility while maintaining WCAG contrast across all 5 realms */
+    :root {
+      --obs: #05040A;
+      --obs-deep: #030208;
+      --obs-card: #0B0816;
+      --obs-surface: #0F0B1F;
+      --obs-field: #080612;
+      --obs-panel: rgba(9, 7, 20, 0.94);
+      --obs-hud: rgba(7, 5, 16, 0.78);
+      --obs-hud-strong: rgba(7, 5, 16, 0.92);
+      --obs-overlay: rgba(5, 4, 12, 0.92);
+      --obs-btn: #141028;
+      --ivory: #FAF7F0;
+      --ivory-soft: rgba(250, 247, 240, 0.86);
+      --ivory-muted: rgba(250, 247, 240, 0.70);
+      --ivory-faint: rgba(250, 247, 240, 0.16);
+      --cyan: #00F0FF;
+      --cyan-soft: rgba(0, 240, 255, 0.34);
+      --cyan-border: rgba(0, 240, 255, 0.48);
+      --cyan-tint: rgba(0, 240, 255, 0.14);
+      --cyan-tint-soft: rgba(0, 240, 255, 0.08);
+      --magenta: #FF0099;
+      --magenta-hover: #FF2EAD;
+      --magenta-deep: #B5006C;
+      --magenta-tint: rgba(255, 0, 153, 0.24);
+      --violet: #7B00FF;
+      --emerald: #00C853;
+      --emerald-soft: rgba(0, 200, 83, 0.32);
+      --crimson: #FF3B5C;
+      --crimson-halo: rgba(255, 36, 72, 0.68);
+      --crimson-soft: rgba(255, 59, 92, 0.28);
+      --cover-rad-a: rgba(24, 12, 46, 0.78);
+      --cover-rad-b: rgba(5, 4, 10, 0.96);
+      --interlude-rad-a: rgba(10, 34, 38, 0.94);
+      --interlude-rad-b: rgba(6, 5, 14, 0.97);
+      --finale-rad-a: rgba(42, 12, 48, 0.95);
+      --finale-rad-b: rgba(5, 4, 12, 0.98);
+      --strike-rad-a: rgba(58, 8, 22, 0.95);
+      --strike-rad-b: rgba(6, 4, 12, 0.98);
+      --shadow-black: rgba(2, 2, 6, 0.86);
+      --shadow-soft: rgba(2, 2, 6, 0.56);
+      --glass-wash: rgba(250, 247, 240, 0.05);
+      --font-display: 'Hanken Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-body: 'Hanken Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-bn: 'Alkatra', 'Noto Serif Bengali', 'Kohinoor Bangla', serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      /* Semantic #abhikism Unified Game Shell Tokens (Velvet Obsidian x Synth Fractal Skin) */
+      --abk-bg: var(--obs);
+      --abk-hud-bg: var(--obs-hud-strong);
+      --abk-surface: var(--obs-card);
+      --abk-surface-2: var(--obs-btn);
+      --abk-ink: var(--ivory);
+      --abk-ink-muted: var(--ivory-muted);
+      --abk-accent: var(--cyan);
+      --abk-accent-ink: var(--obs);
+      --abk-accent-2: var(--magenta);
+      --abk-accent-2-ink: var(--obs);
+      --abk-border: var(--cyan-soft);
+      --abk-border-strong: var(--cyan);
+      --abk-ok: var(--emerald);
+      --abk-err: var(--crimson);
+      --abk-radius-btn: 6px;
+      --abk-radius-panel: 10px;
+      --abk-shadow-panel: 0 14px 36px var(--shadow-black);
+      --abk-shadow-btn: none;
+      --abk-font-display: var(--font-display);
+      --abk-font-body: var(--font-body);
+      --abk-font-bn: var(--font-bn);
+      --abk-font-mono: var(--font-mono);
+      --abk-bar-fill: linear-gradient(90deg, var(--magenta), var(--cyan));
+      --abk-tag-bg: var(--cyan-tint);
+      --abk-modal-backdrop: var(--obs-overlay);
+      --hc-bg: #020206;
+      --hc-surface: #080812;
+      --hc-ink: #FAF7F0;
+      --hc-accent: #5CF7FF;
+      --vv-top: 0px;
+      --vv-bottom: 0px;
+      --vv-height: 100dvh;
+      --sat: env(safe-area-inset-top, 0px);
+      --sab: env(safe-area-inset-bottom, 0px);
+      --sal: env(safe-area-inset-left, 0px);
+      --sar: env(safe-area-inset-right, 0px);
+    }
+    body.abk-high-contrast,
+    body.theme-high-contrast {
+      --abk-bg: var(--hc-bg);
+      --abk-hud-bg: var(--hc-bg);
+      --abk-surface: var(--hc-surface);
+      --abk-ink: var(--hc-ink);
+      --abk-ink-muted: var(--hc-ink);
+      --abk-accent: var(--hc-accent);
+      --abk-border: var(--hc-ink);
+      --abk-border-strong: var(--hc-accent);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      position: fixed; inset: 0;
+      width: 100%; height: 100%; height: var(--vv-height, 100dvh);
+      overflow-x: clip; overflow-y: hidden;
+      background: var(--obs); color: var(--ivory); font-family: var(--font-body);
+      font-variant-numeric: tabular-nums;
+      user-select: none; -webkit-user-select: none;
+      touch-action: none; overscroll-behavior: none;
+      scrollbar-color: var(--cyan) var(--obs);
+    }
+    ::selection { background: var(--magenta); color: var(--obs); }
+    input, textarea, select {
+      user-select: text; -webkit-user-select: text;
+      caret-color: var(--cyan);
+    }
+    :is(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+      outline: 2px solid var(--cyan);
+      outline-offset: 2px;
+    }
+
+    /* Full-Bleed Single-WebGL Stage + 2D Sticker/Reticle Overlay */
+    #stageMount, #fxCanvas {
+      position: fixed;
+      top: var(--vv-top, 0px); left: 0;
+      width: 100%; height: var(--vv-height, 100dvh);
+    }
+    #stageMount { z-index: 1; cursor: crosshair; touch-action: none; }
+    #stageMount canvas { display: block; width: 100%; height: 100%; }
+    #fxCanvas { z-index: 8; pointer-events: none; display: block; }
+    #ytApiHost {
+      position: fixed; right: 0; bottom: 0;
+      width: 200px; height: 113px; opacity: 0.004;
+      pointer-events: none; z-index: 0; overflow: hidden;
+    }
+
+    #penaltyFlash {
+      position: fixed; inset: 0; pointer-events: none; z-index: 22; opacity: 0;
+      background: radial-gradient(circle, transparent 42%, var(--crimson-halo) 100%);
+      transition: opacity 0.16s ease;
+    }
+    #penaltyFlash.hit { opacity: 1; }
+
+    /* Adaptive GPU Governor: zero backdrop-filter blur on constrained mobile/iOS GPUs */
+    body.perf-no-blur .hud-stats,
+    body.perf-no-blur .lyric-echo,
+    body.perf-no-blur .pill-btn,
+    body.perf-no-blur #soundtrackTray,
+    body.perf-no-blur #coverOverlay,
+    body.perf-no-blur #breakthroughOverlay,
+    body.perf-no-blur #threeStrikeOverlay,
+    body.perf-no-blur .modal-bg {
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+    }
+    body.perf-no-blur #coverOverlay { background: var(--obs-deep); }
+    body.perf-no-blur .hud-stats { background: var(--obs-hud-strong); }
+
+    html.js body:not(.game-entered) #hudTop,
+    html.js body:not(.game-entered) .bottom-dock,
+    html.js body:not(.game-entered) #touchLayer {
+      opacity: 0; visibility: hidden; pointer-events: none;
+    }
+    body.cinema-focus .abk-t1-brand,
+    body.cinema-focus #hudAuthBtn,
+    body.cinema-focus #btnHudPoints,
+    body.cinema-focus .bottom-dock { display: none; }
+
+    /* Unified Edge-Framed Cinema Top Bar & Bottom Dock */
+    .hud-top.abk-topbar {
+      position: fixed;
+      top: calc(var(--vv-top, 0px) + max(8px, var(--sat)));
+      left: max(8px, var(--sal));
+      right: max(8px, var(--sar));
+      width: auto; padding: 8px 12px; z-index: 30; pointer-events: none;
+    }
+    .hud-top.abk-topbar .abk-t1,
+    .hud-top.abk-topbar .abk-t3 { pointer-events: auto; }
+    .hud-top.abk-topbar .abk-t2 { pointer-events: none; }
+    .bottom-dock.abk-dock {
+      position: fixed;
+      bottom: calc(var(--vv-bottom, 0px) + max(8px, var(--sab)));
+      left: max(8px, var(--sal));
+      right: max(8px, var(--sar));
+      width: auto; z-index: 30;
+      border-top: 1px solid var(--abk-border);
+      background: var(--abk-hud-bg);
+    }
+
+    .hud-center { text-align: center; flex: 1; max-width: 500px; min-width: 0; }
+    .hud-center-slot {
+      position: relative; min-height: 24px;
+      display: flex; flex-direction: column; align-items: center; justify-content: flex-start;
+    }
+    .world-crest {
+      font-family: var(--font-display); font-size: clamp(14px, 1.55vw, 18px);
+      font-weight: 800; color: var(--cyan); text-shadow: 0 2px 12px var(--shadow-black);
+    }
+    .rule-whisper {
+      font-size: 12px; color: var(--ivory-soft); margin-top: 2px;
+      text-shadow: 0 1px 10px var(--shadow-black); transition: opacity 0.2s ease;
+    }
+    html.js .hud-center.echo-active .rule-whisper { visibility: hidden; }
+    .lyric-echo {
+      position: absolute; top: 2px; left: 50%; transform: translateX(-50%);
+      z-index: 35; pointer-events: none; transition: opacity 0.2s ease;
+      padding: 4px 12px; background: var(--obs-hud-strong);
+      border: 1px solid var(--cyan-border); border-radius: var(--abk-radius-btn);
+      font-size: 12.5px; line-height: 1.35; text-align: center;
+      width: max-content; max-width: min(92vw, 540px);
+    }
+    html.js .lyric-echo { opacity: 0; }
+    html.js .lyric-echo.show { opacity: 1; }
+    .lyric-echo.penalty { border-color: var(--crimson); color: var(--crimson); }
+    .lyric-echo .bn { font-family: var(--font-bn); font-size: 14.5px; color: var(--ivory); }
+
+    .hud-stats {
+      pointer-events: auto; min-width: 196px; padding: 8px 12px;
+      background: var(--obs-hud); border: 1px solid var(--cyan-border);
+      border-radius: var(--abk-radius-btn); backdrop-filter: blur(8px);
+    }
+    .st-row { display: flex; justify-content: space-between; font-size: 12.5px; line-height: 1.45; gap: 12px; }
+    .st-k { color: var(--cyan); font-weight: 600; }
+    .st-v { font-family: var(--font-mono); font-weight: 700; color: var(--ivory); }
+    .realm-track { margin-top: 8px; height: 4px; background: var(--ivory-faint); border-radius: 4px; overflow: hidden; }
+    .realm-bar {
+      height: 100%; width: 100%; transform-origin: left center; transform: scaleX(0.05);
+      background: var(--abk-bar-fill); transition: transform 0.22s ease;
+    }
+
+    #boostBadge {
+      position: fixed; bottom: 64px; left: 50%; transform: translateX(-50%);
+      pointer-events: none; z-index: 33; transition: opacity 0.12s ease, transform 0.12s ease;
+      font-family: var(--font-body); font-size: 12px; font-weight: 700;
+      color: var(--ivory); background: var(--magenta-deep); border: 1px solid var(--cyan);
+      border-radius: var(--abk-radius-btn); padding: 4px 12px; white-space: nowrap;
+    }
+    html.js #boostBadge { opacity: 0; }
+    html.js #boostBadge.active { opacity: 1; transform: translateX(-50%) scale(1.04); }
+
+    /* Opening Cover Slate */
+    #coverOverlay {
+      position: fixed; inset: 0; z-index: 55;
+      display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start;
+      text-align: center; padding: 0; overflow-y: auto; touch-action: pan-y;
+      background: radial-gradient(circle at 50% 42%, var(--cover-rad-a) 0%, var(--cover-rad-b) 84%);
+      backdrop-filter: blur(6px);
+    }
+    #coverOverlay.hidden { display: none; }
+    .cover-issue { font-family: var(--font-mono); font-size: 12px; color: var(--cyan); margin-bottom: 12px; }
+    .cover-title {
+      font-family: var(--font-display); font-size: clamp(34px, 6vw, 72px); font-weight: 800;
+      letter-spacing: -0.02em; line-height: 1.04; text-transform: uppercase;
+      overflow-wrap: break-word; text-wrap: balance;
+    }
+    .cover-bn { font-family: var(--font-bn); font-size: clamp(22px, 3vw, 34px); color: var(--cyan); margin: 8px 0 12px; line-height: 1.48; }
+    .cover-desc { max-width: 54ch; font-size: 16px; line-height: 1.5; color: var(--ivory-soft); margin: 0 auto 20px; }
+    .cover-specs {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 16px;
+      font-size: 12.5px; color: var(--ivory-soft);
+    }
+    .cover-specs span {
+      padding: 4px 12px; border: 1px solid var(--cyan-soft);
+      border-radius: var(--abk-radius-btn); background: var(--obs-hud);
+    }
+    @media (pointer: coarse) { .cover-specs .cover-spec-desktop { display: none; } }
+    @media (hover: hover) and (pointer: fine) { .cover-specs .cover-spec-mobile { display: none; } }
+
+    .calib-strip {
+      width: min(88vw, 340px); margin: 0 auto 20px;
+      padding: 8px 12px; border: 1px solid var(--cyan-soft); border-radius: var(--abk-radius-btn);
+      background: var(--obs-hud-strong);
+    }
+    .calib-strip.ready { border-color: var(--emerald); }
+    .calib-track { height: 4px; background: var(--ivory-faint); border-radius: 4px; overflow: hidden; margin-bottom: 8px; }
+    .calib-fill {
+      height: 100%; width: 100%; transform-origin: left center; transform: scaleX(0.08);
+      background: linear-gradient(90deg, var(--magenta), var(--cyan), var(--emerald));
+      transition: transform 0.14s ease;
+    }
+    .calib-text { font-family: var(--font-mono); font-size: 11px; color: var(--cyan); }
+    .calib-strip.ready .calib-text { color: var(--emerald); }
+
+    .cover-actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; align-items: center; }
+    .cover-cta {
+      font-family: var(--font-display); font-size: 14px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase;
+      padding: 12px 32px; background: var(--magenta); color: var(--obs);
+      border: 1px solid var(--cyan); border-radius: var(--abk-radius-btn); cursor: pointer; white-space: nowrap;
+      transition: transform 0.14s ease, background-color 0.14s ease;
+    }
+    .cover-cta:hover { transform: translateY(-2px); background: var(--magenta-hover); color: var(--obs); }
+    .cover-cta:active { transform: translateY(1px); }
+    .cover-cta:disabled { background: var(--obs-btn); color: var(--ivory-muted); border-color: var(--cyan-soft); cursor: wait; transform: none; }
+    .cover-sub-btn {
+      font-family: var(--font-display); font-size: 13px; font-weight: 700; letter-spacing: 0.03em; text-transform: uppercase;
+      padding: 12px 24px; background: transparent; color: var(--cyan);
+      border: 1px solid var(--cyan); border-radius: var(--abk-radius-btn); cursor: pointer; white-space: nowrap;
+    }
+    .cover-sub-btn:hover { background: var(--cyan-tint); color: var(--ivory); }
+    .cover-sub-btn.solid-dark { background: var(--obs-btn); color: var(--ivory); }
+
+    /* Breakthrough Interlude, Level 5 Finale & 3-Strike Reset Overlays */
+    #breakthroughOverlay, #threeStrikeOverlay {
+      position: fixed; inset: 0; z-index: 56; display: none;
+      align-items: center; justify-content: center; flex-direction: column; text-align: center;
+      color: var(--ivory); padding: 24px; overflow-y: auto; touch-action: pan-y;
+    }
+    #breakthroughOverlay { background: radial-gradient(circle, var(--interlude-rad-a) 0%, var(--interlude-rad-b) 92%); }
+    #breakthroughOverlay.finale-mode { background: radial-gradient(circle at 50% 34%, var(--finale-rad-a) 0%, var(--finale-rad-b) 84%); }
+    #threeStrikeOverlay { z-index: 58; background: radial-gradient(circle at 50% 34%, var(--strike-rad-a) 0%, var(--strike-rad-b) 84%); }
+    #breakthroughOverlay.show, #threeStrikeOverlay.show { display: flex; }
+
+    #breakthroughOverlay h2, #threeStrikeOverlay h2 {
+      font-family: var(--font-display); font-size: clamp(28px, 4.8vw, 50px); font-weight: 800; margin: 12px 0 8px;
+      text-wrap: balance;
+    }
+    .interlude-sub { font-family: var(--font-mono); font-size: 13px; color: var(--cyan); margin-bottom: 8px; }
+    #threeStrikeOverlay .interlude-sub { color: var(--crimson); }
+    .bn-quote { font-family: var(--font-bn); font-size: 22px; color: var(--ivory); margin-bottom: 12px; line-height: 1.45; }
+    .interlude-meta { font-family: var(--font-mono); font-size: 14px; color: var(--ivory-soft); margin-bottom: 16px; }
+    .strike-copy { max-width: 52ch; font-size: 15.5px; line-height: 1.52; color: var(--ivory-soft); margin: 0 auto 16px; }
+    .strike-copy .bn { font-family: var(--font-bn); color: var(--ivory); }
+    .interlude-countdown-wrap { width: min(90vw, 420px); margin: 4px auto 16px; }
+    .interlude-countdown-track {
+      width: 100%; height: 6px; background: var(--ivory-faint);
+      border: 1px solid var(--cyan-soft); border-radius: 4px; overflow: hidden; margin-bottom: 8px;
+    }
+    .interlude-countdown-fill {
+      height: 100%; width: 100%; transform-origin: left center; transform: scaleX(1);
+      background: var(--abk-bar-fill); transition: transform 0.08s linear;
+    }
+    .interlude-countdown-text { font-family: var(--font-mono); font-size: 12.5px; color: var(--cyan); font-weight: 700; }
+    .interlude-btns { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; align-items: center; }
+    .finale-hint { max-width: 56ch; font-size: 15.5px; line-height: 1.5; color: var(--ivory-soft); margin: 0 auto 16px; }
+    .finale-promo-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px;
+      width: min(92vw, 660px); margin: 16px auto 12px;
+    }
+    .finale-promo-card {
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+      padding: 12px 16px; background: var(--obs-surface); border: 1px solid var(--cyan-border);
+      border-radius: var(--abk-radius-btn); color: var(--ivory); text-decoration: none;
+      font-weight: 700; font-size: 14.5px; transition: transform 0.14s ease, border-color 0.14s ease;
+    }
+    .finale-promo-card:hover { transform: translateY(-2px); border-color: var(--magenta); background: var(--cyan-tint); }
+    .finale-promo-card small { font-size: 12px; color: var(--cyan); font-weight: 500; }
+
+    /* Soundtrack Tray */
+    #soundtrackTray {
+      position: fixed; bottom: 58px; left: 16px; z-index: 46;
+      width: min(92vw, 392px); padding: 16px;
+      background: var(--obs-panel); border: 1px solid var(--cyan); border-radius: var(--abk-radius-panel);
+      backdrop-filter: blur(12px); display: none; flex-direction: column; gap: 12px;
+    }
+    #soundtrackTray.open { display: flex; }
+    .st-head-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .st-title { font-size: 14px; font-weight: 700; color: var(--cyan); }
+    .st-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+    .st-tab {
+      flex: 1; min-width: 72px; font-family: var(--font-body); font-size: 12px; font-weight: 700;
+      padding: 8px; background: var(--glass-wash); color: var(--ivory);
+      border: 1px solid var(--cyan-soft); border-radius: var(--abk-radius-btn); cursor: pointer;
+    }
+    .st-tab.active { background: var(--cyan); color: var(--obs); border-color: var(--cyan); }
+    .st-pane { width: 100%; border: 1px solid var(--cyan-soft); border-radius: var(--abk-radius-btn); background: var(--obs-deep); overflow: hidden; }
+    .st-pane iframe { width: 100%; display: block; border: 0; }
+    .st-spotify-card { padding: 16px; text-align: center; display: flex; flex-direction: column; gap: 12px; align-items: center; }
+    .st-spotify-card p { font-size: 13px; color: var(--ivory-soft); line-height: 1.45; }
+    .st-controls-row { display: flex; gap: 8px; justify-content: space-between; align-items: center; flex-wrap: wrap; }
+
+    /* Shared Buttons & Modals */
+    .pill-btn {
+      display: inline-flex; align-items: center; gap: 4px;
+      font-family: var(--font-body); font-size: 12.5px; font-weight: 700;
+      color: var(--ivory); background: var(--obs-btn);
+      border: 1px solid var(--cyan-border); border-radius: var(--abk-radius-btn); padding: 8px 12px;
+      cursor: pointer; white-space: nowrap; text-decoration: none;
+      transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+    }
+    .pill-btn:hover { background: var(--cyan-tint); border-color: var(--cyan); }
+    .pill-btn.gold { background: var(--cyan); color: var(--obs); border-color: var(--cyan); }
+    .pill-btn.crimson { background: var(--magenta); color: var(--obs); border-color: var(--cyan); }
+
+    .modal-bg {
+      position: fixed; inset: 0; z-index: 75; background: var(--obs-overlay);
+      backdrop-filter: blur(10px); display: none; overflow-y: auto; touch-action: pan-y; padding: 20px;
+    }
+    .modal-bg.open { display: block; }
+    .modal-card {
+      max-width: 960px; margin: 16px auto; background: var(--obs-card); color: var(--ivory);
+      border: 1px solid var(--cyan); border-radius: var(--abk-radius-panel); padding: 24px; position: relative;
+    }
+    .modal-card.narrow { max-width: 520px; }
+    .modal-head {
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;
+      border-bottom: 1px solid var(--cyan-soft); padding-bottom: 12px; margin-bottom: 16px;
+    }
+    .modal-title { font-family: var(--font-display); font-size: 24px; font-weight: 800; text-wrap: balance; }
+    .modal-subline { font-size: 13px; color: var(--cyan); margin-top: 4px; }
+
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .form-field { display: flex; flex-direction: column; gap: 4px; margin-bottom: 12px; }
+    .form-field.full { grid-column: 1 / -1; }
+    .form-field label { font-size: 12.5px; font-weight: 700; color: var(--cyan); }
+    .form-field input, .form-field select, .form-field textarea {
+      background: var(--obs-field); border: 1px solid var(--cyan-border); border-radius: var(--abk-radius-btn);
+      color: var(--ivory); padding: 8px 12px; font-family: var(--font-body); font-size: 14.5px;
+    }
+    .form-field input.input-valid { border-color: var(--emerald); }
+    .form-field input.input-invalid { border-color: var(--crimson); }
+    .check-row { display: flex; align-items: flex-start; gap: 8px; font-size: 13.5px; color: var(--ivory-soft); margin: 8px 0 12px; cursor: pointer; }
+    .check-row input { margin-top: 4px; accent-color: var(--cyan); }
+    .status-note { font-size: 13.5px; margin-top: 8px; min-height: 20px; }
+    .status-note.err { color: var(--crimson); }
+    .status-note.ok { color: var(--emerald); }
+    .social-val-msg { margin-top: 4px; font-size: 12px; min-height: 16px; color: var(--ivory-muted); }
+    .social-val-msg.ok { color: var(--emerald); }
+    .social-val-msg.err { color: var(--crimson); }
+
+    .fb-cat-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+    .fb-cat-pill {
+      font-family: var(--font-body); font-size: 13px; font-weight: 700; padding: 8px 12px;
+      background: var(--glass-wash); color: var(--ivory); border: 1px solid var(--cyan-soft);
+      border-radius: var(--abk-radius-btn); cursor: pointer;
+    }
+    .fb-cat-pill.active { background: var(--magenta); color: var(--obs); border-color: var(--cyan); }
+    .fb-meta-strip {
+      font-family: var(--font-mono); font-size: 11.5px; color: var(--cyan);
+      background: var(--cyan-tint-soft); border: 1px solid var(--cyan-soft);
+      border-radius: var(--abk-radius-btn); padding: 8px 12px; margin-bottom: 12px;
+    }
+    .fb-security-row { display: flex; justify-content: space-between; font-size: 12px; color: var(--ivory-muted); margin: -4px 0 12px; }
+
+    /* Certificate Split Layout */
+    .cert-split { display: grid; grid-template-columns: minmax(0, 1fr) 270px; gap: 24px; align-items: start; }
+    .cert-preview-wrap { position: relative; width: 100%; max-width: 270px; margin: 0 auto; }
+    #certCanvas, #certPreviewImg {
+      width: 100%; max-width: 270px; aspect-ratio: 9 / 16; display: block; margin: 0 auto;
+      border: 1px solid var(--cyan); border-radius: var(--abk-radius-btn); background: var(--obs-field);
+    }
+    #certPreviewImg { position: absolute; inset: 0; height: 100%; object-fit: contain; display: none; -webkit-touch-callout: default; user-select: auto; }
+    .cert-save-hint { margin-top: 8px; text-align: center; font-size: 12px; color: var(--ivory-muted); line-height: 1.4; }
+    .cert-auth-box { padding: 16px; border: 1px solid var(--magenta); border-radius: var(--abk-radius-btn); margin-bottom: 16px; }
+    .step2-box { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--cyan-soft); display: none; }
+    .step2-box.show { display: block; }
+
+    /* 5-Realms Codex Grid */
+    .codex-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
+    .codex-card {
+      background: var(--obs-surface); color: var(--ivory); border: 1px solid var(--cyan-soft); border-radius: var(--abk-radius-btn);
+      padding: 16px; display: flex; flex-direction: column; gap: 8px;
+    }
+    .codex-head { display: flex; justify-content: space-between; align-items: center; font-family: var(--font-mono); font-size: 11px; color: var(--cyan); }
+    .codex-card h3 { font-size: 16px; font-weight: 800; color: var(--ivory); }
+    .codex-bn { font-family: var(--font-bn); font-size: 16px; color: var(--magenta-hover); line-height: 1.4; }
+    .codex-desc { font-size: 13px; color: var(--ivory-soft); line-height: 1.45; }
+
+    /* Mobile Touch Controls (Left 4-Way Strafe Pad | Right # Fire + Hold 25x BOOST) */
+    .touch-layer {
+      position: fixed; left: max(0px, var(--sal)); right: max(0px, var(--sar));
+      bottom: calc(var(--vv-bottom, 0px) + max(96px, calc(var(--sab) + 90px)));
+      pointer-events: none; z-index: 44; display: none;
+      justify-content: space-between; align-items: flex-end; padding: 0 16px;
+    }
+    .touch-layer.visible { display: flex; }
+    body.cinema-focus .touch-layer { bottom: calc(var(--vv-bottom, 0px) + max(14px, calc(var(--sab) + 10px))); }
+    .touch-ctl-group { display: flex; flex-direction: column; align-items: center; gap: 8px; pointer-events: none; }
+    .touch-ctl-label {
+      font-family: var(--font-body); font-size: 10.5px; font-weight: 700;
+      color: var(--cyan); background: var(--obs-hud-strong);
+      border: 1px solid var(--cyan-border); border-radius: var(--abk-radius-btn); padding: 4px 12px; white-space: nowrap;
+    }
+    .dpad-grid { position: relative; width: 126px; height: 126px; pointer-events: auto; touch-action: none; border-radius: 50%; }
+    .dpad-btn {
+      position: absolute; width: 42px; height: 42px; border-radius: 10px;
+      pointer-events: none; border: 1.5px solid var(--cyan-border);
+      background: var(--obs-hud-strong); color: var(--ivory); font-family: var(--font-mono);
+      font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center;
+    }
+    .dpad-btn.up { top: 0; left: 50%; transform: translateX(-50%); }
+    .dpad-btn.down { bottom: 0; left: 50%; transform: translateX(-50%); }
+    .dpad-btn.left { left: 0; top: 50%; transform: translateY(-50%); }
+    .dpad-btn.right { right: 0; top: 50%; transform: translateY(-50%); }
+    .dpad-btn.active { background: var(--cyan); color: var(--obs); border-color: var(--ivory); }
+    .dpad-center-dot {
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%) rotate(45deg);
+      width: 14px; height: 14px; border: 1px solid var(--cyan-soft); background: var(--magenta-tint); pointer-events: none;
+    }
+    .touch-action-col { display: flex; flex-direction: column; gap: 12px; align-items: center; pointer-events: auto; }
+    .touch-fire-btn {
+      width: 78px; height: 78px; border-radius: 50%;
+      border: 2px solid var(--cyan); background: var(--obs-hud-strong);
+      color: var(--ivory); font-family: var(--font-display); font-size: 30px; font-weight: 800;
+      display: flex; align-items: center; justify-content: center;
+      touch-action: none; cursor: pointer;
+    }
+    .touch-fire-btn.active { background: var(--cyan); color: var(--obs); }
+    .touch-boost-btn {
+      min-width: 96px; padding: 12px 16px; border-radius: 999px;
+      border: 1.5px solid var(--magenta); background: var(--obs-hud-strong);
+      color: var(--ivory); font-family: var(--font-mono); font-size: 11.5px; font-weight: 700;
+      touch-action: none; cursor: pointer; white-space: nowrap;
+    }
+    .touch-boost-btn.active { background: var(--magenta); border-color: var(--cyan); color: var(--obs); }
+
+    @media (max-width: 780px) {
+      .cert-split { grid-template-columns: minmax(0, 1fr); }
+      .form-grid { grid-template-columns: 1fr; }
+      #boostBadge { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="stageMount" aria-label="Er Kom Jabo Na 3D Interactive World"></div>
+  <canvas id="fxCanvas" aria-hidden="true"></canvas>
+  <div id="ytApiHost" aria-hidden="true"><div id="ytPlayerMount"></div></div>
+  <audio id="ekjn-audio-loop" loop preload="metadata" playsinline aria-hidden="true">
+    <source src="./assets/er-kom-jabo-na.m4a" type="audio/mp4" />
+  </audio>
+  <div id="penaltyFlash" aria-hidden="true"></div>
+  <div id="boostBadge" role="status">25x BOOST</div>
+
+  <!-- Opening Cover Slate (Mandatory < All Games Top-Left + Calibration Readout) -->
+  <section id="coverOverlay" aria-label="Er Kom Jabo Na Opening Cover">
+    <div class="abk-cover-topbar">
+      <a href="../index.html" class="abk-btn compact abk-cover-back" id="btnCoverAllGames" onclick="return navigateToGamesHub(event)" title="Explore all #abhikism interactive games">
+        <svg class="abk-ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg>
+        <span>All Games</span>
+      </a>
+      <span class="abk-ver-pill">v1.0.0</span>
+    </div>
+    <div class="abk-cover-inner">
+      <div class="cover-issue">#abhikism Interactive Edition 03, v1.0.0</div>
+      <h1 class="cover-title">Er Kom Jabo Na</h1>
+      <div class="cover-bn">এর কম যাব না</div>
+      <p class="cover-desc">
+        Rise through five surreal realms from Under Earth to the Velvet Eclipse Mirage, dissolving true lyrics of <em>Er Kom Jabo Na</em> with focused acoustic beams.
+      </p>
+      <div class="cover-specs">
+        <span>5 Realms (5 to 125 Words)</span>
+        <span class="cover-spec-desktop">Desktop: WASD / Arrows Strafe, Click or # Zap, Shift 25x BOOST</span>
+        <span class="cover-spec-mobile">Mobile: Left Strafe Pad, Tap or # Zap, Hold 25x BOOST</span>
+      </div>
+      <div class="calib-strip" id="calibStrip" role="status" aria-live="polite">
+        <div class="calib-track"><div class="calib-fill" id="calibFill"></div></div>
+        <div class="calib-text" id="calibText">Calibrating 3D shaders for your device…</div>
+      </div>
+      <div class="cover-actions">
+        <button class="cover-cta" id="btnEnterWorld" type="button" disabled onclick="enterWorld()">Calibrating…</button>
+        <button class="cover-sub-btn" type="button" onclick="openLeaderboardModal()">Leaderboard</button>
+        <button class="cover-sub-btn" id="btnCoverAuth" type="button" onclick="openAuthModal()">Sign In / Register</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Unified #abhikism Edge-Framed Cinema Top Bar -->
+  <header class="hud-top abk-topbar" id="hudTop">
+    <div class="abk-t1">
+      <div class="abk-t1-nav">
+        <a href="../index.html" class="abk-btn compact" id="linkAllGames" onclick="return navigateToGamesHub(event)" title="Explore all #abhikism interactive games">
+          <svg class="abk-ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg>
+          <span>All Games</span>
+        </a>
+        <button type="button" class="abk-btn compact" id="hudAuthBtn" onclick="openAuthModal()">Sign In</button>
+        <button type="button" class="abk-btn compact" id="btnHudPoints" onclick="openEkjnPointsModal()" title="View your Global Points across all live #abhikism games">
+          <svg class="abk-ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <span id="hudPointsLabel" data-abk-points-lbl="1">Points</span>
+        </button>
+        <button type="button" class="abk-ver-pill" id="hudVerTag" onclick="openLeaderboardModal()" title="View Official Leaderboard">v1.0.0</button>
+      </div>
+      <div class="abk-t1-brand">
+        <div class="abk-game-title">Er Kom Jabo Na</div>
+        <span class="abk-game-bn">এর কম যাব না</span>
+      </div>
+    </div>
+
+    <div class="abk-t2 hud-center" id="hudCenter">
+      <div class="abk-crest world-crest" id="worldCrest">Layer 1: Under Earth</div>
+      <div class="hud-center-slot">
+        <div class="abk-whisper rule-whisper" id="worldRule">Zap the true lyrics before they strike. Untouched decoys pass harmlessly.</div>
+        <div class="lyric-echo" id="lyricEcho" role="status" aria-live="polite"></div>
+      </div>
+    </div>
+
+    <div class="abk-t3">
+      <div class="abk-util-strip">
+        <button type="button" class="abk-btn compact" id="btnHudMuteSong" onclick="toggleSongMute()" aria-label="Mute or Unmute Song" aria-pressed="false" title="Mute or Unmute Song (Shortcut: M)">
+          <svg class="abk-ico" id="icoHudMuteOn" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+          <svg class="abk-ico" id="icoHudMuteOff" style="display:none;" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+          <span id="btnHudMuteLbl">Mute</span>
+        </button>
+        <button type="button" class="abk-btn compact" id="btnRecalibrate" onclick="recalibrateUI({ manual: true })" aria-label="Recalibrate Display" title="Recalibrate Display &amp; Touch Controls">
+          <svg class="abk-ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>
+          <span>Fit</span>
+        </button>
+        <button type="button" class="abk-btn compact" id="btnFullscreen" onclick="toggleFullscreenView()" aria-label="Toggle Fullscreen" title="Toggle Fullscreen or Cinema Focus">
+          <svg class="abk-ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+          <span id="btnFullscreenLbl">Full</span>
+        </button>
+        <button type="button" class="abk-btn compact" id="btnHudContrast" data-abk-contrast-btn="1" onclick="toggleContrastSafe()" aria-label="Toggle High-Contrast Theme" aria-pressed="false" title="Toggle High-Contrast Theme">
+          <svg class="abk-ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3v18a9 9 0 0 0 0-18z" fill="currentColor"/></svg>
+        </button>
+      </div>
+      <div class="abk-telemetry hud-stats">
+        <div class="abk-stat-row st-row"><span class="abk-stat-k st-k">Layer <span id="stLvl">1</span>/5</span><span class="abk-stat-v accent st-v" id="stProg">0 / 5</span></div>
+        <div class="abk-stat-row st-row"><span class="abk-stat-k st-k">Speed | Strikes</span><span class="abk-stat-v st-v" id="stSpeedWrong">10 m/s | 0/3</span></div>
+        <div class="abk-stat-row st-row"><span class="abk-stat-k st-k">Score | Time</span><span class="abk-stat-v st-v"><span id="stScore">0</span> | <span id="stTimer">00:00.0</span></span></div>
+        <div class="abk-progress-track realm-track"><div class="abk-progress-fill realm-bar" id="realmBar"></div></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Breakthrough Interlude (3s Auto-Advance on L1–L4) & Level 5 Grand Finale -->
+  <div id="breakthroughOverlay" role="dialog" aria-modal="true" aria-labelledby="interludeTitle">
+    <h2 id="interludeTitle">Under Earth Cleared</h2>
+    <div class="interlude-sub" id="interludeEyebrow">Layer 1/5 Breakthrough</div>
+    <div class="bn-quote" id="interludeQuote">আজ কাজ নেই তাই ভাঁজছি বসে আমি হাওয়ার মুগুর</div>
+    <div class="interlude-meta" id="interludeMeta">Layer 1/5 Complete | Score 0 PTS | Time 00:00.0</div>
+    <div class="interlude-countdown-wrap" id="interludeCountdownWrap">
+      <div class="interlude-countdown-track"><div class="interlude-countdown-fill" id="interludeCountdownFill"></div></div>
+      <div class="interlude-countdown-text" id="interludeCountdownText">Auto-entering Layer 2 (Underwater) in 3s…</div>
+    </div>
+    <p class="finale-hint" id="finaleHint" style="display:none;">
+      You cleared all five realms. Download your 9:16 Collector Certificate below, or sign in to carry your points onto the Global Arcade Leaderboard.
+    </p>
+    <div id="interludeGuestBanner" class="abk-guest-callout" style="display:none;max-width:520px;margin-left:auto;margin-right:auto;">
+      <span class="abk-guest-callout-copy">Playing as Guest. Sign in to auto-save your progress and carry your points forward onto the Global Arcade Leaderboard.</span>
+      <button type="button" class="abk-btn compact primary" onclick="openAuthFromInterlude()">Sign In</button>
+    </div>
+    <div class="interlude-btns">
+      <button type="button" class="cover-cta" id="btnNextRealm" onclick="proceedNextRealm()">Enter Next Layer Now</button>
+      <button type="button" class="cover-sub-btn solid-dark" id="btnInterludeCert" onclick="openCertFromInterlude()">Claim Layer 1 Certificate</button>
+    </div>
+    <div id="finaleLinksWrap" style="display:none;width:100%;">
+      <div class="finale-promo-grid">
+        <a class="finale-promo-card" href="../taar-kata-ektara/index.html">
+          <span>Play Taar Kata Ektara</span>
+          <small>Five Pre-Dawn Worlds</small>
+        </a>
+        <a class="finale-promo-card" href="../daakbaksher-gaan/index.html">
+          <span>Play DaakBaksher Gaan</span>
+          <small>Letters in the Wind</small>
+        </a>
+        <a class="finale-promo-card" href="../index.html" onclick="return navigateToGamesHub(event)">
+          <span>All #abhikism Games</span>
+          <small>games.abhikism.com</small>
+        </a>
+        <a class="finale-promo-card" href="https://songs.abhikism.com/" target="_blank" rel="noopener">
+          <span>Listen to More Songs</span>
+          <small>songs.abhikism.com</small>
+        </a>
+      </div>
+      <div class="interlude-btns" style="margin-top:8px;">
+        <button type="button" class="pill-btn gold" onclick="openLeaderboardFromInterlude()">Official Leaderboard</button>
+        <button type="button" class="pill-btn" onclick="proceedNextRealm()">Replay From Layer 1</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3-Strike Reset Overlay (Hard-Resets Run to Layer 1, Preserves Prior Best Leaderboard Record) -->
+  <div id="threeStrikeOverlay" role="dialog" aria-modal="true" aria-labelledby="strikeTitle">
+    <h2 id="strikeTitle">Run Reset to Layer 1</h2>
+    <div class="interlude-sub" id="strikeSub">3 Consecutive Wrong Lyrics</div>
+    <p class="strike-copy" id="strikeCopy">
+      Three consecutive decoy hits reset your active run to Layer 1 (Under Earth). Your highest recorded score remains preserved on the Official Leaderboard.
+    </p>
+    <div class="interlude-meta" id="strikeMeta">Preserved Best: 0 PTS</div>
+    <div class="interlude-btns">
+      <button type="button" class="cover-cta" onclick="restartFromThreeStrike()">Restart Layer 1</button>
+      <button type="button" class="pill-btn gold" onclick="openLeaderboardFromStrike()">Official Leaderboard</button>
+    </div>
+  </div>
+
+  <!-- Mobile Touch Controls (Left 4-Way Strafe Pad | Right # Fire + Hold 25x BOOST) -->
+  <div class="touch-layer" id="touchLayer">
+    <div class="touch-ctl-group">
+      <div class="dpad-grid" id="touchDpad" aria-label="4-Way Strafe Pad">
+        <div class="dpad-btn up" id="btnPadUp" aria-hidden="true">UP</div>
+        <div class="dpad-btn down" id="btnPadDown" aria-hidden="true">DN</div>
+        <div class="dpad-btn left" id="btnPadLeft" aria-hidden="true">L</div>
+        <div class="dpad-btn right" id="btnPadRight" aria-hidden="true">R</div>
+        <div class="dpad-center-dot"></div>
+      </div>
+      <div class="touch-ctl-label">Strafe</div>
+    </div>
+    <div class="touch-ctl-group">
+      <div class="touch-action-col">
+        <button type="button" class="touch-fire-btn" id="btnTouchFire" aria-label="Fire Focused Sonic Beam">#</button>
+        <button type="button" class="touch-boost-btn" id="btnTouchBoost" aria-label="Hold for 25x BOOST">Hold 25x BOOST</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Collapsible Official Soundtrack Tray (YouTube Music Es8vNStdDZA + Lyric Video + Apple Music + Spotify) -->
+  <aside id="soundtrackTray" aria-label="Er Kom Jabo Na Soundtrack Player">
+    <div class="st-head-row">
+      <span class="st-title">Er Kom Jabo Na Soundtrack</span>
+      <button type="button" class="pill-btn" onclick="toggleSoundtrackTray()" aria-label="Close Soundtrack Tray">Close</button>
+    </div>
+    <div class="st-tabs">
+      <button type="button" class="st-tab active" id="tab-embed-youtube" onclick="switchEmbedProvider('youtube')">YT Music</button>
+      <button type="button" class="st-tab" id="tab-embed-lyric" onclick="switchEmbedProvider('lyric')">Lyric Video</button>
+      <button type="button" class="st-tab" id="tab-embed-apple" onclick="switchEmbedProvider('apple')">Apple Music</button>
+      <button type="button" class="st-tab" id="tab-embed-spotify" onclick="switchEmbedProvider('spotify')">Spotify</button>
+    </div>
+    <div class="st-pane" id="embed-pane-youtube">
+      <iframe id="youtube-embed-iframe" height="190" allow="autoplay; encrypted-media; picture-in-picture"
+        data-src="https://www.youtube.com/embed/Es8vNStdDZA?enablejsapi=1&amp;loop=1&amp;playlist=Es8vNStdDZA&amp;rel=0"
+        src="about:blank" title="Er Kom Jabo Na on YouTube Music"></iframe>
+    </div>
+    <div class="st-pane" id="embed-pane-lyric" style="display:none;">
+      <iframe id="lyric-embed-iframe" height="190" allow="autoplay; encrypted-media; picture-in-picture"
+        data-src="https://www.youtube.com/embed/yFreERQQyFQ?enablejsapi=1&amp;rel=0"
+        src="about:blank" title="Er Kom Jabo Na Lyric Video"></iframe>
+    </div>
+    <div class="st-pane" id="embed-pane-apple" style="display:none;">
+      <iframe id="apple-music-embed-iframe" height="175" allow="autoplay *; encrypted-media *; fullscreen *; clipboard-write"
+        sandbox="allow-forms allow-popups allow-same-origin allow-scripts"
+        data-src="https://embed.music.apple.com/us/album/er-kom-jabo-na-feat-shadaab-hashmi/1183617846?i=1183617981&amp;theme=dark"
+        src="about:blank" title="Er Kom Jabo Na on Apple Music"></iframe>
+    </div>
+    <div class="st-pane" id="embed-pane-spotify" style="display:none;">
+      <div class="st-spotify-card">
+        <p>Open <em>Er Kom Jabo Na</em> (#abhikism) directly on Spotify.</p>
+        <a class="pill-btn gold" href="https://open.spotify.com/search/isrc:QZ22B1934358" target="_blank" rel="noopener">Open on Spotify</a>
+      </div>
+    </div>
+    <div class="st-controls-row">
+      <button type="button" class="pill-btn" onclick="restartSongFromBeginning()">Restart 0:00</button>
+      <button type="button" class="pill-btn" id="btnMuteSong" onclick="toggleSongMute()">Song: ON</button>
+      <button type="button" class="pill-btn" id="btnSfxToggle" onclick="toggleSfx()">Sonic SFX: ON</button>
+    </div>
+  </aside>
+
+  <!-- Unified #abhikism Slim Bottom Dock -->
+  <footer class="bottom-dock abk-dock">
+    <div class="abk-dock-group">
+      <button type="button" class="abk-btn" id="btnSoundtrack" onclick="toggleSoundtrackTray()">
+        <svg class="abk-ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+        <span class="lbl-full">Soundtrack</span><span class="lbl-short">Audio</span>
+      </button>
+      <button type="button" class="abk-btn" onclick="openCodexModal()"><span class="lbl-full">5 Realms</span><span class="lbl-short">Realms</span></button>
+      <button type="button" class="abk-btn" id="btnScript" onclick="cycleScript()"><span id="btnScriptVal">Bilingual</span></button>
+    </div>
+    <div class="abk-hint" id="controlsHint">WASD / Arrows Strafe, Click / # Zap, Shift 25x BOOST, M Mute</div>
+    <div class="abk-dock-group">
+      <button type="button" class="abk-btn fb-expand" id="btnFeedback" onclick="openFeedbackModal()" title="Share Feedback, Report Bugs &amp; Suggest Improvements">
+        <svg class="abk-ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+        <span>Feedback</span><span class="fb-extra"> (Report Bugs &amp; Improvements)</span>
+      </button>
+      <button type="button" class="abk-btn" id="btnLeaderboardDock" onclick="openLeaderboardModal()"><span class="lbl-full">Leaderboard</span><span class="lbl-short">Board</span></button>
+      <button type="button" class="abk-btn primary" id="btnCertDock" onclick="openCertModal()"><span class="lbl-full">9:16 Cert</span><span class="lbl-short">Cert</span></button>
+    </div>
+  </footer>
+
+  <!-- Unified #abhikism Account Modal -->
+  <div class="modal-bg" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+    <div class="modal-card narrow">
+      <div class="modal-head">
+        <div>
+          <h2 class="modal-title" id="authModalTitle">Sign In or Create Account</h2>
+          <p class="modal-subline">#abhikism Unified Account across games and users.abhikism.com</p>
+        </div>
+        <button type="button" class="pill-btn" onclick="closeModal('authModal')">Close</button>
+      </div>
+      <div id="authSignedInPane" style="display:none;">
+        <p style="font-size:16px;margin-bottom:10px;">Signed in as <strong id="authSignedInUser" style="color:var(--cyan);">@player</strong> <span id="authSignedInEmail" style="font-size:13px;color:var(--ivory-muted);"></span></p>
+        <div id="ekjnAuthGlobalSummary" class="abk-global-summary" style="display:none;"></div>
+        <p style="font-size:13.5px;color:var(--ivory-soft);margin-bottom:16px;">Your progress auto-saves and your Global Points carry across <em>Er Kom Jabo Na</em>, <em>Taar Kata Ektara</em>, <em>DaakBaksher Gaan</em>, and <a href="https://users.abhikism.com/" target="_blank" rel="noopener" style="color:var(--cyan);">users.abhikism.com</a>.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="pill-btn gold" onclick="closeModal('authModal',true);openEkjnPointsModal();">My Points</button>
+          <button type="button" class="pill-btn" onclick="closeModal('authModal',true);openLeaderboardModal();">Official Leaderboard</button>
+          <button type="button" class="pill-btn" onclick="logoutMember()">Sign Out</button>
+        </div>
+      </div>
+      <div id="authFormPane">
+        <div class="st-tabs" style="margin-bottom:14px;">
+          <button type="button" class="st-tab active" id="authTabLogin" onclick="setAuthMode('login')">Sign In</button>
+          <button type="button" class="st-tab" id="authTabReg" onclick="setAuthMode('register')">Create Account</button>
+        </div>
+        <div class="form-field">
+          <label for="authUsername" id="authUsernameLabel">Username or Email</label>
+          <input type="text" id="authUsername" placeholder="@username or you@example.com" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" />
+        </div>
+        <div class="form-field" id="authEmailRow" style="display:none;">
+          <label for="authEmail">Email Address (Required for registration)</label>
+          <input type="email" id="authEmail" placeholder="you@example.com" autocomplete="email" autocapitalize="none" autocorrect="off" spellcheck="false" />
+        </div>
+        <div class="form-field">
+          <label for="authPassword">Password (min 6 chars)</label>
+          <input type="password" id="authPassword" placeholder="Enter password" autocomplete="current-password" />
+        </div>
+        <div id="authSocialRow" style="display:none;margin-bottom:12px;">
+          <div class="form-grid" style="margin-bottom:0;">
+            <div class="form-field">
+              <label for="authSocialPlatform">Social Platform (Optional)</label>
+              <select id="authSocialPlatform" onchange="validateEkjnAuthSocialLive()">
+                <option value="Instagram">Instagram (IG)</option>
+                <option value="Facebook">Facebook (FB)</option>
+                <option value="X">X / Twitter</option>
+                <option value="YouTube">YouTube</option>
+                <option value="LinkedIn">LinkedIn</option>
+                <option value="Reddit">Reddit</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="authSocialHandle">Public Handle (Pre-fills Certificates)</label>
+              <input type="text" id="authSocialHandle" placeholder="@yourhandle or profile URL" autocapitalize="none" autocorrect="off" spellcheck="false" oninput="validateEkjnAuthSocialLive()" onblur="validateEkjnAuthSocialLive(true)" />
+            </div>
+          </div>
+          <div class="social-val-msg" id="authSocialValidationMsg"></div>
+        </div>
+        <label class="check-row" id="authOptInRow" style="display:none;">
+          <input type="checkbox" id="authUpdatesOptIn" />
+          <span>Receive #abhikism game and release updates by email</span>
+        </label>
+        <div id="authRestoreBox" class="abk-restore-box" style="display:none;"></div>
+        <button type="button" class="cover-cta" style="width:100%;" id="authSubmitBtn" onclick="submitAuthForm()">Sign In</button>
+        <div class="status-note" id="authStatusMsg"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Unified Cross-Game Leaderboard Modal (Admin-Only Version History Gate) -->
+  <div class="modal-bg abk-modal-bg" id="leaderboardModal" role="dialog" aria-modal="true" aria-labelledby="lbModalTitle">
+    <div class="modal-card abk-modal-card">
+      <div class="modal-head abk-modal-head">
+        <div>
+          <h2 class="modal-title abk-modal-title" id="lbModalTitle">Official #abhikism Leaderboard</h2>
+          <p class="modal-subline abk-modal-sub">Unified multi-game leaderboard ranked by Highest Level, Score, and Fastest Time</p>
+        </div>
+        <button type="button" class="abk-btn compact" onclick="closeModal('leaderboardModal')">Close</button>
+      </div>
+      <div id="lbAuthGate" style="display:none;text-align:center;padding:24px 12px;">
+        <p style="font-size:15.5px;margin-bottom:14px;">Sign in with your #abhikism account to view the live cross-game leaderboard.</p>
+        <button type="button" class="abk-btn primary" onclick="closeModal('leaderboardModal',true);openAuthModal();">Sign In / Create Account</button>
+      </div>
+      <div id="lbContentPane">
+        <div class="abk-tabs" id="lbGameSwitcher"></div>
+        <div class="abk-lb-actions-bar" id="lbSelectedGameActions"></div>
+        <div class="abk-tabs" id="lbLevelFilters"></div>
+        <div class="abk-tabs" id="lbAdminVersionFilters" style="display:none;"></div>
+        <div class="status-note abk-modal-sub" id="lbStatusNote">Loading…</div>
+        <div class="abk-lb-list" id="lbUnifiedList"></div>
+        <div class="abk-admin-box" id="lbVersionChangelogBox" style="display:none;">
+          <div style="font-weight:700;color:var(--abk-accent);margin-bottom:6px;">Admin Semantic Version History</div>
+          <div id="lbVersionChangelogList"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 9:16 Collector Certificate & DPDP/GDPR Optional Step 2 Modal -->
+  <div class="modal-bg" id="certModal" role="dialog" aria-modal="true" aria-labelledby="certModalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <h2 class="modal-title" id="certModalTitle">Claim Your 9:16 Collector Certificate</h2>
+          <p class="modal-subline">Er Kom Jabo Na, Official Leaderboard Submission</p>
+        </div>
+        <button type="button" class="pill-btn" onclick="closeModal('certModal')">Close</button>
+      </div>
+      <div id="certProgressGate" style="display:none;text-align:center;padding:20px;">
+        <p style="font-size:16px;margin-bottom:12px;">Clear 100% of at least <strong>Layer 1 (Under Earth, 5 words)</strong> to earn your 9:16 collector certificate and leaderboard entry.</p>
+        <p style="font-size:14px;color:var(--cyan);margin-bottom:16px;" id="certGateSub">Current Progress: Layer 1/5 (0 / 5 words)</p>
+        <button type="button" class="cover-cta" onclick="closeModal('certModal')">Return to Realm</button>
+      </div>
+      <div id="certUnlockedPane" style="display:none;">
+        <div class="cert-split">
+          <div>
+            <p style="font-size:14.5px;color:var(--cyan);margin-bottom:12px;" id="certAchievementSummary">Achievement Earned</p>
+            <div id="certNeedAuthBox" class="cert-auth-box" style="display:none;">
+              <p style="margin-bottom:10px;font-size:13.5px;line-height:1.45;">
+                <strong>Playing as Guest:</strong> Download your 9:16 collector certificate right now, or sign in to save your progress and carry these points onto the Global Arcade Leaderboard.
+              </p>
+              <div class="form-field" style="margin-bottom:10px;">
+                <label for="guestCertName">Your Name on Certificate (Optional)</label>
+                <input type="text" id="guestCertName" placeholder="e.g. Listener" maxlength="40" oninput="refreshGuestCertPreview()" />
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px;">
+                <button type="button" class="cover-cta" onclick="saveGuestCertificateToPhotos()">Save to Photos / Share</button>
+                <button type="button" class="pill-btn gold" onclick="downloadGuestCertificatePng()">Download 9:16 PNG</button>
+                <button type="button" class="pill-btn crimson" onclick="openAuthForCert()">Sign In to Save Points</button>
+              </div>
+              <div class="status-note" id="certGuestMsg"></div>
+            </div>
+            <div id="certStep1Box">
+              <div class="form-grid">
+                <div class="form-field">
+                  <label for="certPlatform">Social Platform</label>
+                  <select id="certPlatform" onchange="validateEkjnCertSocialLive()">
+                    <option value="Instagram">Instagram (IG)</option>
+                    <option value="Facebook">Facebook (FB)</option>
+                    <option value="X">X / Twitter</option>
+                    <option value="YouTube">YouTube</option>
+                    <option value="LinkedIn">LinkedIn</option>
+                    <option value="Reddit">Reddit</option>
+                  </select>
+                </div>
+                <div class="form-field">
+                  <label for="certSocialLink">Public Handle or Profile URL</label>
+                  <input type="text" id="certSocialLink" placeholder="@yourhandle or https://instagram.com/…" oninput="validateEkjnCertSocialLive()" onblur="validateEkjnCertSocialLive(true)" />
+                  <div class="social-val-msg" id="certSocialValidationMsg"></div>
+                </div>
+              </div>
+              <input type="text" id="certHpCheck" style="position:absolute;left:-9999px;" tabindex="-1" autocomplete="off" aria-hidden="true" />
+              <label class="check-row">
+                <input type="checkbox" id="certConsentCheck" />
+                <span>I consent to displaying my @username, public handle, score, level and completion time on the official #abhikism Leaderboard.</span>
+              </label>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+                <button type="button" class="cover-cta" onclick="issueCertificateAndPost()">Issue Certificate &amp; Post</button>
+                <button type="button" class="pill-btn gold" id="btnSavePhotoCert" style="display:none;" onclick="saveCertificateToPhotos()">Save to Photos / Share</button>
+                <button type="button" class="pill-btn" id="btnDownloadCert" style="display:none;" onclick="downloadCertificatePng()">Download PNG File</button>
+              </div>
+              <div class="status-note" id="certStep1Msg"></div>
+            </div>
+
+            <!-- Step 2: Optional Contact & Updates Consent (DPDP/GDPR Unchecked by Default) -->
+            <div class="step2-box" id="certStep2Box">
+              <p class="modal-subline" style="margin-bottom:8px;">Optional Step 2: Stay Connected with #abhikism</p>
+              <div class="form-grid">
+                <div class="form-field"><label for="volName">Full Name</label><input type="text" id="volName" placeholder="Optional" /></div>
+                <div class="form-field"><label for="volEmail">Email</label><input type="email" id="volEmail" placeholder="Optional" /></div>
+                <div class="form-field"><label for="volPhone">Phone / WhatsApp</label><input type="text" id="volPhone" placeholder="Optional" /></div>
+                <div class="form-field"><label for="volLocation">City / Country</label><input type="text" id="volLocation" placeholder="Optional" /></div>
+                <div class="form-field full"><label for="volFavSong">Favorite #abhikism Song</label><input type="text" id="volFavSong" value="Er Kom Jabo Na" /></div>
+                <div class="form-field full"><label for="volMsg">Personal Note or Feedback</label><textarea id="volMsg" rows="2" placeholder="Share a thought with #abhikism…"></textarea></div>
+              </div>
+              <label class="check-row">
+                <input type="checkbox" id="volFreeWillCheck" />
+                <span>I consent to #abhikism collecting and storing the optional details I provide above to contact me with artist updates and game releases. I understand these details will not be displayed publicly and I can withdraw consent or delete them anytime at <a href="https://users.abhikism.com/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;">users.abhikism.com</a>.</span>
+              </label>
+              <button type="button" class="pill-btn gold" onclick="submitVoluntaryNote()">Send Optional Note</button>
+              <div class="status-note" id="certStep2Msg"></div>
+            </div>
+          </div>
+          <div>
+            <div class="cert-preview-wrap">
+              <canvas id="certCanvas" width="1" height="1" aria-label="9:16 Collector Certificate Preview"></canvas>
+              <img id="certPreviewImg" src="./og-cover.jpg" loading="lazy" alt="9:16 Er Kom Jabo Na Collector Certificate, press and hold to save to Photos" />
+            </div>
+            <p class="cert-save-hint">On iPhone: tap Save to Photos / Share, or press and hold the image to save to Photos.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5-Realms Codex Modal -->
+  <div class="modal-bg" id="codexModal" role="dialog" aria-modal="true" aria-labelledby="codexModalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <h2 class="modal-title" id="codexModalTitle">Er Kom Jabo Na: Five Realms Codex</h2>
+          <p class="modal-subline">Under Earth to Velvet Eclipse Mirage, 5 to 125 Words</p>
+        </div>
+        <button type="button" class="pill-btn gold" onclick="closeModal('codexModal')">Close</button>
+      </div>
+      <div class="codex-grid" id="codexGrid"></div>
+    </div>
+  </div>
+
+  <!-- Authenticated Security-Screened Feedback Modal -->
+  <div class="modal-bg" id="feedbackModal" role="dialog" aria-modal="true" aria-labelledby="feedbackModalTitle">
+    <div class="modal-card narrow">
+      <div class="modal-head">
+        <div>
+          <h2 class="modal-title" id="feedbackModalTitle">Feedback, Bugs &amp; Improvements</h2>
+          <p class="modal-subline">#abhikism Studio: Security-Screened Feedback</p>
+        </div>
+        <button type="button" class="pill-btn" onclick="closeModal('feedbackModal')">Close</button>
+      </div>
+      <div id="fbAuthGate" style="display:none;text-align:center;padding:18px 8px;">
+        <p style="font-size:15.5px;margin-bottom:14px;">Please sign in with your #abhikism account to share feedback, report bugs, or suggest improvements.</p>
+        <button type="button" class="cover-cta" onclick="openAuthForFeedback()">Sign In / Create Account</button>
+      </div>
+      <div id="fbFormPane" style="display:none;">
+        <div class="fb-meta-strip" id="fbMetaStrip">User: @player | Er Kom Jabo Na (v1.0.0) | Layer 1/5</div>
+        <div class="fb-cat-row" id="fbCatRow">
+          <button type="button" class="fb-cat-pill active" data-fb-cat="feedback" onclick="selectFeedbackCategory('feedback')">Feedback</button>
+          <button type="button" class="fb-cat-pill" data-fb-cat="bug" onclick="selectFeedbackCategory('bug')">Report Bug</button>
+          <button type="button" class="fb-cat-pill" data-fb-cat="improvement" onclick="selectFeedbackCategory('improvement')">Improvement</button>
+        </div>
+        <div class="form-field">
+          <label for="fbMessageInput">Message (Plain text only, 6 to 1500 characters)</label>
+          <textarea id="fbMessageInput" rows="4" maxlength="1500" placeholder="Share feedback, describe a bug (layer/device), or suggest an improvement…" oninput="document.getElementById('fbCharCount').textContent=this.value.length+' / 1500'"></textarea>
+        </div>
+        <div class="fb-security-row">
+          <span>Anti-injection screening active (no scripts/HTML/formulas)</span>
+          <span id="fbCharCount">0 / 1500</span>
+        </div>
+        <input type="text" id="fbHpCheck" style="position:absolute;left:-9999px;" tabindex="-1" autocomplete="off" aria-hidden="true" />
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <button type="button" class="cover-cta" id="btnSubmitFeedback" onclick="submitPlayerFeedback()">Send Feedback</button>
+          <button type="button" class="pill-btn" onclick="closeModal('feedbackModal')">Cancel</button>
+        </div>
+        <div class="status-note" id="fbStatusMsg"></div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./ekjn_app.js?v=1.0.0"></script>
+</body>
+</html>

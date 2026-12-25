@@ -1,10 +1,33 @@
 {
-  "schema_version": "5.3",
+  "schema_version": "5.5",
   "hub_title": "#abhikism Interactive Arcade Hub",
   "unified_leaderboard_tab": "Unified_Games_Leaderboard",
   "global_profiles_tab": "Player_Global_Profiles",
   "points_ledger_tab": "Player_Points_Ledger",
   "games": [
+    {
+      "game_id": "er-kom-jabo-na",
+      "game_title": "Er Kom Jabo Na: Five Realms of Sound",
+      "game_title_bn": "এর কম যাব না — শব্দের পাঁচ জগৎ",
+      "category": "song",
+      "song_id": "er-kom-jabo-na",
+      "song_title": "Er Kom Jabo Na",
+      "catalog_code": "WKS-004",
+      "status": "live",
+      "leaderboard_tab": "Unified_Games_Leaderboard",
+      "current_version": "v1.0.0",
+      "play_url": "https://games.abhikism.com/er-kom-jabo-na/",
+      "song_url": "https://songs.abhikism.com/er-kom-jabo-na/",
+      "scoring_label": "Sonic Velocity Index (PTS)",
+      "intro_config": {
+        "version": "ekjn_intro_v1",
+        "source": "youtube",
+        "youtube_id": "",
+        "video_url": "",
+        "duration_sec": 8
+      },
+      "updated_at": "2026-12-25"
+    },
     {
       "game_id": "daakbaksher-gaan",
       "game_title": "DaakBaksher Gaan: Letters in the Wind",
@@ -101,5 +124,5 @@
       "scoring_label": "Score (PTS)"
     }
   ],
-  "updated_at": "2026-12-07"
+  "updated_at": "2026-12-25"
 }
