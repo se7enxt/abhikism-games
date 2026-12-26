@@ -7,6 +7,7 @@
   <script src="../shared/abhikism-perf-governor.js"></script>
   <script src="../shared/abhikism-cert-export.js"></script>
   <script src="../shared/abhikism-social-identity.js"></script>
+  <script src="../shared/abhikism-turnstile.js"></script>
   <script src="../shared/abhikism-player-sync.js"></script>
   <script src="../shared/abhikism-arcade-modals.js"></script>
   <link rel="stylesheet" href="../shared/abhikism-game-shell.css" />
@@ -847,6 +848,7 @@
           <span>Receive #abhikism game and release updates by email</span>
         </label>
         <div id="authRestoreBox" class="abk-restore-box" style="display:none;"></div>
+        <div id="ekjn-auth-turnstile-slot" class="abk-turnstile-slot" style="margin:8px 0 6px;min-height:65px;display:flex;justify-content:center;"></div>
         <button type="button" class="cover-cta" style="width:100%;" id="authSubmitBtn" onclick="submitAuthForm()">Sign In</button>
         <div class="status-note" id="authStatusMsg"></div>
       </div>
@@ -1023,6 +1025,7 @@
           <span id="fbCharCount">0 / 1500</span>
         </div>
         <input type="text" id="fbHpCheck" style="position:absolute;left:-9999px;" tabindex="-1" autocomplete="off" aria-hidden="true" />
+        <div id="ekjn-fb-turnstile-slot" class="abk-turnstile-slot" style="margin:8px 0 6px;min-height:65px;display:flex;justify-content:center;"></div>
         <div style="display:flex;gap:10px;flex-wrap:wrap;">
           <button type="button" class="cover-cta" id="btnSubmitFeedback" onclick="submitPlayerFeedback()">Send Feedback</button>
           <button type="button" class="pill-btn" onclick="closeModal('feedbackModal')">Cancel</button>

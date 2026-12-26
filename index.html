@@ -1180,6 +1180,7 @@
           <input type="checkbox" id="hub-auth-updates-optin">
           <span>Email me about new #abhikism games</span>
         </label>
+        <div id="hub-auth-turnstile-slot" style="margin:10px 0 6px;min-height:65px;display:flex;justify-content:center;"></div>
         <div id="hub-auth-restore-box" class="abk-restore-box" style="display:none;margin-top:8px;"></div>
         <div id="hub-auth-msg" class="hub-auth-msg"></div>
       </div>
@@ -1291,6 +1292,7 @@
           <span id="hub-fb-count">0 / 1500</span>
         </div>
         <input type="text" id="hub-fb-hp" class="hub-fb-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div id="hub-fb-turnstile-slot" style="margin:8px 0 6px;min-height:65px;display:flex;justify-content:center;"></div>
         <div id="hub-fb-status" class="hub-fb-status"></div>
         <div class="hub-fb-actions">
           <button type="button" class="play-cta compact" id="btn-hub-fb-send" onclick="submitHubFeedback()">Send Feedback</button>
@@ -1300,13 +1302,15 @@
     </div>
   </div>
   <script src="./shared/abhikism-social-identity.js"></script>
+  <script src="./shared/abhikism-turnstile.js"></script>
   <script src="./shared/abhikism-player-sync.js"></script>
   <script src="./shared/abhikism-arcade-modals.js"></script>
   <script>
     (function() {
       const HUB_REGISTRY = [{"game_id": "er-kom-jabo-na", "game_title": "Er Kom Jabo Na: Five Realms of Sound", "game_title_bn": "এর কম যাব না: শব্দের পাঁচ জগৎ", "category": "song", "song_id": "er-kom-jabo-na", "song_title": "Er Kom Jabo Na", "catalog_code": "WKS-004", "status": "live", "leaderboard_tab": "Unified_Games_Leaderboard", "current_version": "v1.0.0", "play_url": "https://games.abhikism.com/er-kom-jabo-na/", "song_url": "https://songs.abhikism.com/er-kom-jabo-na/", "scoring_label": "Sonic Velocity Index (PTS)", "updated_at": "2026-12-25"}, {"game_id": "taar-kata-ektara", "game_title": "Taar Kata Ektara: Five Pre-Dawn Worlds", "game_title_bn": "তার কাটা একতারা: পাঁচ ভোরের জগৎ", "category": "song", "song_id": "taar-kata-ektara", "song_title": "Taar Kata Ektara", "catalog_code": "WKS-007", "status": "live", "leaderboard_tab": "Unified_Games_Leaderboard", "current_version": "v2.2.1", "play_url": "https://games.abhikism.com/taar-kata-ektara/", "song_url": "https://songs.abhikism.com/taar-kata-ektara/", "scoring_label": "Dawn Speed Index (PTS)", "updated_at": "2026-12-07"}, {"game_id": "daakbaksher-gaan", "game_title": "DaakBaksher Gaan: Letters in the Wind", "game_title_bn": "ডাকবাক্সের গান: বাতাসের চিঠি", "category": "song", "song_id": "daakbaksher-gaan", "song_title": "DaakBaksher Gaan", "catalog_code": "WKS-003", "status": "live", "leaderboard_tab": "Unified_Games_Leaderboard", "current_version": "v9.2.1", "play_url": "https://games.abhikism.com/daakbaksher-gaan/", "song_url": "https://songs.abhikism.com/daakbaksher-gaan/", "scoring_label": "Arcade Speed Index (PTS)", "updated_at": "2026-12-07"}, {"game_id": "aar-ektu-kheli", "game_title": "Aar Ektu Kheli", "game_title_bn": "আর একটু খেলি", "category": "song", "song_id": "aar-ektu-kheli", "song_title": "Aar Ektu Kheli", "catalog_code": "", "status": "coming_soon", "leaderboard_tab": "Unified_Games_Leaderboard", "current_version": "v1.0.0", "play_url": "https://games.abhikism.com/aar-ektu-kheli/", "song_url": "https://songs.abhikism.com/", "scoring_label": "Score (PTS)"}, {"game_id": "ami-raja", "game_title": "Ami Raja", "game_title_bn": "আমি রাজা", "category": "song", "song_id": "ami-raja", "song_title": "Ami Raja", "catalog_code": "", "status": "coming_soon", "leaderboard_tab": "Unified_Games_Leaderboard", "current_version": "v1.0.0", "play_url": "https://games.abhikism.com/ami-raja/", "song_url": "https://songs.abhikism.com/", "scoring_label": "Score (PTS)"}, {"game_id": "hey-bhoboghurey", "game_title": "Hey Bhoboghurey", "game_title_bn": "হে ভবঘুরে", "category": "song", "song_id": "hey-bhoboghurey", "song_title": "Hey Bhoboghurey", "catalog_code": "", "status": "coming_soon", "leaderboard_tab": "Unified_Games_Leaderboard", "current_version": "v1.0.0", "play_url": "https://games.abhikism.com/hey-bhoboghurey/", "song_url": "https://songs.abhikism.com/", "scoring_label": "Score (PTS)"}];
       const HUB_SEED_LB = [];
-      const HUB_DEFAULT_WEBHOOK = "https://script.google.com/macros/s/AKfycbwETZpwdI0c7xguhbsMv27F-86LKlXi9xnH4WtC1WLROeUCzqhV_2ONZtIrU0lXWA_1Xw/exec";
+      const HUB_DEFAULT_WEBHOOK = "https://api.abhikism.com/";
+      let hubAuthSlotAction = 'login';
       function getHubWebhookUrl() {
         const isLocal = ['localhost', '127.0.0.1', '[::1]'].includes(String(window.location.hostname || '').toLowerCase());
         return isLocal ? (localStorage.getItem('abhikism_dbg_webhook_url') || HUB_DEFAULT_WEBHOOK) : HUB_DEFAULT_WEBHOOK;
@@ -1444,17 +1448,45 @@
         return H.map(v => (v >>> 0).toString(16).padStart(8, '0')).join('');
       }
 
+      function persistHubSession() {
+        try {
+          const isProd = window.ABHIKISM_TURNSTILE && window.ABHIKISM_TURNSTILE.isProdAbhikismHost();
+          const obj = isProd
+            ? { username: hubState.user, role: hubState.role || 'member', cookieSso: true, authenticated_at: new Date().toISOString() }
+            : { username: hubState.user, role: hubState.role || 'member', session_token: hubState.token, authenticated_at: new Date().toISOString() };
+          const payload = JSON.stringify(obj);
+          if (String(hubState.role || '').toLowerCase() === 'admin' || String(hubState.user || '').toLowerCase() === 'admin') {
+            sessionStorage.setItem('abhikism_dbg_active_session', payload);
+            localStorage.removeItem('abhikism_dbg_active_session');
+          } else {
+            localStorage.setItem('abhikism_dbg_active_session', payload);
+            sessionStorage.removeItem('abhikism_dbg_active_session');
+          }
+        } catch (_) {}
+      }
+
       function restoreHubSession() {
         try {
           const raw = JSON.parse(sessionStorage.getItem('abhikism_dbg_active_session') || localStorage.getItem('abhikism_dbg_active_session') || 'null');
-          if (raw && raw.username && raw.session_token) {
+          if (raw && raw.username && (raw.session_token || raw.cookieSso)) {
             hubState.user = raw.username;
             const r = String(raw.role || '').trim().toLowerCase();
             hubState.role = r === 'admin' ? 'admin' : (r || (String(raw.username).trim().toLowerCase() === 'admin' ? 'admin' : 'member'));
-            hubState.token = raw.session_token;
+            hubState.token = raw.session_token || '';
           }
         } catch (_) {}
         syncHubAuthUI();
+        if (!hubState.user && window.ABHIKISM_TURNSTILE && typeof window.ABHIKISM_TURNSTILE.verifyCookieSession === 'function') {
+          window.ABHIKISM_TURNSTILE.verifyCookieSession(getHubWebhookUrl()).then(ck => {
+            if (ck && ck.ok && ck.username && !hubState.user) {
+              hubState.user = ck.username;
+              hubState.role = String(ck.role || 'member').toLowerCase() === 'admin' ? 'admin' : 'member';
+              hubState.token = '';
+              persistHubSession();
+              syncHubAuthUI();
+            }
+          }).catch(() => {});
+        }
         if (hubState.user && window.ABHIKISM_SOCIAL) {
           window.ABHIKISM_SOCIAL.hydrateFromCloud(hubState.user, getHubWebhookUrl(), hubState.token).catch(() => {});
         }
@@ -1473,9 +1505,12 @@
         } else {
           if (gate) gate.style.display = 'block';
           if (prot) prot.style.display = 'none';
+          if (window.ABHIKISM_TURNSTILE && typeof window.ABHIKISM_TURNSTILE.mount === 'function') {
+            window.ABHIKISM_TURNSTILE.mount('hub-auth-turnstile-slot', hubAuthSlotAction);
+          }
         }
         if (window.ABHIKISM_PLAYER_SYNC) {
-          window.ABHIKISM_PLAYER_SYNC.hydrate(Boolean(hubState.user && hubState.token)).catch(() => {});
+          window.ABHIKISM_PLAYER_SYNC.hydrate(Boolean(hubState.user)).catch(() => {});
         }
         if (window.ABHIKISM_SHELL && typeof window.ABHIKISM_SHELL.syncHudPointsButtons === 'function') {
           window.ABHIKISM_SHELL.syncHudPointsButtons(0);
@@ -1487,9 +1522,11 @@
         const rbEl = document.getElementById('hub-auth-restore-box');
         const wh = getHubWebhookUrl();
         try {
+          const isCf = wh.startsWith('https://api.abhikism.com/');
           const cr = await fetch(wh, {
             method: 'POST',
-            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            credentials: isCf ? 'include' : 'omit',
+            headers: { 'Content-Type': isCf ? 'application/json' : 'text/plain;charset=utf-8' },
             body: JSON.stringify({
               action: 'user_account_restore',
               restore_token: restoreToken,
@@ -1502,21 +1539,7 @@
             hubState.user = cd.username;
             hubState.role = cd.role || 'member';
             hubState.token = cd.session_token || '';
-            try {
-              const payload = JSON.stringify({
-                username: hubState.user,
-                role: hubState.role,
-                session_token: hubState.token,
-                authenticated_at: new Date().toISOString()
-              });
-              if (String(hubState.role).toLowerCase() === 'admin' || String(hubState.user).toLowerCase() === 'admin') {
-                sessionStorage.setItem('abhikism_dbg_active_session', payload);
-                localStorage.removeItem('abhikism_dbg_active_session');
-              } else {
-                localStorage.setItem('abhikism_dbg_active_session', payload);
-                sessionStorage.removeItem('abhikism_dbg_active_session');
-              }
-            } catch (_) {}
+            persistHubSession();
             if (msgEl) msgEl.style.display = 'none';
             syncHubAuthUI();
             return;
@@ -1600,13 +1623,35 @@
         }
 
         if (!ok && !serverRespondedJson) {
-          // Live cloud auth via Apps Script
+          // Live cloud auth via api.abhikism.com (D1 PBKDF2 + Turnstile + HttpOnly SSO cookie)
           const wh = getHubWebhookUrl();
-          if (wh && wh.startsWith('https://script.google.com/')) {
+          const isAllowed = window.ABHIKISM_TURNSTILE ? window.ABHIKISM_TURNSTILE.isAllowedApiUrl(wh) : (wh && wh.startsWith('https://api.abhikism.com/'));
+          if (wh && isAllowed) {
+            const isCf = wh.startsWith('https://api.abhikism.com/');
+            const onAbk = window.ABHIKISM_TURNSTILE && window.ABHIKISM_TURNSTILE.isProdAbhikismHost();
+            const neededHubAction = mode === 'register' ? 'signup' : 'login';
+            if (isCf && onAbk && hubAuthSlotAction !== neededHubAction) {
+              hubAuthSlotAction = neededHubAction;
+              if (window.ABHIKISM_TURNSTILE) window.ABHIKISM_TURNSTILE.mount('hub-auth-turnstile-slot', neededHubAction);
+              if (msgEl) {
+                msgEl.style.display = 'block';
+                msgEl.textContent = mode === 'register'
+                  ? 'Please complete the quick security check below, then click Register Account again.'
+                  : 'Please complete the quick security check below, then click Sign In again.';
+              }
+              return;
+            }
+            const turnstileToken = window.ABHIKISM_TURNSTILE ? window.ABHIKISM_TURNSTILE.getToken('hub-auth-turnstile-slot') : '';
+            if (isCf && onAbk && !turnstileToken) {
+              if (msgEl) { msgEl.style.display = 'block'; msgEl.textContent = 'Please complete the quick security check below before continuing.'; }
+              if (window.ABHIKISM_TURNSTILE) window.ABHIKISM_TURNSTILE.mount('hub-auth-turnstile-slot', neededHubAction);
+              return;
+            }
             try {
               const cr = await fetch(wh, {
                 method: 'POST',
-                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                credentials: isCf ? 'include' : 'omit',
+                headers: { 'Content-Type': isCf ? 'application/json' : 'text/plain;charset=utf-8' },
                 body: JSON.stringify({
                   action: mode === 'register' ? 'auth_register' : 'auth_login',
                   identifier: u,
@@ -1614,6 +1659,7 @@
                   email: mode === 'register' ? em : '',
                   password: p,
                   updates_opt_in: optIn,
+                  cf_turnstile_token: turnstileToken,
                   source_origin: window.location.hostname || 'games.abhikism.com'
                 })
               });
@@ -1640,25 +1686,13 @@
                   return;
                 }
               }
-            } catch (_) {}
+            } catch (_) {} finally {
+              if (window.ABHIKISM_TURNSTILE) window.ABHIKISM_TURNSTILE.reset('hub-auth-turnstile-slot');
+            }
           }
         }
         if (ok) {
-          try {
-            const payload = JSON.stringify({
-              username: hubState.user,
-              role: hubState.role || 'member',
-              session_token: hubState.token,
-              authenticated_at: new Date().toISOString()
-            });
-            if (String(hubState.role || '').toLowerCase() === 'admin' || String(hubState.user || '').toLowerCase() === 'admin') {
-              sessionStorage.setItem('abhikism_dbg_active_session', payload);
-              localStorage.removeItem('abhikism_dbg_active_session');
-            } else {
-              localStorage.setItem('abhikism_dbg_active_session', payload);
-              sessionStorage.removeItem('abhikism_dbg_active_session');
-            }
-          } catch (_) {}
+          persistHubSession();
           if (window.ABHIKISM_SOCIAL) {
             if (hubSocialValidated && hubSocialValidated.valid) {
               window.ABHIKISM_SOCIAL.saveForUser(hubState.user, [hubSocialValidated]);
@@ -1692,11 +1726,14 @@
         if (hs) hs.value = '';
         if (hst) { hst.textContent = ''; hst.classList.remove('is-valid', 'is-invalid'); }
         syncHubAuthUI();
-        if (prevTok) {
-          fetch(getHubWebhookUrl(), {
+        const whLogout = getHubWebhookUrl();
+        const isCfLogout = whLogout.startsWith('https://api.abhikism.com/');
+        if (prevTok || isCfLogout) {
+          fetch(whLogout, {
             method: 'POST',
-            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-            body: JSON.stringify({ action: 'auth_logout', session_token: prevTok })
+            credentials: isCfLogout ? 'include' : 'omit',
+            headers: { 'Content-Type': isCfLogout ? 'application/json' : 'text/plain;charset=utf-8' },
+            body: JSON.stringify({ action: 'auth_logout', session_token: prevTok || undefined })
           }).catch(() => {});
         }
       };
@@ -1856,18 +1893,20 @@
             }
           } catch (_) {}
         }
-        if (!gotSrv && wh && wh.startsWith('https://script.google.com/')) {
+        if (!gotSrv && wh && (window.ABHIKISM_TURNSTILE ? window.ABHIKISM_TURNSTILE.isAllowedApiUrl(wh) : wh.startsWith('https://api.abhikism.com/'))) {
+          const isCfLb = wh.startsWith('https://api.abhikism.com/');
           try {
             let ld = null;
             const dResPromise = fetch(`${wh}?action=directory`).catch(() => null);
-            if (hubState.token) {
+            if (hubState.token || isCfLb) {
               const pRes = await fetch(wh, {
                 method: 'POST',
-                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                credentials: isCfLb ? 'include' : 'omit',
+                headers: { 'Content-Type': isCfLb ? 'application/json' : 'text/plain;charset=utf-8' },
                 body: JSON.stringify({
                   action: 'leaderboard',
                   game_id: gid,
-                  session_token: hubState.token,
+                  session_token: hubState.token || undefined,
                   username: hubState.user || '',
                   dry_run: true
                 })
@@ -1889,7 +1928,7 @@
                 hubState.liveGames = mergeLiveGames(dd.games);
               }
             }
-            if (!ld) {
+            if (!ld && !isCfLb) {
               const lRes = await fetch(`${wh}?action=leaderboard&game_id=${encodeURIComponent(gid)}&username=${encodeURIComponent(hubState.user || '')}`).catch(() => null);
               if (lRes && lRes.ok) ld = await lRes.json().catch(() => null);
             }
@@ -1923,11 +1962,14 @@
       window.openHubFeedbackModal = function() {
         const st = document.getElementById('hub-fb-status');
         if (st) { st.style.display = 'none'; st.textContent = ''; }
-        const authed = Boolean(hubState.user && hubState.token);
+        const authed = Boolean(hubState.user);
         document.getElementById('hub-fb-auth-gate').style.display = authed ? 'none' : 'block';
         document.getElementById('hub-fb-form-pane').style.display = authed ? 'block' : 'none';
         if (authed) {
           document.getElementById('hub-fb-context').textContent = `User: @${hubState.user} • Surface: Arcade Hub (games.abhikism.com) • ${window.innerWidth}×${window.innerHeight}`;
+          if (window.ABHIKISM_TURNSTILE && typeof window.ABHIKISM_TURNSTILE.mount === 'function') {
+            window.ABHIKISM_TURNSTILE.mount('hub-fb-turnstile-slot', 'feedback');
+          }
         }
         document.getElementById('hub-feedback-modal').classList.add('open');
       };
@@ -1951,19 +1993,31 @@
           st.classList.toggle('is-err', !ok);
           st.textContent = txt;
         };
-        if (!hubState.user || !hubState.token) { openHubFeedbackModal(); return; }
+        if (!hubState.user) { openHubFeedbackModal(); return; }
         if ((document.getElementById('hub-fb-hp')?.value || '').trim()) return;
         const sec = scanHubFeedbackSecurity(inp.value);
         if (!sec.safe) { showSt(false, 'Security Check Blocked: ' + sec.reason); return; }
         const wh = getHubWebhookUrl();
-        if (!wh.startsWith('https://script.google.com/')) { showSt(false, 'Feedback endpoint unavailable.'); return; }
+        const isAllowedFb = window.ABHIKISM_TURNSTILE ? window.ABHIKISM_TURNSTILE.isAllowedApiUrl(wh) : wh.startsWith('https://api.abhikism.com/');
+        if (!isAllowedFb) { showSt(false, 'Feedback endpoint unavailable.'); return; }
+        const isCfFb = wh.startsWith('https://api.abhikism.com/');
+        const onAbkFb = window.ABHIKISM_TURNSTILE && window.ABHIKISM_TURNSTILE.isProdAbhikismHost();
+        const fbTurnstileTok = window.ABHIKISM_TURNSTILE ? window.ABHIKISM_TURNSTILE.getToken('hub-fb-turnstile-slot') : '';
+        if (isCfFb && onAbkFb && !fbTurnstileTok) {
+          showSt(false, 'Please complete the quick security check below before sending.');
+          if (window.ABHIKISM_TURNSTILE) window.ABHIKISM_TURNSTILE.mount('hub-fb-turnstile-slot', 'feedback');
+          return;
+        }
         btn.disabled = true; btn.textContent = 'Checking & Sending…';
         try {
           const r = await fetch(wh, {
-            method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            method: 'POST',
+            credentials: isCfFb ? 'include' : 'omit',
+            headers: { 'Content-Type': isCfFb ? 'application/json' : 'text/plain;charset=utf-8' },
             body: JSON.stringify({
               action: 'submit_feedback',
-              session_token: hubState.token,
+              session_token: hubState.token || undefined,
+              cf_turnstile_token: fbTurnstileTok,
               feedback_category: hubState.fbCat || 'feedback',
               message: sec.cleaned,
               game_id: 'arcade-hub',
@@ -1985,6 +2039,7 @@
         } catch (_) {
           showSt(false, 'Network error sending feedback. Please retry.');
         } finally {
+          if (window.ABHIKISM_TURNSTILE) window.ABHIKISM_TURNSTILE.reset('hub-fb-turnstile-slot');
           btn.disabled = false; btn.textContent = 'Send Feedback';
         }
       };
@@ -1994,7 +2049,7 @@
           window.ABHIKISM_SHELL.openPointsModal({
             isHub: true,
             currentGameId: '',
-            getAuthState: () => ({ isAuthenticated: Boolean(hubState.user && hubState.token), username: hubState.user || '' }),
+            getAuthState: () => ({ isAuthenticated: Boolean(hubState.user), username: hubState.user || '' }),
             getLiveGames: () => hubState.liveGames,
             getCurrentRun: () => null,
             onOpenAuth: () => {
@@ -2032,7 +2087,7 @@
           gameVersion: 'hub-v1.1.0',
           webhookUrl: getHubWebhookUrl(),
           getAuth: () => ({
-            isAuthenticated: Boolean(hubState.user && hubState.token),
+            isAuthenticated: Boolean(hubState.user),
             username: hubState.user || '',
             sessionToken: hubState.token || ''
           })

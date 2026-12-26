@@ -430,6 +430,7 @@
           </div>
           <div id="abk-auth-restore-box" class="abk-restore-box" style="display:none;"></div>
           <div id="abk-auth-msg" class="abk-status-note" style="display:none;margin-bottom:10px;"></div>
+          <div id="abk-auth-turnstile-slot" class="abk-turnstile-slot" style="margin:10px 0 6px;min-height:65px;display:flex;justify-content:center;"></div>
           <button type="button" class="abk-btn primary" id="abk-auth-submit-btn" style="width:100%;">Sign In</button>
         </div>
       </div>
@@ -459,6 +460,9 @@
       const msgEl = document.getElementById('abk-auth-msg');
       if (msgEl) { msgEl.style.display = 'none'; msgEl.textContent = ''; msgEl.classList.remove('err'); }
       hideRestoreBox();
+      if (root.ABHIKISM_TURNSTILE && typeof root.ABHIKISM_TURNSTILE.mount === 'function') {
+        root.ABHIKISM_TURNSTILE.mount('abk-auth-turnstile-slot', _authMode === 'register' ? 'signup' : 'login');
+      }
     };
     modal._setMode = setMode;
 
@@ -530,13 +534,29 @@
           }
         }
       }
+      const onAbkHost = root.ABHIKISM_TURNSTILE && root.ABHIKISM_TURNSTILE.isProdAbhikismHost();
+      const turnstileToken = root.ABHIKISM_TURNSTILE ? root.ABHIKISM_TURNSTILE.getToken('abk-auth-turnstile-slot') : '';
+      if (onAbkHost && !turnstileToken) {
+        msgEl.style.display = 'block';
+        msgEl.classList.add('err');
+        msgEl.textContent = 'Please complete the quick security check below before continuing.';
+        if (root.ABHIKISM_TURNSTILE) root.ABHIKISM_TURNSTILE.mount('abk-auth-turnstile-slot', _authMode === 'register' ? 'signup' : 'login');
+        return;
+      }
       msgEl.style.display = 'block';
       msgEl.classList.remove('err');
       msgEl.textContent = _authMode === 'register'
         ? 'Creating account & syncing cloud ledger (usually 2–4s)...'
         : 'Signing in & syncing cloud ledger (usually 2–4s)...';
       if (_authHooks && typeof _authHooks.onSubmitAuth === 'function') {
-        const out = await _authHooks.onSubmitAuth({ mode: _authMode, username: u, email: em, password: pw, socialValidated: socRes });
+        let out = null;
+        try {
+          out = await _authHooks.onSubmitAuth({ mode: _authMode, username: u, email: em, password: pw, socialValidated: socRes, turnstileToken });
+        } finally {
+          if (root.ABHIKISM_TURNSTILE && typeof root.ABHIKISM_TURNSTILE.reset === 'function') {
+            root.ABHIKISM_TURNSTILE.reset('abk-auth-turnstile-slot');
+          }
+        }
         if (out && out.ok) {
           if (socRes && socRes.valid && root.ABHIKISM_SOCIAL) {
             root.ABHIKISM_SOCIAL.saveForUser(out.username || u, [socRes]);
@@ -631,6 +651,10 @@
     syncAccountModal();
     if (_authHooks && typeof _authHooks.onOpen === 'function') {
       try { _authHooks.onOpen(); } catch (_) {}
+    }
+    const authSt = (_authHooks && typeof _authHooks.getAuthState === 'function') ? (_authHooks.getAuthState() || {}) : {};
+    if (!authSt.isAuthenticated && root.ABHIKISM_TURNSTILE && typeof root.ABHIKISM_TURNSTILE.mount === 'function') {
+      root.ABHIKISM_TURNSTILE.mount('abk-auth-turnstile-slot', _authMode === 'register' ? 'signup' : 'login');
     }
     modal.classList.add('open');
   }
@@ -1006,6 +1030,10 @@
       const parsedUrl = new URL(raw, root.location ? root.location.origin : 'https://games.abhikism.com');
       if (parsedUrl.protocol !== 'https:' || parsedUrl.hostname !== 'users.abhikism.com') return raw;
       const cleanBase = raw.split('#')[0];
+      try {
+        const curHost = String((root.location && root.location.hostname) || '').toLowerCase();
+        if (/(^|\.)abhikism\.com$/i.test(curHost)) return cleanBase;
+      } catch (_) {}
       const sessRaw = sessionStorage.getItem('abhikism_dbg_active_session') || localStorage.getItem('abhikism_dbg_active_session');
       if (!sessRaw) return cleanBase;
       const parsed = JSON.parse(sessRaw);

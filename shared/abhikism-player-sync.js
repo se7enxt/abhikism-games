@@ -11,7 +11,7 @@
   'use strict';
 
   const VERSION = '1.2.0';
-  const CANONICAL_WEBHOOK = 'https://script.google.com/macros/s/AKfycbwETZpwdI0c7xguhbsMv27F-86LKlXi9xnH4WtC1WLROeUCzqhV_2ONZtIrU0lXWA_1Xw/exec';
+  const CANONICAL_WEBHOOK = 'https://api.abhikism.com/';
   const GUEST_STATE_KEY = 'abhikism_v5_guest_state';
   const USER_PREFIX = 'abhikism_v5_global_profile_';
   const DEBOUNCE_MS = 2500;
@@ -213,10 +213,12 @@
   async function postJson(payload, keepalive) {
     const url = resolveSafeWebhookUrl(_cfg.webhookUrl);
     if (!url) return null;
+    const isCf = url.startsWith('https://api.abhikism.com/');
     try {
       const resp = await fetch(url, {
         method: 'POST',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        credentials: isCf ? 'include' : 'omit',
+        headers: { 'Content-Type': isCf ? 'application/json' : 'text/plain;charset=utf-8' },
         body: JSON.stringify(payload),
         keepalive: Boolean(keepalive)
       });
@@ -283,15 +285,14 @@
     persistLocalUserProfile(_profile);
     notifyListeners();
 
-    if (auth.sessionToken && _cfg.webhookUrl && forceCloud !== false) {
+    if (_cfg.webhookUrl && forceCloud !== false) {
       _hydrating = true;
       notifyListeners();
       const reqPromise = (async () => {
         try {
-          const data = await postJson({
-            action: 'player_get_state',
-            session_token: auth.sessionToken
-          }, false);
+          const payload = { action: 'player_get_state' };
+          if (auth.sessionToken) payload.session_token = auth.sessionToken;
+          const data = await postJson(payload, false);
           if (data && data.ok && data.global_profile) {
             _profile = mergeProfiles(_profile, data.global_profile);
             _cloudHydratedUserKey = auth.userKey;
@@ -388,10 +389,9 @@
     }
     const localRes = applyLocalUpdate(gid, cleanSnap, cleanScore, false);
 
-    if (auth.sessionToken && _cfg.webhookUrl) {
+    if (_cfg.webhookUrl) {
       _pendingSavePayload = {
         action: 'player_sync_state',
-        session_token: auth.sessionToken,
         game_id: gid,
         game_title: _cfg.gameTitle || gid,
         game_version: _cfg.gameVersion || 'v1.0.0',
@@ -401,6 +401,7 @@
         progress_snapshot: cleanSnap,
         clear_progress: false
       };
+      if (auth.sessionToken) _pendingSavePayload.session_token = auth.sessionToken;
       if (_pendingTimer) clearTimeout(_pendingTimer);
       _pendingTimer = setTimeout(async () => {
         _pendingTimer = null;
@@ -443,10 +444,9 @@
     }
     const localRes = applyLocalUpdate(gid, cleanSnap, cleanScore, Boolean(clearProgress));
 
-    if (auth.sessionToken && _cfg.webhookUrl) {
-      const resp = await postJson({
+    if (_cfg.webhookUrl) {
+      const flushPayload = {
         action: 'player_sync_state',
-        session_token: auth.sessionToken,
         game_id: gid,
         game_title: _cfg.gameTitle || gid,
         game_version: _cfg.gameVersion || 'v1.0.0',
@@ -455,7 +455,9 @@
         event_type: String(eventType || (clearProgress ? 'RUN_COMPLETE' : 'LEVEL_CLEAR')).toUpperCase(),
         progress_snapshot: cleanSnap,
         clear_progress: Boolean(clearProgress)
-      }, false);
+      };
+      if (auth.sessionToken) flushPayload.session_token = auth.sessionToken;
+      const resp = await postJson(flushPayload, false);
       if (resp && resp.ok && resp.global_profile) {
         _profile = mergeProfiles(_profile, resp.global_profile);
         if (clearProgress) delete _profile.saved_progress[gid];
@@ -550,13 +552,14 @@
     const auth = getAuthState();
     if (auth.isAuthenticated) {
       persistLocalUserProfile(_profile);
-      if (auth.sessionToken && _cfg.webhookUrl) {
-        const resp = await postJson({
+      if (_cfg.webhookUrl) {
+        const introPayload = {
           action: 'player_mark_intro_watched',
-          session_token: auth.sessionToken,
           game_id: gid,
           intro_version: ver
-        }, false);
+        };
+        if (auth.sessionToken) introPayload.session_token = auth.sessionToken;
+        const resp = await postJson(introPayload, false);
         if (resp && resp.ok && resp.global_profile) {
           _profile = mergeProfiles(_profile, resp.global_profile);
           persistLocalUserProfile(_profile);
@@ -651,22 +654,27 @@
     const uname = String(username || auth.username || '').trim();
     if (!url || !uname) return { ok: false, auth_required: true, leaderboard: [] };
     try {
+      const isCf = url.startsWith('https://api.abhikism.com/');
       let data = null;
-      if (auth.sessionToken) {
-        data = await postJson({
+      if (auth.sessionToken || isCf) {
+        const gpPayload = {
           action: 'global_points_leaderboard',
           game_id: 'global_points',
-          session_token: auth.sessionToken,
           username: uname,
           dry_run: true
-        }, false);
+        };
+        if (auth.sessionToken) gpPayload.session_token = auth.sessionToken;
+        data = await postJson(gpPayload, false);
         if (data && data.status === 'AUTH_REQUIRED') {
           return { ok: false, auth_required: true, leaderboard: [] };
         }
       }
       if (data && data.action === 'global_points_leaderboard' && Array.isArray(data.leaderboard)) {
         const merged = mergeLocalIntoGlobalList(data.leaderboard);
-        return { ok: true, mode: 'global_points', schema_version: data.schema_version || '5.6', leaderboard: merged, live_games: data.live_games || [] };
+        return { ok: true, mode: 'global_points', schema_version: data.schema_version || '6.0-cf-d1', leaderboard: merged, live_games: data.live_games || [] };
+      }
+      if (isCf) {
+        return { ok: false, auth_required: true, leaderboard: [] };
       }
       // Backwards-compat fallback while live GAS is still v5.5 (v5.5 answers dry_run:true without leaderboard array)
       const sep = url.includes('?') ? '&' : '?';
